@@ -825,14 +825,17 @@
   function creaMapa(m) {
     var v = '?v=' + encodeURIComponent(m.data);
     mapaL = L.map('mapa-int', { scrollWheelZoom: false, zoomSnap: 0.25, attributionControl: true });
+    // Mapes base de l'ICGC (cobertura mundial; a Catalunya, dades pròpies de l'ICGC)
+    var ICGC = 'https://geoserveis.icgc.cat/servei/catalunya/mapa-base/wmts/';
+    var ATR_ICGC = '© <a href="https://www.icgc.cat/" target="_blank" rel="noopener">Institut Cartogràfic i Geològic de Catalunya</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
+    var gris = L.tileLayer(ICGC + 'topografic-gris/MON3857NW/{z}/{x}/{y}.png', { minZoom: 1, maxZoom: 18, attribution: ATR_ICGC });
+    var orto = L.tileLayer(ICGC + 'orto/MON3857NW/{z}/{x}/{y}.png', { minZoom: 1, maxZoom: 18, attribution: ATR_ICGC });
     var topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17,
       attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://opentopomap.org">OpenTopoMap</a> (CC BY-SA)' });
-    var orto = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18,
-      attribution: 'Imatges © Esri, Maxar, Earthstar Geographics' });
-    topo.addTo(mapaL);
+    gris.addTo(mapaL);
     var rgb = L.imageOverlay(m.capes.rgb + v, m.limits, { opacity: 1, attribution: 'Sentinel-2 © Copernicus' });   // opcional, apagada per defecte
     var neu = L.imageOverlay(m.capes.neu + v, m.limits, { opacity: 0.9, attribution: 'Neu: Sentinel-2 © Copernicus' }).addTo(mapaL);
-    L.control.layers({ 'Mapa topogràfic': topo, 'Ortofoto': orto },
+    L.control.layers({ 'Topogràfic gris (ICGC)': gris, 'Ortofoto (ICGC)': orto, 'Topogràfic en color': topo },
                      { 'Imatge Sentinel-2 del dia': rgb, 'Neu detectada': neu }, { collapsed: true }).addTo(mapaL);
     L.control.scale({ imperial: false }).addTo(mapaL);
     mapaL.fitBounds(m.limits);
