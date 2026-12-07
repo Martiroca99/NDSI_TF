@@ -1,1149 +1,2685 @@
 {
- "exemple": true,
- "nota": "DADES D'EXEMPLE (inventades): se substituiran en la primera execució real",
- "actualitzat": "2026-12-07T12:00Z",
+ "actualitzat": "2026-12-07T15:22Z",
+ "parametres": {
+  "ndsi": 0.5,
+  "ndsiBosc": 0.5,
+  "nuvols": 0.6,
+  "escala_m": 30,
+  "min_visible": 0.5,
+  "cota_min": 1000,
+  "cota_max": 3200,
+  "pas": 100
+ },
  "zones": [
   "Tota l'àrea",
-  "Aran",
-  "Pallars",
-  "Ribagorçana"
+  "Zona 1",
+  "Zona 2",
+  "Zona 3",
+  "Zona 4",
+  "Zona 5",
+  "Zona 6",
+  "Zona 7"
  ],
  "dies": [
   {
-   "data": "2026-10-06",
-   "visible": 75,
+   "data": "2026-10-08",
+   "visible": 56,
    "zones": {
     "Tota l'àrea": {
-     "neu_obs_ha": 11529,
-     "neu_est_ha": 13086,
-     "pct_nevat": 12.3,
-     "pct_sense_dades": 12.3,
-     "cota": 2703,
-     "cota_text": "2703 m",
-     "r2": 1.0,
+     "neu_obs_ha": 40,
+     "neu_est_ha": 136,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 38.2,
+     "cota": 2987,
+     "cota_text": "2987 m",
+     "r2": 0.99,
      "orient": {
       "N": {
-       "cota": 2507,
-       "cota_text": "2507 m"
+       "cota": 3035,
+       "cota_text": "3035 m"
       },
       "E": {
-       "cota": 2668,
-       "cota_text": "2668 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "S": {
-       "cota": 2878,
-       "cota_text": "2878 m"
+       "cota": 2971,
+       "cota_text": "2971 m"
       },
       "O": {
-       "cota": 2735,
-       "cota_text": "2735 m"
+       "cota": 2978,
+       "cota_text": "2978 m"
       }
      }
     },
-    "Aran": {
-     "neu_obs_ha": 4632,
-     "neu_est_ha": 5228,
-     "pct_nevat": 14.6,
+    "Zona 1": {
+     "neu_obs_ha": 40,
+     "neu_est_ha": 375,
+     "pct_nevat": 0.4,
+     "pct_sense_dades": 96.9,
+     "cota": 2880,
+     "cota_text": "2880 m",
+     "r2": 0.96,
+     "orient": {
+      "N": {
+       "cota": 2855,
+       "cota_text": "2855 m"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": 2890,
+       "cota_text": "2890 m"
+      },
+      "O": {
+       "cota": 2875,
+       "cota_text": "2875 m"
+      }
+     }
+    },
+    "Zona 2": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 21.8,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 3": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 26.9,
+     "cota": 2969,
+     "cota_text": "2969 m",
+     "r2": 1.0,
+     "orient": {
+      "N": {
+       "cota": 2944,
+       "cota_text": "2944 m"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 4": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 8.6,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 5": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 14.3,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 6": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 20.3,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 7": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 14.4,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    }
+   }
+  },
+  {
+   "data": "2026-10-11",
+   "visible": 61,
+   "zones": {
+    "Tota l'àrea": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 38.5,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 1": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 38.4,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 2": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 73.5,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 3": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 45.8,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 4": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 0.4,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 5": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 5.0,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 6": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 43.8,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 7": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 14.5,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    }
+   }
+  },
+  {
+   "data": "2026-10-16",
+   "visible": 99,
+   "zones": {
+    "Tota l'àrea": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 0.6,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 1": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 0.2,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 2": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 0.0,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 3": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 0.0,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 4": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 0.0,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 5": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 0.0,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 6": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 4.3,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 7": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 0.0,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    }
+   }
+  },
+  {
+   "data": "2026-10-26",
+   "visible": 99,
+   "zones": {
+    "Tota l'àrea": {
+     "neu_obs_ha": 190,
+     "neu_est_ha": 190,
+     "pct_nevat": 0.1,
+     "pct_sense_dades": 0.8,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.91,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 1": {
+     "neu_obs_ha": 88,
+     "neu_est_ha": 88,
+     "pct_nevat": 0.1,
+     "pct_sense_dades": 0.5,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.65,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "> 3200 m"
+      }
+     }
+    },
+    "Zona 2": {
+     "neu_obs_ha": 91,
+     "neu_est_ha": 91,
+     "pct_nevat": 0.2,
+     "pct_sense_dades": 0.0,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.99,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "> 3200 m"
+      },
+      "O": {
+       "cota": 3139,
+       "cota_text": "3139 m"
+      }
+     }
+    },
+    "Zona 3": {
+     "neu_obs_ha": 9,
+     "neu_est_ha": 9,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 1.3,
+     "cota": 3025,
+     "cota_text": "3025 m",
+     "r2": 1.0,
+     "orient": {
+      "N": {
+       "cota": 2980,
+       "cota_text": "2980 m"
+      },
+      "E": {
+       "cota": 3114,
+       "cota_text": "3114 m"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": 2938,
+       "cota_text": "2938 m"
+      }
+     }
+    },
+    "Zona 4": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 0.0,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 5": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 0.1,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 6": {
+     "neu_obs_ha": 1,
+     "neu_est_ha": 1,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 2.6,
+     "cota": 2925,
+     "cota_text": "2925 m",
+     "r2": 1.0,
+     "orient": {
+      "N": {
+       "cota": 2888,
+       "cota_text": "2888 m"
+      },
+      "E": {
+       "cota": 3059,
+       "cota_text": "3059 m"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 7": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 0.0,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    }
+   }
+  },
+  {
+   "data": "2026-10-28",
+   "visible": 90,
+   "zones": {
+    "Tota l'àrea": {
+     "neu_obs_ha": 52,
+     "neu_est_ha": 52,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 8.2,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.8,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": 3110,
+       "cota_text": "3110 m"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 1": {
+     "neu_obs_ha": 24,
+     "neu_est_ha": 24,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 23.3,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.53,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "> 3200 m"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": 3125,
+       "cota_text": "3125 m"
+      }
+     }
+    },
+    "Zona 2": {
+     "neu_obs_ha": 26,
+     "neu_est_ha": 26,
+     "pct_nevat": 0.1,
+     "pct_sense_dades": 1.6,
+     "cota": null,
+     "cota_text": "> 3200 m",
+     "r2": 1.0,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": 3032,
+       "cota_text": "3032 m"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "> 3200 m"
+      }
+     }
+    },
+    "Zona 3": {
+     "neu_obs_ha": 1,
+     "neu_est_ha": 1,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 0.1,
+     "cota": null,
+     "cota_text": "> 3200 m",
+     "r2": 0.98,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "> 3200 m"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "> 3200 m"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": 3061,
+       "cota_text": "3061 m"
+      }
+     }
+    },
+    "Zona 4": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 1.1,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 5": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 0.3,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 6": {
+     "neu_obs_ha": 1,
+     "neu_est_ha": 1,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 18.8,
+     "cota": 2954,
+     "cota_text": "2954 m",
+     "r2": 1.0,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 7": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 2.4,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    }
+   }
+  },
+  {
+   "data": "2026-10-31",
+   "visible": 86,
+   "zones": {
+    "Tota l'àrea": {
+     "neu_obs_ha": 23,
+     "neu_est_ha": 23,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 14.1,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.76,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": 3114,
+       "cota_text": "3114 m"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 1": {
+     "neu_obs_ha": 10,
+     "neu_est_ha": 10,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 0.0,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.48,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "> 3200 m"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 2": {
+     "neu_obs_ha": 13,
+     "neu_est_ha": 13,
+     "pct_nevat": 0.0,
      "pct_sense_dades": 11.5,
-     "cota": 2618,
-     "cota_text": "2618 m",
-     "r2": 1.0,
+     "cota": 3187,
+     "cota_text": "3187 m",
+     "r2": 0.99,
      "orient": {
       "N": {
-       "cota": 2432,
-       "cota_text": "2432 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "E": {
-       "cota": 2592,
-       "cota_text": "2592 m"
+       "cota": 3055,
+       "cota_text": "3055 m"
       },
       "S": {
-       "cota": 2797,
-       "cota_text": "2797 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "O": {
-       "cota": 2647,
-       "cota_text": "2647 m"
+       "cota": null,
+       "cota_text": "> 3200 m"
       }
      }
     },
-    "Pallars": {
-     "neu_obs_ha": 3815,
-     "neu_est_ha": 4329,
-     "pct_nevat": 12.3,
-     "pct_sense_dades": 12.6,
-     "cota": 2702,
-     "cota_text": "2702 m",
-     "r2": 1.0,
+    "Zona 3": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 0.9,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
      "orient": {
       "N": {
-       "cota": 2512,
-       "cota_text": "2512 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "E": {
-       "cota": 2667,
-       "cota_text": "2667 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "S": {
-       "cota": 2874,
-       "cota_text": "2874 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "O": {
-       "cota": 2740,
-       "cota_text": "2740 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       }
      }
     },
-    "Ribagorçana": {
-     "neu_obs_ha": 3083,
-     "neu_est_ha": 3512,
-     "pct_nevat": 9.9,
-     "pct_sense_dades": 12.8,
-     "cota": 2782,
-     "cota_text": "2782 m",
+    "Zona 4": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 0.0,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 5": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 3.1,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 6": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 63.5,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
      "r2": 1.0,
      "orient": {
       "N": {
-       "cota": 2597,
-       "cota_text": "2597 m"
+       "cota": 2955,
+       "cota_text": "2955 m"
       },
       "E": {
-       "cota": 2767,
-       "cota_text": "2767 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "S": {
-       "cota": 2952,
-       "cota_text": "2952 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "O": {
-       "cota": 2807,
-       "cota_text": "2807 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 7": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 35.5,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": -0.11,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       }
      }
     }
    }
   },
   {
-   "data": "2026-10-12",
-   "visible": 71,
+   "data": "2026-11-07",
+   "visible": 96,
    "zones": {
     "Tota l'àrea": {
-     "neu_obs_ha": 13757,
-     "neu_est_ha": 15594,
-     "pct_nevat": 14.7,
-     "pct_sense_dades": 12.2,
-     "cota": 2613,
-     "cota_text": "2613 m",
-     "r2": 1.0,
+     "neu_obs_ha": 6843,
+     "neu_est_ha": 6950,
+     "pct_nevat": 1.9,
+     "pct_sense_dades": 3.3,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.8,
      "orient": {
       "N": {
-       "cota": 2432,
-       "cota_text": "2432 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "E": {
-       "cota": 2587,
-       "cota_text": "2587 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "S": {
-       "cota": 2792,
-       "cota_text": "2792 m"
+       "cota": null,
+       "cota_text": "> 3200 m"
       },
       "O": {
-       "cota": 2642,
-       "cota_text": "2642 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       }
      }
     },
-    "Aran": {
-     "neu_obs_ha": 5373,
-     "neu_est_ha": 6078,
-     "pct_nevat": 17.1,
-     "pct_sense_dades": 11.9,
-     "cota": 2530,
-     "cota_text": "2530 m",
-     "r2": 1.0,
+    "Zona 1": {
+     "neu_obs_ha": 737,
+     "neu_est_ha": 767,
+     "pct_nevat": 0.9,
+     "pct_sense_dades": 14.0,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.78,
      "orient": {
       "N": {
-       "cota": 2352,
-       "cota_text": "2352 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "E": {
-       "cota": 2507,
-       "cota_text": "2507 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "S": {
-       "cota": 2722,
-       "cota_text": "2722 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "O": {
-       "cota": 2560,
-       "cota_text": "2560 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       }
      }
     },
-    "Pallars": {
-     "neu_obs_ha": 4400,
-     "neu_est_ha": 5134,
-     "pct_nevat": 14.6,
-     "pct_sense_dades": 12.6,
-     "cota": 2602,
-     "cota_text": "2602 m",
-     "r2": 1.0,
+    "Zona 2": {
+     "neu_obs_ha": 2903,
+     "neu_est_ha": 2905,
+     "pct_nevat": 6.0,
+     "pct_sense_dades": 0.1,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.73,
      "orient": {
       "N": {
-       "cota": 2427,
-       "cota_text": "2427 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "E": {
-       "cota": 2577,
-       "cota_text": "2577 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "S": {
-       "cota": 2788,
-       "cota_text": "2788 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "O": {
-       "cota": 2632,
-       "cota_text": "2632 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       }
      }
     },
-    "Ribagorçana": {
-     "neu_obs_ha": 3983,
-     "neu_est_ha": 4405,
-     "pct_nevat": 12.4,
-     "pct_sense_dades": 12.1,
-     "cota": 2692,
-     "cota_text": "2692 m",
-     "r2": 1.0,
+    "Zona 3": {
+     "neu_obs_ha": 992,
+     "neu_est_ha": 992,
+     "pct_nevat": 0.9,
+     "pct_sense_dades": 0.2,
+     "cota": null,
+     "cota_text": "> 3200 m",
+     "r2": 0.66,
      "orient": {
       "N": {
-       "cota": 2512,
-       "cota_text": "2512 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "E": {
-       "cota": 2665,
-       "cota_text": "2665 m"
+       "cota": null,
+       "cota_text": "> 3200 m"
       },
       "S": {
-       "cota": 2865,
-       "cota_text": "2865 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "O": {
-       "cota": 2725,
-       "cota_text": "2725 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 4": {
+     "neu_obs_ha": 162,
+     "neu_est_ha": 162,
+     "pct_nevat": 0.6,
+     "pct_sense_dades": 0.0,
+     "cota": null,
+     "cota_text": "> 3200 m",
+     "r2": 0.68,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 5": {
+     "neu_obs_ha": 585,
+     "neu_est_ha": 585,
+     "pct_nevat": 4.4,
+     "pct_sense_dades": 0.0,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.84,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "> 3200 m"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 6": {
+     "neu_obs_ha": 99,
+     "neu_est_ha": 99,
+     "pct_nevat": 0.2,
+     "pct_sense_dades": 0.2,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.25,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "> 3200 m"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 7": {
+     "neu_obs_ha": 1362,
+     "neu_est_ha": 1362,
+     "pct_nevat": 2.7,
+     "pct_sense_dades": 0.0,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.62,
+     "orient": {
+      "N": {
+       "cota": 2245,
+       "cota_text": "2245 m"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "> 3200 m"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       }
      }
     }
    }
   },
   {
-   "data": "2026-10-15",
-   "visible": 87,
+   "data": "2026-11-10",
+   "visible": 63,
    "zones": {
     "Tota l'àrea": {
-     "neu_obs_ha": 16261,
-     "neu_est_ha": 18543,
-     "pct_nevat": 17.3,
-     "pct_sense_dades": 12.2,
-     "cota": 2543,
-     "cota_text": "2543 m",
-     "r2": 1.0,
+     "neu_obs_ha": 1,
+     "neu_est_ha": 1,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 36.6,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": -0.28,
      "orient": {
       "N": {
-       "cota": 2362,
-       "cota_text": "2362 m"
+       "cota": null,
+       "cota_text": "> 3200 m"
       },
       "E": {
-       "cota": 2513,
-       "cota_text": "2513 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "S": {
-       "cota": 2713,
-       "cota_text": "2713 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "O": {
-       "cota": 2567,
-       "cota_text": "2567 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       }
      }
     },
-    "Aran": {
-     "neu_obs_ha": 6237,
-     "neu_est_ha": 7061,
-     "pct_nevat": 19.9,
-     "pct_sense_dades": 11.6,
-     "cota": 2460,
-     "cota_text": "2460 m",
+    "Zona 1": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 45.8,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": -0.12,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 2": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 65.8,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 3": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 42.8,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 4": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 5.6,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 5": {
+     "neu_obs_ha": 1,
+     "neu_est_ha": 1,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 0.8,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.18,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 6": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 43.4,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 7": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 0.3,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    }
+   }
+  },
+  {
+   "data": "2026-11-20",
+   "visible": 96,
+   "zones": {
+    "Tota l'àrea": {
+     "neu_obs_ha": 1065,
+     "neu_est_ha": 1101,
+     "pct_nevat": 0.3,
+     "pct_sense_dades": 3.7,
+     "cota": 3027,
+     "cota_text": "3027 m",
+     "r2": 0.96,
+     "orient": {
+      "N": {
+       "cota": 3080,
+       "cota_text": "3080 m"
+      },
+      "E": {
+       "cota": 2916,
+       "cota_text": "2916 m"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": 3092,
+       "cota_text": "3092 m"
+      }
+     }
+    },
+    "Zona 1": {
+     "neu_obs_ha": 426,
+     "neu_est_ha": 455,
+     "pct_nevat": 0.5,
+     "pct_sense_dades": 6.3,
+     "cota": null,
+     "cota_text": "> 3200 m",
+     "r2": 0.92,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "> 3200 m"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "> 3200 m"
+      }
+     }
+    },
+    "Zona 2": {
+     "neu_obs_ha": 355,
+     "neu_est_ha": 360,
+     "pct_nevat": 0.7,
+     "pct_sense_dades": 3.7,
+     "cota": 2991,
+     "cota_text": "2991 m",
+     "r2": 0.99,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": 2862,
+       "cota_text": "2862 m"
+      },
+      "S": {
+       "cota": 2980,
+       "cota_text": "2980 m"
+      },
+      "O": {
+       "cota": 3024,
+       "cota_text": "3024 m"
+      }
+     }
+    },
+    "Zona 3": {
+     "neu_obs_ha": 263,
+     "neu_est_ha": 271,
+     "pct_nevat": 0.3,
+     "pct_sense_dades": 2.8,
+     "cota": 2980,
+     "cota_text": "2980 m",
+     "r2": 0.57,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "> 3200 m"
+      },
+      "E": {
+       "cota": 2887,
+       "cota_text": "2887 m"
+      },
+      "S": {
+       "cota": 2941,
+       "cota_text": "2941 m"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 4": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 0.2,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 5": {
+     "neu_obs_ha": 19,
+     "neu_est_ha": 19,
+     "pct_nevat": 0.1,
+     "pct_sense_dades": 0.0,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.72,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "> 3200 m"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 6": {
+     "neu_obs_ha": 1,
+     "neu_est_ha": 1,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 2.9,
+     "cota": null,
+     "cota_text": "> 3200 m",
+     "r2": -0.17,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "> 3200 m"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 7": {
+     "neu_obs_ha": 0,
+     "neu_est_ha": 0,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 4.5,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": null,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    }
+   }
+  },
+  {
+   "data": "2026-11-27",
+   "visible": 100,
+   "zones": {
+    "Tota l'àrea": {
+     "neu_obs_ha": 120423,
+     "neu_est_ha": 120446,
+     "pct_nevat": 32.2,
+     "pct_sense_dades": 0.0,
+     "cota": 2044,
+     "cota_text": "2044 m",
      "r2": 1.0,
+     "orient": {
+      "N": {
+       "cota": 2233,
+       "cota_text": "2233 m"
+      },
+      "E": {
+       "cota": 1980,
+       "cota_text": "1980 m"
+      },
+      "S": {
+       "cota": 2050,
+       "cota_text": "2050 m"
+      },
+      "O": {
+       "cota": 1987,
+       "cota_text": "1987 m"
+      }
+     }
+    },
+    "Zona 1": {
+     "neu_obs_ha": 60089,
+     "neu_est_ha": 60089,
+     "pct_nevat": 69.5,
+     "pct_sense_dades": 0.0,
+     "cota": 1564,
+     "cota_text": "1564 m",
+     "r2": 0.99,
+     "orient": {
+      "N": {
+       "cota": 1989,
+       "cota_text": "1989 m"
+      },
+      "E": {
+       "cota": 1488,
+       "cota_text": "1488 m"
+      },
+      "S": {
+       "cota": 1437,
+       "cota_text": "1437 m"
+      },
+      "O": {
+       "cota": 1482,
+       "cota_text": "1482 m"
+      }
+     }
+    },
+    "Zona 2": {
+     "neu_obs_ha": 24533,
+     "neu_est_ha": 24533,
+     "pct_nevat": 50.4,
+     "pct_sense_dades": 0.0,
+     "cota": 1889,
+     "cota_text": "1889 m",
+     "r2": 1.0,
+     "orient": {
+      "N": {
+       "cota": 2154,
+       "cota_text": "2154 m"
+      },
+      "E": {
+       "cota": 1847,
+       "cota_text": "1847 m"
+      },
+      "S": {
+       "cota": 1909,
+       "cota_text": "1909 m"
+      },
+      "O": {
+       "cota": 1857,
+       "cota_text": "1857 m"
+      }
+     }
+    },
+    "Zona 3": {
+     "neu_obs_ha": 23638,
+     "neu_est_ha": 23638,
+     "pct_nevat": 22.6,
+     "pct_sense_dades": 0.0,
+     "cota": 2043,
+     "cota_text": "2043 m",
+     "r2": 0.99,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": 1984,
+       "cota_text": "1984 m"
+      },
+      "S": {
+       "cota": 2055,
+       "cota_text": "2055 m"
+      },
+      "O": {
+       "cota": 2010,
+       "cota_text": "2010 m"
+      }
+     }
+    },
+    "Zona 4": {
+     "neu_obs_ha": 5293,
+     "neu_est_ha": 5293,
+     "pct_nevat": 19.6,
+     "pct_sense_dades": 0.0,
+     "cota": 2352,
+     "cota_text": "2352 m",
+     "r2": 0.99,
+     "orient": {
+      "N": {
+       "cota": 2568,
+       "cota_text": "2568 m"
+      },
+      "E": {
+       "cota": 2316,
+       "cota_text": "2316 m"
+      },
+      "S": {
+       "cota": 2410,
+       "cota_text": "2410 m"
+      },
+      "O": {
+       "cota": 2266,
+       "cota_text": "2266 m"
+      }
+     }
+    },
+    "Zona 5": {
+     "neu_obs_ha": 1038,
+     "neu_est_ha": 1038,
+     "pct_nevat": 7.8,
+     "pct_sense_dades": 0.0,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.99,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": 2169,
+       "cota_text": "2169 m"
+      },
+      "S": {
+       "cota": 2405,
+       "cota_text": "2405 m"
+      },
+      "O": {
+       "cota": 2202,
+       "cota_text": "2202 m"
+      }
+     }
+    },
+    "Zona 6": {
+     "neu_obs_ha": 3657,
+     "neu_est_ha": 3662,
+     "pct_nevat": 8.4,
+     "pct_sense_dades": 0.4,
+     "cota": 2587,
+     "cota_text": "2587 m",
+     "r2": 0.98,
+     "orient": {
+      "N": {
+       "cota": 2877,
+       "cota_text": "2877 m"
+      },
+      "E": {
+       "cota": 2568,
+       "cota_text": "2568 m"
+      },
+      "S": {
+       "cota": 2573,
+       "cota_text": "2573 m"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 7": {
+     "neu_obs_ha": 2105,
+     "neu_est_ha": 2105,
+     "pct_nevat": 4.1,
+     "pct_sense_dades": 0.0,
+     "cota": 2391,
+     "cota_text": "2391 m",
+     "r2": 0.97,
      "orient": {
       "N": {
        "cota": 2297,
        "cota_text": "2297 m"
       },
       "E": {
-       "cota": 2432,
-       "cota_text": "2432 m"
+       "cota": 2335,
+       "cota_text": "2335 m"
       },
       "S": {
-       "cota": 2627,
-       "cota_text": "2627 m"
+       "cota": 2450,
+       "cota_text": "2450 m"
       },
       "O": {
-       "cota": 2478,
-       "cota_text": "2478 m"
-      }
-     }
-    },
-    "Pallars": {
-     "neu_obs_ha": 5383,
-     "neu_est_ha": 6128,
-     "pct_nevat": 17.1,
-     "pct_sense_dades": 12.3,
-     "cota": 2535,
-     "cota_text": "2535 m",
-     "r2": 1.0,
-     "orient": {
-      "N": {
-       "cota": 2361,
-       "cota_text": "2361 m"
-      },
-      "E": {
-       "cota": 2512,
-       "cota_text": "2512 m"
-      },
-      "S": {
-       "cota": 2723,
-       "cota_text": "2723 m"
-      },
-      "O": {
-       "cota": 2572,
-       "cota_text": "2572 m"
-      }
-     }
-    },
-    "Ribagorçana": {
-     "neu_obs_ha": 4641,
-     "neu_est_ha": 5319,
-     "pct_nevat": 14.8,
-     "pct_sense_dades": 12.6,
-     "cota": 2610,
-     "cota_text": "2610 m",
-     "r2": 1.0,
-     "orient": {
-      "N": {
-       "cota": 2427,
-       "cota_text": "2427 m"
-      },
-      "E": {
-       "cota": 2592,
-       "cota_text": "2592 m"
-      },
-      "S": {
-       "cota": 2800,
-       "cota_text": "2800 m"
-      },
-      "O": {
-       "cota": 2637,
-       "cota_text": "2637 m"
+       "cota": 2243,
+       "cota_text": "2243 m"
       }
      }
     }
    }
   },
   {
-   "data": "2026-10-18",
+   "data": "2026-11-30",
+   "visible": 93,
+   "zones": {
+    "Tota l'àrea": {
+     "neu_obs_ha": 47386,
+     "neu_est_ha": 49231,
+     "pct_nevat": 13.1,
+     "pct_sense_dades": 7.1,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.98,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": 2414,
+       "cota_text": "2414 m"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 1": {
+     "neu_obs_ha": 31523,
+     "neu_est_ha": 31571,
+     "pct_nevat": 36.5,
+     "pct_sense_dades": 3.2,
+     "cota": 2078,
+     "cota_text": "2078 m",
+     "r2": 0.98,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": 1956,
+       "cota_text": "1956 m"
+      },
+      "S": {
+       "cota": 2080,
+       "cota_text": "2080 m"
+      },
+      "O": {
+       "cota": 2048,
+       "cota_text": "2048 m"
+      }
+     }
+    },
+    "Zona 2": {
+     "neu_obs_ha": 9550,
+     "neu_est_ha": 9550,
+     "pct_nevat": 19.6,
+     "pct_sense_dades": 0.0,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 1.0,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": 2262,
+       "cota_text": "2262 m"
+      },
+      "S": {
+       "cota": 2633,
+       "cota_text": "2633 m"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 3": {
+     "neu_obs_ha": 5303,
+     "neu_est_ha": 5303,
+     "pct_nevat": 5.1,
+     "pct_sense_dades": 0.0,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.94,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 4": {
+     "neu_obs_ha": 503,
+     "neu_est_ha": 507,
+     "pct_nevat": 1.9,
+     "pct_sense_dades": 0.6,
+     "cota": null,
+     "cota_text": "> 3200 m",
+     "r2": 0.96,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": 3125,
+       "cota_text": "3125 m"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 5": {
+     "neu_obs_ha": 281,
+     "neu_est_ha": 290,
+     "pct_nevat": 2.2,
+     "pct_sense_dades": 0.8,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.76,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 6": {
+     "neu_obs_ha": 87,
+     "neu_est_ha": 109,
+     "pct_nevat": 0.3,
+     "pct_sense_dades": 24.9,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.84,
+     "orient": {
+      "N": {
+       "cota": 3138,
+       "cota_text": "3138 m"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "> 3200 m"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    },
+    "Zona 7": {
+     "neu_obs_ha": 99,
+     "neu_est_ha": 136,
+     "pct_nevat": 0.3,
+     "pct_sense_dades": 25.0,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.53,
+     "orient": {
+      "N": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "E": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "S": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      },
+      "O": {
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
+      }
+     }
+    }
+   }
+  },
+  {
+   "data": "2026-12-05",
    "visible": 73,
    "zones": {
     "Tota l'àrea": {
-     "neu_obs_ha": 20837,
-     "neu_est_ha": 23890,
-     "pct_nevat": 22.4,
-     "pct_sense_dades": 12.2,
-     "cota": 2400,
-     "cota_text": "2400 m",
-     "r2": 1.0,
+     "neu_obs_ha": 18852,
+     "neu_est_ha": 28118,
+     "pct_nevat": 7.5,
+     "pct_sense_dades": 26.6,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.93,
      "orient": {
       "N": {
-       "cota": 2232,
-       "cota_text": "2232 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "E": {
-       "cota": 2382,
-       "cota_text": "2382 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "S": {
-       "cota": 2577,
-       "cota_text": "2577 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "O": {
-       "cota": 2428,
-       "cota_text": "2428 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       }
      }
     },
-    "Aran": {
-     "neu_obs_ha": 7855,
-     "neu_est_ha": 8996,
-     "pct_nevat": 25.7,
-     "pct_sense_dades": 12.8,
-     "cota": 2327,
-     "cota_text": "2327 m",
-     "r2": 1.0,
+    "Zona 1": {
+     "neu_obs_ha": 13357,
+     "neu_est_ha": 17847,
+     "pct_nevat": 20.6,
+     "pct_sense_dades": 35.5,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.98,
      "orient": {
       "N": {
-       "cota": 2156,
-       "cota_text": "2156 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "E": {
-       "cota": 2301,
-       "cota_text": "2301 m"
+       "cota": 2265,
+       "cota_text": "2265 m"
       },
       "S": {
-       "cota": 2491,
-       "cota_text": "2491 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "O": {
-       "cota": 2342,
-       "cota_text": "2342 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       }
      }
     },
-    "Pallars": {
-     "neu_obs_ha": 6974,
-     "neu_est_ha": 8032,
-     "pct_nevat": 22.4,
-     "pct_sense_dades": 12.1,
-     "cota": 2402,
-     "cota_text": "2402 m",
-     "r2": 1.0,
+    "Zona 2": {
+     "neu_obs_ha": 3933,
+     "neu_est_ha": 4926,
+     "pct_nevat": 10.1,
+     "pct_sense_dades": 9.3,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.98,
      "orient": {
       "N": {
-       "cota": 2231,
-       "cota_text": "2231 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "E": {
-       "cota": 2376,
-       "cota_text": "2376 m"
+       "cota": 2658,
+       "cota_text": "2658 m"
       },
       "S": {
-       "cota": 2580,
-       "cota_text": "2580 m"
+       "cota": 3138,
+       "cota_text": "3138 m"
       },
       "O": {
-       "cota": 2423,
-       "cota_text": "2423 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       }
      }
     },
-    "Ribagorçana": {
-     "neu_obs_ha": 6008,
-     "neu_est_ha": 6856,
-     "pct_nevat": 19.3,
-     "pct_sense_dades": 11.8,
-     "cota": 2480,
-     "cota_text": "2480 m",
-     "r2": 1.0,
+    "Zona 3": {
+     "neu_obs_ha": 1438,
+     "neu_est_ha": 2320,
+     "pct_nevat": 2.2,
+     "pct_sense_dades": 17.4,
+     "cota": null,
+     "cota_text": "> 3200 m",
+     "r2": 0.88,
      "orient": {
       "N": {
-       "cota": 2296,
-       "cota_text": "2296 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "E": {
-       "cota": 2446,
-       "cota_text": "2446 m"
+       "cota": 3052,
+       "cota_text": "3052 m"
       },
       "S": {
-       "cota": 2657,
-       "cota_text": "2657 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "O": {
-       "cota": 2512,
-       "cota_text": "2512 m"
-      }
-     }
-    }
-   }
-  },
-  {
-   "data": "2026-10-27",
-   "visible": 74,
-   "zones": {
-    "Tota l'àrea": {
-     "neu_obs_ha": 21927,
-     "neu_est_ha": 25225,
-     "pct_nevat": 23.7,
-     "pct_sense_dades": 12.5,
-     "cota": 2365,
-     "cota_text": "2365 m",
-     "r2": 1.0,
-     "orient": {
-      "N": {
-       "cota": 2207,
-       "cota_text": "2207 m"
-      },
-      "E": {
-       "cota": 2332,
-       "cota_text": "2332 m"
-      },
-      "S": {
-       "cota": 2534,
-       "cota_text": "2534 m"
-      },
-      "O": {
-       "cota": 2387,
-       "cota_text": "2387 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       }
      }
     },
-    "Aran": {
-     "neu_obs_ha": 8586,
-     "neu_est_ha": 9791,
-     "pct_nevat": 27.6,
-     "pct_sense_dades": 12.3,
-     "cota": 2283,
-     "cota_text": "2283 m",
-     "r2": 1.0,
+    "Zona 4": {
+     "neu_obs_ha": 5,
+     "neu_est_ha": 36,
+     "pct_nevat": 0.1,
+     "pct_sense_dades": 58.5,
+     "cota": null,
+     "cota_text": "> 3200 m",
+     "r2": 0.4,
      "orient": {
       "N": {
-       "cota": 2116,
-       "cota_text": "2116 m"
+       "cota": 2920,
+       "cota_text": "2920 m"
       },
       "E": {
-       "cota": 2246,
-       "cota_text": "2246 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "S": {
-       "cota": 2457,
-       "cota_text": "2457 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "O": {
-       "cota": 2312,
-       "cota_text": "2312 m"
+       "cota": null,
+       "cota_text": "> 3200 m"
       }
      }
     },
-    "Pallars": {
-     "neu_obs_ha": 7072,
-     "neu_est_ha": 8150,
-     "pct_nevat": 23.0,
-     "pct_sense_dades": 12.4,
-     "cota": 2358,
-     "cota_text": "2358 m",
-     "r2": 1.0,
+    "Zona 5": {
+     "neu_obs_ha": 85,
+     "neu_est_ha": 85,
+     "pct_nevat": 0.6,
+     "pct_sense_dades": 0.1,
+     "cota": null,
+     "cota_text": "> 3200 m",
+     "r2": 0.69,
      "orient": {
       "N": {
-       "cota": 2206,
-       "cota_text": "2206 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "E": {
-       "cota": 2336,
-       "cota_text": "2336 m"
+       "cota": 3020,
+       "cota_text": "3020 m"
       },
       "S": {
-       "cota": 2540,
-       "cota_text": "2540 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "O": {
-       "cota": 2377,
-       "cota_text": "2377 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       }
      }
     },
-    "Ribagorçana": {
-     "neu_obs_ha": 6269,
-     "neu_est_ha": 7253,
-     "pct_nevat": 20.4,
-     "pct_sense_dades": 12.7,
-     "cota": 2447,
-     "cota_text": "2447 m",
-     "r2": 1.0,
+    "Zona 6": {
+     "neu_obs_ha": 14,
+     "neu_est_ha": 43,
+     "pct_nevat": 0.1,
+     "pct_sense_dades": 62.0,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": 0.82,
      "orient": {
       "N": {
-       "cota": 2277,
-       "cota_text": "2277 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "E": {
-       "cota": 2412,
-       "cota_text": "2412 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "S": {
-       "cota": 2612,
-       "cota_text": "2612 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "O": {
-       "cota": 2462,
-       "cota_text": "2462 m"
-      }
-     }
-    }
-   }
-  },
-  {
-   "data": "2026-11-02",
-   "visible": 77,
-   "zones": {
-    "Tota l'àrea": {
-     "neu_obs_ha": 23202,
-     "neu_est_ha": 26485,
-     "pct_nevat": 24.7,
-     "pct_sense_dades": 13.0,
-     "cota": 2352,
-     "cota_text": "2352 m",
-     "r2": 1.0,
-     "orient": {
-      "N": {
-       "cota": 2192,
-       "cota_text": "2192 m"
-      },
-      "E": {
-       "cota": 2327,
-       "cota_text": "2327 m"
-      },
-      "S": {
-       "cota": 2528,
-       "cota_text": "2528 m"
-      },
-      "O": {
-       "cota": 2372,
-       "cota_text": "2372 m"
+       "cota": 2859,
+       "cota_text": "2859 m"
       }
      }
     },
-    "Aran": {
-     "neu_obs_ha": 8607,
-     "neu_est_ha": 9932,
-     "pct_nevat": 27.9,
-     "pct_sense_dades": 13.5,
-     "cota": 2278,
-     "cota_text": "2278 m",
-     "r2": 1.0,
+    "Zona 7": {
+     "neu_obs_ha": 10,
+     "neu_est_ha": 10,
+     "pct_nevat": 0.0,
+     "pct_sense_dades": 6.6,
+     "cota": null,
+     "cota_text": "el % nevat no arriba al 50 %",
+     "r2": -1.19,
      "orient": {
       "N": {
-       "cota": 2107,
-       "cota_text": "2107 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "E": {
-       "cota": 2251,
-       "cota_text": "2251 m"
+       "cota": 2721,
+       "cota_text": "2721 m"
       },
       "S": {
-       "cota": 2452,
-       "cota_text": "2452 m"
+       "cota": null,
+       "cota_text": "el % nevat no arriba al 50 %"
       },
       "O": {
-       "cota": 2296,
-       "cota_text": "2296 m"
-      }
-     }
-    },
-    "Pallars": {
-     "neu_obs_ha": 7938,
-     "neu_est_ha": 8911,
-     "pct_nevat": 24.8,
-     "pct_sense_dades": 12.3,
-     "cota": 2352,
-     "cota_text": "2352 m",
-     "r2": 1.0,
-     "orient": {
-      "N": {
-       "cota": 2187,
-       "cota_text": "2187 m"
-      },
-      "E": {
-       "cota": 2332,
-       "cota_text": "2332 m"
-      },
-      "S": {
-       "cota": 2523,
-       "cota_text": "2523 m"
-      },
-      "O": {
-       "cota": 2372,
-       "cota_text": "2372 m"
-      }
-     }
-    },
-    "Ribagorçana": {
-     "neu_obs_ha": 6657,
-     "neu_est_ha": 7663,
-     "pct_nevat": 21.5,
-     "pct_sense_dades": 13.1,
-     "cota": 2418,
-     "cota_text": "2418 m",
-     "r2": 1.0,
-     "orient": {
-      "N": {
-       "cota": 2261,
-       "cota_text": "2261 m"
-      },
-      "E": {
-       "cota": 2407,
-       "cota_text": "2407 m"
-      },
-      "S": {
-       "cota": 2612,
-       "cota_text": "2612 m"
-      },
-      "O": {
-       "cota": 2441,
-       "cota_text": "2441 m"
-      }
-     }
-    }
-   }
-  },
-  {
-   "data": "2026-11-11",
-   "visible": 72,
-   "zones": {
-    "Tota l'àrea": {
-     "neu_obs_ha": 40729,
-     "neu_est_ha": 46778,
-     "pct_nevat": 43.6,
-     "pct_sense_dades": 12.8,
-     "cota": 2013,
-     "cota_text": "2013 m",
-     "r2": 1.0,
-     "orient": {
-      "N": {
-       "cota": 1842,
-       "cota_text": "1842 m"
-      },
-      "E": {
-       "cota": 1992,
-       "cota_text": "1992 m"
-      },
-      "S": {
-       "cota": 2187,
-       "cota_text": "2187 m"
-      },
-      "O": {
-       "cota": 2037,
-       "cota_text": "2037 m"
-      }
-     }
-    },
-    "Aran": {
-     "neu_obs_ha": 15378,
-     "neu_est_ha": 17653,
-     "pct_nevat": 48.8,
-     "pct_sense_dades": 13.1,
-     "cota": 1937,
-     "cota_text": "1937 m",
-     "r2": 1.0,
-     "orient": {
-      "N": {
-       "cota": 1762,
-       "cota_text": "1762 m"
-      },
-      "E": {
-       "cota": 1912,
-       "cota_text": "1912 m"
-      },
-      "S": {
-       "cota": 2098,
-       "cota_text": "2098 m"
-      },
-      "O": {
-       "cota": 1962,
-       "cota_text": "1962 m"
-      }
-     }
-    },
-    "Pallars": {
-     "neu_obs_ha": 13783,
-     "neu_est_ha": 15597,
-     "pct_nevat": 43.6,
-     "pct_sense_dades": 12.2,
-     "cota": 2013,
-     "cota_text": "2013 m",
-     "r2": 1.0,
-     "orient": {
-      "N": {
-       "cota": 1842,
-       "cota_text": "1842 m"
-      },
-      "E": {
-       "cota": 1997,
-       "cota_text": "1997 m"
-      },
-      "S": {
-       "cota": 2187,
-       "cota_text": "2187 m"
-      },
-      "O": {
-       "cota": 2032,
-       "cota_text": "2032 m"
-      }
-     }
-    },
-    "Ribagorçana": {
-     "neu_obs_ha": 11568,
-     "neu_est_ha": 13526,
-     "pct_nevat": 38.3,
-     "pct_sense_dades": 13.2,
-     "cota": 2092,
-     "cota_text": "2092 m",
-     "r2": 1.0,
-     "orient": {
-      "N": {
-       "cota": 1927,
-       "cota_text": "1927 m"
-      },
-      "E": {
-       "cota": 2063,
-       "cota_text": "2063 m"
-      },
-      "S": {
-       "cota": 2256,
-       "cota_text": "2256 m"
-      },
-      "O": {
-       "cota": 2106,
-       "cota_text": "2106 m"
-      }
-     }
-    }
-   }
-  },
-  {
-   "data": "2026-11-17",
-   "visible": 61,
-   "zones": {
-    "Tota l'àrea": {
-     "neu_obs_ha": 35945,
-     "neu_est_ha": 41485,
-     "pct_nevat": 39.0,
-     "pct_sense_dades": 12.8,
-     "cota": 2093,
-     "cota_text": "2093 m",
-     "r2": 1.0,
-     "orient": {
-      "N": {
-       "cota": 1922,
-       "cota_text": "1922 m"
-      },
-      "E": {
-       "cota": 2067,
-       "cota_text": "2067 m"
-      },
-      "S": {
-       "cota": 2252,
-       "cota_text": "2252 m"
-      },
-      "O": {
-       "cota": 2107,
-       "cota_text": "2107 m"
-      }
-     }
-    },
-    "Aran": {
-     "neu_obs_ha": 13392,
-     "neu_est_ha": 15476,
-     "pct_nevat": 44.1,
-     "pct_sense_dades": 12.9,
-     "cota": 2013,
-     "cota_text": "2013 m",
-     "r2": 1.0,
-     "orient": {
-      "N": {
-       "cota": 1837,
-       "cota_text": "1837 m"
-      },
-      "E": {
-       "cota": 1988,
-       "cota_text": "1988 m"
-      },
-      "S": {
-       "cota": 2187,
-       "cota_text": "2187 m"
-      },
-      "O": {
-       "cota": 2027,
-       "cota_text": "2027 m"
-      }
-     }
-    },
-    "Pallars": {
-     "neu_obs_ha": 12271,
-     "neu_est_ha": 14112,
-     "pct_nevat": 39.3,
-     "pct_sense_dades": 12.6,
-     "cota": 2087,
-     "cota_text": "2087 m",
-     "r2": 1.0,
-     "orient": {
-      "N": {
-       "cota": 1913,
-       "cota_text": "1913 m"
-      },
-      "E": {
-       "cota": 2076,
-       "cota_text": "2076 m"
-      },
-      "S": {
-       "cota": 2257,
-       "cota_text": "2257 m"
-      },
-      "O": {
-       "cota": 2101,
-       "cota_text": "2101 m"
-      }
-     }
-    },
-    "Ribagorçana": {
-     "neu_obs_ha": 10282,
-     "neu_est_ha": 11885,
-     "pct_nevat": 33.5,
-     "pct_sense_dades": 12.9,
-     "cota": 2172,
-     "cota_text": "2172 m",
-     "r2": 1.0,
-     "orient": {
-      "N": {
-       "cota": 1998,
-       "cota_text": "1998 m"
-      },
-      "E": {
-       "cota": 2147,
-       "cota_text": "2147 m"
-      },
-      "S": {
-       "cota": 2327,
-       "cota_text": "2327 m"
-      },
-      "O": {
-       "cota": 2182,
-       "cota_text": "2182 m"
-      }
-     }
-    }
-   }
-  },
-  {
-   "data": "2026-11-23",
-   "visible": 61,
-   "zones": {
-    "Tota l'àrea": {
-     "neu_obs_ha": 45379,
-     "neu_est_ha": 52264,
-     "pct_nevat": 48.8,
-     "pct_sense_dades": 12.7,
-     "cota": 1933,
-     "cota_text": "1933 m",
-     "r2": 1.0,
-     "orient": {
-      "N": {
-       "cota": 1757,
-       "cota_text": "1757 m"
-      },
-      "E": {
-       "cota": 1912,
-       "cota_text": "1912 m"
-      },
-      "S": {
-       "cota": 2112,
-       "cota_text": "2112 m"
-      },
-      "O": {
-       "cota": 1962,
-       "cota_text": "1962 m"
-      }
-     }
-    },
-    "Aran": {
-     "neu_obs_ha": 16864,
-     "neu_est_ha": 19295,
-     "pct_nevat": 53.6,
-     "pct_sense_dades": 12.2,
-     "cota": 1857,
-     "cota_text": "1857 m",
-     "r2": 1.0,
-     "orient": {
-      "N": {
-       "cota": 1681,
-       "cota_text": "1681 m"
-      },
-      "E": {
-       "cota": 1832,
-       "cota_text": "1832 m"
-      },
-      "S": {
-       "cota": 2027,
-       "cota_text": "2027 m"
-      },
-      "O": {
-       "cota": 1892,
-       "cota_text": "1892 m"
-      }
-     }
-    },
-    "Pallars": {
-     "neu_obs_ha": 15092,
-     "neu_est_ha": 17379,
-     "pct_nevat": 48.6,
-     "pct_sense_dades": 13.0,
-     "cota": 1932,
-     "cota_text": "1932 m",
-     "r2": 1.0,
-     "orient": {
-      "N": {
-       "cota": 1762,
-       "cota_text": "1762 m"
-      },
-      "E": {
-       "cota": 1907,
-       "cota_text": "1907 m"
-      },
-      "S": {
-       "cota": 2122,
-       "cota_text": "2122 m"
-      },
-      "O": {
-       "cota": 1961,
-       "cota_text": "1961 m"
-      }
-     }
-    },
-    "Ribagorçana": {
-     "neu_obs_ha": 13423,
-     "neu_est_ha": 15579,
-     "pct_nevat": 43.9,
-     "pct_sense_dades": 12.9,
-     "cota": 2010,
-     "cota_text": "2010 m",
-     "r2": 1.0,
-     "orient": {
-      "N": {
-       "cota": 1842,
-       "cota_text": "1842 m"
-      },
-      "E": {
-       "cota": 1991,
-       "cota_text": "1991 m"
-      },
-      "S": {
-       "cota": 2197,
-       "cota_text": "2197 m"
-      },
-      "O": {
-       "cota": 2032,
-       "cota_text": "2032 m"
-      }
-     }
-    }
-   }
-  },
-  {
-   "data": "2026-11-29",
-   "visible": 64,
-   "zones": {
-    "Tota l'àrea": {
-     "neu_obs_ha": 45628,
-     "neu_est_ha": 52586,
-     "pct_nevat": 48.9,
-     "pct_sense_dades": 12.8,
-     "cota": 1925,
-     "cota_text": "1925 m",
-     "r2": 1.0,
-     "orient": {
-      "N": {
-       "cota": 1748,
-       "cota_text": "1748 m"
-      },
-      "E": {
-       "cota": 1903,
-       "cota_text": "1903 m"
-      },
-      "S": {
-       "cota": 2097,
-       "cota_text": "2097 m"
-      },
-      "O": {
-       "cota": 1943,
-       "cota_text": "1943 m"
-      }
-     }
-    },
-    "Aran": {
-     "neu_obs_ha": 16802,
-     "neu_est_ha": 19251,
-     "pct_nevat": 54.2,
-     "pct_sense_dades": 12.5,
-     "cota": 1840,
-     "cota_text": "1840 m",
-     "r2": 1.0,
-     "orient": {
-      "N": {
-       "cota": 1672,
-       "cota_text": "1672 m"
-      },
-      "E": {
-       "cota": 1817,
-       "cota_text": "1817 m"
-      },
-      "S": {
-       "cota": 2017,
-       "cota_text": "2017 m"
-      },
-      "O": {
-       "cota": 1862,
-       "cota_text": "1862 m"
-      }
-     }
-    },
-    "Pallars": {
-     "neu_obs_ha": 15202,
-     "neu_est_ha": 17462,
-     "pct_nevat": 48.6,
-     "pct_sense_dades": 12.7,
-     "cota": 1927,
-     "cota_text": "1927 m",
-     "r2": 1.0,
-     "orient": {
-      "N": {
-       "cota": 1748,
-       "cota_text": "1748 m"
-      },
-      "E": {
-       "cota": 1901,
-       "cota_text": "1901 m"
-      },
-      "S": {
-       "cota": 2101,
-       "cota_text": "2101 m"
-      },
-      "O": {
-       "cota": 1946,
-       "cota_text": "1946 m"
-      }
-     }
-    },
-    "Ribagorçana": {
-     "neu_obs_ha": 13624,
-     "neu_est_ha": 15838,
-     "pct_nevat": 44.0,
-     "pct_sense_dades": 13.3,
-     "cota": 2000,
-     "cota_text": "2000 m",
-     "r2": 1.0,
-     "orient": {
-      "N": {
-       "cota": 1832,
-       "cota_text": "1832 m"
-      },
-      "E": {
-       "cota": 1992,
-       "cota_text": "1992 m"
-      },
-      "S": {
-       "cota": 2172,
-       "cota_text": "2172 m"
-      },
-      "O": {
-       "cota": 2027,
-       "cota_text": "2027 m"
+       "cota": null,
+       "cota_text": "> 3200 m"
       }
      }
     }
