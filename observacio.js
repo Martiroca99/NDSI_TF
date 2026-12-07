@@ -274,10 +274,6 @@
           (textos ? '<details><summary>Llegeix el text</summary>' + textos + '</details>' : '') + '</div>';
       }).join('');
     }).catch(function () { error(cont, 'No s\'ha pogut carregar el butlletí. Consulta\'l directament a bpa.icgc.cat.'); });
-    $('b-mapa').addEventListener('toggle', function () {
-      var f = this.querySelector('iframe');
-      if (this.open && !f.src) { f.src = f.getAttribute('data-src'); }
-    });
   }
 
   // ---------- 4. Webcams ----------
