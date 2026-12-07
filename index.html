@@ -796,7 +796,7 @@
     var pf = diaTriat ? perfilDe(diaTriat, zona) : null;
     document.getElementById('perfil-buit').hidden = !!pf;
     if (!pf) { if (grafics['g-perfil']) { grafics['g-perfil'].destroy(); delete grafics['g-perfil']; } return; }
-    // Barres horitzontals: una per franja de 100 m (1.000–3.100 m), la més baixa a sota
+    // Barres verticals: una per franja de 100 m (1.000–3.100 m), de baix a dalt d'esquerra a dreta
     var idx = [];
     pf.franges.forEach(function (f, i) { if (Number(f.split('-')[0]) < 3100) { idx.push(i); } });
     var talla = function (l) { return idx.map(function (i) { return l ? l[i] : null; }); };
@@ -808,13 +808,12 @@
     });
     var etiq = idx.map(function (i) { return pf.franges[i].replace('-', '–'); });
     dibuixa('g-perfil', { type: 'bar', data: { labels: etiq, datasets: sp },
-      options: opcionsBase({ indexAxis: 'y',
-        interaction: { mode: 'index', intersect: false, axis: 'y' },
+      options: opcionsBase({
         plugins: { legend: { display: false }, tooltip: { callbacks: { title: function (it) { return it.length ? 'Franja ' + etiq[it[0].dataIndex] + ' m' : ''; },
-                                           label: function (it) { return it.dataset.label + ': ' + (it.parsed.x == null ? '–' : it.parsed.x.toLocaleString('ca-ES')) + ' %'; } } } },
-        scales: { x: { min: 0, max: 100, title: { display: true, text: '% nevat' }, ticks: { callback: function (v) { return v + ' %'; } } },
-                  y: { reverse: true, title: { display: true, text: 'Cota (m)' },
-                       ticks: { autoSkip: false, font: { size: 10.5 }, callback: function (v, i) { return etiq[i].split('–')[0]; } } } } }) });
+                                           label: function (it) { return it.dataset.label + ': ' + (it.parsed.y == null ? '–' : it.parsed.y.toLocaleString('ca-ES')) + ' %'; } } } },
+        scales: { y: { min: 0, max: 100, title: { display: true, text: '% nevat' }, ticks: { callback: function (v) { return v + ' %'; } } },
+                  x: { title: { display: true, text: 'Cota (m)' },
+                       ticks: { maxRotation: 0, autoSkip: true, autoSkipPadding: 6, callback: function (v, i) { return etiq[i].split('–')[0]; } } } } }) });
   }
 })();
 </script>
