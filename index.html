@@ -92,7 +92,7 @@
     <a id="mapa-enllac" target="_blank" rel="noopener"><img id="mapa-img" alt="Mapa de la neu detectada a l'última imatge de satèl·lit" loading="lazy"></a>
     <figcaption><b>Mapa de neu · <span id="mapa-data"></span></b>
       <span class="llegenda-mapa"><i class="m-neu"></i> neu detectada <span><i class="m-fora"></i> <span id="mapa-fora">fora de l'àmbit</span></span></span>
-      <span class="peu-mapa" id="mapa-ajuda" hidden>Arrossega per moure't i fes servir + / − per apropar-te. Toca una zona per seleccionar-la. Amb el botó de capes pots amagar la imatge o la neu.</span>
+      <span class="peu-mapa" id="mapa-ajuda" hidden>Arrossega per moure't i fes servir + / − per apropar-te. Toca una zona per seleccionar-la. Amb el botó de capes pots canviar el fons o afegir la imatge del satèl·lit.</span>
       <span class="peu-mapa">Imatge Sentinel-2 en color real. Els núvols es veuen blancs o grisos però no es compten com a neu.</span></figcaption>
   </figure>
   <div class="comp-bloc" id="comp-bloc" hidden>
@@ -829,8 +829,8 @@
     var orto = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18,
       attribution: 'Imatges © Esri, Maxar, Earthstar Geographics' });
     topo.addTo(mapaL);
-    var rgb = L.imageOverlay(m.capes.rgb + v, m.limits, { opacity: 1, attribution: 'Sentinel-2 © Copernicus' }).addTo(mapaL);
-    var neu = L.imageOverlay(m.capes.neu + v, m.limits, { opacity: 0.8 }).addTo(mapaL);
+    var rgb = L.imageOverlay(m.capes.rgb + v, m.limits, { opacity: 1, attribution: 'Sentinel-2 © Copernicus' });   // opcional, apagada per defecte
+    var neu = L.imageOverlay(m.capes.neu + v, m.limits, { opacity: 0.9, attribution: 'Neu: Sentinel-2 © Copernicus' }).addTo(mapaL);
     L.control.layers({ 'Mapa topogràfic': topo, 'Ortofoto': orto },
                      { 'Imatge Sentinel-2 del dia': rgb, 'Neu detectada': neu }, { collapsed: true }).addTo(mapaL);
     L.control.scale({ imperial: false }).addTo(mapaL);
@@ -854,8 +854,9 @@
   }
   function estilZona(f) {
     var triada = f.properties.nom === document.getElementById('sel-zona').value;
-    return { color: '#ffffff', weight: triada ? 3.5 : 1.2, opacity: triada ? 1 : 0.8, fillColor: '#0b1424',
-             fillOpacity: triada || document.getElementById('sel-zona').value === ZONA_TOTA ? 0 : 0.35 };
+    var tota = document.getElementById('sel-zona').value === ZONA_TOTA;
+    return { color: '#0d3b7a', weight: triada ? 3.5 : 1.4, opacity: triada || tota ? 0.95 : 0.55, fill: true, fillColor: '#0d3b7a',
+             fillOpacity: triada ? 0.06 : 0 };
   }
   function enfocaZona(zona) {
     if (!mapaL) { return; }
