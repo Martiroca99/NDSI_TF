@@ -93,7 +93,7 @@
     <figcaption><b>Mapa de neu · <span id="mapa-data"></span></b>
       <span class="llegenda-mapa"><i class="m-neu"></i> neu detectada <span><i class="m-fora"></i> <span id="mapa-fora">fora de l'àmbit</span></span></span>
       <span class="peu-mapa" id="mapa-ajuda" hidden>Arrossega per moure't i fes servir + / − per apropar-te. Toca una zona per seleccionar-la. Amb el botó de capes pots canviar el fons o afegir la imatge del satèl·lit.</span>
-      <span class="peu-mapa">Imatge Sentinel-2 en color real. Els núvols es veuen blancs o grisos però no es compten com a neu.</span></figcaption>
+      <span class="peu-mapa" id="mapa-peu-estatic">Imatge Sentinel-2 en color real. Els núvols es veuen blancs o grisos però no es compten com a neu.</span></figcaption>
   </figure>
   <div class="comp-bloc" id="comp-bloc" hidden>
     <h3>Abans i ara</h3>
@@ -810,6 +810,7 @@
       document.getElementById('mapa-enllac').hidden = true;
       document.getElementById('mapa-fora').parentNode.hidden = true;
       document.getElementById('mapa-ajuda').hidden = false;
+      document.getElementById('mapa-peu-estatic').hidden = true;
       if (!mapaL) { creaMapa(m); }
       enfocaZona(zona);
       return;
