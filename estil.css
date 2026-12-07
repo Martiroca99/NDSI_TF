@@ -277,7 +277,7 @@ header .primer-pla { fill: var(--terra); }
 .ranking .en-curs { display: block; font-size: .7rem; color: var(--suau); font-weight: 400; line-height: 1; }
 @media (max-width: 700px) { .ranking li { grid-template-columns: 1.4em 5.6em minmax(0, 1fr) 6.4em; gap: 6px; font-size: .82rem; } }
 .mapa-neu { margin: 16px 0 0; border: 1px solid var(--targeta-vora); border-radius: 10px; overflow: hidden; background: var(--targeta-b); }
-.mapa-neu img { display: block; width: 100%; height: auto; background: #0b1424; }
+.mapa-neu #mapa-img { display: block; width: 100%; height: auto; background: #0b1424; }
 .mapa-neu figcaption { padding: 8px 12px 10px; font-size: .85rem; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
 .llegenda-mapa i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin: 0 4px 0 6px; }
 .llegenda-mapa .m-neu { background: #22d3ee; }
@@ -415,7 +415,7 @@ header .primer-pla { fill: var(--terra); }
 .tornar { display: inline-block; margin-top: 4px; }
 
 /* Mapa interactiu de la neu */
-.mapa-int { height: 480px; background: #0b1424; }
+.mapa-int { height: 480px; background: #e4e8ee; }
 @media (max-width: 700px) { .mapa-int { height: 360px; } }
 .mapa-int .leaflet-control-layers { font: inherit; font-size: .85rem; }
 .grafic .lloc.lloc-alt { height: 320px; }
