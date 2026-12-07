@@ -59,7 +59,20 @@ def inicia_ee():
     clau = os.environ.get('EE_SERVICE_ACCOUNT_KEY')
     projecte = os.environ.get('EE_PROJECT') or None
     if clau:
-        info = json.loads(clau)
+        clau = clau.strip().lstrip('\ufeff')
+        if not clau.startswith('{'):
+            try:                                   # per si s'ha enganxat codificada en base64
+                import base64
+                clau = base64.b64decode(clau).decode('utf-8').strip()
+            except Exception:
+                pass
+        try:
+            info = json.loads(clau)
+            info['client_email']
+        except (ValueError, KeyError, TypeError):
+            sys.exit('ERROR: el secret EE_SERVICE_ACCOUNT_KEY no és el fitxer JSON de la clau. '
+                     'Ha de començar amb { i contenir "client_email". Torna\'l a enganxar sencer '
+                     '(obre el .json amb el Bloc de notes, Ctrl+A, Ctrl+C).')
         cred = ee.ServiceAccountCredentials(info['client_email'], key_data=clau)
         ee.Initialize(cred, project=projecte or info.get('project_id'))
     else:
