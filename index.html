@@ -86,7 +86,7 @@
     <div class="grafic"><div class="cap-grafic"><h3>Cota de neu (50 %)</h3><div class="xips" data-xips></div></div><div class="lloc"><canvas id="g-cota"></canvas><div class="sense-dades" id="cota-buit" hidden><span>Encara no hi ha dades d'aquesta temporada.</span></div></div></div>
     <div class="grafic ample"><div class="cap-grafic"><h3 id="t-comp">Superfície nevada vs. altres temporades</h3></div><div class="lloc"><canvas id="g-comp"></canvas></div><p class="nota-grafic" id="comp-text"></p></div>
     <div class="grafic ample"><div class="cap-grafic"><h3>Rànquing de temporades</h3><div class="xips" id="rank-xips"><button type="button" class="xip" style="--c: var(--neu)" aria-pressed="true" data-rank="mitjana">Mitjana</button><button type="button" class="xip" style="--c: var(--neu)" aria-pressed="false" data-rank="maxim">Màxim</button></div></div><ol class="ranking" id="ranking"></ol><p class="nota-grafic" id="rank-nota"></p></div>
-    <div class="grafic ample"><div class="cap-grafic"><h3>% nevat per franja altitudinal</h3><label class="sel-dia">Dia: <select id="sel-dia"></select></label><div class="xips" data-xips></div></div><div class="lloc"><canvas id="g-perfil"></canvas><div class="sense-dades" id="perfil-buit" hidden><span>El perfil d'aquesta temporada encara s'està calculant.</span></div></div><p class="nota-grafic">Tria el dia al desplegable o toca un punt dels gràfics de temporada.</p></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>% nevat per franja altitudinal</h3><label class="sel-dia">Dia: <select id="sel-dia"></select></label><div class="xips" data-xips></div></div><div class="lloc lloc-alt"><canvas id="g-perfil"></canvas><div class="sense-dades" id="perfil-buit" hidden><span>El perfil d'aquesta temporada encara s'està calculant.</span></div></div><p class="nota-grafic">Tria el dia al desplegable o toca un punt dels gràfics de temporada.</p></div>
     <div class="grafic ample"><div class="cap-grafic"><h3>Satèl·lit vs. gruix a l'estació</h3><label class="sel-dia">Estació: <select id="sel-est" style="max-width:15em"></select></label></div><div class="lloc"><canvas id="g-est"></canvas><div class="sense-dades" id="est-buit" hidden><span id="est-buit-t">Carregant…</span></div></div><p class="nota-grafic" id="est-nota"></p></div>
   </div>
   <p class="peu" id="e-peu"></p>
@@ -796,19 +796,25 @@
     var pf = diaTriat ? perfilDe(diaTriat, zona) : null;
     document.getElementById('perfil-buit').hidden = !!pf;
     if (!pf) { if (grafics['g-perfil']) { grafics['g-perfil'].destroy(); delete grafics['g-perfil']; } return; }
-      var sp = [{ label: 'Total', data: pf.total, borderColor: colorNeu, backgroundColor: colorNeu + '33', fill: 'origin',
-                  borderWidth: 2.2, spanGaps: true, order: 5 }];
-      ORIENT.forEach(function (o) {
-        sp.push({ label: o[0], data: pf[o[0]], borderColor: o[2], backgroundColor: o[2], borderWidth: 1.2, spanGaps: true, order: 1,
-                  orient: o[0], hidden: !orientActives[o[0]] });
-      });
-      var etiq = pf.franges.map(function (f) { return f.split('-')[0]; });
-      dibuixa('g-perfil', { type: 'line', data: { labels: etiq, datasets: sp },
-        options: opcionsBase({
-          plugins: { legend: { display: false }, tooltip: { callbacks: { title: function (it) { return it.length ? 'Franja ' + pf.franges[it[0].dataIndex] + ' m' : ''; },
-                                             label: function (it) { return it.dataset.label + ': ' + (it.parsed.y == null ? '–' : it.parsed.y.toLocaleString('ca-ES')) + ' %'; } } } },
-          scales: { y: { min: 0, max: 100, title: { display: true, text: '% nevat' } },
-                    x: { title: { display: true, text: 'Cota (m)' } } } }) });
+    // Barres horitzontals: una per franja de 100 m (1.000–3.100 m), la més baixa a sota
+    var idx = [];
+    pf.franges.forEach(function (f, i) { if (Number(f.split('-')[0]) < 3100) { idx.push(i); } });
+    var talla = function (l) { return idx.map(function (i) { return l ? l[i] : null; }); };
+    var sp = [{ label: 'Total', data: talla(pf.total), backgroundColor: colorNeu, borderRadius: 3, order: 0,
+                barPercentage: 0.9, categoryPercentage: 0.85 }];
+    ORIENT.forEach(function (o) {
+      sp.push({ label: o[0], data: talla(pf[o[0]]), backgroundColor: o[2] + 'd9', borderRadius: 2, order: 1,
+                barPercentage: 0.9, categoryPercentage: 0.85, orient: o[0], hidden: !orientActives[o[0]] });
+    });
+    var etiq = idx.map(function (i) { return pf.franges[i].replace('-', '–'); });
+    dibuixa('g-perfil', { type: 'bar', data: { labels: etiq, datasets: sp },
+      options: opcionsBase({ indexAxis: 'y',
+        interaction: { mode: 'index', intersect: false, axis: 'y' },
+        plugins: { legend: { display: false }, tooltip: { callbacks: { title: function (it) { return it.length ? 'Franja ' + etiq[it[0].dataIndex] + ' m' : ''; },
+                                           label: function (it) { return it.dataset.label + ': ' + (it.parsed.x == null ? '–' : it.parsed.x.toLocaleString('ca-ES')) + ' %'; } } } },
+        scales: { x: { min: 0, max: 100, title: { display: true, text: '% nevat' }, ticks: { callback: function (v) { return v + ' %'; } } },
+                  y: { reverse: true, title: { display: true, text: 'Cota (m)' },
+                       ticks: { autoSkip: false, font: { size: 10.5 }, callback: function (v, i) { return etiq[i].split('–')[0]; } } } } }) });
   }
 })();
 </script>

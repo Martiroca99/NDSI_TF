@@ -398,3 +398,5 @@ header .primer-pla { fill: var(--terra); }
 .mapa-int { height: 480px; background: #0b1424; }
 @media (max-width: 700px) { .mapa-int { height: 360px; } }
 .mapa-int .leaflet-control-layers { font: inherit; font-size: .85rem; }
+.grafic .lloc.lloc-alt { height: 460px; }
+@media (max-width: 700px) { .grafic .lloc.lloc-alt { height: 440px; } }
