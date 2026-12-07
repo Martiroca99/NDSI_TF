@@ -267,6 +267,20 @@
     .xip.total { --c: var(--neu); cursor: default; background: var(--neu); color: #fff; }
     .xip.total::before { background: #fff; opacity: 1; }
     .grafic.ample { grid-column: 1 / -1; }
+    .zona-evol { font-size: .8em; font-weight: 500; color: var(--suau); }
+    .ranking { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 5px; }
+    .ranking li { display: grid; grid-template-columns: 1.6em 6.2em minmax(0, 1fr) 7.5em; gap: 8px; align-items: center; font-size: .88rem;
+                  padding: 3px 6px; border-radius: 6px; cursor: pointer; }
+    .ranking li:hover { background: rgba(127, 160, 200, .12); }
+    .ranking li.triada { background: rgba(31, 111, 235, .1); font-weight: 600; }
+    .ranking .pos { color: var(--suau); text-align: right; font-variant-numeric: tabular-nums; }
+    .ranking .barra-r { height: 12px; border-radius: 6px; background: rgba(127, 160, 200, .18); overflow: hidden; }
+    .ranking .barra-r i { display: block; height: 100%; border-radius: 6px; background: #8fb4e8; }
+    .ranking li.triada .barra-r i { background: #1f6feb; }
+    .ranking .val { text-align: right; font-variant-numeric: tabular-nums; }
+    .ranking .nom-t { white-space: nowrap; }
+    .ranking .en-curs { display: block; font-size: .7rem; color: var(--suau); font-weight: 400; line-height: 1; }
+    @media (max-width: 700px) { .ranking li { grid-template-columns: 1.4em 5.6em minmax(0, 1fr) 6.4em; gap: 6px; font-size: .82rem; } }
     .mapa-neu { margin: 16px 0 0; border: 1px solid var(--targeta-vora); border-radius: 10px; overflow: hidden; background: var(--targeta-b); }
     .mapa-neu img { display: block; width: 100%; height: auto; background: #0b1424; }
     .mapa-neu figcaption { padding: 8px 12px 10px; font-size: .85rem; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
@@ -440,13 +454,14 @@
   </figure>
 
   <div class="barra" style="margin-top:18px">
-    <h2 style="margin-top:.4em">Evolució de la temporada</h2>
+    <h2 style="margin-top:.4em">Evolució de la temporada <span class="zona-evol" id="zona-evol"></span></h2>
     <label>Temporada: <select id="sel-temporada"></select></label>
   </div>
   <div class="grafics">
     <div class="grafic"><h3>Superfície nevada estimada (ha)</h3><div class="lloc"><canvas id="g-sup"></canvas></div></div>
     <div class="grafic"><div class="cap-grafic"><h3>Cota de neu (50 %)</h3><div class="xips" data-xips></div></div><div class="lloc"><canvas id="g-cota"></canvas><div class="sense-dades" id="cota-buit" hidden><span>Encara no hi ha dades d'aquesta temporada.</span></div></div></div>
     <div class="grafic ample"><div class="cap-grafic"><h3 id="t-comp">Superfície nevada vs. altres temporades</h3></div><div class="lloc"><canvas id="g-comp"></canvas></div><p class="nota-grafic" id="comp-text"></p></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>Rànquing de temporades</h3><div class="xips" id="rank-xips"><button type="button" class="xip" style="--c: var(--neu)" aria-pressed="true" data-rank="mitjana">Mitjana</button><button type="button" class="xip" style="--c: var(--neu)" aria-pressed="false" data-rank="maxim">Màxim</button></div></div><ol class="ranking" id="ranking"></ol><p class="nota-grafic" id="rank-nota"></p></div>
     <div class="grafic ample"><div class="cap-grafic"><h3>% nevat per franja altitudinal</h3><label class="sel-dia">Dia: <select id="sel-dia"></select></label><div class="xips" data-xips></div></div><div class="lloc"><canvas id="g-perfil"></canvas><div class="sense-dades" id="perfil-buit" hidden><span>El perfil d'aquesta temporada encara s'està calculant.</span></div></div><p class="nota-grafic">Tria el dia al desplegable o toca un punt dels gràfics de temporada.</p></div>
   </div>
   <p class="peu" id="e-peu"></p>
@@ -845,6 +860,7 @@
 
     // --- Estat actual
     pintaMapa(zona);
+    document.getElementById('zona-evol').textContent = '· ' + netejaNom(zona);
     var z = (actual.zones || {})[zona];
     document.getElementById('e-data').textContent = dataLlarga(actual.data);
     document.getElementById('e-vis').textContent = actual.visible + ' % de l\'àrea visible';
@@ -914,6 +930,7 @@
 
     // --- Comparació amb les altres temporades (mateix eix 1 nov. - 1 juny)
     pintaComparacio(zona, temp, anyIni, iniMs, eixTemps, colorNeu, colorText);
+    pintaRanking(zona, temp);
 
     // --- Perfil per franges: dies de la temporada triada que en tenen
     diesPerfil = dies.map(function (d) { return d.data; }).filter(function (d) { return perfilDe(d, zona); });
@@ -947,6 +964,55 @@
     }
     return out;
   }
+
+  // Rànquing de temporades per superfície nevada mitjana (1 nov. - 1 juny) o màxima
+  var modeRank = 'mitjana';
+  function pintaRanking(zona, temp) {
+    var temporades = [];
+    serie.dies.forEach(function (d) { var t = temporadaDe(d.data); if (temporades.indexOf(t) < 0) { temporades.push(t); } });
+    var actualT = temporadaDe(actual.data);
+    var files = temporades.map(function (t) {
+      var si = serieInterpolada(zona, t);
+      if (!si) { return null; }
+      var v = si.filter(function (x) { return x != null; });
+      var mitjana = v.reduce(function (a, b) { return a + b; }, 0) / v.length;
+      var max = 0, quan = null;
+      serie.dies.forEach(function (d) {
+        var z = d.zones[zona];
+        if (temporadaDe(d.data) === t && z && z.neu_est_ha != null && z.neu_est_ha > max) { max = z.neu_est_ha; quan = d.data; }
+      });
+      return { t: t, mitjana: mitjana, maxim: max, quan: quan, enCurs: t === actualT };
+    }).filter(Boolean);
+    files.sort(function (a, b) { return (a.enCurs - b.enCurs) || (b[modeRank] - a[modeRank]); });   // la temporada en curs, al final
+    var top = files.length ? files[0][modeRank] : 1;
+    var ol = document.getElementById('ranking');
+    ol.innerHTML = files.map(function (f, i) {
+      return '<li data-t="' + f.t + '"' + (f.t === temp ? ' class="triada"' : '') + ' title="Màxim: ' + num(f.maxim) + ' ha (' + (f.quan ? dataLlarga(f.quan) : '–') + ')">' +
+        '<span class="pos">' + (f.enCurs ? '·' : i + 1) + '</span><span class="nom-t">' + f.t + (f.enCurs ? '<span class="en-curs">en curs</span>' : '') + '</span>' +
+        '<span class="barra-r"><i style="width:' + Math.max(2, 100 * f[modeRank] / top).toFixed(1) + '%"></i></span>' +
+        '<span class="val">' + num(f[modeRank]) + ' ha</span></li>';
+    }).join('');
+    var mesN = files.filter(function (f) { return !f.enCurs; });
+    document.getElementById('rank-nota').textContent = (modeRank === 'mitjana'
+      ? 'Superfície nevada mitjana entre l\'1 de novembre i l\'1 de juny.'
+      : 'Superfície nevada màxima de la temporada.') +
+      (mesN.length ? ' La més nevada: ' + mesN[0].t + '. La més seca: ' + mesN[mesN.length - 1].t + '.' : '') +
+      ' La temporada en curs surt al final perquè encara no és completa. Toca una fila per veure-la als gràfics.';
+  }
+  document.addEventListener('click', function (e) {
+    var li = e.target.closest && e.target.closest('#ranking li');
+    if (li) {
+      var sel = document.getElementById('sel-temporada');
+      sel.value = li.getAttribute('data-t'); pinta();
+      return;
+    }
+    var b = e.target.closest && e.target.closest('#rank-xips .xip');
+    if (b) {
+      modeRank = b.getAttribute('data-rank');
+      document.querySelectorAll('#rank-xips .xip').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      pintaRanking(document.getElementById('sel-zona').value, document.getElementById('sel-temporada').value);
+    }
+  });
 
   function pintaComparacio(zona, temp, anyIni, iniMs, eixTemps, colorNeu, colorText) {
     var temporades = [];
