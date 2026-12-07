@@ -22,6 +22,7 @@ import math
 import os
 import sys
 import time
+import urllib.request
 
 import ee
 
@@ -59,6 +60,7 @@ NOMS_ORIENT = ['Pla', 'N', 'E', 'S', 'O']
 ARREL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F_SERIE = os.path.join(ARREL, 'dades', 'serie.json')
 F_ACTUAL = os.path.join(ARREL, 'dades', 'actual.json')
+F_MAPA = os.path.join(ARREL, 'dades', 'mapa_neu.png')
 F_PERFILS = os.path.join(ARREL, 'dades', 'perfils.json')
 
 
@@ -234,6 +236,31 @@ def estadistiques(c, data):
         reducer=ee.Reducer.sum().repeat(3).group(groupField=3, groupName='clau'),
         geometry=c['geom'], scale=ESCALA, crs=CRS, maxPixels=1e13, tileScale=8)
     return ee.List(res.get('groups')).getInfo()
+
+
+def mapa_neu(c, data):
+    """Desa dades/mapa_neu.png: color real Sentinel-2 del dia, neu detectada en cian i fora de l'àmbit enfosquit."""
+    d0 = ee.Date(data)
+    col = col_s2(c['geom'], d0, d0.advance(1, 'day'))
+    rgb = col.select(['B4', 'B3', 'B2']).mosaic().visualize(min=0, max=3500, gamma=1.3)
+    image = col.map(lambda img: img.select(['B3', 'B8', 'B11']).divide(10000)
+                    .updateMask(cs_de(img).gte(PAR['nuvols']))).mosaic()
+    ndsi = image.normalizedDifference(['B3', 'B11'])
+    llindar = ee.Image.constant(PAR['ndsi']).where(c['bosc'], PAR['ndsiBosc'])
+    neu = ndsi.gte(llindar).And(image.select('B8').gt(LLINDAR_NIR))
+    neu_vis = neu.selfMask().visualize(palette=['22d3ee'], opacity=0.55)
+    dins = ee.Image(0).paint(ee.FeatureCollection(AOI), 1)
+    fora = dins.eq(0).selfMask().visualize(palette=['0b1424'], opacity=0.6)
+    vores = ee.Image().byte().paint(ee.FeatureCollection(ZONES), 1, 1).visualize(palette=['ffffff'], opacity=0.7)
+    composicio = rgb.blend(neu_vis).blend(fora).blend(vores)
+    url = composicio.getThumbURL({'region': c['geom'].bounds(), 'dimensions': 1600, 'format': 'png'})
+    with urllib.request.urlopen(url, timeout=300) as r:
+        contingut = r.read()
+    if not contingut.startswith(b'\x89PNG'):
+        raise RuntimeError('la miniatura no és un PNG')
+    with open(F_MAPA, 'wb') as f:
+        f.write(contingut)
+    print('Mapa de neu desat (%s, %d kB).' % (data, len(contingut) // 1024))
 
 
 # =====================================================================
@@ -498,12 +525,22 @@ def main():
     actual = llegeix(F_ACTUAL, None)
     if actual and actual.get('exemple'):
         actual = None
+    mapa_vell = (actual or {}).get('mapa')
     if ultim_amb_perfil and (not actual or ultim_amb_perfil['data'] >= actual['data']):
         actual = ultim_amb_perfil
     elif actual and zones_velles != zones_noves and len(zones_velles) == len(zones_noves):
         canvi = dict(zip(zones_velles, zones_noves))
         actual['zones'] = {canvi.get(k, k): v for k, v in actual['zones'].items()}
     if actual:
+        actual['mapa'] = mapa_vell
+        if not mapa_vell or mapa_vell.get('data') != actual['data'] or not os.path.exists(F_MAPA):
+            try:
+                amb_reintents(lambda: mapa_neu(c, actual['data']), 'mapa de neu', intents=3)
+                actual['mapa'] = {'fitxer': 'dades/mapa_neu.png', 'data': actual['data']}
+            except Exception as e:      # el mapa és opcional: si falla, es manté l'anterior
+                print('No s\'ha pogut fer el mapa de neu: %s' % e)
+        if not actual.get('mapa'):
+            actual.pop('mapa', None)
         actual['actualitzat'] = ara
         desa(F_ACTUAL, actual)
     print('Fet: %d dies nous. Total a la sèrie: %d.' % (nous, len(registres)))

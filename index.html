@@ -5,7 +5,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La neu en xifres · Superfície, cota i orientació</title>
-  <meta name="description" content="Visor del mantell nival per franges altitudinals a partir d'imatges Sentinel-2 (NDSI i Cloud Score+), fet amb Google Earth Engine.">
+  <meta name="description" content="La neu del Pirineu de Catalunya en xifres: superfície nevada, cota de neu i orientació, calculades cada setmana amb imatges Sentinel-2 i Google Earth Engine.">
+  <link rel="canonical" href="https://martiroca99.github.io/nivomarti/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ca_ES">
+  <meta property="og:site_name" content="La neu en xifres">
+  <meta property="og:title" content="La neu en xifres · Superfície, cota i orientació">
+  <meta property="og:description" content="Superfície nevada, cota de neu i orientació al Pirineu de Catalunya, actualitzades cada setmana amb imatges Sentinel-2.">
+  <meta property="og:url" content="https://martiroca99.github.io/nivomarti/">
+  <meta property="og:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La neu en xifres: muntanyes nevades sota un cel blau de nit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="La neu en xifres · Superfície, cota i orientació">
+  <meta name="twitter:description" content="Superfície nevada, cota de neu i orientació al Pirineu de Catalunya, actualitzades cada setmana amb imatges Sentinel-2.">
+  <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta name="theme-color" content="#12345f">
   <style>
     :root {
       color-scheme: light dark;
@@ -251,6 +267,13 @@
     .xip.total { --c: var(--neu); cursor: default; background: var(--neu); color: #fff; }
     .xip.total::before { background: #fff; opacity: 1; }
     .grafic.ample { grid-column: 1 / -1; }
+    .mapa-neu { margin: 16px 0 0; border: 1px solid var(--targeta-vora); border-radius: 10px; overflow: hidden; background: var(--targeta-b); }
+    .mapa-neu img { display: block; width: 100%; height: auto; background: #0b1424; }
+    .mapa-neu figcaption { padding: 8px 12px 10px; font-size: .85rem; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+    .llegenda-mapa i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin: 0 4px 0 6px; }
+    .llegenda-mapa .m-neu { background: #22d3ee; }
+    .llegenda-mapa .m-fora { background: #33405a; }
+    .peu-mapa { flex-basis: 100%; opacity: .7; font-size: .8rem; }
     .grafics > *, .grafic, .grafic .lloc { min-width: 0; }
     .grafic .lloc canvas { max-width: 100%; }
     .sense-dades { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px;
@@ -409,6 +432,12 @@
     <div class="xifra"><span class="etiqueta">Cota de neu per orientació</span>
       <div class="orients" id="e-orient"></div></div>
   </div>
+  <figure class="mapa-neu" id="mapa-neu" hidden>
+    <a id="mapa-enllac" target="_blank" rel="noopener"><img id="mapa-img" alt="Mapa de la neu detectada a l'última imatge de satèl·lit" loading="lazy"></a>
+    <figcaption><b>Mapa de neu · <span id="mapa-data"></span></b>
+      <span class="llegenda-mapa"><i class="m-neu"></i> neu detectada <i class="m-fora"></i> fora de l'àmbit</span>
+      <span class="peu-mapa">Imatge Sentinel-2 en color real. Els núvols es veuen blancs o grisos però no es compten com a neu.</span></figcaption>
+  </figure>
 
   <div class="barra" style="margin-top:18px">
     <h2 style="margin-top:.4em">Evolució de la temporada</h2>
@@ -417,6 +446,7 @@
   <div class="grafics">
     <div class="grafic"><h3>Superfície nevada estimada (ha)</h3><div class="lloc"><canvas id="g-sup"></canvas></div></div>
     <div class="grafic"><div class="cap-grafic"><h3>Cota de neu (50 %)</h3><div class="xips" data-xips></div></div><div class="lloc"><canvas id="g-cota"></canvas><div class="sense-dades" id="cota-buit" hidden><span>Encara no hi ha dades d'aquesta temporada.</span></div></div></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-comp">Superfície nevada vs. altres temporades</h3></div><div class="lloc"><canvas id="g-comp"></canvas></div><p class="nota-grafic" id="comp-text"></p></div>
     <div class="grafic ample"><div class="cap-grafic"><h3>% nevat per franja altitudinal</h3><label class="sel-dia">Dia: <select id="sel-dia"></select></label><div class="xips" data-xips></div></div><div class="lloc"><canvas id="g-perfil"></canvas><div class="sense-dades" id="perfil-buit" hidden><span>El perfil d'aquesta temporada encara s'està calculant.</span></div></div><p class="nota-grafic">Tria el dia al desplegable o toca un punt dels gràfics de temporada.</p></div>
   </div>
   <p class="peu" id="e-peu"></p>
@@ -733,6 +763,7 @@
 
   function fosc() { return window.matchMedia('(prefers-color-scheme: dark)').matches; }
   function dataLlarga(d) { var p = d.split('-'); return Number(p[2]) + ' ' + MESOS[Number(p[1]) - 1] + ' ' + p[0]; }
+  function isoLocal(ms) { var d = new Date(ms); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function num(x) { return x == null ? '–' : Math.round(x).toLocaleString('ca-ES'); }
   // Temporada: de l'1 de novembre a l'1 de juny
   function dinsTemporada(d) { var m = Number(d.slice(5, 7)), dia = Number(d.slice(8, 10)); return m >= 11 || m <= 5 || (m === 6 && dia === 1); }
@@ -794,6 +825,13 @@
     document.getElementById('e-peu').textContent = 'Càlcul automàtic setmanal amb Google Earth Engine (resolució ' +
       ((serie.parametres || {}).escala_m || 30) + ' m, dies amb almenys un ' + Math.round(((serie.parametres || {}).min_visible || 0.5) * 100) +
       ' % de l\'àrea visible). La cota de neu només es mostra quan hi ha almenys un 2 % de superfície nevada i l\'ajust té R² ≥ 0,7. Darrera actualització: ' + (serie.actualitzat || '–').replace('T', ' ').replace('Z', ' UTC') + '.';
+    if (actual.mapa && actual.mapa.fitxer) {
+      var urlMapa = actual.mapa.fitxer + '?v=' + encodeURIComponent(actual.mapa.data);
+      document.getElementById('mapa-img').src = urlMapa;
+      document.getElementById('mapa-enllac').href = urlMapa;
+      document.getElementById('mapa-data').textContent = dataLlarga(actual.mapa.data);
+      document.getElementById('mapa-neu').hidden = false;
+    }
     document.getElementById('sel-dia').addEventListener('change', function (e) { diaTriat = e.target.value; pintaPerfil(); });
     pinta();
     carrega('dades/perfils.json').then(function (p) { perfils = p; clauPerfil = ''; pinta(); }).catch(function () {});
@@ -896,6 +934,9 @@
       plugins: { legend: { display: false } },
       scales: { x: eixTemps, y: { min: 1000, max: 3100, ticks: { stepSize: 300 }, title: { display: true, text: 'm' } } } }), titolData) });
 
+    // --- Comparació amb les altres temporades (mateix eix 1 nov. - 1 juny)
+    pintaComparacio(zona, temp, anyIni, iniMs, eixTemps, colorNeu, colorText);
+
     // --- Perfil per franges: dies de la temporada triada que en tenen
     diesPerfil = dies.map(function (d) { return d.data; }).filter(function (d) { return perfilDe(d, zona); });
     if (clauPerfil !== temp + '|' + zona || diesPerfil.indexOf(diaTriat) < 0) {
@@ -908,6 +949,79 @@
     selD.disabled = !diesPerfil.length;
     if (diaTriat) { selD.value = diaTriat; }
     pintaPerfil();
+  }
+
+  // Sèrie diària interpolada (cada 2 dies des de l'1 de novembre) de la superfície nevada d'una temporada
+  var PAS_COMP = 2, N_COMP = 106;   // 212 dies (1 nov. - 1 juny)
+  function serieInterpolada(zona, t) {
+    var a0 = Number(t.slice(0, 4)), ini = Date.UTC(a0, 10, 1);
+    var pts = serie.dies.filter(function (d) { return temporadaDe(d.data) === t && d.zones[zona] && d.zones[zona].neu_est_ha != null; })
+      .map(function (d) { var p = d.data.split('-'); return [(Date.UTC(+p[0], +p[1] - 1, +p[2]) - ini) / 86400000, d.zones[zona].neu_est_ha]; });
+    if (pts.length < 3) { return null; }
+    if (pts[0][0] > 0) { pts.unshift([0, 0]); }
+    var out = [], j = 0;
+    for (var i = 0; i <= N_COMP; i++) {
+      var x = i * PAS_COMP;
+      while (j < pts.length - 2 && pts[j + 1][0] < x) { j++; }
+      var a = pts[j], b = pts[j + 1];
+      if (x < pts[0][0] || x > pts[pts.length - 1][0]) { out.push(null); continue; }
+      out.push(b[0] === a[0] ? a[1] : a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]));
+    }
+    return out;
+  }
+
+  function pintaComparacio(zona, temp, anyIni, iniMs, eixTemps, colorNeu, colorText) {
+    var temporades = [];
+    serie.dies.forEach(function (d) { var t = temporadaDe(d.data); if (temporades.indexOf(t) < 0) { temporades.push(t); } });
+    var actualT = temporadaDe(actual.data);
+    var altres = temporades.filter(function (t) { return t !== temp && t !== actualT; })
+      .map(function (t) { return serieInterpolada(zona, t); }).filter(Boolean);
+    var meva = serieInterpolada(zona, temp) || [];
+    var dataDe = function (i) { return new Date(anyIni, 10, 1 + i * PAS_COMP).getTime(); };
+    var mitjana = [], minim = [], maxim = [];
+    for (var i = 0; i <= N_COMP; i++) {
+      var v = altres.map(function (s) { return s[i]; }).filter(function (x) { return x != null; });
+      var ok = v.length >= 3;
+      mitjana.push({ x: dataDe(i), y: ok ? v.reduce(function (a, b) { return a + b; }, 0) / v.length : null });
+      minim.push({ x: dataDe(i), y: ok ? Math.min.apply(null, v) : null });
+      maxim.push({ x: dataDe(i), y: ok ? Math.max.apply(null, v) : null });
+    }
+    var anys = temporades.filter(function (t) { return t !== temp && t !== actualT; });
+    anys.sort();
+    var rang = anys.length ? anys[0].slice(0, 4) + '–' + anys[anys.length - 1].slice(-4) : '';
+    var gris = fosc() ? '#9aabc2' : '#6b7280';
+    var sets = [
+      { label: 'Màxim', data: maxim, borderWidth: 0, pointRadius: 0, backgroundColor: gris + '2e', fill: '+1', order: 3 },
+      { label: 'Mínim', data: minim, borderWidth: 0, pointRadius: 0, backgroundColor: gris + '2e', fill: false, order: 3 },
+      { label: 'Mitjana ' + rang, data: mitjana, borderColor: gris, backgroundColor: gris, borderWidth: 1.6, borderDash: [6, 4], order: 2 },
+      { label: 'Temporada ' + temp, data: meva.map(function (v, i) { return { x: dataDe(i), y: v }; }),
+        borderColor: colorNeu, backgroundColor: colorNeu, borderWidth: 2.6, order: 1 }
+    ];
+    var hiHaMitjana = mitjana.some(function (p) { return p.y != null; });
+    dibuixa('g-comp', { type: 'line', data: { datasets: sets }, options: opcionsBase({
+      plugins: {
+        legend: { display: true, position: 'bottom', labels: { color: colorText, usePointStyle: true, pointStyle: 'line', boxWidth: 26,
+                  filter: function (it) { return it.text !== 'Mínim'; },
+                  generateLabels: function (ch) {
+                    var l = Chart.defaults.plugins.legend.labels.generateLabels(ch);
+                    l.forEach(function (x) { if (x.text === 'Màxim') { x.text = 'Rang mínim–màxim'; x.pointStyle = 'rect'; x.fillStyle = gris + '55'; x.strokeStyle = gris + '55'; } });
+                    return l; } } },
+        tooltip: { filter: function (it) { return it.dataset.label !== 'Mínim' && it.dataset.label !== 'Màxim'; },
+          callbacks: { title: function (it) { return it.length ? dataLlarga(isoLocal(it[0].parsed.x)) : ''; },
+                       label: function (it) { return it.dataset.label + ': ' + (it.parsed.y == null ? '–' : num(Math.round(it.parsed.y))) + ' ha'; } } } },
+      scales: { x: eixTemps, y: { beginAtZero: true, title: { display: true, text: 'ha' } } } }) });
+    // Frase resum: com va la temporada respecte a la mitjana
+    var txt = '';
+    for (var k = meva.length - 1; k >= 0; k--) {
+      if (meva[k] != null && mitjana[k].y) {
+        var r = Math.round(100 * meva[k] / mitjana[k].y);
+        txt = 'El ' + dataLlarga(isoLocal(dataDe(k))) + ' hi havia ' + num(Math.round(meva[k])) +
+              ' ha de neu, un ' + r + ' % de la mitjana d\'aquella data (' + rang + ')' +
+              (r >= 115 ? ': per sobre del que és habitual.' : r <= 85 ? ': per sota del que és habitual.' : ': dins del que és habitual.');
+        break;
+      }
+    }
+    document.getElementById('comp-text').textContent = hiHaMitjana ? txt : 'Encara no hi ha prou temporades per calcular la mitjana.';
   }
 
   // Perfil d'un dia: de dades/perfils.json o, si no hi és, de l'última imatge (actual.json)
