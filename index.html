@@ -213,7 +213,7 @@
       <a href="#visor">Visor</a>
       <a href="#us">Com s'utilitza</a>
       <a href="#metodologia">Metodologia</a>
-      <a href="#exemple">Exemple</a>
+      <a href="#exemple" id="nav-exemple" hidden>Exemple</a>
       <a href="#dades">Dades i crèdits</a>
     </nav>
   </div>
@@ -316,6 +316,7 @@
     <li>La superfície estimada sota núvols suposa que la part tapada es comporta com la part visible de la mateixa franja.</li>
   </ul>
 
+  <section id="sec-exemple" hidden>
   <h2 id="exemple">Exemple: abans i després</h2>
   <p>Arrossega la línia per comparar la imatge en color natural amb la neu detectada el mateix dia.</p>
   <div class="comparador revela" id="comparador">
@@ -326,9 +327,9 @@
     <span class="rotul dre">Neu detectada</span>
     <div class="linia"></div>
     <input type="range" min="0" max="100" value="50" aria-label="Posició del comparador">
-    <div class="buit"><div>Aquí hi anirà la comparació.<br>Afegeix <code>img/color_natural.jpg</code> i <code>img/neu_detectada.jpg</code>.</div></div>
   </div>
   <p class="peu-figura" id="peu-comparador">Sentinel-2 · data de l'exemple</p>
+  </section>
 
   <h2 id="dades">Dades i crèdits</h2>
   <ul>
@@ -416,13 +417,17 @@
     revela.forEach(function (el) { el.classList.add('visible'); });
   }
 
-  // 3. Comparador abans / després
+  // 3. Comparador abans / després: només es mostra si les dues imatges carreguen
   var comp = document.getElementById('comparador');
   if (comp) {
-    var imgs = comp.querySelectorAll('img'), fallades = 0;
+    var imgs = comp.querySelectorAll('img'), carregades = 0;
+    function mostra() {
+      document.getElementById('sec-exemple').hidden = false;
+      document.getElementById('nav-exemple').hidden = false;
+    }
     imgs.forEach(function (im) {
-      function ko() { fallades++; comp.classList.add('sense-imatges'); }
-      if (im.complete && im.naturalWidth === 0) { ko(); } else { im.addEventListener('error', ko); }
+      function ok() { if (++carregades === imgs.length) { mostra(); } }
+      if (im.complete && im.naturalWidth > 0) { ok(); } else { im.addEventListener('load', ok); }
     });
     var rang = comp.querySelector('input');
     rang.addEventListener('input', function () { comp.style.setProperty('--tall', rang.value + '%'); });
@@ -431,3 +436,4 @@
 </script>
 </body>
 </html>
+
