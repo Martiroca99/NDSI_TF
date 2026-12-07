@@ -23,7 +23,7 @@
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css">
+  <link rel="stylesheet" href="estil.css?v=3">
 </head>
 <body>
 <div class="portada" id="portada" hidden role="button" tabindex="0" aria-label="Entra a la pàgina">
@@ -92,7 +92,7 @@
     <a id="mapa-enllac" target="_blank" rel="noopener"><img id="mapa-img" alt="Mapa de la neu detectada a l'última imatge de satèl·lit" loading="lazy"></a>
     <figcaption><b>Mapa de neu · <span id="mapa-data"></span></b>
       <span class="llegenda-mapa"><i class="m-neu"></i> neu detectada <span><i class="m-fora"></i> <span id="mapa-fora">fora de l'àmbit</span></span></span>
-      <span class="peu-mapa" id="mapa-ajuda" hidden>Arrossega per moure't i fes servir + / − per apropar-te. Toca una zona per seleccionar-la. Amb el botó de capes pots canviar el fons o afegir la imatge del satèl·lit.</span>
+      <span class="peu-mapa" id="mapa-ajuda" hidden>Arrossega per moure't i fes servir + / − per apropar-te. Toca una zona per seleccionar-la. Amb el botó de capes (a dalt a la dreta) pots canviar el fons, afegir la imatge del satèl·lit i ajustar-ne la transparència.</span>
       <span class="peu-mapa" id="mapa-peu-estatic">Imatge Sentinel-2 en color real. Els núvols es veuen blancs o grisos però no es compten com a neu.</span></figcaption>
   </figure>
   <div class="comp-bloc" id="comp-bloc" hidden>
@@ -228,7 +228,7 @@
 </footer>
 
 
-<script src="comu.js"></script>
+<script src="comu.js?v=3"></script>
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
@@ -836,37 +836,21 @@
     gris.addTo(mapaL);
     var rgb = L.imageOverlay(m.capes.rgb + v, m.limits, { opacity: 1, attribution: 'Sentinel-2 © Copernicus' });   // opcional, apagada per defecte
     var neu = L.imageOverlay(m.capes.neu + v, m.limits, { opacity: 0.9, attribution: 'Neu: Sentinel-2 © Copernicus' }).addTo(mapaL);
-    // Control de transparència de les capes
-    var Opacitat = L.Control.extend({ options: { position: 'topleft' }, onAdd: function () {
-      var d = L.DomUtil.create('div', 'control-opacitat leaflet-bar plegat');
-      d.innerHTML = '<button type="button" class="obre-opac" title="Transparència de les capes" aria-label="Transparència de les capes" aria-expanded="false"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>' +
-                    '<div class="cos-opac"><label>Neu <input type="range" min="0" max="100" value="90" data-capa="neu"></label>' +
-                    '<label>Satèl·lit <input type="range" min="0" max="100" value="0" data-capa="rgb"></label>' +
-                    '<button type="button" class="tanca-opac" aria-label="Amaga">×</button></div>';
-      var obre = d.querySelector('.obre-opac');
-      function plega(si) { d.classList.toggle('plegat', si); obre.setAttribute('aria-expanded', si ? 'false' : 'true'); }
-      obre.addEventListener('click', function () { plega(false); });
-      d.querySelector('.tanca-opac').addEventListener('click', function () { plega(true); });
-      L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
-      d.querySelectorAll('input').forEach(function (inp) {
-        inp.addEventListener('input', function () {
-          var capa = inp.getAttribute('data-capa') === 'neu' ? neu : rgb;
-          capa.setOpacity(inp.value / 100);
-          if (capa === rgb) {      // la imatge de satèl·lit s'encén en apujar-la i s'apaga a 0
-            if (inp.value > 0 && !mapaL.hasLayer(rgb)) { rgb.addTo(mapaL); neu.bringToFront(); }
-            if (+inp.value === 0 && mapaL.hasLayer(rgb)) { mapaL.removeLayer(rgb); }
-          }
-        });
-      });
-      return d;
-    } });
-    var ctrlOpac = new Opacitat().addTo(mapaL);
-    mapaL.on('overlayadd', function (e) {
-      if (e.layer === rgb) { var r = ctrlOpac.getContainer().querySelector('[data-capa="rgb"]'); if (+r.value === 0) { r.value = 100; rgb.setOpacity(1); } neu.bringToFront(); }
-    });
-    mapaL.on('overlayremove', function (e) { if (e.layer === rgb) { ctrlOpac.getContainer().querySelector('[data-capa="rgb"]').value = 0; } });
-    L.control.layers({ 'Topogràfic gris (ICGC)': gris, 'Ortofoto (ICGC)': orto, 'Topogràfic en color': topo },
+    var ctrlCapes = L.control.layers({ 'Topogràfic gris (ICGC)': gris, 'Ortofoto (ICGC)': orto, 'Topogràfic en color': topo },
                      { 'Imatge Sentinel-2 del dia': rgb, 'Neu detectada': neu }, { collapsed: true }).addTo(mapaL);
+    // Transparència de les capes, dins del mateix botó de capes
+    var llista = ctrlCapes.getContainer().querySelector('.leaflet-control-layers-list');
+    var opac = document.createElement('div');
+    opac.className = 'opacitat-capes';
+    opac.innerHTML = '<div class="leaflet-control-layers-separator"></div><b>Transparència</b>' +
+      '<label>Neu <input type="range" min="0" max="100" value="90" data-capa="neu"></label>' +
+      '<label>Satèl·lit <input type="range" min="0" max="100" value="100" data-capa="rgb"></label>';
+    llista.appendChild(opac);
+    opac.querySelectorAll('input').forEach(function (inp) {
+      L.DomEvent.disableClickPropagation(inp);
+      inp.addEventListener('input', function () { (inp.getAttribute('data-capa') === 'neu' ? neu : rgb).setOpacity(inp.value / 100); });
+    });
+    mapaL.on('overlayadd', function (e) { if (e.layer === rgb) { neu.bringToFront(); } });
     L.control.scale({ imperial: false }).addTo(mapaL);
     mapaL.fitBounds(m.limits);
     mapaL.on('focus click', function () { mapaL.scrollWheelZoom.enable(); });
@@ -947,6 +931,6 @@
   }
 })();
 </script>
-<script src="observacio.js"></script>
+<script src="observacio.js?v=3"></script>
 </body>
 </html>

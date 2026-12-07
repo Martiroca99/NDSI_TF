@@ -451,15 +451,8 @@ header .primer-pla { fill: var(--terra); }
 @media (prefers-reduced-motion: reduce) { .portada .contingut-portada { animation: none; } .portada { transition: opacity .3s; } }
 
 .mapa-neu.interactiu .llegenda-mapa .m-neu { background: #1d4ed8; }
-.control-opacitat { background: rgba(255,255,255,.95); font-size: .78rem; color: #1d2330; }
-.control-opacitat .cos-opac { display: grid; gap: 2px; padding: 6px 24px 6px 10px; position: relative; }
-.control-opacitat.plegat .cos-opac { display: none; }
-.control-opacitat:not(.plegat) .obre-opac { display: none; }
-.control-opacitat .obre-opac { width: 30px; height: 30px; border: 0; background: #fff; font-size: 17px; line-height: 30px; cursor: pointer; color: #1d2330; border-radius: 4px; }
-.control-opacitat .tanca-opac { position: absolute; top: 2px; right: 4px; border: 0; background: none; font-size: 16px; cursor: pointer; color: #5b6475; }
+.opacitat-capes b { display: block; font-size: .8rem; margin-bottom: 2px; }
+.opacitat-capes label { display: grid; grid-template-columns: 4.5em 1fr; align-items: center; gap: 6px; font-size: .8rem; }
+.opacitat-capes input { width: 110px; margin: 2px 0; }
 .mapa-int .leaflet-interactive:focus, .mapa-int path:focus { outline: none; }
 .mapa-int { -webkit-tap-highlight-color: transparent; }
-.control-opacitat .obre-opac svg { vertical-align: middle; }
-.control-opacitat label { display: grid; grid-template-columns: 4.5em 1fr; align-items: center; gap: 6px; }
-.control-opacitat input { width: 110px; margin: 0; }
-@media (max-width: 700px) { .control-opacitat input { width: 80px; } }
