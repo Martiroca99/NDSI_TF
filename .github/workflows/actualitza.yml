@@ -1,0 +1,57 @@
+name: Actualitza el mantell nival
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'        # cada dilluns a les 06:00 UTC (07:00 a Catalunya a l'hivern)
+  workflow_dispatch:
+    inputs:
+      des:
+        description: "Recalcula des d'aquesta data (AAAA-MM-DD). Buit = només dies nous"
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualitza-neu
+  cancel-in-progress: false
+
+jobs:
+  actualitza:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Instal·la dependències
+        run: pip install -r requirements.txt
+
+      - name: Calcula la neu amb Earth Engine
+        env:
+          EE_SERVICE_ACCOUNT_KEY: ${{ secrets.EE_SERVICE_ACCOUNT_KEY }}
+          EE_PROJECT: ${{ secrets.EE_PROJECT }}
+          DES: ${{ github.event.inputs.des }}
+        run: |
+          if [ -n "$DES" ]; then
+            python scripts/actualitza_neu.py --des "$DES"
+          else
+            python scripts/actualitza_neu.py
+          fi
+
+      - name: Desa els resultats al repositori
+        run: |
+          git config user.name "actualitzacio-neu[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dades/
+          if git diff --cached --quiet; then
+            echo "Cap canvi."
+          else
+            git commit -m "Dades de neu actualitzades ($(date -u +%Y-%m-%d))"
+            git push
+          fi

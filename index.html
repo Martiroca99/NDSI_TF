@@ -200,6 +200,38 @@
     @media (prefers-reduced-motion: reduce) {
       .js .revela { opacity: 1; transform: none; transition: none; }
     }
+
+    /* Estat actual i temporada */
+    .dades {
+      max-width: 1200px; margin: 6px auto 22px; padding: 18px 32px 26px;
+      background: var(--pagina); border: 1px solid var(--pagina-vora); border-radius: 14px;
+      box-shadow: 0 10px 34px rgba(13, 43, 85, .10);
+    }
+    @media (max-width: 600px) { .dades { margin: 6px 8px 18px; padding: 10px 16px 18px; } .grafics { grid-template-columns: 1fr; } }
+    .dades h2 { margin-top: .6em; }
+    .dades .barra { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; }
+    .dades select {
+      font: inherit; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--targeta-vora);
+      background: var(--targeta-b); color: var(--text);
+    }
+    .dades .avis {
+      margin: 10px 0 4px; padding: 8px 12px; border-radius: 8px; font-size: .9rem;
+      background: #fff4d6; color: #6b4a00; border: 1px solid #f0d58a;
+    }
+    @media (prefers-color-scheme: dark) { .dades .avis { background: #3a2f12; color: #f3dc9b; border-color: #6b5520; } }
+    .estat { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 14px 0 6px; }
+    .estat .xifra { text-align: left; padding: 14px 16px; }
+    .estat .valor { font-size: 1.7rem; }
+    .estat .detall { display: block; font-size: .85rem; color: var(--suau); margin-top: 2px; }
+    .orients { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 6px; }
+    .orients div { text-align: center; font-size: .8rem; color: var(--suau); }
+    .orients b { display: block; font-size: 1rem; color: var(--xifra); }
+    .grafics { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; margin-top: 12px; }
+    .grafic { border: 1px solid var(--targeta-vora); border-radius: 10px; padding: 10px 12px 6px; background: var(--targeta-b); }
+    .grafic h3 { margin: 0 0 6px; font-size: .95rem; }
+    .grafic .lloc { position: relative; height: 260px; }
+    .grafic.ample { grid-column: 1 / -1; }
+    .dades .peu { font-size: .8rem; color: var(--suau); margin-top: 10px; }
   </style>
 </head>
 <body>
@@ -210,6 +242,7 @@
     <h1>Mantell nival per franges altitudinals</h1>
     <p>Sentinel-2 · NDSI · Cloud Score+ · MDE 5 m — visor interactiu fet amb Google Earth Engine</p>
     <nav>
+      <a href="#estat" id="nav-estat" hidden>Estat actual</a>
       <a href="#visor">Visor</a>
       <a href="#us">Com s'utilitza</a>
       <a href="#metodologia">Metodologia</a>
@@ -229,6 +262,32 @@
 <path d="M0 220 L0 176 L110 150 L200 176 L320 140 L420 180 L540 152 L650 184 L780 146 L900 182 L1010 156 L1130 186 L1250 150 L1360 178 L1440 160 L1440 220Z" class="primer-pla" fill="#ecf3fa" fill-opacity="1"/>
 </svg>
 </header>
+
+<section class="dades revela" id="estat" hidden>
+  <div class="barra">
+    <h2>Estat actual del mantell</h2>
+    <label>Zona: <select id="sel-zona"></select></label>
+  </div>
+  <div class="avis" id="avis-exemple" hidden></div>
+  <div class="estat">
+    <div class="xifra"><span class="etiqueta">Última imatge vàlida</span><span class="valor" id="e-data">–</span><span class="detall" id="e-vis"></span></div>
+    <div class="xifra"><span class="etiqueta">Superfície nevada estimada</span><span class="valor" id="e-sup">–</span><span class="detall" id="e-pct"></span></div>
+    <div class="xifra"><span class="etiqueta">Cota de neu (50 %)</span><span class="valor" id="e-cota">–</span><span class="detall" id="e-r2"></span></div>
+    <div class="xifra"><span class="etiqueta">Cota de neu per orientació</span>
+      <div class="orients" id="e-orient"></div></div>
+  </div>
+
+  <div class="barra" style="margin-top:18px">
+    <h2 style="margin-top:.4em">Evolució de la temporada</h2>
+    <label>Temporada: <select id="sel-temporada"></select></label>
+  </div>
+  <div class="grafics">
+    <div class="grafic"><h3>Superfície nevada estimada (ha)</h3><div class="lloc"><canvas id="g-sup"></canvas></div></div>
+    <div class="grafic"><h3>Cota de neu (50 %) per orientació (m)</h3><div class="lloc"><canvas id="g-cota"></canvas></div></div>
+    <div class="grafic ample"><h3 id="t-perfil">% nevat per franja altitudinal · última imatge</h3><div class="lloc"><canvas id="g-perfil"></canvas></div></div>
+  </div>
+  <p class="peu" id="e-peu"></p>
+</section>
 
 <section class="visor" id="visor">
   <div class="marc">
@@ -434,6 +493,124 @@
   }
 })();
 </script>
+
+<script src="vendor/chart.umd.js"></script>
+<script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
+<script>
+(function () {
+  var ZONA_TOTA = "Tota l'àrea";
+  var MESOS = ['gen.', 'febr.', 'març', 'abr.', 'maig', 'juny', 'jul.', 'ag.', 'set.', 'oct.', 'nov.', 'des.'];
+  var ORIENT = [['N', '#1f6feb'], ['E', '#2e9d52'], ['S', '#e5484d'], ['O', '#f59f00']];
+  var serie, actual, grafics = {};
+
+  function fosc() { return window.matchMedia('(prefers-color-scheme: dark)').matches; }
+  function dataLlarga(d) { var p = d.split('-'); return Number(p[2]) + ' ' + MESOS[Number(p[1]) - 1] + ' ' + p[0]; }
+  function num(x) { return x == null ? '–' : Math.round(x).toLocaleString('ca-ES'); }
+  function temporadaDe(d) { var a = Number(d.slice(0, 4)), m = Number(d.slice(5, 7)); return m >= 9 ? a + '-' + (a + 1) : (a - 1) + '-' + a; }
+
+  function carrega(f) {
+    return fetch(f, { cache: 'no-cache' }).then(function (r) { if (!r.ok) { throw new Error(f); } return r.json(); });
+  }
+
+  Promise.all([carrega('dades/serie.json'), carrega('dades/actual.json')]).then(function (res) {
+    serie = res[0]; actual = res[1];
+    if (!serie.dies || !serie.dies.length) { return; }
+    document.getElementById('estat').hidden = false;
+    document.getElementById('nav-estat').hidden = false;
+    if (serie.exemple || actual.exemple) {
+      var av = document.getElementById('avis-exemple');
+      av.hidden = false;
+      av.textContent = '⚠ Dades d\'exemple inventades per provar la pàgina. Se substituiran automàticament quan s\'executi el primer càlcul real.';
+    }
+    var selZ = document.getElementById('sel-zona');
+    (serie.zones || [ZONA_TOTA]).forEach(function (z) { selZ.add(new Option(z, z)); });
+    var temporades = [];
+    serie.dies.forEach(function (d) { var t = temporadaDe(d.data); if (temporades.indexOf(t) < 0) { temporades.push(t); } });
+    var selT = document.getElementById('sel-temporada');
+    temporades.reverse().forEach(function (t) { selT.add(new Option(t, t)); });
+    selZ.addEventListener('change', pinta);
+    selT.addEventListener('change', pinta);
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', pinta);
+    document.getElementById('e-peu').textContent = 'Càlcul automàtic setmanal amb Google Earth Engine (resolució ' +
+      ((serie.parametres || {}).escala_m || 30) + ' m, dies amb almenys un ' + Math.round(((serie.parametres || {}).min_visible || 0.5) * 100) +
+      ' % de l\'àrea visible). Darrera actualització: ' + (serie.actualitzat || '–').replace('T', ' ').replace('Z', ' UTC') + '.';
+    pinta();
+  }).catch(function () { /* sense dades: la secció queda amagada */ });
+
+  function opcionsBase(extra) {
+    var c = fosc() ? '#9aabc2' : '#5b6475', g = fosc() ? 'rgba(154,171,194,.15)' : 'rgba(91,100,117,.12)';
+    var o = {
+      locale: 'ca-ES', responsive: true, maintainAspectRatio: false, animation: { duration: 400 },
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { labels: { color: c, boxWidth: 12 } } },
+      scales: { x: { ticks: { color: c }, grid: { color: g } }, y: { ticks: { color: c }, grid: { color: g } } }
+    };
+    return Chart.helpers.merge(o, extra || {});
+  }
+  function dibuixa(id, cfg) {
+    if (grafics[id]) { grafics[id].destroy(); }
+    grafics[id] = new Chart(document.getElementById(id), cfg);
+  }
+
+  function pinta() {
+    var zona = document.getElementById('sel-zona').value;
+    var temp = document.getElementById('sel-temporada').value;
+    var colorNeu = fosc() ? '#5aa2ff' : '#1f6feb', colorText = fosc() ? '#dfe7f2' : '#1d2330';
+
+    // --- Estat actual
+    var z = (actual.zones || {})[zona];
+    document.getElementById('e-data').textContent = dataLlarga(actual.data);
+    document.getElementById('e-vis').textContent = actual.visible + ' % de l\'àrea visible';
+    if (z) {
+      document.getElementById('e-sup').textContent = num(z.neu_est_ha) + ' ha';
+      document.getElementById('e-pct').textContent = (z.pct_nevat == null ? '–' : z.pct_nevat.toLocaleString('ca-ES')) + ' % de la superfície nevada';
+      document.getElementById('e-cota').textContent = z.cota_text;
+      document.getElementById('e-r2').textContent = z.r2 == null ? '' : 'R² de l\'ajust: ' + z.r2.toLocaleString('ca-ES');
+      document.getElementById('e-orient').innerHTML = ORIENT.map(function (o) {
+        var v = (z.orient || {})[o[0]] || {};
+        return '<div><b>' + (v.cota == null ? '–' : num(v.cota)) + '</b>' + o[0] + '</div>';
+      }).join('');
+    }
+
+    if (typeof Chart === 'undefined') { return; }
+
+    // --- Sèrie de la temporada
+    var dies = serie.dies.filter(function (d) { return temporadaDe(d.data) === temp && d.zones[zona]; });
+    var punts = function (f) { return dies.map(function (d) { return { x: d.data, y: f(d.zones[zona]) }; }); };
+    function dataCurta(ms) { var d = new Date(ms); return d.getDate() + ' ' + MESOS[d.getMonth()]; }
+    var eixTemps = { type: 'time', time: { unit: 'week' },
+                     ticks: { callback: function (v) { return dataCurta(v); } } };
+    var titolData = { plugins: { tooltip: { callbacks: { title: function (it) { return it.length ? dataLlarga(it[0].raw.x) : ''; } } } } };
+
+    dibuixa('g-sup', {
+      type: 'line',
+      data: { datasets: [{ label: 'Neu estimada (ha)', data: punts(function (r) { return r.neu_est_ha; }),
+        borderColor: colorNeu, backgroundColor: colorNeu + '33', fill: true, tension: .25, pointRadius: 3 }] },
+      options: Chart.helpers.merge(opcionsBase({ plugins: { legend: { display: false } }, scales: { x: eixTemps, y: { beginAtZero: true } } }), titolData)
+    });
+
+    var sets = [{ label: 'Total', data: punts(function (r) { return r.cota; }), borderColor: colorText,
+                  backgroundColor: colorText, borderWidth: 3, tension: .25, pointRadius: 3, spanGaps: true }];
+    ORIENT.forEach(function (o) {
+      sets.push({ label: o[0], data: punts(function (r) { return ((r.orient || {})[o[0]] || {}).cota; }),
+        borderColor: o[1], backgroundColor: o[1], borderWidth: 1.5, tension: .25, pointRadius: 2, spanGaps: true });
+    });
+    dibuixa('g-cota', { type: 'line', data: { datasets: sets }, options: Chart.helpers.merge(opcionsBase({ scales: { x: eixTemps } }), titolData) });
+
+    // --- Perfil de l'última imatge
+    var pf = z && z.perfil;
+    document.getElementById('t-perfil').textContent = '% nevat per franja altitudinal · ' + dataLlarga(actual.data);
+    if (pf) {
+      var sp = [{ label: 'Total', data: pf.total, borderColor: colorText, backgroundColor: colorText, borderWidth: 3, pointRadius: 2, spanGaps: true, tension: .2 }];
+      ORIENT.forEach(function (o) {
+        sp.push({ label: o[0], data: pf[o[0]], borderColor: o[1], backgroundColor: o[1], borderWidth: 1.5, pointRadius: 1.5, spanGaps: true, tension: .2 });
+      });
+      dibuixa('g-perfil', { type: 'line', data: { labels: pf.franges, datasets: sp },
+        options: opcionsBase({ scales: { y: { min: 0, max: 100, title: { display: true, text: '%' } },
+                                         x: { title: { display: true, text: 'Franja (m)' } } } }) });
+    }
+  }
+})();
+</script>
 </body>
 </html>
-
