@@ -29,7 +29,7 @@ import ee
 # 0. PARÀMETRES (els mateixos que el visor)
 # =====================================================================
 AOI = 'users/Marti_roca/zn'                                   # àrea d'estudi
-ZONES = 'projects/eemartiroca/assets/ZONES_NIVO'              # ⚠ posa-hi la ruta de les zones nivoclimàtiques
+ZONES = 'users/Marti_roca/zn'                                 # zones nivoclimàtiques
 CAMP_NOM_ZONA = 'NOM'
 MDE = 'projects/eemartiroca/assets/MDE_5X5'
 
