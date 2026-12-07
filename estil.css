@@ -17,7 +17,7 @@
   --xifra: #0d3b7a;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-tema="clar"]) {
     --neu: #5aa2ff;
     --text: #dfe7f2;
     --suau: #9aabc2;
@@ -35,6 +35,25 @@
     --xifra: #9cc8ff;
   }
 }
+:root[data-tema="fosc"] {
+  --neu: #5aa2ff;
+  --text: #dfe7f2;
+  --suau: #9aabc2;
+  --fons: #15243a;
+  --vora: #2a3d58;
+  --pagina: rgba(14, 25, 43, .93);
+  --pagina-vora: rgba(90, 130, 180, .30);
+  --targeta-a: #182a44;
+  --targeta-b: #122036;
+  --targeta-vora: #2a4264;
+  --vel-a: rgba(8, 17, 32, .86);
+  --vel-b: rgba(12, 26, 48, .86);
+  --fons-base: #0a1628;
+  --terra: #0e1d33;
+  --xifra: #9cc8ff;
+  color-scheme: dark;
+}
+:root[data-tema="clar"] { color-scheme: light; }
 * { box-sizing: border-box; }
 html, body { max-width: 100%; overflow-x: hidden; }
 @supports (overflow-x: clip) { html, body { overflow-x: clip; } }
@@ -214,7 +233,8 @@ header .primer-pla { fill: var(--terra); }
   margin: 10px 0 4px; padding: 8px 12px; border-radius: 8px; font-size: .9rem;
   background: #fff4d6; color: #6b4a00; border: 1px solid #f0d58a;
 }
-@media (prefers-color-scheme: dark) { .dades .avis { background: #3a2f12; color: #f3dc9b; border-color: #6b5520; } }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="clar"]) .dades .avis { background: #3a2f12; color: #f3dc9b; border-color: #6b5520; } }
+:root[data-tema="fosc"] .dades .avis { background: #3a2f12; color: #f3dc9b; border-color: #6b5520; }
 .estat { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px; margin: 14px 0 6px; }
 .estat .xifra { text-align: left; padding: 14px 16px; }
 .estat .valor { font-size: 1.7rem; }
@@ -400,3 +420,31 @@ header .primer-pla { fill: var(--terra); }
 .mapa-int .leaflet-control-layers { font: inherit; font-size: .85rem; }
 .grafic .lloc.lloc-alt { height: 320px; }
 @media (max-width: 700px) { .grafic .lloc.lloc-alt { height: 300px; } }
+
+/* Botó de mode clar / fosc */
+.boto-tema { font: inherit; font-size: .95rem; color: #fff; background: none; border: 0; border-bottom: 1px solid rgba(255,255,255,.5);
+  padding: 0; cursor: pointer; }
+.boto-tema:hover { border-bottom-color: #fff; }
+
+/* Portada d'entrada */
+.portada { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; text-align: center; color: #fff; cursor: pointer;
+  background: #08162e center / cover no-repeat; transition: opacity .6s ease, visibility .6s; }
+.portada::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,22,46,.55) 0%, rgba(8,22,46,.35) 45%, rgba(8,22,46,.85) 100%); }
+.portada .contingut-portada { position: relative; padding: 24px; max-width: 900px; animation: portada-entra .9s ease both; }
+.portada h1 { margin: 0; font-size: clamp(2.4rem, 7vw, 5rem); letter-spacing: -.02em; text-shadow: 0 4px 24px rgba(0,0,0,.5); }
+.portada .xifra-portada { margin: 14px 0 0; font-size: clamp(1.1rem, 3vw, 1.7rem); font-weight: 600; text-shadow: 0 2px 12px rgba(0,0,0,.5); min-height: 1.5em; }
+.portada .salta { position: absolute; bottom: 22px; left: 0; right: 0; font-size: .85rem; opacity: .75; }
+.portada.fora { opacity: 0; visibility: hidden; }
+@keyframes portada-entra { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* Abans i ara */
+.comp-bloc { margin: 16px 0 0; }
+.comp-bloc h3 { margin: 0 0 2px; }
+#comparador-neu { aspect-ratio: var(--ratio, 16 / 9); margin-top: 8px; }
+#comparador-neu img { object-fit: fill; }
+
+/* Botó per reproduir la temporada */
+.boto-play { font: inherit; font-size: .88rem; padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--neu);
+  background: transparent; color: var(--neu); cursor: pointer; white-space: nowrap; }
+.boto-play[aria-pressed="true"] { background: var(--neu); color: #fff; }
+.barra .accions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }

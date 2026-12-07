@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ca">
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('tema');if(t==='fosc'||t==='clar'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}</script>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,6 +26,26 @@
   <link rel="stylesheet" href="estil.css">
 </head>
 <body>
+<div class="portada" id="portada" hidden role="button" tabindex="0" aria-label="Entra a la pàgina">
+  <div class="contingut-portada">
+    <h1>La neu en xifres</h1>
+    <p class="xifra-portada" id="portada-xifra">Superfície, cota i orientació</p>
+  </div>
+  <span class="salta">Toca per entrar</span>
+</div>
+<script>
+(function () {
+  var p = document.getElementById('portada');
+  var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try { if (reduit || sessionStorage.getItem('portada')) { return; } sessionStorage.setItem('portada', '1'); } catch (e) { return; }
+  p.style.backgroundImage = 'url(dades/mapa_neu.jpg)';
+  p.hidden = false;
+  var tanca = function () { p.classList.add('fora'); setTimeout(function () { p.hidden = true; }, 700); };
+  p.addEventListener('click', tanca);
+  p.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === 'Escape') { tanca(); } });
+  setTimeout(tanca, 2000);
+})();
+</script>
 
 <header>
   <canvas id="neu-cau" aria-hidden="true"></canvas>
@@ -38,7 +58,6 @@
       <a href="#visor">Visor</a>
       <a href="#observacio">Observació en directe</a>
       <a href="com-funciona.html">Com funciona</a>
-      <a href="#exemple" id="nav-exemple" hidden>Exemple</a>
       <a href="com-funciona.html#dades">Dades i crèdits</a>
     </nav>
   </div>
@@ -76,10 +95,23 @@
       <span class="peu-mapa" id="mapa-ajuda" hidden>Arrossega per moure't i fes servir + / − per apropar-te. Toca una zona per seleccionar-la. Amb el botó de capes pots amagar la imatge o la neu.</span>
       <span class="peu-mapa">Imatge Sentinel-2 en color real. Els núvols es veuen blancs o grisos però no es compten com a neu.</span></figcaption>
   </figure>
+  <div class="comp-bloc" id="comp-bloc" hidden>
+    <h3>Abans i ara</h3>
+    <p class="nota-grafic" style="margin-top:0">Arrossega la línia per comparar l'última imatge amb l'anterior.</p>
+    <div class="comparador" id="comparador-neu">
+      <img class="abans" id="comp-img-abans" alt="Imatge de satèl·lit anterior">
+      <img class="despres" id="comp-img-ara" alt="Última imatge de satèl·lit">
+      <span class="rotul esq" id="comp-et-abans"></span>
+      <span class="rotul dre" id="comp-et-ara"></span>
+      <div class="linia"></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Posició del comparador">
+    </div>
+  </div>
 
   <div class="barra" style="margin-top:18px">
     <h2 style="margin-top:.4em">Evolució de la temporada <span class="zona-evol" id="zona-evol"></span></h2>
-    <label>Temporada: <select id="sel-temporada"></select></label>
+    <div class="accions"><button type="button" class="boto-play" id="play-temp" aria-pressed="false">▶ Reprodueix</button>
+    <label>Temporada: <select id="sel-temporada"></select></label></div>
   </div>
   <div class="grafics">
     <div class="grafic"><h3>Superfície nevada estimada (ha)</h3><div class="lloc"><canvas id="g-sup"></canvas></div></div>
@@ -186,20 +218,6 @@
     <span class="fletxa-pagina" aria-hidden="true">→</span>
   </a>
 
-  <section id="sec-exemple" hidden>
-  <h2 id="exemple">Exemple: abans i després</h2>
-  <p>Arrossega la línia per comparar la imatge en color natural amb la neu detectada el mateix dia.</p>
-  <div class="comparador revela" id="comparador">
-    <!-- Posa les teves captures a la carpeta img/ amb aquests noms (mateixa mida i encuadrament) -->
-    <img class="abans" src="img/color_natural.jpg" alt="Imatge Sentinel-2 en color natural">
-    <img class="despres" src="img/neu_detectada.jpg" alt="Neu detectada sobre la mateixa imatge">
-    <span class="rotul esq">Color natural</span>
-    <span class="rotul dre">Neu detectada</span>
-    <div class="linia"></div>
-    <input type="range" min="0" max="100" value="50" aria-label="Posició del comparador">
-  </div>
-  <p class="peu-figura" id="peu-comparador">Sentinel-2 · data de l'exemple</p>
-  </section>
 
 </main>
 
@@ -243,7 +261,7 @@
     });
   });
 
-  function fosc() { return window.matchMedia('(prefers-color-scheme: dark)').matches; }
+  function fosc() { var t = document.documentElement.getAttribute('data-tema'); return t ? t === 'fosc' : window.matchMedia('(prefers-color-scheme: dark)').matches; }
   function dataLlarga(d) { var p = d.split('-'); return Number(p[2]) + ' ' + MESOS[Number(p[1]) - 1] + ' ' + p[0]; }
   function isoLocal(ms) { var d = new Date(ms); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function num(x) { return x == null ? '–' : Math.round(x).toLocaleString('ca-ES'); }
@@ -295,6 +313,10 @@
     selZ.addEventListener('change', pinta);
     selT.addEventListener('change', pinta);
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', pinta);
+    document.addEventListener('canvitema', pinta);
+    document.getElementById('play-temp').addEventListener('click', reprodueix);
+    var rangComp = document.querySelector('#comparador-neu input');
+    rangComp.addEventListener('input', function () { document.getElementById('comparador-neu').style.setProperty('--tall', rangComp.value + '%'); });
     document.getElementById('e-peu').textContent = 'Càlcul automàtic setmanal amb Google Earth Engine (resolució ' +
       ((serie.parametres || {}).escala_m || 30) + ' m, dies amb almenys un ' + Math.round(((serie.parametres || {}).min_visible || 0.5) * 100) +
       ' % de l\'àrea visible). La cota de neu només es mostra quan hi ha almenys un 2 % de superfície nevada i l\'ajust té R² ≥ 0,7. Darrera actualització: ' + (serie.actualitzat || '–').replace('T', ' ').replace('Z', ' UTC') + '.';
@@ -321,6 +343,7 @@
   }
 
   function pinta() {
+    aturaAnimacio(false);
     var zona = document.getElementById('sel-zona').value;
     var temp = document.getElementById('sel-temporada').value;
     var colorNeu = fosc() ? '#5aa2ff' : '#1f6feb', colorText = fosc() ? '#dfe7f2' : '#1d2330';
@@ -332,7 +355,7 @@
     document.getElementById('e-data').textContent = dataLlarga(actual.data);
     document.getElementById('e-vis').textContent = actual.visible + ' % de l\'àrea visible';
     if (z) {
-      document.getElementById('e-sup').textContent = num(z.neu_est_ha) + ' ha';
+      compta(document.getElementById('e-sup'), z.neu_est_ha, ' ha');
       document.getElementById('e-pct').textContent = (z.pct_nevat == null ? '–' : z.pct_nevat.toLocaleString('ca-ES')) + ' % de la superfície nevada';
       pintaCotes(z);
     }
@@ -523,10 +546,11 @@
                        label: function (it) { return it.dataset.label + ': ' + (it.parsed.y == null ? '–' : num(Math.round(it.parsed.y))) + ' ha'; } } } },
       scales: { x: eixTemps, y: { beginAtZero: true, title: { display: true, text: 'ha' } } } }) });
     // Frase resum: com va la temporada respecte a la mitjana
-    var txt = '';
+    var txt = '', rPortada = null;
     for (var k = meva.length - 1; k >= 0; k--) {
       if (meva[k] != null && mitjana[k].y) {
         var r = Math.round(100 * meva[k] / mitjana[k].y);
+        rPortada = r;
         txt = 'El ' + dataLlarga(isoLocal(dataDe(k))) + ' hi havia ' + num(Math.round(meva[k])) +
               ' ha de neu, un ' + r + ' % de la mitjana d\'aquella data (' + rang + ')' +
               (r >= 115 ? ': per sobre del que és habitual.' : r <= 85 ? ': per sota del que és habitual.' : ': dins del que és habitual.');
@@ -534,6 +558,9 @@
       }
     }
     document.getElementById('comp-text').textContent = hiHaMitjana ? txt : 'Encara no hi ha prou temporades per calcular la mitjana.';
+    if (zona === ZONA_TOTA && temp === actualT && rPortada != null) {
+      document.getElementById('portada-xifra').textContent = 'Ara hi ha un ' + rPortada + ' % de la neu habitual al Pirineu';
+    }
   }
 
   // --- Targetes de cota de l'estat actual
@@ -702,6 +729,73 @@
     });
   }
 
+  // Xifres que compten fins al valor la primera vegada (sense animació si es prefereix moviment reduït)
+  var REDUIT = window.matchMedia('(prefers-reduced-motion: reduce)').matches, comptats = {};
+  function compta(el, valor, sufix) {
+    if (valor == null) { el.textContent = '–'; return; }
+    if (REDUIT || comptats[el.id]) { el.textContent = num(valor) + sufix; return; }
+    comptats[el.id] = true;
+    var t0 = null;
+    (function pas(t) {
+      if (!t0) { t0 = t; }
+      var k = Math.min((t - t0) / 1100, 1), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = num(valor * e) + sufix;
+      if (k < 1) { requestAnimationFrame(pas); }
+    })(performance.now());
+  }
+
+  // Comparador "abans i ara": imatge anterior vs. l'última (de la zona triada si n'hi ha)
+  function pintaAbansAra(m, zona) {
+    var bloc = document.getElementById('comp-bloc'), ant = m.anterior;
+    if (!ant || !ant.fitxer) { bloc.hidden = true; return; }
+    var perZona = (ant.zones || {})[zona] && (m.zones || {})[zona];
+    var fa = (perZona ? ant.zones[zona] : ant.fitxer) + '?v=' + encodeURIComponent(ant.data);
+    var fn = (perZona ? m.zones[zona] : m.fitxer) + '?v=' + encodeURIComponent(m.data);
+    var ia = document.getElementById('comp-img-abans'), ib = document.getElementById('comp-img-ara');
+    if (ia.getAttribute('src') !== fa) { ia.src = fa; }
+    if (ib.getAttribute('src') !== fn) { ib.src = fn; }
+    ib.onload = function () { if (ib.naturalWidth) { document.getElementById('comparador-neu').style.setProperty('--ratio', ib.naturalWidth + ' / ' + ib.naturalHeight); } };
+    if (ib.complete) { ib.onload(); }
+    document.getElementById('comp-et-abans').textContent = dataLlarga(ant.data);
+    document.getElementById('comp-et-ara').textContent = dataLlarga(m.data);
+    bloc.hidden = false;
+  }
+
+  // ▶ Reprodueix la temporada: els gràfics es dibuixen dia a dia i el perfil per franges el segueix
+  var animacio = null;
+  function aMs(x) { if (typeof x === 'number') { return x; } var p = String(x).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).getTime(); }
+  function aturaAnimacio(restaura) {
+    if (!animacio) { return; }
+    clearInterval(animacio.id);
+    if (restaura) { animacio.copies.forEach(function (c) { c.ds.data = c.full; c.ch.update('none'); }); }
+    animacio = null;
+    var b = document.getElementById('play-temp'); b.setAttribute('aria-pressed', 'false'); b.textContent = '▶ Reprodueix';
+  }
+  function reprodueix() {
+    if (animacio) { aturaAnimacio(true); return; }
+    var ids = ['g-sup', 'g-cota', 'g-comp', 'g-est'], copies = [], ini = Infinity, fi = -Infinity;
+    ids.forEach(function (id) {
+      var ch = grafics[id]; if (!ch) { return; }
+      ch.data.datasets.forEach(function (ds) {
+        if (id === 'g-comp' && ds.label.indexOf('Temporada') !== 0) { return; }   // la mitjana i el rang es queden
+        var full = ds.data.slice();
+        copies.push({ ch: ch, ds: ds, full: full });
+        if (id === 'g-sup' || id === 'g-cota') { full.forEach(function (p) { if (p.y != null) { var t = aMs(p.x); ini = Math.min(ini, t); fi = Math.max(fi, t); } }); }
+      });
+    });
+    if (!copies.length || !isFinite(fi)) { return; }
+    var b = document.getElementById('play-temp'); b.setAttribute('aria-pressed', 'true'); b.textContent = '⏸ Atura';
+    var t = ini, pas = (fi - ini) / 90, ultimDia = null;   // uns 5 segons per temporada
+    animacio = { copies: copies, id: setInterval(function () {
+      t += pas;
+      copies.forEach(function (c) { c.ds.data = c.full.filter(function (p) { return aMs(p.x) <= t; }); });
+      ids.forEach(function (id) { if (grafics[id]) { grafics[id].update('none'); } });
+      var d = diesPerfil.filter(function (x) { return aMs(x) <= t; }).pop();
+      if (d && d !== ultimDia) { ultimDia = d; triaDia(aMs(d)); }
+      if (t >= fi) { aturaAnimacio(true); }
+    }, 60) };
+  }
+
   // Mapa de neu: interactiu (Leaflet) si hi ha capes georeferenciades; si no, la imatge estàtica de la zona
   var mapaL = null, capaZones = null, zonesGeo = null;
   function pintaMapa(zona) {
@@ -709,6 +803,7 @@
     if (!m || !m.fitxer) { return; }
     var teZona = !!(m.zones || {})[zona];
     document.getElementById('mapa-neu').hidden = false;
+    pintaAbansAra(m, zona);
     document.getElementById('mapa-data').textContent = dataLlarga(m.data) + (zona !== ZONA_TOTA ? ' · ' + netejaNom(zona) : '');
     if (m.capes && m.limits && window.L) {
       document.getElementById('mapa-int').hidden = false;

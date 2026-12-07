@@ -65,19 +65,23 @@
     revela.forEach(function (el) { el.classList.add('visible'); });
   }
 
-  // 3. Comparador abans / després: només es mostra si les dues imatges carreguen
-  var comp = document.getElementById('comparador');
-  if (comp) {
-    var imgs = comp.querySelectorAll('img'), carregades = 0;
-    function mostra() {
-      document.getElementById('sec-exemple').hidden = false;
-      document.getElementById('nav-exemple').hidden = false;
-    }
-    imgs.forEach(function (im) {
-      function ok() { if (++carregades === imgs.length) { mostra(); } }
-      if (im.complete && im.naturalWidth > 0) { ok(); } else { im.addEventListener('load', ok); }
+  // 3. Botó de mode clar / fosc (per defecte segueix el sistema; la tria es recorda)
+  var nav = document.querySelector('header nav');
+  if (nav) {
+    var arrel = document.documentElement;
+    var esFosc = function () { var t = arrel.getAttribute('data-tema'); return t ? t === 'fosc' : window.matchMedia('(prefers-color-scheme: dark)').matches; };
+    var boto = document.createElement('button');
+    boto.type = 'button'; boto.className = 'boto-tema';
+    var etiqueta = function () { boto.textContent = esFosc() ? '☀ Mode clar' : '☾ Mode fosc'; };
+    etiqueta();
+    boto.addEventListener('click', function () {
+      var nou = esFosc() ? 'clar' : 'fosc';
+      arrel.setAttribute('data-tema', nou);
+      try { localStorage.setItem('tema', nou); } catch (e) {}
+      etiqueta();
+      document.dispatchEvent(new Event('canvitema'));
     });
-    var rang = comp.querySelector('input');
-    rang.addEventListener('input', function () { comp.style.setProperty('--tall', rang.value + '%'); });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', etiqueta);
+    nav.appendChild(boto);
   }
 })();
