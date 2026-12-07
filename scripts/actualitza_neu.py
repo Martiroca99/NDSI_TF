@@ -40,6 +40,8 @@ PENDENT_PLA = 5
 ESCALA = 30                     # resolució del càlcul automàtic (m), igual que la sèrie del visor
 CRS = 'EPSG:25831'
 MIN_HA_AJUST = 5
+CORREGEIX_NOMS = {'Ribagor\ufffdana': 'Ribagorçana', 'Puigpedr\ufffds': 'Puigpedrós',
+                  'Cad\ufffd': 'Cadí', 'Moixer\ufffd': 'Moixeró'}
 MIN_HA_GRAFIC = 1
 MIN_VISIBLE = 0.5               # fracció mínima de l'àrea visible perquè un dia es desi
 INICI_TEMPORADA = (11, 1)        # la temporada va de l'1 de novembre…
@@ -135,6 +137,9 @@ def capes():
             noms_zones.append('Zona %s' % (int(v) if float(v).is_integer() else v))
         else:
             noms_zones.append(str(v).strip())
+    # L'asset té els accents malmesos (codificació del shapefile): es corregeixen
+    for mal, be in CORREGEIX_NOMS.items():
+        noms_zones = [nm.replace(mal, be) for nm in noms_zones]
     vistos = {}
     for i, nm in enumerate(noms_zones):          # noms repetits -> "Nom (2)"
         vistos[nm] = vistos.get(nm, 0) + 1
