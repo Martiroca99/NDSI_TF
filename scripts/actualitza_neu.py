@@ -42,7 +42,6 @@ CRS = 'EPSG:25831'
 MIN_HA_AJUST = 5
 MIN_HA_GRAFIC = 1
 MIN_VISIBLE = 0.5               # fracció mínima de l'àrea visible perquè un dia es desi
-DIES_ENRERE = 21                # si no hi ha dades prèvies, quants dies enrere es busquen
 
 N_FRANGES = round((COTA_MAX - COTA_MIN) / PAS)
 NOMS_ORIENT = ['Pla', 'N', 'E', 'S', 'O']
@@ -141,20 +140,37 @@ def cs_de(img):
         ee.Image(1).toFloat().rename('cs_cdf').updateMask(img.select('B2').mask())))
 
 
-def fraccions_visibles(c, inici, fi):
-    col = col_s2(c['geom'], inici, fi)
-    dies = (ee.List(col.aggregate_array('system:time_start'))
-            .map(lambda t: ee.Date(t).format('YYYY-MM-dd')).distinct().sort())
+def amb_reintents(fn, descripcio, intents=6):
+    """Executa una consulta a Earth Engine reintentant si el servidor va saturat (429)."""
+    espera = 15
+    for i in range(intents):
+        try:
+            return fn()
+        except ee.EEException as e:
+            if i == intents - 1:
+                raise
+            print('  %s: %s · reintent en %d s' % (descripcio, e, espera))
+            time.sleep(espera)
+            espera = min(espera * 2, 240)
 
-    def frac(d):
-        d0 = ee.Date.parse('YYYY-MM-dd', d)
+
+def fraccions_visibles(c, inici, fi):
+    """Llista [[data, fracció visible], ...]. Es calcula dia a dia per no saturar Earth Engine."""
+    col = col_s2(c['geom'], inici, fi)
+    dies = amb_reintents(lambda: ee.List(col.aggregate_array('system:time_start'))
+                         .map(lambda t: ee.Date(t).format('YYYY-MM-dd')).distinct().sort().getInfo(),
+                         'llista de dies')
+    sortida = []
+    for d in dies:
+        d0 = ee.Date(d)
         cs = col.filterDate(d0, d0.advance(1, 'day')).map(cs_de).mosaic()
-        f = cs.gte(PAR['nuvols']).unmask(0).rename('clar').reduceRegion(
+        consulta = cs.gte(PAR['nuvols']).unmask(0).rename('clar').reduceRegion(
             reducer=ee.Reducer.mean(), geometry=c['geom'], scale=200, crs=CRS,
             maxPixels=1e10, tileScale=4).get('clar')
-        return ee.List([d, f])
-
-    return dies.map(frac).getInfo()
+        f = amb_reintents(consulta.getInfo, d)
+        print('  %s · visible %s %%' % (d, '–' if f is None else round(f * 100)))
+        sortida.append([d, f])
+    return sortida
 
 
 def estadistiques(c, data):
@@ -355,8 +371,8 @@ def main():
         inici = dt.date.fromisoformat(args.des)
     elif registres:
         inici = dt.date.fromisoformat(max(registres)) + dt.timedelta(days=1)
-    else:
-        inici = avui - dt.timedelta(days=DIES_ENRERE)
+    else:                               # sense dades reals: tota la temporada (des de l'1 d'octubre)
+        inici = dt.date(avui.year if avui.month >= 10 else avui.year - 1, 10, 1)
     fi = avui + dt.timedelta(days=1)
     print('Cercant imatges entre %s i %s…' % (inici, avui))
 
@@ -369,14 +385,10 @@ def main():
     nous = 0
     ultim = None
     for data, vis in candidats:
-        for intent in range(3):
-            try:
-                files = decodifica(estadistiques(c, data))
-                break
-            except ee.EEException as e:
-                print('  %s: error (%s), reintentant…' % (data, e))
-                time.sleep(20)
-        else:
+        try:
+            files = decodifica(amb_reintents(lambda: estadistiques(c, data), data))
+        except ee.EEException as e:
+            print('  %s: no s\'ha pogut calcular (%s), s\'omet.' % (data, e))
             continue
         registres[data] = resultat_dia(files, c['noms_zones'], data, vis)
         ultim = (files, data, vis)

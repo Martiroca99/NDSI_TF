@@ -3,6 +3,11 @@ name: Actualitza el mantell nival
 on:
   schedule:
     - cron: '0 6 * * 1'        # cada dilluns a les 06:00 UTC (07:00 a Catalunya a l'hivern)
+  push:                        # també quan es canvia l'script o aquest fitxer
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - '.github/workflows/actualitza.yml'
   workflow_dispatch:
     inputs:
       des:
