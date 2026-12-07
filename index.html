@@ -45,6 +45,9 @@
       }
     }
     * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    @supports (overflow-x: clip) { html, body { overflow-x: clip; } }
+    img, canvas, iframe { max-width: 100%; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -247,6 +250,8 @@
     .grafic .lloc canvas { max-width: 100%; }
     .sense-dades { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px;
                    color: var(--suau); font-size: .9rem; pointer-events: none; }
+    .sense-dades[hidden] { display: none; }
+    .sense-dades span { background: var(--targeta-b); padding: 6px 12px; border-radius: 8px; border: 1px solid var(--targeta-vora); }
     .dades .peu { font-size: .8rem; color: var(--suau); margin-top: 10px; }
     /* Observació en directe (pestanyes) */
     .pestanyes { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; border-bottom: 2px solid var(--vora); }
@@ -400,7 +405,7 @@
   </div>
   <div class="grafics">
     <div class="grafic"><h3>Superfície nevada estimada (ha)</h3><div class="lloc"><canvas id="g-sup"></canvas></div></div>
-    <div class="grafic"><div class="cap-grafic"><h3>Cota de neu (50 %)</h3><div class="xips" data-xips></div></div><div class="lloc"><canvas id="g-cota"></canvas><div class="sense-dades" id="cota-buit" hidden>Encara no hi ha prou neu aquesta temporada per calcular una cota fiable.</div></div></div>
+    <div class="grafic"><div class="cap-grafic"><h3>Cota de neu (50 %)</h3><div class="xips" data-xips></div></div><div class="lloc"><canvas id="g-cota"></canvas><div class="sense-dades" id="cota-buit" hidden><span>Encara no hi ha prou neu aquesta temporada per calcular una cota fiable.</span></div></div></div>
     <div class="grafic ample"><div class="cap-grafic"><h3 id="t-perfil">% nevat per franja altitudinal · última imatge</h3><div class="xips" data-xips></div></div><div class="lloc"><canvas id="g-perfil"></canvas></div></div>
   </div>
   <p class="peu" id="e-peu"></p>
