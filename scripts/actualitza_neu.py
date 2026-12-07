@@ -59,6 +59,7 @@ NOMS_ORIENT = ['Pla', 'N', 'E', 'S', 'O']
 ARREL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F_SERIE = os.path.join(ARREL, 'dades', 'serie.json')
 F_ACTUAL = os.path.join(ARREL, 'dades', 'actual.json')
+F_PERFILS = os.path.join(ARREL, 'dades', 'perfils.json')
 
 
 # =====================================================================
@@ -369,6 +370,23 @@ def resum_zona(files, filtre_zona, amb_perfil=False):
     return sortida
 
 
+def perfils_dia(files, noms_zones):
+    """Perfil compacte (% nevat enter per franja: total, N, E, S, O) de cada zona, per a dades/perfils.json."""
+    def llista(p):
+        return [round(100 * b['neu'] / b['obs']) if b['obs'] >= MIN_HA_GRAFIC else None for b in p]
+
+    def zona(filtre):
+        p = perfil(files, filtre)
+        if sum(b['tot'] for b in p) == 0:
+            return None
+        return [llista(p)] + [llista(perfil(files, lambda f, o=o: filtre(f) and f['orient'] == o))
+                              for o in range(1, 5)]
+    sortida = {'Tota l\'àrea': zona(lambda f: True)}
+    for i, nom in enumerate(noms_zones, start=1):
+        sortida[nom] = zona(lambda f, i=i: f['zona'] == i)
+    return {k: v for k, v in sortida.items() if v}
+
+
 def resultat_dia(files, noms_zones, data, vis, amb_perfil=False):
     zones = {'Tota l\'àrea': resum_zona(files, lambda f: True, amb_perfil)}
     for i, nom in enumerate(noms_zones, start=1):
@@ -407,6 +425,7 @@ def main():
     if serie.get('exemple'):            # les dades d'exemple es descarten en la primera execució real
         serie = {}
     registres = {r['data']: r for r in serie.get('dies', [])}
+    perfils = llegeix(F_PERFILS, {}).get('dies', {})
 
     avui = dt.date.today()
     fi = avui
@@ -414,7 +433,7 @@ def main():
         inici = dt.date(args.temporada, *INICI_TEMPORADA)
         fi = min(avui, dt.date(args.temporada + 1, *FI_TEMPORADA))
         ja = [k for k in registres if inici.isoformat() <= k <= fi.isoformat()]
-        if len(ja) >= 10:
+        if len(ja) >= 10 and all(k in perfils for k in ja):
             print('La temporada %d-%d ja té %d dies calculats: no es recalcula.' % (args.temporada, args.temporada + 1, len(ja)))
             return 0
     elif args.des:
@@ -442,6 +461,7 @@ def main():
             print('  %s: no s\'ha pogut calcular (%s), s\'omet.' % (data, e))
             continue
         registres[data] = resultat_dia(files, c['noms_zones'], data, vis)
+        perfils[data] = perfils_dia(files, c['noms_zones'])
         ultim = (files, data, vis)
         nous += 1
         print('  %s · visible %d %% · cota %s' % (data, round(vis * 100),
@@ -449,6 +469,8 @@ def main():
 
     for k in [k for k in registres if not dins_temporada(k)]:    # fora de l'1 nov. - 1 juny
         del registres[k]
+    for k in [k for k in perfils if k not in registres]:
+        del perfils[k]
 
     zones_noves = ['Tota l\'àrea'] + c['noms_zones']
     zones_velles = serie.get('zones') or []
@@ -456,6 +478,8 @@ def main():
         canvi = dict(zip(zones_velles, zones_noves))
         for r in registres.values():
             r['zones'] = {canvi.get(k, k): v for k, v in r['zones'].items()}
+        for k in perfils:
+            perfils[k] = {canvi.get(z, z): v for z, v in perfils[k].items()}
 
     ultim_amb_perfil = resultat_dia(ultim[0], c['noms_zones'], ultim[1], ultim[2], amb_perfil=True) if ultim else None
     ara = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
@@ -465,6 +489,11 @@ def main():
                            cota_min=COTA_MIN, cota_max=COTA_MAX, pas=PAS),
         'zones': zones_noves,
         'dies': [registres[k] for k in sorted(registres)],
+    })
+    desa(F_PERFILS, {
+        'franges': ['%d-%d' % (COTA_MIN + i * PAS, COTA_MIN + (i + 1) * PAS) for i in range(N_FRANGES)],
+        'ordre': ['total', 'N', 'E', 'S', 'O'],
+        'dies': {k: perfils[k] for k in sorted(perfils)},
     })
     actual = llegeix(F_ACTUAL, None)
     if actual and actual.get('exemple'):
