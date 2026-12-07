@@ -448,3 +448,4 @@ header .primer-pla { fill: var(--terra); }
   background: transparent; color: var(--neu); cursor: pointer; white-space: nowrap; }
 .boto-play[aria-pressed="true"] { background: var(--neu); color: #fff; }
 .barra .accions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+@media (prefers-reduced-motion: reduce) { .portada .contingut-portada { animation: none; } .portada { transition: opacity .3s; } }

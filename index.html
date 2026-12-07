@@ -36,8 +36,8 @@
 <script>
 (function () {
   var p = document.getElementById('portada');
-  var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  try { if (reduit || sessionStorage.getItem('portada')) { return; } sessionStorage.setItem('portada', '1'); } catch (e) { return; }
+  // Surt cada cop que s'obre la pàgina (si s'entra amb un enllaç intern, #..., no)
+  if (location.hash) { return; }
   p.style.backgroundImage = 'url(dades/mapa_neu.jpg)';
   p.hidden = false;
   var tanca = function () { p.classList.add('fora'); setTimeout(function () { p.hidden = true; }, 700); };
