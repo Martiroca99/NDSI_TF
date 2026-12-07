@@ -88,6 +88,7 @@
     <div class="grafic ample"><div class="cap-grafic"><h3 id="t-comp">Superfície nevada vs. altres temporades</h3></div><div class="lloc"><canvas id="g-comp"></canvas></div><p class="nota-grafic" id="comp-text"></p></div>
     <div class="grafic ample"><div class="cap-grafic"><h3>Rànquing de temporades</h3><div class="xips" id="rank-xips"><button type="button" class="xip" style="--c: var(--neu)" aria-pressed="true" data-rank="mitjana">Mitjana</button><button type="button" class="xip" style="--c: var(--neu)" aria-pressed="false" data-rank="maxim">Màxim</button></div></div><ol class="ranking" id="ranking"></ol><p class="nota-grafic" id="rank-nota"></p></div>
     <div class="grafic ample"><div class="cap-grafic"><h3>% nevat per franja altitudinal</h3><label class="sel-dia">Dia: <select id="sel-dia"></select></label><div class="xips" data-xips></div></div><div class="lloc"><canvas id="g-perfil"></canvas><div class="sense-dades" id="perfil-buit" hidden><span>El perfil d'aquesta temporada encara s'està calculant.</span></div></div><p class="nota-grafic">Tria el dia al desplegable o toca un punt dels gràfics de temporada.</p></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>Satèl·lit vs. gruix a l'estació</h3><label class="sel-dia">Estació: <select id="sel-est" style="max-width:15em"></select></label></div><div class="lloc"><canvas id="g-est"></canvas><div class="sense-dades" id="est-buit" hidden><span id="est-buit-t">Carregant…</span></div></div><p class="nota-grafic" id="est-nota"></p></div>
   </div>
   <p class="peu" id="e-peu"></p>
 </section>
@@ -421,6 +422,7 @@
     // --- Comparació amb les altres temporades (mateix eix 1 nov. - 1 juny)
     pintaComparacio(zona, temp, anyIni, iniMs, eixTemps, colorNeu, colorText);
     pintaRanking(zona, temp);
+    pintaEstacio(zona, temp, eixTemps, colorNeu, colorText);
 
     // --- Perfil per franges: dies de la temporada triada que en tenen
     diesPerfil = dies.map(function (d) { return d.data; }).filter(function (d) { return perfilDe(d, zona); });
@@ -638,6 +640,92 @@
   }
 
   // Mapa de neu: el de la zona triada (ampliat) o el de tota l'àrea
+  // --- Satèl·lit vs. gruix de neu a les estacions XEMA (Meteocat, dades obertes; es consulten des del navegador)
+  // [codi XEMA, nom, altitud (m), zona de la sèrie]
+  var ESTACIONS_NEU = [
+    ['Z1', 'Bonaigua', 2266, 'Aran - Franja Nord de la Pallaresa'],
+    ['Z6', 'Sasseuva', 2228, 'Aran - Franja Nord de la Pallaresa'],
+    ['Z5', 'Certascan', 2400, 'Aran - Franja Nord de la Pallaresa'],
+    ['Z2', 'Boí', 2535, 'Ribagorçana - Vall Fosca'],
+    ['Z3', 'Malniu', 2230, 'Perafita - Puigpedrós'],
+    ['Z9', 'Cadí Nord', 2143, 'Vessant Nord del Cadí - Moixeró'],
+    ['DG', 'Núria', 1970, 'Ter - Freser']
+  ];
+  var SOCRATA_XEMA = 'https://analisi.transparenciacatalunya.cat/resource/nzvn-apee.json?';
+  var gruixCache = {};
+  function gruixTemporada(codi, anyIni) {
+    var clau = codi + '|' + anyIni;
+    if (gruixCache[clau]) { return gruixCache[clau]; }
+    function consulta(where) {
+      var q = { $select: 'data_lectura, valor_lectura', $where: where, $order: 'data_lectura', $limit: 20000 };
+      return fetch(SOCRATA_XEMA + Object.keys(q).map(function (k) { return k + '=' + encodeURIComponent(q[k]); }).join('&'))
+        .then(function (r) { if (!r.ok) { throw new Error('xema'); } return r.json(); });
+    }
+    var base = "codi_estacio='" + codi + "' AND codi_variable='38' AND data_lectura >= '" + anyIni + "-11-01T00:00:00' AND data_lectura < '" + (anyIni + 1) + "-06-01T00:00:00'";
+    // Una lectura al migdia (11-12 h UTC) n'hi ha prou; si el filtre per hora falla, totes les lectures
+    gruixCache[clau] = consulta(base + ' AND date_extract_hh(data_lectura) = 11').catch(function () { return consulta(base); })
+      .then(function (files) {
+        var perDia = {};
+        files.forEach(function (f) {
+          var d = f.data_lectura.slice(0, 10), v = Math.max(0, Number(f.valor_lectura));
+          if (!isNaN(v) && (perDia[d] == null || v > perDia[d])) { perDia[d] = v; }
+        });
+        return Object.keys(perDia).sort().map(function (d) { return { x: d, y: perDia[d] }; });
+      });
+    gruixCache[clau].catch(function () { delete gruixCache[clau]; });
+    return gruixCache[clau];
+  }
+  function pctFranja(dia, zona, alt) {
+    var p = perfilDe(dia, zona);
+    if (!p) { return null; }
+    var i = p.franges.findIndex(function (f) { var a = f.split('-'); return alt >= Number(a[0]) && alt < Number(a[1]); });
+    return i < 0 || !p.total ? null : p.total[i];
+  }
+  var estTriada = null;
+  function pintaEstacio(zona, temp, eixTemps, colorNeu, colorText) {
+    var sel = document.getElementById('sel-est');
+    if (!sel.options.length) {
+      ESTACIONS_NEU.forEach(function (e) { sel.add(new Option(e[1] + ' (' + num(e[2]) + ' m)', e[0])); });
+      sel.addEventListener('change', function () { estTriada = sel.value; pinta(); });
+    }
+    var perZona = ESTACIONS_NEU.filter(function (e) { return e[3] === zona; })[0];
+    if (perZona && (!estTriada || ESTACIONS_NEU.filter(function (e) { return e[0] === estTriada; })[0][3] !== zona)) { estTriada = perZona[0]; }
+    if (!estTriada) { estTriada = ESTACIONS_NEU[0][0]; }
+    sel.value = estTriada;
+    var est = ESTACIONS_NEU.filter(function (e) { return e[0] === estTriada; })[0];
+    var anyIni = Number(temp.slice(0, 4));
+    var franja = Math.floor(est[2] / 100) * 100;
+    var sat = serie.dies.filter(function (d) { return temporadaDe(d.data) === temp; })
+      .map(function (d) { return { x: d.data, y: pctFranja(d.data, est[3], est[2]) }; })
+      .filter(function (p) { return p.y != null; });
+    var buit = document.getElementById('est-buit'), buitT = document.getElementById('est-buit-t');
+    buit.hidden = false; buitT.textContent = 'Carregant les dades de l\'estació…';
+    document.getElementById('est-nota').textContent = 'Blau: % de terreny nevat vist pel satèl·lit a la franja ' + num(franja) + '–' + num(franja + 100) +
+      ' m de la zona ' + netejaNom(est[3]) + '. Gris: gruix de neu mesurat a l\'estació ' + est[1] + ' (XEMA, Servei Meteorològic de Catalunya).';
+    var clauPintat = estTriada + '|' + temp + '|' + fosc();
+    pintaEstacio.ultima = clauPintat;
+    gruixTemporada(estTriada, anyIni).then(function (gruix) {
+      if (pintaEstacio.ultima !== clauPintat) { return; }
+      buit.hidden = !!(gruix.length || sat.length);
+      buitT.textContent = 'No hi ha dades d\'aquesta estació per a la temporada.';
+      var gris = fosc() ? '#9aabc2' : '#6b7280';
+      dibuixa('g-est', { type: 'line', data: { datasets: [
+        { label: '% nevat (satèl·lit)', data: sat, borderColor: colorNeu, backgroundColor: colorNeu, borderWidth: 2.4, spanGaps: true, yAxisID: 'y', order: 1,
+          pointRadius: 2.5 },
+        { label: 'Gruix (cm)', data: gruix, borderColor: gris, backgroundColor: gris + '33', fill: 'origin', borderWidth: 1.4, spanGaps: true, yAxisID: 'y2', order: 2 }
+      ] }, options: opcionsBase({
+        plugins: { legend: { display: true, position: 'bottom', labels: { color: colorText, usePointStyle: true, pointStyle: 'line', boxWidth: 26 } },
+          tooltip: { callbacks: { title: function (it) { return it.length ? dataLlarga(isoLocal(it[0].parsed.x)) : ''; },
+            label: function (it) { return it.dataset.label + ': ' + (it.parsed.y == null ? '–' : num(it.parsed.y)); } } } },
+        scales: { x: eixTemps,
+          y: { min: 0, max: 100, position: 'left', title: { display: true, text: '% nevat' } },
+          y2: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Gruix (cm)' } } } }) });
+    }).catch(function () {
+      if (pintaEstacio.ultima !== clauPintat) { return; }
+      buit.hidden = false; buitT.textContent = 'No s\'han pogut carregar les dades de l\'estació. Torna-ho a provar més tard.';
+    });
+  }
+
   // Mapa de neu: interactiu (Leaflet) si hi ha capes georeferenciades; si no, la imatge estàtica de la zona
   var mapaL = null, capaZones = null, zonesGeo = null;
   function pintaMapa(zona) {
