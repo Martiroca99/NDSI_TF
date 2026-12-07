@@ -733,7 +733,7 @@
       sets.push({ label: o[0], data: punts(function (r) { return cotaGrafic(r, ((r.orient || {})[o[0]] || {}).cota); }),
         borderColor: o[1], backgroundColor: o[1], borderWidth: 1.5, tension: .25, pointRadius: 2, spanGaps: true, segment: tramBuit });
     });
-    dibuixa('g-cota', { type: 'line', data: { datasets: sets }, options: Chart.helpers.merge(opcionsBase({ scales: { x: eixTemps, y: { min: 0, suggestedMax: ((serie.parametres || {}).cota_max || 3200) } } }), titolData) });
+    dibuixa('g-cota', { type: 'line', data: { datasets: sets }, options: Chart.helpers.merge(opcionsBase({ scales: { x: eixTemps, y: { min: 1000, max: 3100, ticks: { stepSize: 300 } } } }), titolData) });
 
     // --- Perfil de l'última imatge
     var pf = z && z.perfil;
