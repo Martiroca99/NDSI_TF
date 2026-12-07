@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ca">
+<script>document.documentElement.classList.add('js');</script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Com funciona · La neu en xifres</title>
+  <meta name="description" content="La neu del Pirineu de Catalunya en xifres: superfície nevada, cota de neu i orientació, calculades cada setmana amb imatges Sentinel-2 i Google Earth Engine.">
+  <link rel="canonical" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ca_ES">
+  <meta property="og:site_name" content="La neu en xifres">
+  <meta property="og:title" content="Com funciona · La neu en xifres">
+  <meta property="og:description" content="Superfície nevada, cota de neu i orientació al Pirineu de Catalunya, actualitzades cada setmana amb imatges Sentinel-2.">
+  <meta property="og:url" content="https://martiroca99.github.io/nivomarti/com-funciona.html">
+  <meta property="og:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La neu en xifres: muntanyes nevades sota un cel blau de nit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Com funciona · La neu en xifres">
+  <meta name="twitter:description" content="Superfície nevada, cota de neu i orientació al Pirineu de Catalunya, actualitzades cada setmana amb imatges Sentinel-2.">
+  <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta name="theme-color" content="#12345f">
+  <link rel="stylesheet" href="estil.css">
+</head>
+<body>
+
+<header>
+  <canvas id="neu-cau" aria-hidden="true"></canvas>
+  <div class="contingut">
+    <h1>Com funciona</h1>
+    <p class="subtitol">Del satèl·lit a les xifres de neu</p>
+    <p class="tecnic">Sentinel-2 · Cloud Score+ · NDSI · franges d'altitud · cota de neu</p>
+    <nav>
+      <a href="./">← La neu en xifres</a>
+      <a href="#resum">En 5 passos</a>
+      <a href="#metodologia">El mètode</a>
+      <a href="#limitacions">Limitacions</a>
+      <a href="#fonts">Fonts de dades</a>
+    </nav>
+  </div>
+<svg class="muntanyes" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<clipPath id="clip-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath>
+<clipPath id="clip-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath>
+</defs>
+<path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z" fill="#a9c3e3" fill-opacity="0.55"/><clipPath id="ombra-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath><path d="M90 82 L160 104 L98 149Z M260 48 L340 96 L270 141Z M430 70 L520 108 L441 153Z M620 38 L720 94 L632 139Z M820 64 L900 100 L830 145Z M1010 42 L1100 88 L1021 133Z M1190 58 L1290 104 L1202 149Z" fill="#0c2a52" fill-opacity="0.22" clip-path="url(#ombra-far)"/>
+<path d="M1440 0 L0 0 L0 75 L22 71 L44 79 L66 72 L88 77 L110 70 L132 73 L154 69 L176 72 L198 69 L220 73 L242 71 L264 76 L286 67 L308 73 L330 71 L352 78 L374 66 L396 78 L418 70 L440 82 L462 72 L484 81 L506 70 L528 73 L550 71 L572 75 L594 67 L616 74 L638 69 L660 78 L682 70 L704 77 L726 72 L748 73 L770 71 L792 79 L814 69 L836 75 L858 68 L880 77 L902 70 L924 80 L946 68 L968 74 L990 69 L1012 77 L1034 67 L1056 79 L1078 70 L1100 82 L1122 71 L1144 76 L1166 67 L1188 74 L1210 69 L1232 72 L1254 68 L1276 80 L1298 69 L1320 81 L1342 70 L1364 79 L1386 68 L1408 78 L1430 69 L1440 72Z" fill="#ffffff" fill-opacity="0.7" clip-path="url(#clip-far)"/>
+<path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z" fill="#4f78ab" fill-opacity="0.9"/><clipPath id="ombra-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath><path d="M70 128 L150 150 L80 195Z M240 96 L300 126 L247 171Z M380 110 L470 146 L391 191Z M560 92 L640 132 L570 177Z M740 104 L830 146 L751 191Z M930 86 L1020 130 L941 175Z M1120 100 L1210 142 L1131 187Z M1300 98 L1380 132 L1310 177Z" fill="#0a2244" fill-opacity="0.3" clip-path="url(#ombra-mid)"/>
+<path d="M1440 0 L0 0 L0 130 L22 116 L44 127 L66 118 L88 123 L110 118 L132 128 L154 116 L176 130 L198 120 L220 126 L242 118 L264 122 L286 119 L308 124 L330 121 L352 123 L374 117 L396 123 L418 121 L440 126 L462 117 L484 123 L506 119 L528 127 L550 117 L572 130 L594 117 L616 125 L638 120 L660 126 L682 117 L704 132 L726 121 L748 124 L770 121 L792 124 L814 119 L836 128 L858 120 L880 122 L902 119 L924 126 L946 119 L968 132 L990 118 L1012 127 L1034 118 L1056 129 L1078 122 L1100 131 L1122 117 L1144 131 L1166 117 L1188 126 L1210 120 L1232 123 L1254 118 L1276 123 L1298 122 L1320 124 L1342 121 L1364 125 L1386 122 L1408 122 L1430 121 L1440 122Z" fill="#ffffff" fill-opacity="0.85" clip-path="url(#clip-mid)"/>
+<path d="M0 220 L0 176 L110 150 L200 176 L320 140 L420 180 L540 152 L650 184 L780 146 L900 182 L1010 156 L1130 186 L1250 150 L1360 178 L1440 160 L1440 220Z" class="primer-pla" fill="#ecf3fa" fill-opacity="1"/>
+</svg>
+</header>
+
+<main>
+
+  <h2 id="resum">En 5 passos</h2>
+  <p>Cada setmana, un programa automàtic descarrega les imatges de satèl·lit dels últims dies, hi busca la neu i en treu les xifres que veus a la pàgina principal. Així és com ho fa:</p>
+  <ol class="passos-simples revela">
+    <li><strong>El satèl·lit fa la foto</strong><span>Els satèl·lits europeus Sentinel-2 fotografien el Pirineu cada 5 dies, amb un detall de 10 a 20 metres. Veuen la llum visible i també l'infraroig, que l'ull humà no veu.</span></li>
+    <li><strong>Es treuen els núvols</strong><span>Els núvols i les seves ombres s'assemblen molt a la neu. Un model de Google (Cloud Score+) marca quins píxels són clars i quins no, i els tapats no es compten. Només es fan servir els dies amb almenys la meitat de l'àrea visible.</span></li>
+    <li><strong>Es busca la neu</strong><span>La neu és molt brillant en llum visible però molt fosca a l'infraroig d'ona curta. Comparant les dues bandes (l'índex NDSI) es pot saber, píxel a píxel, si hi ha neu.</span></li>
+    <li><strong>Es reparteix per altituds</strong><span>Amb un model del terreny de 5 m, el territori es divideix en franges de 100 m d'altitud, per zona nivoclimàtica, per orientació (N, E, S, O) i en bosc o terreny obert. Per a cada franja es calcula quin % està nevat.</span></li>
+    <li><strong>Es calcula la cota de neu</strong><span>A mesura que es puja, el % nevat augmenta. Es dibuixa una corba que s'ajusta a aquests punts i la cota de neu és l'altitud on la corba arriba al 50 %: per sobre, més de la meitat del terreny és blanc.</span></li>
+  </ol>
+
+  <div class="xifres revela" aria-label="El projecte en xifres">
+    <div class="xifra"><span class="valor" data-compta="2015">2015</span><span class="etiqueta">primer any amb imatges</span></div>
+    <div class="xifra"><span class="valor"><span data-compta="5">5</span><span class="unitat">dies</span></span><span class="etiqueta">revisita de Sentinel-2</span></div>
+    <div class="xifra"><span class="valor"><span data-compta="10">10</span><span class="unitat">m</span></span><span class="etiqueta">resolució de l'anàlisi</span></div>
+    <div class="xifra"><span class="valor" data-compta="22">22</span><span class="etiqueta">franges de 100 m (1.000–3.200 m)</span></div>
+    <div class="xifra"><span class="valor"><span data-compta="5">5</span><span class="unitat">m</span></span><span class="etiqueta">resolució del model d'elevacions</span></div>
+  </div>
+
+  <h2 id="metodologia">El mètode, pas a pas</h2>
+
+  <div class="proces revela" aria-label="Esquema del procés">
+    <div class="pas"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="18" width="12" height="12" rx="2"/><path d="M18 24H6M30 24h12M8 18v12M40 18v12"/><path d="M24 30v6M20 40l4-4 4 4"/></svg><strong>Imatge</strong><span>Sentinel-2 del dia</span></div>
+    <div class="fletxa" aria-hidden="true">→</div>
+    <div class="pas"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 34h20a8 8 0 0 0 0-16 11 11 0 0 0-21 3 6.5 6.5 0 0 0 1 13z"/><path d="M8 8l32 32"/></svg><strong>Màscara de núvols</strong><span>Cloud Score+</span></div>
+    <div class="fletxa" aria-hidden="true">→</div>
+    <div class="pas"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38h36M10 38V26M18 38V16M26 38V22M34 38V10"/></svg><strong>NDSI</strong><span>(B3 − B11) / (B3 + B11)</span></div>
+    <div class="fletxa" aria-hidden="true">→</div>
+    <div class="pas"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v36M8.4 15l31.2 18M8.4 33l31.2-18"/><path d="M19 9l5 4 5-4M19 39l5-4 5 4M7 21l6 1-1 6M41 27l-6-1 1-6M7 27l6-1-1-6M41 21l-6 1 1 6"/></svg><strong>Neu</strong><span>NDSI ≥ llindar i B8 > 0,11</span></div>
+    <div class="fletxa" aria-hidden="true">→</div>
+    <div class="pas"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 40l14-24 8 12 6-8 12 20z"/><path d="M4 26h40" stroke-dasharray="3 3"/></svg><strong>Cota de neu</strong><span>ajust logístic, 50 %</span></div>
+  </div>
+
+  <div class="targetes revela">
+    <div class="targeta">
+      <h3>1 · Imatges i núvols</h3>
+      <p>Imatges Sentinel-2 L1C harmonitzades (10–20 m). Els núvols i les ombres s'emmascaren amb <em>Cloud Score+</em> (banda <code>cs_cdf</code>): un píxel es considera clar si supera el llindar triat (0,6 per defecte).</p>
+    </div>
+    <div class="targeta">
+      <h3>2 · Detecció de neu</h3>
+      <p>Índex de neu de diferència normalitzada:</p>
+      <div class="formula">NDSI = (B3 − B11) / (B3 + B11)</div>
+      <p>Un píxel és neu si l'NDSI supera el llindar (diferent en bosc i en zones obertes) i la reflectància a l'infraroig proper (B8) és superior a 0,11, per descartar l'aigua.</p>
+    </div>
+    <div class="targeta">
+      <h3>3 · Franges i estrats</h3>
+      <p>El terreny (MDE de 5 m) es divideix en franges de 100 m entre 1.000 i 3.200 m. Cada franja se subdivideix per zona nivoclimàtica, orientació (N, E, S, O o pla, si el pendent és inferior a 5°) i coberta (bosc segons ESA WorldCover 2021, o obert).</p>
+    </div>
+    <div class="targeta">
+      <h3>4 · Superfície nevada</h3>
+      <p>Per a cada franja es calcula el % de neu sobre la part observada. La superfície nevada estimada extrapola aquest % a la part de la franja tapada per núvols.</p>
+    </div>
+  </div>
+
+  <h3>5 · Cota de neu</h3>
+  <p>El percentatge nevat de cada franja s'ajusta a una corba logística ponderada per la superfície observada (només franges amb almenys 5 ha observades):</p>
+  <div class="formula">%neu(z) = A / (1 + e<sup>−(z − z₀) / s</sup>)</div>
+  <p>La <strong>cota de neu</strong> és l'altitud on la corba val el 50 %. Es calcula per al conjunt de l'àrea i per a cada orientació, amb el coeficient de determinació (R²) com a indicador de qualitat de l'ajust.</p>
+
+  <h3>6 · Validació</h3>
+  <p>Per a cada dia es compara la neu detectada amb la classe «neu» de la classificació d'escena (SCL) del producte Sentinel-2 L2A d'ESA, en els píxels que totes dues fonts consideren vàlids. El visor mostra el % de concordança i les hectàrees de discrepància en cada sentit.</p>
+
+  <h2 id="limitacions">Limitacions</h2>
+  <ul>
+    <li>Sota la capçada del bosc la neu queda parcialment amagada; per això el llindar NDSI del bosc es pot ajustar.</li>
+    <li>Les ombres topogràfiques fortes (vessants obagues a l'hivern) poden reduir la detecció.</li>
+    <li>La superfície estimada sota núvols suposa que la part tapada es comporta com la part visible de la mateixa franja.</li>
+    <li>Sentinel-2 passa cada 5 dies, però molts dies estan coberts de núvols: només es fan servir els dies amb almenys la meitat de l'àrea visible, i entre dues imatges les gràfiques uneixen els punts.</li>
+    <li>El satèl·lit veu si hi ha neu, no quanta: el gruix de neu només es pot mesurar a les estacions.</li>
+    <li>La cota del 50 % només es dona quan hi ha prou neu (≥ 2 % de la superfície) i l'ajust és bo (R² ≥ 0,7). Si cap franja arriba al 50 %, es mostra la cota on comença la neu (primera franja amb un 20 % nevat).</li>
+  </ul>
+
+  <h2 id="fonts">Fonts de dades</h2>
+  <ul>
+    <li><strong>Sentinel-2</strong> (L1C i L2A harmonitzats): conté dades modificades de Copernicus Sentinel, ESA.</li>
+    <li><strong>Cloud Score+</strong> per a Sentinel-2: Google.</li>
+    <li><strong>ESA WorldCover 2021</strong> (v200): © ESA WorldCover project, CC BY 4.0.</li>
+    <li><strong>Model digital d'elevacions de 5 m</strong>, àrea d'estudi i zones nivoclimàtiques: dades pròpies de l'autor.</li>
+    <li>Processament: <a href="https://earthengine.google.com/" target="_blank" rel="noopener">Google Earth Engine</a>, amb actualització setmanal automàtica a GitHub.</li>
+    <li><strong>Gruix de neu</strong>: estacions de la XEMA (Servei Meteorològic de Catalunya) i InfoGruixNEU (ICGC).</li>
+  </ul>
+  <p><a class="tornar" href="./">← Tornar a La neu en xifres</a></p>
+
+</main>
+
+<footer>
+  Martí Roca Camps · <span id="any"></span> ·
+  Visor fet amb <a href="https://earthengine.google.com/" target="_blank" rel="noopener">Google Earth Engine</a>
+  <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
+</footer>
+
+<script src="comu.js"></script>
+</body>
+</html>
