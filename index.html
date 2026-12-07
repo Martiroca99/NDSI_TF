@@ -626,7 +626,9 @@
   function fosc() { return window.matchMedia('(prefers-color-scheme: dark)').matches; }
   function dataLlarga(d) { var p = d.split('-'); return Number(p[2]) + ' ' + MESOS[Number(p[1]) - 1] + ' ' + p[0]; }
   function num(x) { return x == null ? '–' : Math.round(x).toLocaleString('ca-ES'); }
-  function temporadaDe(d) { var a = Number(d.slice(0, 4)), m = Number(d.slice(5, 7)); return m >= 9 ? a + '-' + (a + 1) : (a - 1) + '-' + a; }
+  // Temporada: de l'1 de novembre a l'1 de juny
+  function dinsTemporada(d) { var m = Number(d.slice(5, 7)), dia = Number(d.slice(8, 10)); return m >= 11 || m <= 5 || (m === 6 && dia === 1); }
+  function temporadaDe(d) { var a = Number(d.slice(0, 4)), m = Number(d.slice(5, 7)); return m >= 11 ? a + '-' + (a + 1) : (a - 1) + '-' + a; }
 
   // La cota només és fiable si hi ha prou neu i l'ajust és bo
   var MIN_PCT_COTA = 2, MIN_R2_COTA = 0.7;
@@ -659,6 +661,7 @@
     var selZ = document.getElementById('sel-zona');
     (serie.zones || [ZONA_TOTA]).forEach(function (z) { selZ.add(new Option(z, z)); });
     var temporades = [];
+    serie.dies = serie.dies.filter(function (d) { return dinsTemporada(d.data); });
     serie.dies.forEach(function (d) { var t = temporadaDe(d.data); if (temporades.indexOf(t) < 0) { temporades.push(t); } });
     var selT = document.getElementById('sel-temporada');
     temporades.reverse().forEach(function (t) { selT.add(new Option(t, t)); });
@@ -714,7 +717,9 @@
     var dies = serie.dies.filter(function (d) { return temporadaDe(d.data) === temp && d.zones[zona]; });
     var punts = function (f) { return dies.map(function (d) { return { x: d.data, y: f(d.zones[zona]) }; }); };
     function dataCurta(ms) { var d = new Date(ms); return d.getDate() + ' ' + MESOS[d.getMonth()]; }
+    var anyIni = Number(temp.slice(0, 4));
     var eixTemps = { type: 'time', time: { unit: 'week' },
+                     min: anyIni + '-11-01', max: (anyIni + 1) + '-06-01',
                      ticks: { callback: function (v) { return dataCurta(v); } } };
     var titolData = { plugins: { tooltip: { callbacks: { title: function (it) { return it.length ? dataLlarga(it[0].raw.x) : ''; } } } } };
 

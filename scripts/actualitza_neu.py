@@ -42,7 +42,14 @@ CRS = 'EPSG:25831'
 MIN_HA_AJUST = 5
 MIN_HA_GRAFIC = 1
 MIN_VISIBLE = 0.5               # fracció mínima de l'àrea visible perquè un dia es desi
-MESOS_TEMPORADA = {10, 11, 12, 1, 2, 3, 4, 5, 6}   # d'octubre a juny
+INICI_TEMPORADA = (11, 1)        # la temporada va de l'1 de novembre…
+FI_TEMPORADA = (6, 1)            # …a l'1 de juny (inclòs)
+
+
+def dins_temporada(data):
+    """True si la data AAAA-MM-DD és entre l'1 de novembre i l'1 de juny."""
+    m, d = int(data[5:7]), int(data[8:10])
+    return (m, d) >= INICI_TEMPORADA or (m, d) <= FI_TEMPORADA
 
 N_FRANGES = round((COTA_MAX - COTA_MIN) / PAS)
 NOMS_ORIENT = ['Pla', 'N', 'E', 'S', 'O']
@@ -387,7 +394,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--des', help='data inicial AAAA-MM-DD (recalcula des d\'aquí)')
     ap.add_argument('--temporada', type=int,
-                    help='any d\'inici d\'una temporada sencera (p. ex. 2019 = oct. 2019 - jun. 2020); '
+                    help='any d\'inici d\'una temporada sencera (p. ex. 2019 = 1 nov. 2019 - 1 juny 2020); '
                          'no fa res si ja està calculada')
     args = ap.parse_args()
 
@@ -399,8 +406,8 @@ def main():
     avui = dt.date.today()
     fi = avui
     if args.temporada:
-        inici = dt.date(args.temporada, 10, 1)
-        fi = min(avui, dt.date(args.temporada + 1, 6, 30))
+        inici = dt.date(args.temporada, *INICI_TEMPORADA)
+        fi = min(avui, dt.date(args.temporada + 1, *FI_TEMPORADA))
         ja = [k for k in registres if inici.isoformat() <= k <= fi.isoformat()]
         if len(ja) >= 10:
             print('La temporada %d-%d ja té %d dies calculats: no es recalcula.' % (args.temporada, args.temporada + 1, len(ja)))
@@ -409,8 +416,8 @@ def main():
         inici = dt.date.fromisoformat(args.des)
     elif registres:
         inici = dt.date.fromisoformat(max(registres)) + dt.timedelta(days=1)
-    else:                               # sense dades reals: tota la temporada (des de l'1 d'octubre)
-        inici = dt.date(avui.year if avui.month >= 10 else avui.year - 1, 10, 1)
+    else:                               # sense dades reals: tota la temporada (des de l'1 de novembre)
+        inici = dt.date(avui.year if avui.month >= 11 else avui.year - 1, *INICI_TEMPORADA)
     print('Cercant imatges entre %s i %s…' % (inici, fi))
     fi = fi + dt.timedelta(days=1)
 
@@ -418,7 +425,7 @@ def main():
     c = capes()
     dies = fraccions_visibles(c, inici.isoformat(), fi.isoformat())
     candidats = [(d, f or 0) for d, f in dies
-                 if (f or 0) >= MIN_VISIBLE and int(d[5:7]) in MESOS_TEMPORADA]
+                 if (f or 0) >= MIN_VISIBLE and dins_temporada(d)]
     print('%d dies amb imatge, %d amb prou superfície visible.' % (len(dies), len(candidats)))
 
     nous = 0
@@ -434,6 +441,9 @@ def main():
         nous += 1
         print('  %s · visible %d %% · cota %s' % (data, round(vis * 100),
               registres[data]['zones']['Tota l\'àrea']['cota_text']))
+
+    for k in [k for k in registres if not dins_temporada(k)]:    # fora de l'1 nov. - 1 juny
+        del registres[k]
 
     zones_noves = ['Tota l\'àrea'] + c['noms_zones']
     zones_velles = serie.get('zones') or []
