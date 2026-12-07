@@ -1,6 +1,6 @@
 name: Calcula temporades anteriors
 
-# Càlcul únic de les temporades passades (d'octubre a juny), de la més recent a la més antiga.
+# Càlcul de les temporades (1 nov. - 1 juny), inclosa l'actual, de la més recent a la més antiga. Les que ja estan completes se salten.
 # Desa cada temporada en acabar-la. Si s'atura per temps, torna-la a llançar: continua on ho havia deixat.
 on:
   push:
@@ -45,15 +45,17 @@ jobs:
           git config user.name "actualitzacio-neu[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           primer=${DES_DE:-2017}
-          darrer=$(( $(date -u +%m) >= 10 ? $(date -u +%Y) - 1 : $(date -u +%Y) - 2 ))
+          darrer=$(( 10#$(date -u +%m) >= 11 ? $(date -u +%Y) : $(date -u +%Y) - 1 ))   # inclou la temporada actual
           for any in $(seq "$darrer" -1 "$primer"); do
             echo "::group::Temporada $any-$((any + 1))"
-            python scripts/actualitza_neu.py --temporada "$any"
-            git add dades/
-            if ! git diff --cached --quiet; then
-              git commit -m "Temporada $any-$((any + 1)) calculada"
-              git pull --rebase origin main
-              git push
-            fi
+            for intent in 1 2 3 4; do
+              git fetch -q origin main && git reset -q --hard origin/main
+              python scripts/actualitza_neu.py --temporada "$any"
+              git add dades/
+              if git diff --cached --quiet; then break; fi
+              git commit -q -m "Temporada $any-$((any + 1)) calculada"
+              if git push origin HEAD:main; then break; fi
+              echo "Hi ha hagut canvis al repositori mentre es calculava: es torna a provar."
+            done
             echo "::endgroup::"
           done

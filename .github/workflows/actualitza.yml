@@ -37,27 +37,27 @@ jobs:
       - name: Instal·la dependències
         run: pip install -r requirements.txt
 
-      - name: Calcula la neu amb Earth Engine
+      # Calcula i desa. Si mentrestant algú ha pujat dades (p. ex. el càlcul de temporades),
+      # es descarta el resultat, es baixa la versió nova i es torna a calcular (només els dies que faltin).
+      - name: Calcula la neu amb Earth Engine i desa els resultats
         env:
           EE_SERVICE_ACCOUNT_KEY: ${{ secrets.EE_SERVICE_ACCOUNT_KEY }}
           EE_PROJECT: ${{ secrets.EE_PROJECT }}
           DES: ${{ github.event.inputs.des }}
         run: |
-          if [ -n "$DES" ]; then
-            python scripts/actualitza_neu.py --des "$DES"
-          else
-            python scripts/actualitza_neu.py
-          fi
-
-      - name: Desa els resultats al repositori
-        run: |
           git config user.name "actualitzacio-neu[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dades/
-          if git diff --cached --quiet; then
-            echo "Cap canvi."
-          else
-            git commit -m "Dades de neu actualitzades ($(date -u +%Y-%m-%d))"
-            git pull --rebase origin main
-            git push
-          fi
+          for intent in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            if [ -n "$DES" ]; then
+              python scripts/actualitza_neu.py --des "$DES"
+            else
+              python scripts/actualitza_neu.py
+            fi
+            git add dades/
+            if git diff --cached --quiet; then echo "Cap canvi."; exit 0; fi
+            git commit -q -m "Dades de neu actualitzades ($(date -u +%Y-%m-%d))"
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Hi ha hagut canvis al repositori mentre es calculava: es torna a provar."
+          done
+          exit 1
