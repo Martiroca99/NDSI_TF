@@ -620,7 +620,7 @@
 (function () {
   var ZONA_TOTA = "Tota l'àrea";
   var MESOS = ['gen.', 'febr.', 'març', 'abr.', 'maig', 'juny', 'jul.', 'ag.', 'set.', 'oct.', 'nov.', 'des.'];
-  var ORIENT = [['N', '#1f6feb'], ['E', '#2e9d52'], ['S', '#e5484d'], ['O', '#f59f00']];
+  var ORIENT = [['N', '#1f6feb', '#7048e8'], ['E', '#2e9d52', '#2f9e44'], ['S', '#e5484d', '#e03131'], ['O', '#f59f00', '#f08c00']];
   var serie, actual, grafics = {};
 
   function fosc() { return window.matchMedia('(prefers-color-scheme: dark)').matches; }
@@ -679,8 +679,10 @@
     var o = {
       locale: 'ca-ES', responsive: true, maintainAspectRatio: false, animation: { duration: 400 },
       interaction: { mode: 'index', intersect: false },
+      elements: { point: { radius: 0, hoverRadius: 4, hitRadius: 8 }, line: { borderWidth: 1.5, cubicInterpolationMode: 'monotone' } },
       plugins: { legend: { labels: { color: c, boxWidth: 12 } } },
-      scales: { x: { ticks: { color: c }, grid: { color: g } }, y: { ticks: { color: c }, grid: { color: g } } }
+      scales: { x: { ticks: { color: c, maxRotation: 0, autoSkipPadding: 14 }, grid: { color: g } },
+                y: { ticks: { color: c }, grid: { color: g } } }
     };
     return Chart.helpers.merge(o, extra || {});
   }
@@ -726,31 +728,40 @@
     dibuixa('g-sup', {
       type: 'line',
       data: { datasets: [{ label: 'Neu estimada (ha)', data: punts(function (r) { return r.neu_est_ha; }),
-        borderColor: colorNeu, backgroundColor: colorNeu + '33', fill: true, tension: .25, pointRadius: 3 }] },
-      options: Chart.helpers.merge(opcionsBase({ plugins: { legend: { display: false } }, scales: { x: eixTemps, y: { beginAtZero: true } } }), titolData)
+        borderColor: colorNeu, backgroundColor: colorNeu + '33', fill: true, borderWidth: 2, spanGaps: true }] },
+      options: Chart.helpers.merge(opcionsBase({ plugins: { legend: { display: false } },
+        scales: { x: eixTemps, y: { beginAtZero: true, title: { display: true, text: 'ha' } } } }), titolData)
     });
 
     var BUIT_MAX = 16 * 86400000;      // els trams entre punts separats més de 16 dies es dibuixen discontinus
     var tramBuit = { borderDash: function (ctx) { return ctx.p1.parsed.x - ctx.p0.parsed.x > BUIT_MAX ? [6, 5] : undefined; } };
-    var sets = [{ label: 'Total', data: punts(function (r) { return cotaGrafic(r, r.cota); }), borderColor: colorText,
-                  backgroundColor: colorText, borderWidth: 3, tension: .25, pointRadius: 3, spanGaps: true, segment: tramBuit }];
+    // Total: línia gruixuda al davant; orientacions: línies fines
+    var sets = [{ label: 'Total', data: punts(function (r) { return cotaGrafic(r, r.cota); }),
+                  borderColor: colorNeu, backgroundColor: colorNeu, borderWidth: 2.6,
+                  spanGaps: true, segment: tramBuit, order: 0 }];
     ORIENT.forEach(function (o) {
       sets.push({ label: o[0], data: punts(function (r) { return cotaGrafic(r, ((r.orient || {})[o[0]] || {}).cota); }),
-        borderColor: o[1], backgroundColor: o[1], borderWidth: 1.5, tension: .25, pointRadius: 2, spanGaps: true, segment: tramBuit });
+        borderColor: o[2] + 'cc', backgroundColor: o[2], borderWidth: 1.2, spanGaps: true, segment: tramBuit, order: 1 });
     });
-    dibuixa('g-cota', { type: 'line', data: { datasets: sets }, options: Chart.helpers.merge(opcionsBase({ scales: { x: eixTemps, y: { min: 1000, max: 3100, ticks: { stepSize: 300 } } } }), titolData) });
+    dibuixa('g-cota', { type: 'line', data: { datasets: sets }, options: Chart.helpers.merge(opcionsBase({
+      scales: { x: eixTemps, y: { min: 1000, max: 3100, ticks: { stepSize: 300 }, title: { display: true, text: 'm' } } } }), titolData) });
 
     // --- Perfil de l'última imatge
     var pf = z && z.perfil;
     document.getElementById('t-perfil').textContent = '% nevat per franja altitudinal · ' + dataLlarga(actual.data);
     if (pf) {
-      var sp = [{ label: 'Total', data: pf.total, borderColor: colorText, backgroundColor: colorText, borderWidth: 3, pointRadius: 2, spanGaps: true, tension: .2 }];
+      var sp = [{ label: 'Total', data: pf.total, borderColor: colorNeu, backgroundColor: colorNeu + '33', fill: 'origin',
+                  borderWidth: 2.2, spanGaps: true, order: 5 }];
       ORIENT.forEach(function (o) {
-        sp.push({ label: o[0], data: pf[o[0]], borderColor: o[1], backgroundColor: o[1], borderWidth: 1.5, pointRadius: 1.5, spanGaps: true, tension: .2 });
+        sp.push({ label: o[0], data: pf[o[0]], borderColor: o[2], backgroundColor: o[2], borderWidth: 1.2, spanGaps: true, order: 1 });
       });
-      dibuixa('g-perfil', { type: 'line', data: { labels: pf.franges, datasets: sp },
-        options: opcionsBase({ scales: { y: { min: 0, max: 100, title: { display: true, text: '%' } },
-                                         x: { title: { display: true, text: 'Franja (m)' } } } }) });
+      var etiq = pf.franges.map(function (f) { return f.split('-')[0]; });
+      dibuixa('g-perfil', { type: 'line', data: { labels: etiq, datasets: sp },
+        options: opcionsBase({
+          plugins: { tooltip: { callbacks: { title: function (it) { return it.length ? 'Franja ' + pf.franges[it[0].dataIndex] + ' m' : ''; },
+                                             label: function (it) { return it.dataset.label + ': ' + (it.parsed.y == null ? '–' : it.parsed.y.toLocaleString('ca-ES')) + ' %'; } } } },
+          scales: { y: { min: 0, max: 100, title: { display: true, text: '% nevat' } },
+                    x: { title: { display: true, text: 'Cota (m)' } } } }) });
     }
   }
 })();
