@@ -273,6 +273,56 @@ def mapa_neu(c, data, fitxer, zona=None):
     print('Mapa de neu desat: %s (%s, %d kB).' % (fitxer, data, len(contingut) // 1024))
 
 
+def baixa_miniatura(imatge, params, fitxer):
+    url = imatge.getThumbURL(params)
+    with urllib.request.urlopen(url, timeout=300) as r:
+        contingut = r.read()
+    if not contingut.startswith(b'\x89PNG'):
+        raise RuntimeError('la miniatura no és un PNG')
+    with open(os.path.join(ARREL, fitxer), 'wb') as f:
+        f.write(contingut)
+    print('Desat %s (%d kB).' % (fitxer, len(contingut) // 1024))
+
+
+def capes_mapa(c, data):
+    """Capes georeferenciades (Web Mercator) per al mapa interactiu: color real i neu detectada.
+    Retorna els límits [[sud, oest], [nord, est]]."""
+    d0 = ee.Date(data)
+    col = col_s2(c['geom'], d0, d0.advance(1, 'day'))
+    coords = c['geom'].bounds().coordinates().get(0).getInfo()
+    lons = [p[0] for p in coords]; lats = [p[1] for p in coords]
+    w, e, s, n = min(lons), max(lons), min(lats), max(lats)
+    regio = ee.Geometry.Rectangle([w, s, e, n], 'EPSG:4326', False)
+    params = {'region': regio, 'dimensions': 3000, 'format': 'png', 'crs': 'EPSG:3857'}
+    rgb = col.select(['B4', 'B3', 'B2']).mosaic().visualize(min=0, max=3500, gamma=1.3)
+    baixa_miniatura(rgb, params, 'dades/mapa_rgb.png')
+    image = col.map(lambda img: img.select(['B3', 'B8', 'B11']).divide(10000)
+                    .updateMask(cs_de(img).gte(PAR['nuvols']))).mosaic()
+    ndsi = image.normalizedDifference(['B3', 'B11'])
+    llindar = ee.Image.constant(PAR['ndsi']).where(c['bosc'], PAR['ndsiBosc'])
+    neu = ndsi.gte(llindar).And(image.select('B8').gt(LLINDAR_NIR)).clip(c['geom'])
+    baixa_miniatura(neu.selfMask().visualize(palette=['22d3ee']), params, 'dades/mapa_neu_capa.png')
+    return [[s, w], [n, e]]
+
+
+def zones_geojson(c):
+    """dades/zones.geojson amb el contorn simplificat de cada zona i el seu nom."""
+    fc = ee.FeatureCollection(ZONES).map(lambda f: ee.Feature(f.geometry().simplify(150)))
+    gj = fc.getInfo()
+
+    def arrodoneix(x):
+        return [arrodoneix(y) for y in x] if isinstance(x, list) else round(x, 5)
+    feats = []
+    for i, f in enumerate(gj.get('features', [])):
+        g = f['geometry']
+        g['coordinates'] = arrodoneix(g['coordinates'])
+        nom = c['noms_zones'][i] if i < len(c['noms_zones']) else 'Zona %d' % (i + 1)
+        feats.append({'type': 'Feature', 'properties': {'nom': nom}, 'geometry': g})
+    with open(os.path.join(ARREL, 'dades', 'zones.geojson'), 'w', encoding='utf-8') as fh:
+        json.dump({'type': 'FeatureCollection', 'features': feats}, fh, ensure_ascii=False, separators=(',', ':'))
+    print('Desat dades/zones.geojson (%d zones).' % len(feats))
+
+
 def mapes_neu(c, data, mapa_vell):
     """Mapa de tota l'àrea i un d'ampliat per a cada zona. Si un falla, es conserva l'anterior."""
     vell = mapa_vell if mapa_vell and mapa_vell.get('data') == data else {}
@@ -282,6 +332,16 @@ def mapes_neu(c, data, mapa_vell):
     except Exception as e:      # el mapa és opcional
         print('No s\'ha pogut fer el mapa de neu: %s' % e)
         return mapa_vell
+    try:
+        mapa['limits'] = amb_reintents(lambda: capes_mapa(c, data), 'capes del mapa interactiu', intents=3)
+        mapa['capes'] = {'rgb': 'dades/mapa_rgb.png', 'neu': 'dades/mapa_neu_capa.png'}
+    except Exception as e:
+        print('No s\'han pogut fer les capes del mapa interactiu: %s' % e)
+    try:
+        if not os.path.exists(os.path.join(ARREL, 'dades', 'zones.geojson')) or mapa_vell is None or not mapa_vell.get('capes'):
+            amb_reintents(lambda: zones_geojson(c), 'contorns de les zones', intents=3)
+    except Exception as e:
+        print('No s\'han pogut desar els contorns de les zones: %s' % e)
     for i, nom in enumerate(c['noms_zones'], start=1):
         fitxer = 'dades/mapa_neu_z%d.png' % i
         try:
@@ -563,7 +623,7 @@ def main():
     if actual:
         actual['mapa'] = mapa_vell
         if (not mapa_vell or mapa_vell.get('data') != actual['data'] or not mapa_vell.get('zones')
-                or not os.path.exists(F_MAPA)):
+                or not mapa_vell.get('capes') or not os.path.exists(F_MAPA)):
             actual['mapa'] = mapes_neu(c, actual['data'], mapa_vell)
         if not actual.get('mapa'):
             actual.pop('mapa', None)

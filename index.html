@@ -22,6 +22,7 @@
   <meta name="twitter:description" content="Superfície nevada, cota de neu i orientació al Pirineu de Catalunya, actualitzades cada setmana amb imatges Sentinel-2.">
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
   <meta name="theme-color" content="#12345f">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="estil.css">
 </head>
 <body>
@@ -69,9 +70,11 @@
       <div class="orients" id="e-orient"></div><span class="detall" id="e-orient-nota"></span></div>
   </div>
   <figure class="mapa-neu" id="mapa-neu" hidden>
+    <div class="mapa-int" id="mapa-int" hidden></div>
     <a id="mapa-enllac" target="_blank" rel="noopener"><img id="mapa-img" alt="Mapa de la neu detectada a l'última imatge de satèl·lit" loading="lazy"></a>
     <figcaption><b>Mapa de neu · <span id="mapa-data"></span></b>
-      <span class="llegenda-mapa"><i class="m-neu"></i> neu detectada <i class="m-fora"></i> <span id="mapa-fora">fora de l'àmbit</span></span>
+      <span class="llegenda-mapa"><i class="m-neu"></i> neu detectada <span><i class="m-fora"></i> <span id="mapa-fora">fora de l'àmbit</span></span></span>
+      <span class="peu-mapa" id="mapa-ajuda" hidden>Arrossega per moure't i fes servir + / − per apropar-te. Toca una zona per seleccionar-la. Amb el botó de capes pots amagar la imatge o la neu.</span>
       <span class="peu-mapa">Imatge Sentinel-2 en color real. Els núvols es veuen blancs o grisos però no es compten com a neu.</span></figcaption>
   </figure>
 
@@ -232,6 +235,7 @@
 
 <script src="comu.js"></script>
 
+<script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script>
@@ -634,18 +638,75 @@
   }
 
   // Mapa de neu: el de la zona triada (ampliat) o el de tota l'àrea
+  // Mapa de neu: interactiu (Leaflet) si hi ha capes georeferenciades; si no, la imatge estàtica de la zona
+  var mapaL = null, capaZones = null, zonesGeo = null;
   function pintaMapa(zona) {
     var m = actual.mapa;
     if (!m || !m.fitxer) { return; }
-    var f = (m.zones || {})[zona] || m.fitxer;
-    var url = f + '?v=' + encodeURIComponent(m.data);
+    var teZona = !!(m.zones || {})[zona];
+    document.getElementById('mapa-neu').hidden = false;
+    document.getElementById('mapa-data').textContent = dataLlarga(m.data) + (zona !== ZONA_TOTA ? ' · ' + netejaNom(zona) : '');
+    if (m.capes && m.limits && window.L) {
+      document.getElementById('mapa-int').hidden = false;
+      document.getElementById('mapa-enllac').hidden = true;
+      document.getElementById('mapa-fora').parentNode.hidden = true;
+      document.getElementById('mapa-ajuda').hidden = false;
+      if (!mapaL) { creaMapa(m); }
+      enfocaZona(zona);
+      return;
+    }
+    var url = (teZona ? m.zones[zona] : m.fitxer) + '?v=' + encodeURIComponent(m.data);
     var img = document.getElementById('mapa-img');
     if (img.getAttribute('src') !== url) { img.src = url; }
     document.getElementById('mapa-enllac').href = url;
-    document.getElementById('mapa-data').textContent = dataLlarga(m.data) + ((m.zones || {})[zona] ? ' · ' + netejaNom(zona) : '');
-    document.getElementById('mapa-fora').textContent = (m.zones || {})[zona] ? 'fora de la zona' : 'fora de l\'àmbit';
-    document.getElementById('mapa-neu').hidden = false;
+    document.getElementById('mapa-fora').textContent = teZona ? 'fora de la zona' : 'fora de l\'àmbit';
   }
+
+  function creaMapa(m) {
+    var v = '?v=' + encodeURIComponent(m.data);
+    mapaL = L.map('mapa-int', { scrollWheelZoom: false, zoomSnap: 0.25, attributionControl: true });
+    var topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17,
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://opentopomap.org">OpenTopoMap</a> (CC BY-SA)' });
+    var orto = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18,
+      attribution: 'Imatges © Esri, Maxar, Earthstar Geographics' });
+    topo.addTo(mapaL);
+    var rgb = L.imageOverlay(m.capes.rgb + v, m.limits, { opacity: 1, attribution: 'Sentinel-2 © Copernicus' }).addTo(mapaL);
+    var neu = L.imageOverlay(m.capes.neu + v, m.limits, { opacity: 0.8 }).addTo(mapaL);
+    L.control.layers({ 'Mapa topogràfic': topo, 'Ortofoto': orto },
+                     { 'Imatge Sentinel-2 del dia': rgb, 'Neu detectada': neu }, { collapsed: true }).addTo(mapaL);
+    L.control.scale({ imperial: false }).addTo(mapaL);
+    mapaL.fitBounds(m.limits);
+    mapaL.on('focus click', function () { mapaL.scrollWheelZoom.enable(); });
+    mapaL.on('mouseout', function () { mapaL.scrollWheelZoom.disable(); });
+    carrega('dades/zones.geojson').then(function (gj) {
+      zonesGeo = gj;
+      capaZones = L.geoJSON(gj, {
+        style: estilZona,
+        onEachFeature: function (f, capa) {
+          capa.bindTooltip(netejaNom(f.properties.nom), { sticky: true });
+          capa.on('click', function () {
+            var sel = document.getElementById('sel-zona');
+            if ([].some.call(sel.options, function (o) { return o.value === f.properties.nom; })) { sel.value = f.properties.nom; pinta(); }
+          });
+        }
+      }).addTo(mapaL);
+      enfocaZona(document.getElementById('sel-zona').value);
+    }).catch(function () {});
+  }
+  function estilZona(f) {
+    var triada = f.properties.nom === document.getElementById('sel-zona').value;
+    return { color: '#ffffff', weight: triada ? 3.5 : 1.2, opacity: triada ? 1 : 0.8, fillColor: '#0b1424',
+             fillOpacity: triada || document.getElementById('sel-zona').value === ZONA_TOTA ? 0 : 0.35 };
+  }
+  function enfocaZona(zona) {
+    if (!mapaL) { return; }
+    if (capaZones) { capaZones.setStyle(estilZona); }
+    var capa = null;
+    if (capaZones && zona !== ZONA_TOTA) { capaZones.eachLayer(function (l) { if (l.feature.properties.nom === zona) { capa = l; } }); }
+    if (capa) { mapaL.flyToBounds(capa.getBounds(), { padding: [12, 12], duration: 0.8 }); }
+    else { mapaL.flyToBounds(actual.mapa.limits, { duration: 0.8 }); }
+  }
+
 
   // Perfil d'un dia: de dades/perfils.json o, si no hi és, de l'última imatge (actual.json)
   function perfilDe(d, zona) {

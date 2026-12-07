@@ -393,3 +393,8 @@ header .primer-pla { fill: var(--terra); }
 .passos-simples strong { font-size: 1rem; }
 .passos-simples span { color: var(--suau); font-size: .93rem; }
 .tornar { display: inline-block; margin-top: 4px; }
+
+/* Mapa interactiu de la neu */
+.mapa-int { height: 480px; background: #0b1424; }
+@media (max-width: 700px) { .mapa-int { height: 360px; } }
+.mapa-int .leaflet-control-layers { font: inherit; font-size: .85rem; }
