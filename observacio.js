@@ -7,6 +7,7 @@
   var BPA_API = 'https://bpa.icgc.cat/api/apiext/butlletiglobal?id=512&values=';
   var CAMS = 'https://app.projecte4estacions.com/snapshots/';
   var MESOS = ['gen.', 'febr.', 'març', 'abr.', 'maig', 'juny', 'jul.', 'ag.', 'set.', 'oct.', 'nov.', 'des.'];
+  var ALT_MIN_XEMA = 1400;   // només estacions d'alta muntanya (les baixes donen soroll de pocs cm)
   var V_GRUIX = '38', V_TEMP = '32', V_VENT = ['30', '48', '46'];   // vent a 10 m, 6 m o 2 m (el primer que hi hagi)
 
   // Estacions InfoGruixNEU (ICGC) i el codi de l'estació automàtica XEMA equivalent
@@ -176,7 +177,8 @@
         var e = estXema[l.codi_estacio]; if (!e || e.v[l.codi_variable]) { return; }
         e.v[l.codi_variable] = { val: Number(l.valor_lectura), t: dataXema(l.data_lectura) };
       });
-      var llista = Object.keys(estXema).map(function (k) { return estXema[k]; }).sort(function (a, b) { return b.alt - a.alt; });
+      var llista = Object.keys(estXema).map(function (k) { return estXema[k]; })
+        .filter(function (e) { return e.alt >= ALT_MIN_XEMA; }).sort(function (a, b) { return b.alt - a.alt; });
       var maxG = Math.max.apply(null, llista.map(function (e) { return e.v[V_GRUIX] ? e.v[V_GRUIX].val : 0; }).concat([1]));
       cos.innerHTML = llista.map(function (e) {
         var g = e.v[V_GRUIX], t = e.v[V_TEMP], w = null;
@@ -203,7 +205,7 @@
   function serieXema(codi) {
     var e = estXema[codi]; if (!e) { return; }
     Array.prototype.forEach.call(document.querySelectorAll('#x-files tr'), function (tr) { tr.classList.toggle('triada', tr.getAttribute('data-codi') === codi); });
-    $('x-titol').textContent = e.nom + ' · gruix de neu i temperatura dels darrers 15 dies';
+    $('x-titol').textContent = e.nom.replace(/\s*\([\d.]+ m\)/, '') + ' (' + nf(e.alt) + ' m) · gruix de neu i temperatura dels darrers 15 dies';
     socrata(XEMA_DADES, {
       $select: 'codi_variable, valor_lectura, data_lectura',
       $where: "codi_estacio='" + codi + "' AND codi_variable in ('" + V_GRUIX + "','" + V_TEMP + "') AND data_lectura > '" + isoUTC(new Date(Date.now() - 15 * 86400000)) + "'",
@@ -215,6 +217,7 @@
         var p = { x: dataXema(l.data_lectura).getTime(), y: Number(l.valor_lectura) };
         if (l.codi_variable === V_GRUIX) { p.y = Math.max(0, p.y); gruix.push(p); } else { temp.push(p); }
       });
+      gruix = medianaMobil(gruix, 2);   // elimina pics aïllats del sensor (lectures errònies)
       var c = fosc() ? '#9aabc2' : '#5b6475', gr = fosc() ? 'rgba(154,171,194,.15)' : 'rgba(91,100,117,.12)';
       var neu = fosc() ? '#5aa2ff' : '#1f6feb';
       if (grafXema) { grafXema.destroy(); }
@@ -237,6 +240,13 @@
         }
       });
     }).catch(function () { $('x-titol').textContent = e.nom + ' · no s\'ha pogut carregar la sèrie'; });
+  }
+
+  function medianaMobil(punts, k) {
+    return punts.map(function (p, i) {
+      var v = punts.slice(Math.max(0, i - k), i + k + 1).map(function (q) { return q.y; }).sort(function (a, b) { return a - b; });
+      return { x: p.x, y: v[Math.floor(v.length / 2)] };
+    });
   }
 
   // ---------- 3. BPA ----------
