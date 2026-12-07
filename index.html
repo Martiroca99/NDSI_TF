@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mantell nival per franges altitudinals · Sentinel-2</title>
+  <title>La neu en xifres · Superfície, cota i orientació</title>
   <meta name="description" content="Visor del mantell nival per franges altitudinals a partir d'imatges Sentinel-2 (NDSI i Cloud Score+), fet amb Google Earth Engine.">
   <style>
     :root {
@@ -80,6 +80,8 @@
     }
     header h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2.2rem); }
     header p { margin: 0; opacity: .9; }
+    header .subtitol { font-size: clamp(1.05rem, 2vw, 1.3rem); font-weight: 600; opacity: 1; margin-bottom: 6px; }
+    header .tecnic { font-size: .88rem; opacity: .8; }
     nav { margin-top: 14px; display: flex; gap: 18px; flex-wrap: wrap; font-size: .95rem; }
     nav a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.5); }
     nav a:hover { border-bottom-color: #fff; }
@@ -368,8 +370,9 @@
 <header>
   <canvas id="neu-cau" aria-hidden="true"></canvas>
   <div class="contingut">
-    <h1>Mantell nival per franges altitudinals</h1>
-    <p>Sentinel-2 · NDSI · Cloud Score+ · MDE 5 m — visor interactiu fet amb Google Earth Engine</p>
+    <h1>La neu en xifres</h1>
+    <p class="subtitol">Superfície, cota i orientació</p>
+    <p class="tecnic">Sentinel-2 · NDSI · Cloud Score+ · MDE 5 m — visor interactiu fet amb Google Earth Engine</p>
     <nav>
       <a href="#estat" id="nav-estat" hidden>Estat actual</a>
       <a href="#visor">Visor</a>
