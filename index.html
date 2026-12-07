@@ -838,9 +838,15 @@
     var neu = L.imageOverlay(m.capes.neu + v, m.limits, { opacity: 0.9, attribution: 'Neu: Sentinel-2 © Copernicus' }).addTo(mapaL);
     // Control de transparència de les capes
     var Opacitat = L.Control.extend({ options: { position: 'topleft' }, onAdd: function () {
-      var d = L.DomUtil.create('div', 'control-opacitat leaflet-bar');
-      d.innerHTML = '<label>Neu <input type="range" min="0" max="100" value="90" data-capa="neu"></label>' +
-                    '<label>Satèl·lit <input type="range" min="0" max="100" value="0" data-capa="rgb"></label>';
+      var d = L.DomUtil.create('div', 'control-opacitat leaflet-bar plegat');
+      d.innerHTML = '<button type="button" class="obre-opac" title="Transparència de les capes" aria-label="Transparència de les capes" aria-expanded="false"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>' +
+                    '<div class="cos-opac"><label>Neu <input type="range" min="0" max="100" value="90" data-capa="neu"></label>' +
+                    '<label>Satèl·lit <input type="range" min="0" max="100" value="0" data-capa="rgb"></label>' +
+                    '<button type="button" class="tanca-opac" aria-label="Amaga">×</button></div>';
+      var obre = d.querySelector('.obre-opac');
+      function plega(si) { d.classList.toggle('plegat', si); obre.setAttribute('aria-expanded', si ? 'false' : 'true'); }
+      obre.addEventListener('click', function () { plega(false); });
+      d.querySelector('.tanca-opac').addEventListener('click', function () { plega(true); });
       L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
       d.querySelectorAll('input').forEach(function (inp) {
         inp.addEventListener('input', function () {
