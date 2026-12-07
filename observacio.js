@@ -277,8 +277,36 @@
   }
 
   // ---------- 4. Webcams ----------
+  // Emissió en directe (HLS). Safari/iOS el reprodueixen de forma nativa; la resta, amb hls.js (vendor/).
+  var DIRECTE = 'https://newlive.projecte4estacions.com/live.m3u8';
+  function initDirecte() {
+    var v = $('c-video'), avis = $('c-video-avis');
+    function falla() {
+      avis.hidden = false;
+      var et = document.querySelector('.etiq-directe'); if (et) { et.hidden = true; }
+      avis.innerHTML = 'Ara mateix l\'emissió en directe no està disponible.<br><a href="https://app.projecte4estacions.com/" target="_blank" rel="noopener">Obre les càmeres al Projecte 4 Estacions ↗</a>';
+    }
+    function engega() { v.muted = true; var p = v.play(); if (p && p.catch) { p.catch(function () {}); } }
+    if (window.Hls && Hls.isSupported()) {
+      var hls = new Hls({ lowLatencyMode: true, liveSyncDurationCount: 3 });
+      hls.on(Hls.Events.MANIFEST_PARSED, engega);
+      hls.on(Hls.Events.ERROR, function (e, d) {
+        if (!d.fatal) { return; }
+        if (d.type === Hls.ErrorTypes.MEDIA_ERROR) { hls.recoverMediaError(); } else { hls.destroy(); falla(); }
+      });
+      hls.loadSource(DIRECTE); hls.attachMedia(v);
+    } else if (v.canPlayType('application/vnd.apple.mpegurl')) {
+      v.src = DIRECTE; v.addEventListener('error', falla); engega();
+    } else { falla(); }
+    // Atura el vídeo quan la pestanya no es veu (estalvia dades) i el reprèn en tornar-hi
+    botons.forEach(function (b) { b.addEventListener('click', function () { if ($('p-cams').hidden) { v.pause(); } else if (avis.hidden) { engega(); } }); });
+  }
+
   function initCams() {
     var graella = $('c-graella'), filtre = $('c-filtre');
+    var s = document.createElement('script');
+    s.src = 'vendor/hls.light.min.js'; s.onload = initDirecte; s.onerror = initDirecte;
+    document.head.appendChild(s);
     function pinta() {
       var min = Number(filtre.value), r = Date.now();
       graella.innerHTML = WEBCAMS.filter(function (c) { return c[3] >= min; }).map(function (c) {

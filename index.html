@@ -301,6 +301,11 @@
     .bpa-zona details p { white-space: pre-line; margin: 6px 0 0; }
     .bpa-escala { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .8rem; color: var(--suau); margin: 10px 0 0; }
     .bpa-escala i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; border: 1px solid rgba(0,0,0,.2); }
+    .directe { margin: 0 0 16px; border: 1px solid var(--targeta-vora); border-radius: 10px; overflow: hidden; background: #000; position: relative; }
+    .directe video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #000; }
+    .directe .etiq-directe { position: absolute; top: 10px; left: 10px; padding: 2px 9px; border-radius: 999px; background: #e5484d; color: #fff; font-size: .75rem; font-weight: 700; letter-spacing: .04em; pointer-events: none; }
+    .directe .avis-directe { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: #dfe7f2; font-size: .92rem; background: rgba(8, 22, 46, .85); }
+    .directe .avis-directe a { color: #8fc1ff; }
     .webcams { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 12px; }
     .webcam { border: 1px solid var(--targeta-vora); border-radius: 10px; overflow: hidden; background: var(--targeta-b); text-decoration: none; color: inherit; display: block; }
     .webcam img { width: 100%; aspect-ratio: 5 / 3; object-fit: cover; display: block; background: var(--fons); }
@@ -478,7 +483,14 @@
   </div>
 
   <div class="panell" role="tabpanel" id="p-cams" aria-labelledby="tab-cams" hidden>
-    <p class="intro">Darrera imatge de les càmeres del <a href="https://app.projecte4estacions.com/" target="_blank" rel="noopener">Projecte 4 Estacions</a>. Es refresquen soles cada 5 minuts; clica una imatge per veure-la a mida completa.</p>
+    <p class="intro">Emissió en directe i darrera imatge de les càmeres del <a href="https://app.projecte4estacions.com/" target="_blank" rel="noopener">Projecte 4 Estacions</a>. Es refresquen soles cada 5 minuts; clica una imatge per veure-la a mida completa.</p>
+    <h3 style="margin:4px 0 8px">En directe</h3>
+    <div class="directe">
+      <video id="c-video" controls muted playsinline preload="none" aria-label="Vídeo en directe del Projecte 4 Estacions"></video>
+      <span class="etiq-directe">● EN DIRECTE</span>
+      <div class="avis-directe" id="c-video-avis" hidden></div>
+    </div>
+    <h3 style="margin:4px 0 8px">Darreres imatges</h3>
     <div class="filtre-cams">
       <label>Mostra: <select id="c-filtre">
         <option value="1500">Alta muntanya (≥ 1.500 m)</option>
@@ -486,7 +498,7 @@
       </select></label>
     </div>
     <div class="webcams" id="c-graella"></div>
-    <p class="obs-peu">Imatges: <a href="https://app.projecte4estacions.com/" target="_blank" rel="noopener">Projecte 4 Estacions</a> i entitats col·laboradores, llicència CC BY-NC-SA 4.0. Si t'agrada el projecte, dona-li suport a la seva web.</p>
+    <p class="obs-peu">Imatges: <a href="https://app.projecte4estacions.com/" target="_blank" rel="noopener">Projecte 4 Estacions</a> i entitats col·laboradores, llicència CC BY-NC-SA 4.0. Reproductor de vídeo: hls.js (Apache 2.0). Si t'agrada el projecte, dona-li suport a la seva web.</p>
   </div>
 </section>
 
