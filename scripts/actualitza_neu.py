@@ -238,8 +238,9 @@ def estadistiques(c, data):
     return ee.List(res.get('groups')).getInfo()
 
 
-def mapa_neu(c, data):
-    """Desa dades/mapa_neu.png: color real Sentinel-2 del dia, neu detectada en cian i fora de l'àmbit enfosquit."""
+def mapa_neu(c, data, fitxer, zona=None):
+    """Desa un PNG: color real Sentinel-2 del dia, neu detectada en cian i fora de l'àmbit (o de la zona) enfosquit.
+    zona: índex (1..n) d'una zona nivoclimàtica per fer-ne un mapa ampliat; None = tota l'àrea."""
     d0 = ee.Date(data)
     col = col_s2(c['geom'], d0, d0.advance(1, 'day'))
     rgb = col.select(['B4', 'B3', 'B2']).mosaic().visualize(min=0, max=3500, gamma=1.3)
@@ -249,18 +250,46 @@ def mapa_neu(c, data):
     llindar = ee.Image.constant(PAR['ndsi']).where(c['bosc'], PAR['ndsiBosc'])
     neu = ndsi.gte(llindar).And(image.select('B8').gt(LLINDAR_NIR))
     neu_vis = neu.selfMask().visualize(palette=['22d3ee'], opacity=0.55)
-    dins = ee.Image(0).paint(ee.FeatureCollection(AOI), 1)
+    zones = ee.FeatureCollection(ZONES)
+    if zona is None:
+        ambit = ee.FeatureCollection(AOI)
+        regio = c['geom'].bounds()
+    else:
+        ambit = ee.FeatureCollection([ee.Feature(zones.toList(zones.size()).get(zona - 1))])
+        regio = ambit.geometry().bounds().buffer(1500).bounds()
+    dins = ee.Image(0).paint(ambit, 1)
     fora = dins.eq(0).selfMask().visualize(palette=['0b1424'], opacity=0.6)
-    vores = ee.Image().byte().paint(ee.FeatureCollection(ZONES), 1, 1).visualize(palette=['ffffff'], opacity=0.7)
+    vores = ee.Image().byte().paint(zones, 1, 1).visualize(palette=['ffffff'], opacity=0.6)
     composicio = rgb.blend(neu_vis).blend(fora).blend(vores)
-    url = composicio.getThumbURL({'region': c['geom'].bounds(), 'dimensions': 1600, 'format': 'png'})
+    if zona is not None:
+        composicio = composicio.blend(ee.Image().byte().paint(ambit, 1, 3).visualize(palette=['ffffff']))
+    url = composicio.getThumbURL({'region': regio, 'dimensions': 1600, 'format': 'png'})
     with urllib.request.urlopen(url, timeout=300) as r:
         contingut = r.read()
     if not contingut.startswith(b'\x89PNG'):
         raise RuntimeError('la miniatura no és un PNG')
-    with open(F_MAPA, 'wb') as f:
+    with open(os.path.join(ARREL, fitxer), 'wb') as f:
         f.write(contingut)
-    print('Mapa de neu desat (%s, %d kB).' % (data, len(contingut) // 1024))
+    print('Mapa de neu desat: %s (%s, %d kB).' % (fitxer, data, len(contingut) // 1024))
+
+
+def mapes_neu(c, data, mapa_vell):
+    """Mapa de tota l'àrea i un d'ampliat per a cada zona. Si un falla, es conserva l'anterior."""
+    vell = mapa_vell if mapa_vell and mapa_vell.get('data') == data else {}
+    mapa = {'fitxer': 'dades/mapa_neu.png', 'data': data, 'zones': dict(vell.get('zones') or {})}
+    try:
+        amb_reintents(lambda: mapa_neu(c, data, mapa['fitxer']), 'mapa de neu', intents=3)
+    except Exception as e:      # el mapa és opcional
+        print('No s\'ha pogut fer el mapa de neu: %s' % e)
+        return mapa_vell
+    for i, nom in enumerate(c['noms_zones'], start=1):
+        fitxer = 'dades/mapa_neu_z%d.png' % i
+        try:
+            amb_reintents(lambda: mapa_neu(c, data, fitxer, zona=i), 'mapa de %s' % nom, intents=3)
+            mapa['zones'][nom] = fitxer
+        except Exception as e:
+            print('No s\'ha pogut fer el mapa de %s: %s' % (nom, e))
+    return mapa
 
 
 # =====================================================================
@@ -533,12 +562,9 @@ def main():
         actual['zones'] = {canvi.get(k, k): v for k, v in actual['zones'].items()}
     if actual:
         actual['mapa'] = mapa_vell
-        if not mapa_vell or mapa_vell.get('data') != actual['data'] or not os.path.exists(F_MAPA):
-            try:
-                amb_reintents(lambda: mapa_neu(c, actual['data']), 'mapa de neu', intents=3)
-                actual['mapa'] = {'fitxer': 'dades/mapa_neu.png', 'data': actual['data']}
-            except Exception as e:      # el mapa és opcional: si falla, es manté l'anterior
-                print('No s\'ha pogut fer el mapa de neu: %s' % e)
+        if (not mapa_vell or mapa_vell.get('data') != actual['data'] or not mapa_vell.get('zones')
+                or not os.path.exists(F_MAPA)):
+            actual['mapa'] = mapes_neu(c, actual['data'], mapa_vell)
         if not actual.get('mapa'):
             actual.pop('mapa', None)
         actual['actualitzat'] = ara

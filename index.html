@@ -435,7 +435,7 @@
   <figure class="mapa-neu" id="mapa-neu" hidden>
     <a id="mapa-enllac" target="_blank" rel="noopener"><img id="mapa-img" alt="Mapa de la neu detectada a l'última imatge de satèl·lit" loading="lazy"></a>
     <figcaption><b>Mapa de neu · <span id="mapa-data"></span></b>
-      <span class="llegenda-mapa"><i class="m-neu"></i> neu detectada <i class="m-fora"></i> fora de l'àmbit</span>
+      <span class="llegenda-mapa"><i class="m-neu"></i> neu detectada <i class="m-fora"></i> <span id="mapa-fora">fora de l'àmbit</span></span>
       <span class="peu-mapa">Imatge Sentinel-2 en color real. Els núvols es veuen blancs o grisos però no es compten com a neu.</span></figcaption>
   </figure>
 
@@ -825,13 +825,6 @@
     document.getElementById('e-peu').textContent = 'Càlcul automàtic setmanal amb Google Earth Engine (resolució ' +
       ((serie.parametres || {}).escala_m || 30) + ' m, dies amb almenys un ' + Math.round(((serie.parametres || {}).min_visible || 0.5) * 100) +
       ' % de l\'àrea visible). La cota de neu només es mostra quan hi ha almenys un 2 % de superfície nevada i l\'ajust té R² ≥ 0,7. Darrera actualització: ' + (serie.actualitzat || '–').replace('T', ' ').replace('Z', ' UTC') + '.';
-    if (actual.mapa && actual.mapa.fitxer) {
-      var urlMapa = actual.mapa.fitxer + '?v=' + encodeURIComponent(actual.mapa.data);
-      document.getElementById('mapa-img').src = urlMapa;
-      document.getElementById('mapa-enllac').href = urlMapa;
-      document.getElementById('mapa-data').textContent = dataLlarga(actual.mapa.data);
-      document.getElementById('mapa-neu').hidden = false;
-    }
     document.getElementById('sel-dia').addEventListener('change', function (e) { diaTriat = e.target.value; pintaPerfil(); });
     pinta();
     carrega('dades/perfils.json').then(function (p) { perfils = p; clauPerfil = ''; pinta(); }).catch(function () {});
@@ -860,6 +853,7 @@
     var colorNeu = fosc() ? '#5aa2ff' : '#1f6feb', colorText = fosc() ? '#dfe7f2' : '#1d2330';
 
     // --- Estat actual
+    pintaMapa(zona);
     var z = (actual.zones || {})[zona];
     document.getElementById('e-data').textContent = dataLlarga(actual.data);
     document.getElementById('e-vis').textContent = actual.visible + ' % de l\'àrea visible';
@@ -1022,6 +1016,20 @@
       }
     }
     document.getElementById('comp-text').textContent = hiHaMitjana ? txt : 'Encara no hi ha prou temporades per calcular la mitjana.';
+  }
+
+  // Mapa de neu: el de la zona triada (ampliat) o el de tota l'àrea
+  function pintaMapa(zona) {
+    var m = actual.mapa;
+    if (!m || !m.fitxer) { return; }
+    var f = (m.zones || {})[zona] || m.fitxer;
+    var url = f + '?v=' + encodeURIComponent(m.data);
+    var img = document.getElementById('mapa-img');
+    if (img.getAttribute('src') !== url) { img.src = url; }
+    document.getElementById('mapa-enllac').href = url;
+    document.getElementById('mapa-data').textContent = dataLlarga(m.data) + ((m.zones || {})[zona] ? ' · ' + netejaNom(zona) : '');
+    document.getElementById('mapa-fora').textContent = (m.zones || {})[zona] ? 'fora de la zona' : 'fora de l\'àmbit';
+    document.getElementById('mapa-neu').hidden = false;
   }
 
   // Perfil d'un dia: de dades/perfils.json o, si no hi és, de l'última imatge (actual.json)
