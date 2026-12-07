@@ -42,6 +42,7 @@ CRS = 'EPSG:25831'
 MIN_HA_AJUST = 5
 MIN_HA_GRAFIC = 1
 MIN_VISIBLE = 0.5               # fracció mínima de l'àrea visible perquè un dia es desi
+MESOS_TEMPORADA = {10, 11, 12, 1, 2, 3, 4, 5, 6}   # d'octubre a juny
 
 N_FRANGES = round((COTA_MAX - COTA_MIN) / PAS)
 NOMS_ORIENT = ['Pla', 'N', 'E', 'S', 'O']
@@ -103,17 +104,43 @@ def capes():
     n = zones.size()
     llista = zones.toList(n)
 
+    # Camp amb el nom de la zona: CAMP_NOM_ZONA si existeix; si no, el primer camp de text
+    props = ee.Feature(zones.first()).toDictionary().getInfo()
+    print('Camps de les zones:', props)
+    camp = CAMP_NOM_ZONA if CAMP_NOM_ZONA in props else None
+    if camp is None:
+        preferits = ['nom', 'name', 'nom_zona', 'zona', 'zone', 'nom_zn', 'zn', 'id_zona']
+        per_minuscula = {k.lower(): k for k in props}
+        camp = next((per_minuscula[k] for k in preferits if k in per_minuscula), None)
+    if camp is None:
+        camp = next((k for k, v in props.items() if isinstance(v, str)), None)
+    print('Camp de nom de zona:', camp)
+    n_py = zones.size().getInfo()
+    valors = zones.aggregate_array(camp).getInfo() if camp else []
+    if len(valors) != n_py:                      # algun valor buit: no es poden aparellar
+        valors = []
+    noms_zones = []
+    for i in range(n_py):
+        v = valors[i] if i < len(valors) else None
+        if v is None or str(v).strip() == '':
+            noms_zones.append('Zona %d' % (i + 1))
+        elif isinstance(v, (int, float)) or str(v).replace('.', '', 1).isdigit():
+            noms_zones.append('Zona %s' % (int(v) if float(v).is_integer() else v))
+        else:
+            noms_zones.append(str(v).strip())
+    vistos = {}
+    for i, nm in enumerate(noms_zones):          # noms repetits -> "Nom (2)"
+        vistos[nm] = vistos.get(nm, 0) + 1
+        if vistos[nm] > 1:
+            noms_zones[i] = '%s (%d)' % (nm, vistos[nm])
+    print('Zones:', noms_zones)
+
     def amb_id(i):
         i = ee.Number(i).toInt()
-        f = ee.Feature(llista.get(i.subtract(1)))
-        nom = ee.Algorithms.If(f.propertyNames().contains(CAMP_NOM_ZONA),
-                               ee.Algorithms.String(f.get(CAMP_NOM_ZONA)),
-                               ee.String('Zona ').cat(i.format()))
-        return f.set({'zona_id': i, 'zona_nom': nom})
+        return ee.Feature(llista.get(i.subtract(1))).set({'zona_id': i})
 
     zones_id = ee.FeatureCollection(ee.List.sequence(1, n).map(amb_id))
     zona_img = ee.Image().paint(zones_id, 'zona_id').unmask(0).int().rename('zona')
-    noms_zones = zones_id.aggregate_array('zona_nom').getInfo()
 
     dins_rang = dem.gt(COTA_MIN).And(dem.lte(COTA_MAX))
     franja = dem.subtract(COTA_MIN).divide(PAS).ceil().subtract(1)
@@ -121,7 +148,7 @@ def capes():
             .add(orient.multiply(100)).add(franja).int().rename('clau'))
 
     return dict(geom=geom, bosc=bosc, area_ha=area_ha, dins_rang=dins_rang,
-                clau=clau, noms_zones=[str(x) for x in noms_zones])
+                clau=clau, noms_zones=noms_zones)
 
 
 
@@ -353,12 +380,15 @@ def llegeix(fitxer, defecte):
 def desa(fitxer, contingut):
     os.makedirs(os.path.dirname(fitxer), exist_ok=True)
     with open(fitxer, 'w', encoding='utf-8') as f:
-        json.dump(contingut, f, ensure_ascii=False, indent=1)
+        json.dump(contingut, f, ensure_ascii=False, separators=(',', ':'))
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--des', help='data inicial AAAA-MM-DD (recalcula des d\'aquí)')
+    ap.add_argument('--temporada', type=int,
+                    help='any d\'inici d\'una temporada sencera (p. ex. 2019 = oct. 2019 - jun. 2020); '
+                         'no fa res si ja està calculada')
     args = ap.parse_args()
 
     serie = llegeix(F_SERIE, {})
@@ -367,19 +397,28 @@ def main():
     registres = {r['data']: r for r in serie.get('dies', [])}
 
     avui = dt.date.today()
-    if args.des:
+    fi = avui
+    if args.temporada:
+        inici = dt.date(args.temporada, 10, 1)
+        fi = min(avui, dt.date(args.temporada + 1, 6, 30))
+        ja = [k for k in registres if inici.isoformat() <= k <= fi.isoformat()]
+        if len(ja) >= 10:
+            print('La temporada %d-%d ja té %d dies calculats: no es recalcula.' % (args.temporada, args.temporada + 1, len(ja)))
+            return 0
+    elif args.des:
         inici = dt.date.fromisoformat(args.des)
     elif registres:
         inici = dt.date.fromisoformat(max(registres)) + dt.timedelta(days=1)
     else:                               # sense dades reals: tota la temporada (des de l'1 d'octubre)
         inici = dt.date(avui.year if avui.month >= 10 else avui.year - 1, 10, 1)
-    fi = avui + dt.timedelta(days=1)
-    print('Cercant imatges entre %s i %s…' % (inici, avui))
+    print('Cercant imatges entre %s i %s…' % (inici, fi))
+    fi = fi + dt.timedelta(days=1)
 
     inicia_ee()
     c = capes()
     dies = fraccions_visibles(c, inici.isoformat(), fi.isoformat())
-    candidats = [(d, f or 0) for d, f in dies if (f or 0) >= MIN_VISIBLE]
+    candidats = [(d, f or 0) for d, f in dies
+                 if (f or 0) >= MIN_VISIBLE and int(d[5:7]) in MESOS_TEMPORADA]
     print('%d dies amb imatge, %d amb prou superfície visible.' % (len(dies), len(candidats)))
 
     nous = 0
@@ -396,23 +435,33 @@ def main():
         print('  %s · visible %d %% · cota %s' % (data, round(vis * 100),
               registres[data]['zones']['Tota l\'àrea']['cota_text']))
 
+    zones_noves = ['Tota l\'àrea'] + c['noms_zones']
+    zones_velles = serie.get('zones') or []
+    if zones_velles and zones_velles != zones_noves and len(zones_velles) == len(zones_noves):
+        canvi = dict(zip(zones_velles, zones_noves))
+        for r in registres.values():
+            r['zones'] = {canvi.get(k, k): v for k, v in r['zones'].items()}
+
     ultim_amb_perfil = resultat_dia(ultim[0], c['noms_zones'], ultim[1], ultim[2], amb_perfil=True) if ultim else None
     ara = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
     desa(F_SERIE, {
         'actualitzat': ara,
         'parametres': dict(PAR, escala_m=ESCALA, min_visible=MIN_VISIBLE,
                            cota_min=COTA_MIN, cota_max=COTA_MAX, pas=PAS),
-        'zones': ['Tota l\'àrea'] + c['noms_zones'],
+        'zones': zones_noves,
         'dies': [registres[k] for k in sorted(registres)],
     })
-    if ultim_amb_perfil:
-        ultim_amb_perfil['actualitzat'] = ara
-        desa(F_ACTUAL, ultim_amb_perfil)
-    else:
-        actual = llegeix(F_ACTUAL, None)
-        if actual and not actual.get('exemple'):
-            actual['actualitzat'] = ara
-            desa(F_ACTUAL, actual)
+    actual = llegeix(F_ACTUAL, None)
+    if actual and actual.get('exemple'):
+        actual = None
+    if ultim_amb_perfil and (not actual or ultim_amb_perfil['data'] >= actual['data']):
+        actual = ultim_amb_perfil
+    elif actual and zones_velles != zones_noves and len(zones_velles) == len(zones_noves):
+        canvi = dict(zip(zones_velles, zones_noves))
+        actual['zones'] = {canvi.get(k, k): v for k, v in actual['zones'].items()}
+    if actual:
+        actual['actualitzat'] = ara
+        desa(F_ACTUAL, actual)
     print('Fet: %d dies nous. Total a la sèrie: %d.' % (nous, len(registres)))
 
 

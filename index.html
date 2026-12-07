@@ -508,6 +508,20 @@
   function num(x) { return x == null ? '–' : Math.round(x).toLocaleString('ca-ES'); }
   function temporadaDe(d) { var a = Number(d.slice(0, 4)), m = Number(d.slice(5, 7)); return m >= 9 ? a + '-' + (a + 1) : (a - 1) + '-' + a; }
 
+  // La cota només és fiable si hi ha prou neu i l'ajust és bo
+  var MIN_PCT_COTA = 2, MIN_R2_COTA = 0.7;
+  function fiable(z) { return z && z.pct_nevat != null && z.pct_nevat >= MIN_PCT_COTA && (z.r2 == null || z.r2 >= MIN_R2_COTA); }
+  function cotaCurta(z, v, curt) {
+    var p = (serie && serie.parametres) || {}, cmax = p.cota_max || 3200, cmin = p.cota_min || 1000;
+    if (!fiable(z)) { return ['–', 'Massa poca neu per calcular-la amb fiabilitat']; }
+    if (v.cota != null) { return [num(v.cota) + (curt ? '' : ' m'), '']; }
+    var t = v.cota_text || '';
+    if (t.indexOf('<') === 0) { return ['< ' + num(cmin) + (curt ? '' : ' m'), 'Hi ha neu fins a les cotes més baixes']; }
+    if (t.indexOf('>') === 0 || t.indexOf('50 %') >= 0) { return ['> ' + num(cmax) + (curt ? '' : ' m'), 'El % nevat no arriba al 50 % en cap franja']; }
+    return ['–', 'Dades insuficients'];
+  }
+  function cotaGrafic(z, v) { return fiable(z) ? v : null; }
+
   function carrega(f) {
     return fetch(f, { cache: 'no-cache' }).then(function (r) { if (!r.ok) { throw new Error(f); } return r.json(); });
   }
@@ -533,7 +547,7 @@
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', pinta);
     document.getElementById('e-peu').textContent = 'Càlcul automàtic setmanal amb Google Earth Engine (resolució ' +
       ((serie.parametres || {}).escala_m || 30) + ' m, dies amb almenys un ' + Math.round(((serie.parametres || {}).min_visible || 0.5) * 100) +
-      ' % de l\'àrea visible). Darrera actualització: ' + (serie.actualitzat || '–').replace('T', ' ').replace('Z', ' UTC') + '.';
+      ' % de l\'àrea visible). La cota de neu només es mostra quan hi ha almenys un 2 % de superfície nevada i l\'ajust té R² ≥ 0,7. Darrera actualització: ' + (serie.actualitzat || '–').replace('T', ' ').replace('Z', ' UTC') + '.';
     pinta();
   }).catch(function () { /* sense dades: la secció queda amagada */ });
 
@@ -564,11 +578,13 @@
     if (z) {
       document.getElementById('e-sup').textContent = num(z.neu_est_ha) + ' ha';
       document.getElementById('e-pct').textContent = (z.pct_nevat == null ? '–' : z.pct_nevat.toLocaleString('ca-ES')) + ' % de la superfície nevada';
-      document.getElementById('e-cota').textContent = z.cota_text;
-      document.getElementById('e-r2').textContent = z.r2 == null ? '' : 'R² de l\'ajust: ' + z.r2.toLocaleString('ca-ES');
+      var cz = cotaCurta(z, z);
+      document.getElementById('e-cota').textContent = cz[0];
+      document.getElementById('e-r2').textContent = cz[1] ||
+        (z.r2 == null ? '' : 'R² de l\'ajust: ' + z.r2.toLocaleString('ca-ES'));
       document.getElementById('e-orient').innerHTML = ORIENT.map(function (o) {
         var v = (z.orient || {})[o[0]] || {};
-        return '<div><b>' + (v.cota == null ? '–' : num(v.cota)) + '</b>' + o[0] + '</div>';
+        return '<div><b>' + cotaCurta(z, v, true)[0] + '</b>' + o[0] + '</div>';
       }).join('');
     }
 
@@ -589,11 +605,12 @@
       options: Chart.helpers.merge(opcionsBase({ plugins: { legend: { display: false } }, scales: { x: eixTemps, y: { beginAtZero: true } } }), titolData)
     });
 
-    var sets = [{ label: 'Total', data: punts(function (r) { return r.cota; }), borderColor: colorText,
-                  backgroundColor: colorText, borderWidth: 3, tension: .25, pointRadius: 3, spanGaps: true }];
+    var BUIT_MAX = 16 * 86400000;      // no uneix punts separats més de 16 dies
+    var sets = [{ label: 'Total', data: punts(function (r) { return cotaGrafic(r, r.cota); }), borderColor: colorText,
+                  backgroundColor: colorText, borderWidth: 3, tension: .25, pointRadius: 3, spanGaps: BUIT_MAX }];
     ORIENT.forEach(function (o) {
-      sets.push({ label: o[0], data: punts(function (r) { return ((r.orient || {})[o[0]] || {}).cota; }),
-        borderColor: o[1], backgroundColor: o[1], borderWidth: 1.5, tension: .25, pointRadius: 2, spanGaps: true });
+      sets.push({ label: o[0], data: punts(function (r) { return cotaGrafic(r, ((r.orient || {})[o[0]] || {}).cota); }),
+        borderColor: o[1], backgroundColor: o[1], borderWidth: 1.5, tension: .25, pointRadius: 2, spanGaps: BUIT_MAX });
     });
     dibuixa('g-cota', { type: 'line', data: { datasets: sets }, options: Chart.helpers.merge(opcionsBase({ scales: { x: eixTemps } }), titolData) });
 

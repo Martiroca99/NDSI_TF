@@ -1,0 +1,59 @@
+name: Calcula temporades anteriors
+
+# Càlcul únic de les temporades passades (d'octubre a juny), de la més recent a la més antiga.
+# Desa cada temporada en acabar-la. Si s'atura per temps, torna-la a llançar: continua on ho havia deixat.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/temporades.yml'
+  workflow_dispatch:
+    inputs:
+      des_de:
+        description: "Primera temporada a calcular (any d'inici, p. ex. 2017)"
+        required: false
+        default: '2017'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualitza-neu
+  cancel-in-progress: false
+
+jobs:
+  temporades:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Instal·la dependències
+        run: pip install -r requirements.txt
+
+      - name: Calcula i desa temporada a temporada
+        env:
+          EE_SERVICE_ACCOUNT_KEY: ${{ secrets.EE_SERVICE_ACCOUNT_KEY }}
+          EE_PROJECT: ${{ secrets.EE_PROJECT }}
+          DES_DE: ${{ github.event.inputs.des_de }}
+        run: |
+          git config user.name "actualitzacio-neu[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          primer=${DES_DE:-2017}
+          darrer=$(( $(date -u +%m) >= 10 ? $(date -u +%Y) - 1 : $(date -u +%Y) - 2 ))
+          for any in $(seq "$darrer" -1 "$primer"); do
+            echo "::group::Temporada $any-$((any + 1))"
+            python scripts/actualitza_neu.py --temporada "$any"
+            git add dades/
+            if ! git diff --cached --quiet; then
+              git commit -m "Temporada $any-$((any + 1)) calculada"
+              git pull --rebase origin main
+              git push
+            fi
+            echo "::endgroup::"
+          done
