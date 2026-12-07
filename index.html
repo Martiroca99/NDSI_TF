@@ -225,7 +225,7 @@
     .estat .detall { display: block; font-size: .85rem; color: var(--suau); margin-top: 2px; }
     .orients { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 6px; }
     .orients div { text-align: center; font-size: .8rem; color: var(--suau); }
-    .orients b { display: block; font-size: 1rem; color: var(--xifra); }
+    .orients b { display: block; font-size: .95rem; color: var(--xifra); white-space: nowrap; }
     .grafics { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; margin-top: 12px; }
     .grafic { border: 1px solid var(--targeta-vora); border-radius: 10px; padding: 10px 12px 6px; background: var(--targeta-b); }
     .grafic h3 { margin: 0 0 6px; font-size: .95rem; }
@@ -725,14 +725,15 @@
       options: Chart.helpers.merge(opcionsBase({ plugins: { legend: { display: false } }, scales: { x: eixTemps, y: { beginAtZero: true } } }), titolData)
     });
 
-    var BUIT_MAX = 16 * 86400000;      // no uneix punts separats més de 16 dies
+    var BUIT_MAX = 16 * 86400000;      // els trams entre punts separats més de 16 dies es dibuixen discontinus
+    var tramBuit = { borderDash: function (ctx) { return ctx.p1.parsed.x - ctx.p0.parsed.x > BUIT_MAX ? [6, 5] : undefined; } };
     var sets = [{ label: 'Total', data: punts(function (r) { return cotaGrafic(r, r.cota); }), borderColor: colorText,
-                  backgroundColor: colorText, borderWidth: 3, tension: .25, pointRadius: 3, spanGaps: BUIT_MAX }];
+                  backgroundColor: colorText, borderWidth: 3, tension: .25, pointRadius: 3, spanGaps: true, segment: tramBuit }];
     ORIENT.forEach(function (o) {
       sets.push({ label: o[0], data: punts(function (r) { return cotaGrafic(r, ((r.orient || {})[o[0]] || {}).cota); }),
-        borderColor: o[1], backgroundColor: o[1], borderWidth: 1.5, tension: .25, pointRadius: 2, spanGaps: BUIT_MAX });
+        borderColor: o[1], backgroundColor: o[1], borderWidth: 1.5, tension: .25, pointRadius: 2, spanGaps: true, segment: tramBuit });
     });
-    dibuixa('g-cota', { type: 'line', data: { datasets: sets }, options: Chart.helpers.merge(opcionsBase({ scales: { x: eixTemps } }), titolData) });
+    dibuixa('g-cota', { type: 'line', data: { datasets: sets }, options: Chart.helpers.merge(opcionsBase({ scales: { x: eixTemps, y: { min: 0, suggestedMax: ((serie.parametres || {}).cota_max || 3200) } } }), titolData) });
 
     // --- Perfil de l'última imatge
     var pf = z && z.perfil;
