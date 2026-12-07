@@ -428,9 +428,9 @@
   <div class="estat">
     <div class="xifra"><span class="etiqueta">Última imatge vàlida</span><span class="valor" id="e-data">–</span><span class="detall" id="e-vis"></span></div>
     <div class="xifra"><span class="etiqueta">Superfície nevada estimada</span><span class="valor" id="e-sup">–</span><span class="detall" id="e-pct"></span></div>
-    <div class="xifra"><span class="etiqueta">Cota de neu (50 %)</span><span class="valor" id="e-cota">–</span><span class="detall" id="e-r2"></span></div>
-    <div class="xifra"><span class="etiqueta">Cota de neu per orientació</span>
-      <div class="orients" id="e-orient"></div></div>
+    <div class="xifra"><span class="etiqueta" id="e-cota-et">Cota de neu (50 %)</span><span class="valor" id="e-cota">–</span><span class="detall" id="e-r2"></span></div>
+    <div class="xifra"><span class="etiqueta" id="e-orient-et">Cota de neu per orientació</span>
+      <div class="orients" id="e-orient"></div><span class="detall" id="e-orient-nota"></span></div>
   </div>
   <figure class="mapa-neu" id="mapa-neu" hidden>
     <a id="mapa-enllac" target="_blank" rel="noopener"><img id="mapa-img" alt="Mapa de la neu detectada a l'última imatge de satèl·lit" loading="lazy"></a>
@@ -772,15 +772,6 @@
   // La cota només és fiable si hi ha prou neu i l'ajust és bo
   var MIN_PCT_COTA = 2, MIN_R2_COTA = 0.7;
   function fiable(z) { return z && z.pct_nevat != null && z.pct_nevat >= MIN_PCT_COTA && (z.r2 == null || z.r2 >= MIN_R2_COTA); }
-  function cotaCurta(z, v, curt) {
-    var p = (serie && serie.parametres) || {}, cmax = p.cota_max || 3200, cmin = p.cota_min || 1000;
-    if (!fiable(z)) { return ['–', 'Massa poca neu per calcular-la amb fiabilitat']; }
-    if (v.cota != null) { return [num(v.cota) + (curt ? '' : ' m'), '']; }
-    var t = v.cota_text || '';
-    if (t.indexOf('<') === 0) { return ['< ' + num(cmin) + (curt ? '' : ' m'), 'Hi ha neu fins a les cotes més baixes']; }
-    if (t.indexOf('>') === 0 || t.indexOf('50 %') >= 0) { return ['> ' + num(cmax) + (curt ? '' : ' m'), 'El % nevat no arriba al 50 % en cap franja']; }
-    return ['–', 'Dades insuficients'];
-  }
   // Valor per al gràfic de cota (1000–3100 m): sense neu suficient → dalt de tot; neu fins a baix → a baix de tot
   function valorCota(z, v) {
     if (!z) { return null; }
@@ -860,14 +851,7 @@
     if (z) {
       document.getElementById('e-sup').textContent = num(z.neu_est_ha) + ' ha';
       document.getElementById('e-pct').textContent = (z.pct_nevat == null ? '–' : z.pct_nevat.toLocaleString('ca-ES')) + ' % de la superfície nevada';
-      var cz = cotaCurta(z, z);
-      document.getElementById('e-cota').textContent = cz[0];
-      document.getElementById('e-r2').textContent = cz[1] ||
-        (z.r2 == null ? '' : 'R² de l\'ajust: ' + z.r2.toLocaleString('ca-ES'));
-      document.getElementById('e-orient').innerHTML = ORIENT.map(function (o) {
-        var v = (z.orient || {})[o[0]] || {};
-        return '<div><b>' + cotaCurta(z, v, true)[0] + '</b>' + o[0] + '</div>';
-      }).join('');
+      pintaCotes(z);
     }
 
     if (typeof Chart === 'undefined') { return; }
@@ -1016,6 +1000,85 @@
       }
     }
     document.getElementById('comp-text').textContent = hiHaMitjana ? txt : 'Encara no hi ha prou temporades per calcular la mitjana.';
+  }
+
+  // --- Targetes de cota de l'estat actual
+  // Si hi ha cota del 50 % fiable es mostra; si no, la cota on comença la neu (primera franja amb ≥ 20 % nevat)
+  var LLINDAR_INICI = 20, COTA_TOP = 3100;
+  function m(x) { return num(x); }
+  function iniciNeu(llista, franges) {
+    if (!llista) { return null; }
+    for (var i = 0; i < llista.length; i++) {
+      if (Number(franges[i].split('-')[0]) >= COTA_TOP) { break; }
+      if (llista[i] != null && llista[i] >= LLINDAR_INICI) { return Number(franges[i].split('-')[0]); }
+    }
+    return null;
+  }
+  function maximPerfil(llista, franges) {
+    var mx = null, at = null;
+    (llista || []).forEach(function (v, i) { if (Number(franges[i].split('-')[0]) < COTA_TOP && v != null && (mx == null || v > mx)) { mx = v; at = franges[i]; } });
+    return mx == null ? null : { pct: mx, franja: at };
+  }
+  function cota50(z, v) {     // cota del 50 % dins de 1000-3100, o null
+    if (!fiable(z) || !v || v.cota == null) { return null; }
+    return v.cota;
+  }
+  function pintaCotes(z) {
+    var et = document.getElementById('e-cota-et'), val = document.getElementById('e-cota'), det = document.getElementById('e-r2');
+    var etO = document.getElementById('e-orient-et'), notaO = document.getElementById('e-orient-nota');
+    var pf = z.perfil, fr = pf && pf.franges;
+    var c50 = cota50(z, z);
+    var mode;
+    if (z.pct_nevat == null || z.pct_nevat < MIN_PCT_COTA) { mode = 'sense'; }
+    else if (c50 != null) { mode = '50'; }
+    else if (pf && iniciNeu(pf.total, fr) != null) { mode = 'inici'; }
+    else { mode = 'dispersa'; }
+
+    var mx = pf ? maximPerfil(pf.total, fr) : null;
+    var onMax = mx ? 'màxim ' + Math.round(mx.pct) + ' % a ' + mx.franja.replace('-', '–') + ' m' : '';
+    if (mode === '50') {
+      et.textContent = 'Cota de neu (50 %)';
+      val.textContent = c50 > COTA_TOP ? '> ' + m(COTA_TOP) + ' m' : m(c50) + ' m';
+      det.textContent = 'Per sobre d\'aquesta cota, més de la meitat del terreny és nevat';
+    } else if (mode === 'inici') {
+      et.textContent = 'Cota on comença la neu';
+      val.textContent = '≈ ' + m(iniciNeu(pf.total, fr)) + ' m';
+      det.textContent = 'Mantell discontinu: cap franja arriba al 50 % nevat (' + onMax + ')';
+    } else if (mode === 'dispersa') {
+      et.textContent = 'Cota de neu';
+      val.textContent = 'Neu dispersa';
+      det.textContent = 'Clapes de neu sense mantell continu' + (onMax ? ' (' + onMax + ')' : '');
+    } else {
+      et.textContent = 'Cota de neu';
+      val.textContent = 'Gairebé sense neu';
+      det.textContent = 'Menys del ' + MIN_PCT_COTA + ' % de la superfície és nevada';
+    }
+
+    // Orientacions: mateix criteri que la targeta principal
+    if (mode === 'sense' || mode === 'dispersa') {
+      etO.textContent = 'Neu per orientació';
+      document.getElementById('e-orient').innerHTML = ORIENT.map(function (o) {
+        var mo = pf ? maximPerfil(pf[o[0]], fr) : null;
+        return '<div><b>' + (mo ? Math.round(mo.pct) + ' %' : '–') + '</b>' + o[0] + '</div>';
+      }).join('');
+      notaO.textContent = '% nevat màxim en alguna franja';
+      return;
+    }
+    var perInici = mode === 'inici';
+    etO.textContent = perInici ? 'On comença la neu, per orientació' : 'Cota de neu per orientació';
+    document.getElementById('e-orient').innerHTML = ORIENT.map(function (o) {
+      var t;
+      if (perInici) {
+        var c = pf ? iniciNeu(pf[o[0]], fr) : null;
+        t = c == null ? '–' : m(c);
+      } else {
+        var c5 = cota50(z, (z.orient || {})[o[0]]);
+        if (c5 == null && pf) { var ci = iniciNeu(pf[o[0]], fr); t = ci == null ? '–' : '≈' + m(ci); }
+        else { t = c5 == null ? '–' : (c5 > COTA_TOP ? '> ' + m(COTA_TOP) : m(c5)); }
+      }
+      return '<div><b>' + t + '</b>' + o[0] + '</div>';
+    }).join('');
+    notaO.textContent = perInici ? 'Primera franja amb un ' + LLINDAR_INICI + ' % de terreny nevat (m)' : 'Metres. ≈ = on comença la neu (sense cota del 50 %)';
   }
 
   // Mapa de neu: el de la zona triada (ampliat) o el de tota l'àrea
