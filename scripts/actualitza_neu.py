@@ -22,6 +22,7 @@ import math
 import os
 import sys
 import time
+import shutil
 import urllib.request
 
 import ee
@@ -60,7 +61,7 @@ NOMS_ORIENT = ['Pla', 'N', 'E', 'S', 'O']
 ARREL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F_SERIE = os.path.join(ARREL, 'dades', 'serie.json')
 F_ACTUAL = os.path.join(ARREL, 'dades', 'actual.json')
-F_MAPA = os.path.join(ARREL, 'dades', 'mapa_neu.png')
+F_MAPA = os.path.join(ARREL, 'dades', 'mapa_neu.jpg')
 F_PERFILS = os.path.join(ARREL, 'dades', 'perfils.json')
 
 
@@ -263,11 +264,11 @@ def mapa_neu(c, data, fitxer, zona=None):
     composicio = rgb.blend(neu_vis).blend(fora).blend(vores)
     if zona is not None:
         composicio = composicio.blend(ee.Image().byte().paint(ambit, 1, 3).visualize(palette=['ffffff']))
-    url = composicio.getThumbURL({'region': regio, 'dimensions': 1600, 'format': 'png'})
+    url = composicio.getThumbURL({'region': regio, 'dimensions': 1600, 'format': 'jpg'})
     with urllib.request.urlopen(url, timeout=300) as r:
         contingut = r.read()
-    if not contingut.startswith(b'\x89PNG'):
-        raise RuntimeError('la miniatura no és un PNG')
+    if not (contingut.startswith(b'\x89PNG') or contingut.startswith(b'\xff\xd8')):
+        raise RuntimeError('la miniatura no és una imatge')
     with open(os.path.join(ARREL, fitxer), 'wb') as f:
         f.write(contingut)
     print('Mapa de neu desat: %s (%s, %d kB).' % (fitxer, data, len(contingut) // 1024))
@@ -277,8 +278,8 @@ def baixa_miniatura(imatge, params, fitxer):
     url = imatge.getThumbURL(params)
     with urllib.request.urlopen(url, timeout=300) as r:
         contingut = r.read()
-    if not contingut.startswith(b'\x89PNG'):
-        raise RuntimeError('la miniatura no és un PNG')
+    if not (contingut.startswith(b'\x89PNG') or contingut.startswith(b'\xff\xd8')):
+        raise RuntimeError('la miniatura no és una imatge')
     with open(os.path.join(ARREL, fitxer), 'wb') as f:
         f.write(contingut)
     print('Desat %s (%d kB).' % (fitxer, len(contingut) // 1024))
@@ -295,7 +296,7 @@ def capes_mapa(c, data):
     regio = ee.Geometry.Rectangle([w, s, e, n], 'EPSG:4326', False)
     params = {'region': regio, 'dimensions': 3000, 'format': 'png', 'crs': 'EPSG:3857'}
     rgb = col.select(['B4', 'B3', 'B2']).mosaic().visualize(min=0, max=3500, gamma=1.3)
-    baixa_miniatura(rgb, params, 'dades/mapa_rgb.png')
+    baixa_miniatura(rgb, dict(params, format='jpg'), 'dades/mapa_rgb.jpg')
     image = col.map(lambda img: img.select(['B3', 'B8', 'B11']).divide(10000)
                     .updateMask(cs_de(img).gte(PAR['nuvols']))).mosaic()
     ndsi = image.normalizedDifference(['B3', 'B11'])
@@ -326,7 +327,22 @@ def zones_geojson(c):
 def mapes_neu(c, data, mapa_vell):
     """Mapa de tota l'àrea i un d'ampliat per a cada zona. Si un falla, es conserva l'anterior."""
     vell = mapa_vell if mapa_vell and mapa_vell.get('data') == data else {}
-    mapa = {'fitxer': 'dades/mapa_neu.png', 'data': data, 'zones': dict(vell.get('zones') or {})}
+    mapa = {'fitxer': 'dades/mapa_neu.jpg', 'data': data, 'zones': dict(vell.get('zones') or {})}
+    # La imatge anterior es guarda per al comparador "abans / ara"
+    if mapa_vell and mapa_vell.get('data') and mapa_vell['data'] != data:
+        try:
+            ext = os.path.splitext(mapa_vell['fitxer'])[1]
+            ant = {'fitxer': 'dades/mapa_anterior' + ext, 'data': mapa_vell['data'], 'zones': {}}
+            shutil.copyfile(os.path.join(ARREL, mapa_vell['fitxer']), os.path.join(ARREL, ant['fitxer']))
+            for i, (nom, f) in enumerate(sorted((mapa_vell.get('zones') or {}).items()), start=1):
+                desti = 'dades/mapa_anterior_z%d%s' % (i, os.path.splitext(f)[1])
+                shutil.copyfile(os.path.join(ARREL, f), os.path.join(ARREL, desti))
+                ant['zones'][nom] = desti
+            mapa['anterior'] = ant
+        except OSError as e:
+            print('No s\'ha pogut guardar la imatge anterior: %s' % e)
+    elif mapa_vell and mapa_vell.get('anterior'):
+        mapa['anterior'] = mapa_vell['anterior']
     try:
         amb_reintents(lambda: mapa_neu(c, data, mapa['fitxer']), 'mapa de neu', intents=3)
     except Exception as e:      # el mapa és opcional
@@ -334,7 +350,7 @@ def mapes_neu(c, data, mapa_vell):
         return mapa_vell
     try:
         mapa['limits'] = amb_reintents(lambda: capes_mapa(c, data), 'capes del mapa interactiu', intents=3)
-        mapa['capes'] = {'rgb': 'dades/mapa_rgb.png', 'neu': 'dades/mapa_neu_capa.png'}
+        mapa['capes'] = {'rgb': 'dades/mapa_rgb.jpg', 'neu': 'dades/mapa_neu_capa.png'}
     except Exception as e:
         print('No s\'han pogut fer les capes del mapa interactiu: %s' % e)
     try:
@@ -343,7 +359,7 @@ def mapes_neu(c, data, mapa_vell):
     except Exception as e:
         print('No s\'han pogut desar els contorns de les zones: %s' % e)
     for i, nom in enumerate(c['noms_zones'], start=1):
-        fitxer = 'dades/mapa_neu_z%d.png' % i
+        fitxer = 'dades/mapa_neu_z%d.jpg' % i
         try:
             amb_reintents(lambda: mapa_neu(c, data, fitxer, zona=i), 'mapa de %s' % nom, intents=3)
             mapa['zones'][nom] = fitxer
