@@ -811,6 +811,7 @@
       document.getElementById('mapa-fora').parentNode.hidden = true;
       document.getElementById('mapa-ajuda').hidden = false;
       document.getElementById('mapa-peu-estatic').hidden = true;
+      document.getElementById('mapa-neu').classList.add('interactiu');
       if (!mapaL) { creaMapa(m); }
       enfocaZona(zona);
       return;
@@ -835,6 +836,29 @@
     gris.addTo(mapaL);
     var rgb = L.imageOverlay(m.capes.rgb + v, m.limits, { opacity: 1, attribution: 'Sentinel-2 © Copernicus' });   // opcional, apagada per defecte
     var neu = L.imageOverlay(m.capes.neu + v, m.limits, { opacity: 0.9, attribution: 'Neu: Sentinel-2 © Copernicus' }).addTo(mapaL);
+    // Control de transparència de les capes
+    var Opacitat = L.Control.extend({ options: { position: 'topleft' }, onAdd: function () {
+      var d = L.DomUtil.create('div', 'control-opacitat leaflet-bar');
+      d.innerHTML = '<label>Neu <input type="range" min="0" max="100" value="90" data-capa="neu"></label>' +
+                    '<label>Satèl·lit <input type="range" min="0" max="100" value="0" data-capa="rgb"></label>';
+      L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
+      d.querySelectorAll('input').forEach(function (inp) {
+        inp.addEventListener('input', function () {
+          var capa = inp.getAttribute('data-capa') === 'neu' ? neu : rgb;
+          capa.setOpacity(inp.value / 100);
+          if (capa === rgb) {      // la imatge de satèl·lit s'encén en apujar-la i s'apaga a 0
+            if (inp.value > 0 && !mapaL.hasLayer(rgb)) { rgb.addTo(mapaL); neu.bringToFront(); }
+            if (+inp.value === 0 && mapaL.hasLayer(rgb)) { mapaL.removeLayer(rgb); }
+          }
+        });
+      });
+      return d;
+    } });
+    var ctrlOpac = new Opacitat().addTo(mapaL);
+    mapaL.on('overlayadd', function (e) {
+      if (e.layer === rgb) { var r = ctrlOpac.getContainer().querySelector('[data-capa="rgb"]'); if (+r.value === 0) { r.value = 100; rgb.setOpacity(1); } neu.bringToFront(); }
+    });
+    mapaL.on('overlayremove', function (e) { if (e.layer === rgb) { ctrlOpac.getContainer().querySelector('[data-capa="rgb"]').value = 0; } });
     L.control.layers({ 'Topogràfic gris (ICGC)': gris, 'Ortofoto (ICGC)': orto, 'Topogràfic en color': topo },
                      { 'Imatge Sentinel-2 del dia': rgb, 'Neu detectada': neu }, { collapsed: true }).addTo(mapaL);
     L.control.scale({ imperial: false }).addTo(mapaL);
@@ -859,8 +883,8 @@
   function estilZona(f) {
     var triada = f.properties.nom === document.getElementById('sel-zona').value;
     var tota = document.getElementById('sel-zona').value === ZONA_TOTA;
-    return { color: '#0d3b7a', weight: triada ? 3.5 : 1.4, opacity: triada || tota ? 0.95 : 0.55, fill: true, fillColor: '#0d3b7a',
-             fillOpacity: triada ? 0.06 : 0 };
+    return { color: '#c2410c', weight: triada ? 3.2 : 1.3, opacity: triada || tota ? 0.95 : 0.6, fill: true, fillColor: '#c2410c',
+             fillOpacity: triada ? 0.05 : 0 };
   }
   function enfocaZona(zona) {
     if (!mapaL) { return; }

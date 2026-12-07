@@ -302,7 +302,7 @@ def capes_mapa(c, data):
     ndsi = image.normalizedDifference(['B3', 'B11'])
     llindar = ee.Image.constant(PAR['ndsi']).where(c['bosc'], PAR['ndsiBosc'])
     neu = ndsi.gte(llindar).And(image.select('B8').gt(LLINDAR_NIR)).clip(c['geom'])
-    baixa_miniatura(neu.selfMask().visualize(palette=['22d3ee']), params, 'dades/mapa_neu_capa.png')
+    baixa_miniatura(neu.selfMask().visualize(palette=['1d4ed8']), params, 'dades/mapa_neu_capa.png')
     return [[s, w], [n, e]]
 
 
