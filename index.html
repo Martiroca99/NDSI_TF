@@ -232,6 +232,62 @@
     .grafic .lloc { position: relative; height: 260px; }
     .grafic.ample { grid-column: 1 / -1; }
     .dades .peu { font-size: .8rem; color: var(--suau); margin-top: 10px; }
+    /* Observació en directe (pestanyes) */
+    .pestanyes { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; border-bottom: 2px solid var(--vora); }
+    .pestanyes button {
+      font: inherit; font-size: .95rem; cursor: pointer; padding: 8px 14px; margin-bottom: -2px;
+      border: 1px solid transparent; border-bottom: 2px solid transparent; border-radius: 8px 8px 0 0;
+      background: none; color: var(--suau);
+    }
+    .pestanyes button:hover { color: var(--text); }
+    .pestanyes button[aria-selected="true"] {
+      color: var(--xifra); font-weight: 700; border-color: var(--targeta-vora); border-bottom-color: var(--neu);
+      background: linear-gradient(180deg, var(--targeta-a), var(--targeta-b));
+    }
+    .panell { padding-top: 12px; }
+    .panell .intro { color: var(--suau); font-size: .92rem; margin: 4px 0 12px; }
+    .panell .intro a, .obs-peu a, .taula a { color: var(--neu); }
+    .obs-peu { font-size: .8rem; color: var(--suau); margin-top: 10px; }
+    .carregant { color: var(--suau); font-style: italic; }
+    .imatge-blanca { background: #fff; border-radius: 10px; padding: 8px; border: 1px solid var(--targeta-vora); text-align: center; }
+    .imatge-blanca img { max-width: 100%; height: auto; display: inline-block; }
+    .gruix-cap { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 0 0 12px; }
+    .gruix-cap .xifra { text-align: left; padding: 12px 14px; }
+    .gruix-cap .valor { font-size: 1.6rem; }
+    .gruix-cap .detall { display: block; font-size: .82rem; color: var(--suau); margin-top: 2px; }
+    .taula-wrap { overflow-x: auto; border: 1px solid var(--targeta-vora); border-radius: 10px; }
+    .taula { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .taula th, .taula td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--vora); white-space: nowrap; }
+    .taula th { background: var(--targeta-a); color: var(--suau); font-weight: 600; font-size: .82rem; position: sticky; top: 0; }
+    .taula td.n, .taula th.n { text-align: right; font-variant-numeric: tabular-nums; }
+    .taula tbody tr { cursor: pointer; }
+    .taula tbody tr:hover, .taula tbody tr.triada { background: var(--targeta-a); }
+    .taula tbody tr.triada td:first-child { box-shadow: inset 3px 0 0 var(--neu); }
+    .barra-neu { display: inline-block; height: 8px; border-radius: 4px; background: var(--neu); vertical-align: middle; margin-left: 6px; opacity: .75; }
+    .bpa-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .bpa-zona { border: 1px solid var(--targeta-vora); border-radius: 10px; padding: 12px 14px; background: var(--targeta-b); display: flex; flex-direction: column; gap: 6px; }
+    .bpa-zona h3 { margin: 0; font-size: 1rem; }
+    .bpa-grau { display: flex; align-items: center; gap: 10px; }
+    .bpa-grau .num { width: 44px; height: 44px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: 1.4rem; color: #1d2330; border: 1px solid rgba(0,0,0,.15); flex: none; }
+    .bpa-grau .num.g0 { background: var(--fons); color: var(--suau); font-size: 1rem; }
+    .bpa-grau .num.g5 { background: repeating-conic-gradient(#000 0 25%, #e00 0 50%) 0 0 / 14px 14px; color: #fff; text-shadow: 0 0 4px #000; }
+    .bpa-grau .nom { font-weight: 700; }
+    .bpa-grau .sub { display: block; font-size: .82rem; color: var(--suau); font-weight: 400; }
+    .bpa-problemes { display: flex; flex-wrap: wrap; gap: 4px; }
+    .bpa-problemes span { font-size: .78rem; padding: 2px 8px; border-radius: 999px; background: var(--targeta-a); border: 1px solid var(--targeta-vora); }
+    .bpa-zona details { font-size: .88rem; }
+    .bpa-zona summary { cursor: pointer; color: var(--neu); }
+    .bpa-zona details p { white-space: pre-line; margin: 6px 0 0; }
+    .bpa-escala { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .8rem; color: var(--suau); margin: 10px 0 0; }
+    .bpa-escala i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; border: 1px solid rgba(0,0,0,.2); }
+    .webcams { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .webcam { border: 1px solid var(--targeta-vora); border-radius: 10px; overflow: hidden; background: var(--targeta-b); text-decoration: none; color: inherit; display: block; }
+    .webcam img { width: 100%; aspect-ratio: 5 / 3; object-fit: cover; display: block; background: var(--fons); }
+    .webcam .peu-cam { padding: 6px 10px 8px; font-size: .85rem; line-height: 1.3; }
+    .webcam .peu-cam b { display: block; }
+    .webcam .peu-cam span { color: var(--suau); font-size: .78rem; }
+    .webcam:hover { border-color: var(--neu); }
+    .filtre-cams { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 10px; }
   </style>
 </head>
 <body>
@@ -244,6 +300,7 @@
     <nav>
       <a href="#estat" id="nav-estat" hidden>Estat actual</a>
       <a href="#visor">Visor</a>
+      <a href="#observacio">Observació en directe</a>
       <a href="#us">Com s'utilitza</a>
       <a href="#metodologia">Metodologia</a>
       <a href="#exemple" id="nav-exemple" hidden>Exemple</a>
@@ -302,6 +359,66 @@
     El visor calcula els resultats en directe a Google Earth Engine: la primera càrrega pot trigar uns segons.
     <a href="https://eemartiroca.projects.earthengine.app/view/ndsitf" target="_blank" rel="noopener">Obre'l a pantalla completa ↗</a>
   </p>
+</section>
+
+<section class="dades revela" id="observacio">
+  <h2>Observació en directe</h2>
+  <div class="pestanyes" role="tablist" aria-label="Fonts d'observació">
+    <button role="tab" id="tab-gruix" aria-controls="p-gruix" aria-selected="true">Gruix de neu · InfoGruixNEU</button>
+    <button role="tab" id="tab-xema" aria-controls="p-xema" aria-selected="false" tabindex="-1">Estacions Meteocat</button>
+    <button role="tab" id="tab-bpa" aria-controls="p-bpa" aria-selected="false" tabindex="-1">Perill d'allaus · BPA</button>
+    <button role="tab" id="tab-cams" aria-controls="p-cams" aria-selected="false" tabindex="-1">Webcams · 4 Estacions</button>
+  </div>
+
+  <div class="panell" role="tabpanel" id="p-gruix" aria-labelledby="tab-gruix">
+    <div class="barra">
+      <p class="intro">Evolució del gruix de neu a les estacions de la xarxa <a href="https://www.icgc.cat/ca/Ambits-tematics/Riscos-i-emergencies/Allaus/Informacio-nivologica/InfoGruixNEU" target="_blank" rel="noopener">InfoGruixNEU</a> de l'ICGC, comparada amb els percentils històrics. Els gràfics s'actualitzen de dilluns a dissabte cap a les 11 h.</p>
+    </div>
+    <div class="barra" style="justify-content:flex-start">
+      <label>Estació: <select id="g-estacio"></select></label>
+      <label>Temporada: <select id="g-temporada"></select></label>
+    </div>
+    <div class="gruix-cap" style="margin-top:12px">
+      <div class="xifra"><span class="etiqueta">Gruix ara (sensor automàtic)</span><span class="valor" id="g-ara">–</span><span class="detall" id="g-ara-d"></span></div>
+      <div class="xifra"><span class="etiqueta">Estació</span><span class="valor" id="g-alt" style="font-size:1.3rem">–</span><span class="detall" id="g-info"></span></div>
+    </div>
+    <div class="imatge-blanca"><a id="g-enllac" target="_blank" rel="noopener"><img id="g-img" alt="Gràfic de l'evolució del gruix de neu (ICGC)"></a></div>
+    <p class="obs-peu" id="g-peu">Font: Institut Cartogràfic i Geològic de Catalunya (ICGC) · InfoGruixNEU. Gruix en directe: Servei Meteorològic de Catalunya (XEMA, dades obertes).</p>
+  </div>
+
+  <div class="panell" role="tabpanel" id="p-xema" aria-labelledby="tab-xema" hidden>
+    <p class="intro">Estacions automàtiques (XEMA) del Servei Meteorològic de Catalunya per sobre dels 1.400 m que mesuren gruix de neu. Dades semihoràries de la Generalitat (<a href="https://analisi.transparenciacatalunya.cat/d/nzvn-apee" target="_blank" rel="noopener">dades obertes</a>), consultades en directe. Clica una estació per veure'n els darrers 15 dies.</p>
+    <div class="taula-wrap"><table class="taula">
+      <thead><tr><th>Estació</th><th class="n">Altitud</th><th class="n">Gruix de neu</th><th class="n">Temperatura</th><th class="n">Vent</th><th>Lectura</th></tr></thead>
+      <tbody id="x-files"><tr><td colspan="6" class="carregant">Carregant dades…</td></tr></tbody>
+    </table></div>
+    <div class="grafics">
+      <div class="grafic ample"><h3 id="x-titol">Darrers 15 dies</h3><div class="lloc"><canvas id="x-graf"></canvas></div></div>
+    </div>
+    <p class="obs-peu">Font: Servei Meteorològic de Catalunya, a través del Portal de Dades Obertes de la Generalitat (Llicència oberta d'ús d'informació – Catalunya). Les dades són provisionals i sense validar; el sensor de gruix pot donar valors erronis puntuals.</p>
+  </div>
+
+  <div class="panell" role="tabpanel" id="p-bpa" aria-labelledby="tab-bpa" hidden>
+    <p class="intro">Butlletí de Perill d'Allaus (BPA) de l'ICGC per a cada zona del Pirineu català, consultat en directe. Escala europea de perill (EAWS) de l'1 al 5. <a href="https://bpa.icgc.cat/?lg=ca" target="_blank" rel="noopener">Obre el BPA oficial ↗</a></p>
+    <p class="obs-peu" id="b-dates" style="margin-top:0"></p>
+    <div class="bpa-zones" id="b-zones"><p class="carregant">Carregant el butlletí…</p></div>
+    <div class="bpa-escala">
+      <span><i style="background:#ccff66"></i>1 Feble</span><span><i style="background:#ffff00"></i>2 Moderat</span><span><i style="background:#ff9900"></i>3 Marcat</span><span><i style="background:#ff0000"></i>4 Fort</span><span><i style="background:repeating-conic-gradient(#000 0 25%,#e00 0 50%) 0 0/6px 6px"></i>5 Molt fort</span>
+    </div>
+    <p class="obs-peu">Font: Institut Cartogràfic i Geològic de Catalunya (ICGC). Consulta sempre el butlletí oficial complet abans de sortir a la muntanya. La Val d'Aran té el seu propi butlletí (Conselh Generau d'Aran).</p>
+  </div>
+
+  <div class="panell" role="tabpanel" id="p-cams" aria-labelledby="tab-cams" hidden>
+    <p class="intro">Darrera imatge de les càmeres del <a href="https://app.projecte4estacions.com/" target="_blank" rel="noopener">Projecte 4 Estacions</a>. Es refresquen soles cada 5 minuts; clica una imatge per veure-la a mida completa.</p>
+    <div class="filtre-cams">
+      <label>Mostra: <select id="c-filtre">
+        <option value="1500">Alta muntanya (≥ 1.500 m)</option>
+        <option value="0">Totes les càmeres</option>
+      </select></label>
+    </div>
+    <div class="webcams" id="c-graella"></div>
+    <p class="obs-peu">Imatges: <a href="https://app.projecte4estacions.com/" target="_blank" rel="noopener">Projecte 4 Estacions</a> i entitats col·laboradores, llicència CC BY-NC-SA 4.0. Si t'agrada el projecte, dona-li suport a la seva web.</p>
+  </div>
 </section>
 
 <main>
@@ -397,6 +514,9 @@
     <li><strong>ESA WorldCover 2021</strong> (v200): © ESA WorldCover project, CC BY 4.0.</li>
     <li><strong>Model digital d'elevacions de 5 m</strong>, àrea d'estudi i zones nivoclimàtiques: dades pròpies de l'autor.</li>
     <li>Processament i visor: <a href="https://earthengine.google.com/" target="_blank" rel="noopener">Google Earth Engine</a>.</li>
+    <li><strong>Gruix de neu (InfoGruixNEU) i Butlletí de Perill d'Allaus</strong>: Institut Cartogràfic i Geològic de Catalunya (ICGC).</li>
+    <li><strong>Estacions automàtiques (XEMA)</strong>: Servei Meteorològic de Catalunya, via el Portal de Dades Obertes de la Generalitat de Catalunya.</li>
+    <li><strong>Webcams</strong>: Projecte 4 Estacions, CC BY-NC-SA 4.0.</li>
   </ul>
 
 </main>
@@ -629,5 +749,6 @@
   }
 })();
 </script>
+<script src="observacio.js"></script>
 </body>
 </html>
