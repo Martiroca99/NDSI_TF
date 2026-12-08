@@ -41,8 +41,11 @@ LLINDAR_NIR = 0.11
 # Un píxel amb aspecte clar de neu (NDSI alt, verd brillant i SWIR fosc, a diferència dels núvols d'aigua,
 # que són brillants al SWIR) es considera visible encara que Cloud Score+ el marqui com a núvol.
 RESCAT_NEU = {'ndsi': 0.6, 'verd': 0.15, 'swir_max': 0.15}
-VERSIO_MASCARA = 2
-VERSIO_MAPA = 3          # augmenta-la força a refer el mapa (p. ex. si canvia el dibuix)
+# Neu a l'ombra (obagues ombrejades): reflectància baixa, el NIR no arriba a LLINDAR_NIR,
+# però l'NDSI continua sent molt alt. S'accepta amb NDSI més exigent i NIR més baix, fora de l'aigua.
+NEU_OMBRA = {'ndsi': 0.6, 'nir': 0.04, 'verd': 0.03}
+VERSIO_MASCARA = 3
+VERSIO_MAPA = 4          # augmenta-la força a refer el mapa (p. ex. si canvia el dibuix)
 COTA_MIN, COTA_MAX, PAS = 1000, 3200, 100
 PENDENT_PLA = 5
 ESCALA = 30                     # resolució del càlcul automàtic (m), igual que la sèrie del visor
@@ -169,7 +172,9 @@ def capes():
     clau = (zona_img.multiply(10000).add(bosc.multiply(1000))
             .add(orient.multiply(100)).add(franja).int().rename('clau'))
 
-    return dict(geom=geom, bosc=bosc, area_ha=area_ha, dins_rang=dins_rang,
+    aigua = (ee.Image('JRC/GSW1_4/GlobalSurfaceWater').select('occurrence')
+             .gt(50).unmask(0).rename('aigua'))
+    return dict(geom=geom, bosc=bosc, aigua=aigua, area_ha=area_ha, dins_rang=dins_rang,
                 clau=clau, noms_zones=noms_zones, zones_id=zones_id)
 
 
@@ -232,6 +237,16 @@ def fraccions_visibles(c, inici, fi):
     return sortida
 
 
+def es_neu(image, c):
+    """Classificació de neu (bandes B3, B8, B11 en reflectància): regla general + neu a l'ombra."""
+    ndsi = image.normalizedDifference(['B3', 'B11'])
+    llindar = ee.Image.constant(PAR['ndsi']).where(c['bosc'], PAR['ndsiBosc'])
+    general = ndsi.gte(llindar).And(image.select('B8').gt(LLINDAR_NIR))
+    ombra = (ndsi.gte(NEU_OMBRA['ndsi']).And(image.select('B8').gt(NEU_OMBRA['nir']))
+             .And(image.select('B3').gt(NEU_OMBRA['verd'])).And(c['aigua'].Not()))
+    return general.Or(ombra)
+
+
 def estadistiques(c, data):
     d0 = ee.Date(data)
     col = col_s2(c['geom'], d0, d0.advance(1, 'day'))
@@ -240,8 +255,7 @@ def estadistiques(c, data):
                     .updateMask(clar_de(img))).mosaic()
     ndsi = image.normalizedDifference(['B3', 'B11'])
     observat = ndsi.mask().gt(0)
-    llindar = ee.Image.constant(PAR['ndsi']).where(c['bosc'], PAR['ndsiBosc'])
-    neu = ndsi.gte(llindar).And(image.select('B8').gt(LLINDAR_NIR))
+    neu = es_neu(image, c)
 
     pila = ee.Image.cat([
         neu.unmask(0).multiply(c['area_ha']).rename('neu_ha'),
@@ -273,8 +287,7 @@ def mapa_neu(c, data, fitxer, zona=None):
     image = col.map(lambda img: img.select(['B3', 'B8', 'B11']).divide(10000)
                     .updateMask(clar_de(img))).mosaic()
     ndsi = image.normalizedDifference(['B3', 'B11'])
-    llindar = ee.Image.constant(PAR['ndsi']).where(c['bosc'], PAR['ndsiBosc'])
-    neu = ndsi.gte(llindar).And(image.select('B8').gt(LLINDAR_NIR))
+    neu = es_neu(image, c)
     neu_vis = neu.selfMask().visualize(palette=['22d3ee'], opacity=0.55)
     dubte_vis = no_vist(col).selfMask().visualize(palette=[COLOR_DUBTE], opacity=0.5)
     zones = ee.FeatureCollection(ZONES)
@@ -326,8 +339,7 @@ def capes_mapa(c, data):
     image = col.map(lambda img: img.select(['B3', 'B8', 'B11']).divide(10000)
                     .updateMask(clar_de(img))).mosaic()
     ndsi = image.normalizedDifference(['B3', 'B11'])
-    llindar = ee.Image.constant(PAR['ndsi']).where(c['bosc'], PAR['ndsiBosc'])
-    neu = ndsi.gte(llindar).And(image.select('B8').gt(LLINDAR_NIR)).clip(c['geom'])
+    neu = es_neu(image, c).clip(c['geom'])
     dubte = no_vist(col).clip(c['geom']).selfMask().visualize(palette=[COLOR_DUBTE], opacity=0.55)
     capa = dubte.blend(neu.selfMask().visualize(palette=['1d4ed8']))
     baixa_miniatura(capa, params, 'dades/mapa_neu_capa.png')
