@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ca">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('tema');if(t==='fosc'||t==='clar'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}</script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clima i tendències · La neu en xifres</title>
+  <meta name="description" content="25 anys de neu al Pirineu de Catalunya: superfície nevada des del 2000 (MODIS), aigua acumulada a la neu (ERA5-Land), isoterma de 0 °C (XEMA), fusió, albedo i rànquing de temporades.">
+  <link rel="canonical" href="https://martiroca99.github.io/nivomarti/clima.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ca_ES">
+  <meta property="og:site_name" content="La neu en xifres">
+  <meta property="og:title" content="Clima i tendències · La neu en xifres">
+  <meta property="og:description" content="Com ha canviat la neu al Pirineu des del 2000: tendència, temporades rècord, aigua a la neu, isoterma de 0 °C i fusió.">
+  <meta property="og:url" content="https://martiroca99.github.io/nivomarti/clima.html">
+  <meta property="og:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La neu en xifres: muntanyes nevades sota un cel blau de nit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Clima i tendències · La neu en xifres">
+  <meta name="twitter:description" content="Com ha canviat la neu al Pirineu des del 2000: tendència, temporades rècord, aigua a la neu, isoterma de 0 °C i fusió.">
+  <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta name="theme-color" content="#12345f">
+  <link rel="stylesheet" href="estil.css?v=4">
+</head>
+<body>
+
+<header>
+  <canvas id="neu-cau" aria-hidden="true"></canvas>
+  <div class="contingut">
+    <h1>Clima i tendències</h1>
+    <p class="subtitol">Un quart de segle de neu al Pirineu</p>
+    <p class="tecnic">MODIS des del 2000 · ERA5-Land · estacions XEMA — superfície nevada, aigua a la neu, isoterma, fusió i rànquing</p>
+    <nav>
+      <a href="./">← La neu en xifres</a>
+      <a href="#context">La temporada</a>
+      <a href="#aigua">Aigua a la neu</a>
+      <a href="#historia">Des del 2000</a>
+      <a href="#isoterma">Isoterma 0 °C</a>
+      <a href="#fusio">Fusió i albedo</a>
+      <a href="#ranquing">Rànquing</a>
+    </nav>
+  </div>
+<svg class="muntanyes" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<clipPath id="clip-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath>
+<clipPath id="clip-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath>
+</defs>
+<path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z" fill="#a9c3e3" fill-opacity="0.55"/><clipPath id="ombra-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath><path d="M90 82 L160 104 L98 149Z M260 48 L340 96 L270 141Z M430 70 L520 108 L441 153Z M620 38 L720 94 L632 139Z M820 64 L900 100 L830 145Z M1010 42 L1100 88 L1021 133Z M1190 58 L1290 104 L1202 149Z" fill="#0c2a52" fill-opacity="0.22" clip-path="url(#ombra-far)"/>
+<path d="M1440 0 L0 0 L0 75 L22 71 L44 79 L66 72 L88 77 L110 70 L132 73 L154 69 L176 72 L198 69 L220 73 L242 71 L264 76 L286 67 L308 73 L330 71 L352 78 L374 66 L396 78 L418 70 L440 82 L462 72 L484 81 L506 70 L528 73 L550 71 L572 75 L594 67 L616 74 L638 69 L660 78 L682 70 L704 77 L726 72 L748 73 L770 71 L792 79 L814 69 L836 75 L858 68 L880 77 L902 70 L924 80 L946 68 L968 74 L990 69 L1012 77 L1034 67 L1056 79 L1078 70 L1100 82 L1122 71 L1144 76 L1166 67 L1188 74 L1210 69 L1232 72 L1254 68 L1276 80 L1298 69 L1320 81 L1342 70 L1364 79 L1386 68 L1408 78 L1430 69 L1440 72Z" fill="#ffffff" fill-opacity="0.7" clip-path="url(#clip-far)"/>
+<path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z" fill="#4f78ab" fill-opacity="0.9"/><clipPath id="ombra-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath><path d="M70 128 L150 150 L80 195Z M240 96 L300 126 L247 171Z M380 110 L470 146 L391 191Z M560 92 L640 132 L570 177Z M740 104 L830 146 L751 191Z M930 86 L1020 130 L941 175Z M1120 100 L1210 142 L1131 187Z M1300 98 L1380 132 L1310 177Z" fill="#0a2244" fill-opacity="0.3" clip-path="url(#ombra-mid)"/>
+<path d="M1440 0 L0 0 L0 130 L22 116 L44 127 L66 118 L88 123 L110 118 L132 128 L154 116 L176 130 L198 120 L220 126 L242 118 L264 122 L286 119 L308 124 L330 121 L352 123 L374 117 L396 123 L418 121 L440 126 L462 117 L484 123 L506 119 L528 127 L550 117 L572 130 L594 117 L616 125 L638 120 L660 126 L682 117 L704 132 L726 121 L748 124 L770 121 L792 124 L814 119 L836 128 L858 120 L880 122 L902 119 L924 126 L946 119 L968 132 L990 118 L1012 127 L1034 118 L1056 129 L1078 122 L1100 131 L1122 117 L1144 131 L1166 117 L1188 126 L1210 120 L1232 123 L1254 118 L1276 123 L1298 122 L1320 124 L1342 121 L1364 125 L1386 122 L1408 122 L1430 121 L1440 122Z" fill="#ffffff" fill-opacity="0.85" clip-path="url(#clip-mid)"/>
+<path d="M0 220 L0 176 L110 150 L200 176 L320 140 L420 180 L540 152 L650 184 L780 146 L900 182 L1010 156 L1130 186 L1250 150 L1360 178 L1440 160 L1440 220Z" class="primer-pla" fill="#ecf3fa" fill-opacity="1"/>
+</svg>
+</header>
+
+<div class="tria-clima" id="tria">
+  <label>Zona: <select id="c-zona"></select></label>
+  <label>Temporada: <select id="c-temp"></select></label>
+</div>
+
+<section class="dades revela" id="context">
+  <h2>La temporada en context</h2>
+  <div class="avis" id="c-avis" hidden></div>
+  <p class="intro-clima">Com va aquesta temporada comparada amb totes les dels últims 25 anys. La superfície nevada surt dels satèl·lits MODIS, que fotografien el Pirineu cada dia des del 2000.</p>
+  <div class="estat">
+    <div class="xifra"><span class="etiqueta">Superfície nevada</span><span class="valor" id="k-sup">–</span><span class="detall" id="k-sup-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Aigua emmagatzemada a la neu</span><span class="valor" id="k-swe">–</span><span class="detall" id="k-swe-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Dies de neu acumulats</span><span class="valor" id="k-dies">–</span><span class="detall" id="k-dies-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Isoterma de 0 °C</span><span class="valor" id="k-iso">–</span><span class="detall" id="k-iso-d"></span></div>
+  </div>
+  <div class="grafics">
+    <div class="grafic ample"><div class="cap-grafic"><h3>% de superfície nevada vs. 2000–ara</h3><div class="xips" data-xips></div></div>
+      <div class="lloc lloc-alt"><canvas id="g-sca"></canvas></div>
+      <p class="nota-grafic" id="t-sca"></p></div>
+  </div>
+</section>
+
+<section class="dades revela" id="aigua">
+  <h2>Aigua a la neu</h2>
+  <p class="intro-clima">L'equivalent en aigua de la neu (SWE) és l'aigua que en sortiria si es fongués tota. És la reserva que alimentarà els rius i els embassaments a la primavera. Ve del reanàlisi ERA5-Land del Copernicus (≈ 9 km).</p>
+  <div class="grafics">
+    <div class="grafic ample"><div class="cap-grafic"><h3>Aigua emmagatzemada a la neu (hm³)</h3></div>
+      <div class="lloc"><canvas id="g-swe"></canvas></div><p class="nota-grafic" id="t-swe"></p></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>Neu caiguda i fusió (mm d'aigua per dia)</h3></div>
+      <div class="lloc"><canvas id="g-bal"></canvas></div>
+      <p class="nota-grafic">Barres cap amunt: neu nova. Barres cap avall: neu fosa. 1 mm = 1 litre per metre quadrat.</p></div>
+  </div>
+</section>
+
+<section class="dades revela" id="historia">
+  <h2>Des del 2000: la tendència</h2>
+  <p class="intro-clima">Cada barra és una temporada. La línia discontínua és la tendència lineal: si baixa, cada any n'hi ha menys.</p>
+  <div class="grafics">
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="h-titol">Dies de neu per temporada</h3>
+      <div class="xips" id="h-xips"></div></div>
+      <div class="lloc lloc-alt"><canvas id="g-hist"></canvas></div>
+      <div class="franges" id="h-franges" aria-hidden="true"></div>
+      <p class="nota-grafic" id="t-hist"></p></div>
+  </div>
+  <div class="records" id="h-records"></div>
+</section>
+
+<section class="dades revela" id="isoterma">
+  <h2>Temperatura i isoterma de 0 °C</h2>
+  <p class="intro-clima">L'isoterma de 0 °C és l'altitud on la temperatura mitjana del dia és de 0 °C. Es calcula cada dia amb les estacions automàtiques del Meteocat del Pirineu per sobre dels 900 m. Es compara amb la cota de neu mesurada amb Sentinel-2 a la pàgina principal.</p>
+  <div class="grafics">
+    <div class="grafic ample"><div class="cap-grafic"><h3>Isoterma de 0 °C i cota de neu (m)</h3></div>
+      <div class="lloc lloc-alt"><canvas id="g-iso"></canvas><div class="sense-dades" id="iso-buit" hidden><span id="iso-buit-t">Encara no hi ha dades de les estacions per a aquesta temporada.</span></div></div>
+      <p class="nota-grafic" id="t-iso"></p></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>Temperatura mitjana diària de la zona (°C)</h3></div>
+      <div class="lloc"><canvas id="g-temp"></canvas></div>
+      <p class="nota-grafic">Temperatura a 2 m d'ERA5-Land per sobre dels 1.000 m, comparada amb la mitjana de totes les temporades.</p></div>
+  </div>
+</section>
+
+<section class="dades revela" id="fusio">
+  <h2>Fusió i albedo</h2>
+  <p class="intro-clima">Quan arriba la neu, quan comença a fondre's i a quina velocitat, a cada zona. L'albedo és la part de la llum que la neu reflecteix: la neu nova reflecteix més del 80 %; quan envelleix i s'embruta baixa, absorbeix més energia i es fon més de pressa.</p>
+  <div class="taula-wrap"><table class="taula" id="f-taula">
+    <thead><tr><th>Zona</th><th class="n">Màxim de neu</th><th class="n">Inici de la fusió</th><th class="n">Meitat fosa</th><th class="n">Velocitat</th><th class="n">Fusió de l'aigua</th><th class="n">Sense neu</th></tr></thead>
+    <tbody id="f-files"></tbody>
+  </table></div>
+  <p class="nota-grafic"><b>Màxim de neu</b>: dia amb més superfície nevada (MODIS). <b>Inici de la fusió</b>: dia amb més aigua a la neu (ERA5-Land); a partir d'aquí se'n perd més que no en cau. <b>Meitat fosa</b>: primer dia en què la superfície nevada baixa definitivament per sota de la meitat del màxim. <b>Velocitat</b>: km² de neu que es perden cada dia en plena fusió. <b>Fusió de l'aigua</b>: mm d'aigua que es fonen cada dia, de mitjana, del màxim fins que en queda menys del 10 %. Clica una fila per veure-la als gràfics.</p>
+  <div class="grafics">
+    <div class="grafic ample"><div class="cap-grafic"><h3>Albedo de la neu (%)</h3></div>
+      <div class="lloc"><canvas id="g-alb"></canvas></div><p class="nota-grafic" id="t-alb">Albedo mitjà dels píxels nevats (MODIS), comparat amb la mitjana de totes les temporades.</p></div>
+  </div>
+</section>
+
+<section class="dades revela" id="ranquing">
+  <h2>Rànquing de temporades</h2>
+  <p class="intro-clima">Totes les temporades des del 2000, de la més nevada a la que menys. Clica una columna per ordenar i una fila per veure aquella temporada a tota la pàgina.</p>
+  <div class="taula-wrap"><table class="taula taula-rank" id="r-taula">
+    <thead><tr id="r-cap"></tr></thead>
+    <tbody id="r-files"></tbody>
+  </table></div>
+  <p class="nota-grafic">La temporada en curs surt en cursiva i no compta per a les posicions fins que s'acaba.</p>
+</section>
+
+<main>
+  <h2 id="metode">D'on surten les dades</h2>
+  <ul class="fonts-clima">
+    <li><strong>Superfície nevada i albedo</strong>: MODIS (satèl·lits Terra i Aqua de la NASA), producte MOD10A1/MYD10A1 versió 6.1, 500 m, una imatge diària des del febrer del 2000. Un píxel es compta com a nevat si l'índex NDSI és ≥ 0,4. Els dies amb més de la meitat de la zona tapada per núvols no es fan servir i s'interpolen entre els dies clars. Només es compta el terreny per sobre dels 1.000 m.</li>
+    <li><strong>Aigua a la neu, neu caiguda, fusió i temperatura</strong>: ERA5-Land (ECMWF / Copernicus Climate Change Service), reanàlisi diari a ~9 km. És un model ajustat amb observacions: dona bé l'evolució i les diferències entre anys, però suavitza els valors dels cims. El volum (hm³) és l'aigua mitjana per la superfície de la zona per sobre dels 1.000 m.</li>
+    <li><strong>Isoterma de 0 °C</strong>: temperatura mitjana diària de les estacions de la XEMA (Servei Meteorològic de Catalunya, dades obertes de la Generalitat) del Pirineu i el Prepirineu per sobre dels 900 m. Cada dia s'ajusta una recta temperatura–altitud i es busca on dona 0 °C. Els dies amb inversió tèrmica no es calculen.</li>
+    <li><strong>Cota de neu</strong>: la mateixa de la pàgina principal (Sentinel-2, 10–20 m, des del 2017).</li>
+    <li>Tot es calcula amb <a href="https://earthengine.google.com/" target="_blank" rel="noopener">Google Earth Engine</a> i s'actualitza sol cada dilluns. Una temporada va de l'1 de novembre a l'1 de juny als gràfics; els càlculs de fusió arriben fins al 31 de juliol.</li>
+  </ul>
+  <a class="enllac-pagina revela" href="com-funciona.html">
+    <strong>Com funciona?</strong>
+    <span>El mètode de la pàgina principal: com es detecta la neu amb Sentinel-2 i es calcula la cota.</span>
+    <span class="fletxa-pagina" aria-hidden="true">→</span>
+  </a>
+</main>
+
+<footer>
+  Martí Roca Camps · <span id="any"></span> · <a href="./">La neu en xifres</a> · <a href="com-funciona.html">Com funciona</a> ·
+  Dades: NASA MODIS, Copernicus ERA5-Land, Meteocat (XEMA)
+  <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
+</footer>
+
+<script src="comu.js?v=3"></script>
+<script src="vendor/chart.umd.js"></script>
+<script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
+<script src="clima.js?v=3"></script>
+</body>
+</html>
