@@ -111,7 +111,9 @@ def prep_modis(img):
 
 
 def modis_tram(c, m, dies):
-    """{data: [[clau, neu_ha, clar_ha, tot_ha, alb*ha, alb_ha], ...]} per a una llista de dies."""
+    """{data: [[clau, neu_ha, clar_ha, tot_ha, alb*ha, alb_ha], ...]} per a una llista de dies.
+    Tots els dies van en una sola imatge (5 bandes per dia) i una sola agregació, per no superar
+    el límit d'agregacions simultànies d'Earth Engine."""
     terra = ee.ImageCollection(MOD)
     aqua = ee.ImageCollection(MYD)
     buit = ee.Image.cat([ee.Image(0).rename('neu'), ee.Image(0).rename('clar'),
@@ -125,20 +127,22 @@ def modis_tram(c, m, dies):
                .merge(ee.ImageCollection([buit])))
         nc = col.select(['neu', 'clar']).max()
         alb = col.select('alb').mean()
-        pila = ee.Image.cat([
+        return ee.Image.cat([
             nc.select('neu').multiply(area), nc.select('clar').multiply(area), area,
-            alb.multiply(area).unmask(0), alb.mask().gt(0).multiply(area).unmask(0),
-            m['clau']]).updateMask(m['dins'])
-        res = pila.reduceRegion(reducer=ee.Reducer.sum().repeat(5).group(groupField=5, groupName='clau'),
-                                geometry=c['geom'], crs=m['proj'], maxPixels=1e10, tileScale=4)
-        return ee.Dictionary({'d': d, 'g': res.get('groups')})
+            alb.multiply(area).unmask(0), alb.mask().gt(0).multiply(area).unmask(0)]).toFloat()
 
-    sortida = {}
+    n = len(dies)
+    pila = ee.ImageCollection(ee.List(dies).map(dia)).toBands().addBands(m['clau']).updateMask(m['dins'])
+    res = pila.reduceRegion(reducer=ee.Reducer.sum().repeat(5 * n).group(groupField=5 * n, groupName='clau'),
+                            geometry=c['geom'], crs=m['proj'], maxPixels=1e10, tileScale=4)
     t0 = time.time()
-    res = amb_reintents(lambda: ee.List(dies).map(dia).getInfo(), 'MODIS %s-%s' % (dies[0], dies[-1]), intents=4)
+    grups = amb_reintents(lambda: res.get('groups').getInfo(), 'MODIS %s - %s' % (dies[0], dies[-1]), intents=5)
     print('  MODIS %s - %s: %.0f s' % (dies[0], dies[-1], time.time() - t0))
-    for r in res:
-        sortida[r['d']] = [[int(round(g['clau']))] + list(g['sum']) for g in (r['g'] or [])]
+    sortida = {d: [] for d in dies}
+    for g in grups or []:
+        cl = int(round(g['clau']))
+        for i, d in enumerate(dies):
+            sortida[d].append([cl] + g['sum'][5 * i:5 * i + 5])
     return sortida
 
 
@@ -213,26 +217,45 @@ def suavitza(v, sigma):
 # ERA5-Land: SWE, neu caiguda, fusió i temperatura
 # =====================================================================
 def era5_tram(c, dies):
-    zones = ee.FeatureCollection(c['zones_id']).merge(
-        ee.FeatureCollection([ee.Feature(c['geom'], {'zona_id': 0})]))
+    """Mitjana per zona (i de tota l'àrea) de cada dia: [{'d', 'z', 'swe', 'neu', 'fusio', 't'}, ...].
+    Igual que amb MODIS, tots els dies van en una sola imatge i una agregació per consulta."""
     alt = ee.Image(SRTM).select('elevation').gt(COTA_BASE)
+    zona = ee.Image().paint(c['zones_id'], 'zona_id').unmask(0).int().rename('zona')
     d0 = ee.Date(dies[0]); d1 = ee.Date(dies[-1]).advance(1, 'day')
-    col = ee.ImageCollection(ERA5).filterDate(d0, d1).select(
-        ['snow_depth_water_equivalent', 'snowfall_sum', 'snowmelt_sum', 'temperature_2m'],
-        ['swe', 'neu', 'fusio', 't'])
+    bandes = ['snow_depth_water_equivalent', 'snowfall_sum', 'snowmelt_sum', 'temperature_2m']
+    col = ee.ImageCollection(ERA5).filterDate(d0, d1).select(bandes, ['swe', 'neu', 'fusio', 't'])
 
-    def f(img):
+    def neteja(img):
         swe = img.select('swe')
-        img = img.addBands(swe.updateMask(swe.lt(9)), overwrite=True).updateMask(alt)   # 10 m = glacera a ERA5
-        data = img.date().format('YYYY-MM-dd')
-        return img.reduceRegions(collection=zones, reducer=ee.Reducer.mean(), scale=1000, crs='EPSG:25831') \
-                  .map(lambda ft: ee.Feature(None, {'d': data, 'z': ft.get('zona_id'), 'swe': ft.get('swe'),
-                                                    'neu': ft.get('neu'), 'fusio': ft.get('fusio'), 't': ft.get('t')}))
-    fc = col.map(f).flatten()
+        return img.addBands(swe.updateMask(swe.lt(9)), overwrite=True)     # 10 m = glacera a ERA5
+    col = col.map(neteja)
+    dates = amb_reintents(lambda: col.aggregate_array('system:time_start')
+                          .map(lambda t: ee.Date(t).format('YYYY-MM-dd')).getInfo(), 'dates ERA5')
+    if not dates:
+        return []
+    n = len(dates)
+    pila = col.toBands().updateMask(alt).updateMask(zona.gt(0))
     t0 = time.time()
-    res = amb_reintents(lambda: fc.getInfo(), 'ERA5 %s-%s' % (dies[0], dies[-1]), intents=4)
+    per_zona = amb_reintents(lambda: pila.addBands(zona).reduceRegion(
+        reducer=ee.Reducer.mean().repeat(4 * n).group(groupField=4 * n, groupName='z'),
+        geometry=c['geom'], scale=1000, crs='EPSG:25831', maxPixels=1e10, tileScale=4).get('groups').getInfo(),
+        'ERA5 per zona %s - %s' % (dies[0], dies[-1]), intents=5)
+    total = amb_reintents(lambda: pila.reduceRegion(
+        reducer=ee.Reducer.mean(), geometry=c['geom'], scale=1000, crs='EPSG:25831',
+        maxPixels=1e10, tileScale=4).getInfo(), 'ERA5 tota l\'àrea %s - %s' % (dies[0], dies[-1]), intents=5)
     print('  ERA5 %s - %s: %.0f s' % (dies[0], dies[-1], time.time() - t0))
-    return [ft['properties'] for ft in res['features']]
+    noms = ['swe', 'neu', 'fusio', 't']
+    files = []
+    for g in per_zona or []:
+        for i, d in enumerate(dates):
+            r = {'d': d, 'z': int(round(g['z']))}
+            r.update({k: g['mean'][4 * i + j] for j, k in enumerate(noms)})
+            files.append(r)
+    for d in dates:                     # toBands anomena les bandes "<id de la imatge>_<banda>" (id = AAAAMMDD)
+        r = {'d': d, 'z': 0}
+        r.update({k: total.get(d.replace('-', '') + '_' + k) for k in noms})
+        files.append(r)
+    return files
 
 
 def agrega_era5(files, dies, noms_zones):
@@ -343,7 +366,7 @@ def calcula_temporada(any_ini, c, m):
     print('== Temporada %d-%d (%s - %s) ==' % (any_ini, any_ini + 1, dies[0], dies[-1]))
 
     diari = {}
-    for tram in trams(dies, 16):
+    for tram in trams(dies, 31):
         diari.update(modis_tram(c, m, tram))
     while dies and not any(f[2] > 0 for f in diari.get(dies[-1]) or []):     # últims dies encara sense imatge
         dies.pop()
@@ -353,7 +376,7 @@ def calcula_temporada(any_ini, c, m):
     modis, clar, arees = agrega_modis(diari, dies, c['noms_zones'])
 
     era = []
-    for tram in trams(dies, 92):
+    for tram in trams(dies, 46):
         era += era5_tram(c, tram)
     era5 = agrega_era5(era, dies, c['noms_zones'])
 
