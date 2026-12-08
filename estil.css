@@ -576,3 +576,26 @@ section[hidden] { display: none !important; }
 .m-aviat-c h3 { margin: 4px 0 6px; }
 .m-aviat-c p { margin: 0; color: var(--suau); font-size: .92rem; }
 .m-credits { max-width: 70em; margin: 0 auto; }
+.m-tria-atles { justify-content: flex-start; margin: 6px 0 10px; }
+.m-atles-cont { position: relative; }
+.m-atles { display: block; width: 100%; cursor: crosshair; }
+.m-atles-info { font-size: .85rem; color: var(--suau); margin-top: 4px; min-height: 1.3em; }
+.m-atles-eix { display: grid; grid-template-columns: repeat(10, 1fr); margin-left: 58px; font-size: .72rem; color: var(--suau); }
+.m-h3 { margin: 22px 0 6px; font-size: 1rem; }
+.m-setmanes { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; height: 120px; align-items: end; padding-bottom: 18px; position: relative; }
+.m-setm { position: relative; height: 100%; display: flex; align-items: flex-end; }
+.m-setm i { display: block; width: 100%; border-radius: 3px 3px 0 0; }
+.m-setm span { position: absolute; top: 100%; left: 0; font-size: .7rem; color: var(--suau); margin-top: 3px; white-space: nowrap; }
+.m-bpa-text p { white-space: pre-line; margin: 6px 0 0; font-size: .88rem; }
+.m-bpa-text { max-height: 260px; overflow: auto; }
+.m-comp { display: flex; flex-direction: column; gap: 6px; }
+.m-comp-fila { display: grid; grid-template-columns: minmax(120px, 15em) 1fr 6em; grid-template-areas: "n b v" ". s s"; align-items: center; gap: 0 10px; font-size: .9rem; }
+.m-comp-fila > span:first-child { grid-area: n; }
+.m-comp-fila .m-barra { grid-area: b; height: 12px; }
+.m-comp-fila .m-barra i { background: #10b981; }
+.m-comp-fila b { grid-area: v; text-align: right; font-variant-numeric: tabular-nums; }
+.m-comp-fila small { grid-area: s; color: var(--suau); font-size: .76rem; }
+.m-comp-neu .m-barra i { background: var(--neu); }
+.m-comp-neu2 .m-barra i { background: rgba(31,111,235,.45); }
+.m-comp-neu, .m-comp-neu2 { font-weight: 700; }
+@media (max-width: 560px) { .m-comp-fila { grid-template-columns: 1fr 5.5em; grid-template-areas: "n v" "b b" "s s"; } }
