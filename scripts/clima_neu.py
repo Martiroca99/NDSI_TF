@@ -27,6 +27,7 @@ import json
 import math
 import os
 import sys
+import time
 import urllib.parse
 import urllib.request
 
@@ -133,7 +134,9 @@ def modis_tram(c, m, dies):
         return ee.Dictionary({'d': d, 'g': res.get('groups')})
 
     sortida = {}
-    res = amb_reintents(lambda: ee.List(dies).map(dia).getInfo(), 'MODIS %s-%s' % (dies[0], dies[-1]))
+    t0 = time.time()
+    res = amb_reintents(lambda: ee.List(dies).map(dia).getInfo(), 'MODIS %s-%s' % (dies[0], dies[-1]), intents=4)
+    print('  MODIS %s - %s: %.0f s' % (dies[0], dies[-1], time.time() - t0))
     for r in res:
         sortida[r['d']] = [[int(round(g['clau']))] + list(g['sum']) for g in (r['g'] or [])]
     return sortida
@@ -226,7 +229,9 @@ def era5_tram(c, dies):
                   .map(lambda ft: ee.Feature(None, {'d': data, 'z': ft.get('zona_id'), 'swe': ft.get('swe'),
                                                     'neu': ft.get('neu'), 'fusio': ft.get('fusio'), 't': ft.get('t')}))
     fc = col.map(f).flatten()
-    res = amb_reintents(lambda: fc.getInfo(), 'ERA5 %s-%s' % (dies[0], dies[-1]))
+    t0 = time.time()
+    res = amb_reintents(lambda: fc.getInfo(), 'ERA5 %s-%s' % (dies[0], dies[-1]), intents=4)
+    print('  ERA5 %s - %s: %.0f s' % (dies[0], dies[-1], time.time() - t0))
     return [ft['properties'] for ft in res['features']]
 
 
@@ -338,9 +343,8 @@ def calcula_temporada(any_ini, c, m):
     print('== Temporada %d-%d (%s - %s) ==' % (any_ini, any_ini + 1, dies[0], dies[-1]))
 
     diari = {}
-    for tram in trams(dies, 31):
+    for tram in trams(dies, 16):
         diari.update(modis_tram(c, m, tram))
-        print('  MODIS fins al %s' % tram[-1])
     while dies and not any(f[2] > 0 for f in diari.get(dies[-1]) or []):     # últims dies encara sense imatge
         dies.pop()
     if not dies:
@@ -351,7 +355,6 @@ def calcula_temporada(any_ini, c, m):
     era = []
     for tram in trams(dies, 92):
         era += era5_tram(c, tram)
-        print('  ERA5-Land fins al %s' % tram[-1])
     era5 = agrega_era5(era, dies, c['noms_zones'])
 
     xema = None
@@ -464,7 +467,9 @@ def fes_resum():
         cz = {}
         for var, treu in [('neu', lambda t: t['modis']['zones'].get(nom, {}).get('total')),
                           ('albedo', lambda t: t['modis']['zones'].get(nom, {}).get('albedo')),
-                          ('swe', lambda t: (t.get('era5') or {}).get(nom, {}).get('swe'))]:
+                          ('swe', lambda t: (t.get('era5') or {}).get(nom, {}).get('swe')),
+                          ('t', lambda t: (t.get('era5') or {}).get(nom, {}).get('t')),
+                          ('isoterma', lambda t: (t.get('xema') or {}).get('isoterma') if nom == ZONA_TOTA else None)]:
             series = [per_mmdd(t, treu(t)) for t in temporades.values() if t.get('complet') and treu(t)]
             est = {'mitjana': [], 'p10': [], 'p90': [], 'min': [], 'max': []}
             for md in dies_tipus:
@@ -476,9 +481,10 @@ def fes_resum():
                 est['mitjana'].append(round(sum(v) / len(v), 1))
                 est['p10'].append(round(percentil(v, 0.1), 1)); est['p90'].append(round(percentil(v, 0.9), 1))
                 est['min'].append(round(min(v), 1)); est['max'].append(round(max(v), 1))
-            if var == 'albedo':
+            if var in ('albedo', 'isoterma'):
                 est = {'mitjana': est['mitjana']}
-            cz[var] = est
+            if any(x is not None for x in est['mitjana']):
+                cz[var] = est
         clima[nom] = cz
     ind = {str(a): {nom: indicadors(t, nom) for nom in zones} for a, t in sorted(temporades.items())}
     completes = [t['temporada'] for t in temporades.values() if t.get('complet')]

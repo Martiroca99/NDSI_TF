@@ -51,6 +51,7 @@ jobs:
           DES_DE: ${{ github.event.inputs.des_de }}
           FORCA: ${{ github.event.inputs.forca }}
           BRANCA: ${{ github.ref_name }}
+          PYTHONUNBUFFERED: '1'
         run: |
           git config user.name "actualitzacio-neu[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
