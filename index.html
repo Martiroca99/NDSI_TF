@@ -23,7 +23,7 @@
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=5">
+  <link rel="stylesheet" href="estil.css?v=6">
 </head>
 <body>
 <div class="portada" id="portada" hidden role="button" tabindex="0" aria-label="Entra a la pàgina">
@@ -44,6 +44,8 @@
   var vista = false;
   try { vista = sessionStorage.getItem('portada-vista') === '1'; sessionStorage.setItem('portada-vista', '1'); } catch (e) {}
   if (intern || vista) { return; }
+  // En tornar enrere amb el navegador (pàgina restaurada de la memòria cau) no ha de tornar a sortir
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { p.hidden = true; } });
   p.style.backgroundImage = 'url(dades/mapa_neu.jpg)';
   p.hidden = false;
   var tanca = function () { p.classList.add('fora'); setTimeout(function () { p.hidden = true; }, 700); };

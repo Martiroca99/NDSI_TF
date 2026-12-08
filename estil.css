@@ -464,6 +464,7 @@ header .primer-pla { fill: var(--terra); }
 .portada .xifra-portada { margin: 14px 0 0; font-size: clamp(1.1rem, 3vw, 1.7rem); font-weight: 600; text-shadow: 0 2px 12px rgba(0,0,0,.5); min-height: 1.5em; }
 .portada .salta { position: absolute; bottom: 22px; left: 0; right: 0; font-size: .85rem; opacity: .75; }
 .portada.fora { opacity: 0; visibility: hidden; }
+.portada[hidden] { display: none; }
 @keyframes portada-entra { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
 /* Abans i ara */
