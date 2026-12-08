@@ -210,8 +210,11 @@
       CAPACITATS.map(function (c) {
         var pc = Math.round(100 * hm3 / c[1]);
         return '<div class="m-comp-fila"><span>' + esc(c[0]) + '</span><span class="m-barra"><i style="width:' + (100 * c[1] / max) + '%"></i></span><b>' + nf(c[1]) + ' hm³</b>' +
-          '<small>' + (pc >= 100 ? 'la neu l\'omple ' + nf(hm3 / c[1], 1) + ' cops' : 'la neu n\'ompliria el ' + pc + ' %') + '</small></div>';
+          '<small>' + quant(hm3, c[1], 'la neu d\'ara') + (maxAnt ? ' · ' + quant(maxAnt, c[1], 'el màxim de l\'any passat') : '') + '</small></div>';
       }).join('');
+  }
+  function quant(v, cap, qui) {
+    return v >= cap ? qui + ' l\'omple ' + nf(v / cap, 1) + ' cops' : qui + ' n\'ompliria el ' + Math.round(100 * v / cap) + ' %';
   }
   function embassaments(neu) {
     var desde = new Date(neu[0].x).toISOString().slice(0, 19);
