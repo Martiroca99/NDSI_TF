@@ -127,6 +127,13 @@
     resum = r;
     resum.zones.forEach(function (z) { selZ.add(new Option(netejaNom(z), z)); });
     resum.temporades.slice().reverse().forEach(function (a) { selT.add(new Option(nomTemp(a) + (resum.indicadors[a] && !resum.indicadors[a][ZONA_TOTA].complet ? ' (en curs)' : ''), a)); });
+    var esperades = new Date().getFullYear() - (new Date().getMonth() >= 9 ? 1999 : 2000);
+    if (!resum.exemple && resum.temporades.length < esperades) {
+      var av0 = document.getElementById('c-avis');
+      av0.hidden = false;
+      av0.textContent = '⏳ S\'estan calculant les temporades anteriors: ja n\'hi ha ' + resum.temporades.length + ' de ' + esperades +
+        ' (des del 2000). Les mitjanes, la tendència i el rànquing es completaran sols quan acabi el càlcul.';
+    }
     if (resum.exemple) {
       var av = document.getElementById('c-avis');
       av.hidden = false;
