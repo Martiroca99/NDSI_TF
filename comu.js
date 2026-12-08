@@ -66,7 +66,7 @@
   }
 
   // 3. Botó de mode clar / fosc (per defecte segueix el sistema; la tria es recorda)
-  var nav = document.querySelector('header nav');
+  var nav = document.querySelector('header nav .seccions') || document.querySelector('header nav');
   if (nav) {
     var arrel = document.documentElement;
     var esFosc = function () { var t = arrel.getAttribute('data-tema'); return t ? t === 'fosc' : window.matchMedia('(prefers-color-scheme: dark)').matches; };

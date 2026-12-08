@@ -22,7 +22,7 @@
   <meta name="twitter:description" content="Com ha canviat la neu al Pirineu des del 2000: tendència, temporades rècord, aigua a la neu, isoterma de 0 °C i fusió.">
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
   <meta name="theme-color" content="#12345f">
-  <link rel="stylesheet" href="estil.css?v=4">
+  <link rel="stylesheet" href="estil.css?v=5">
 </head>
 <body>
 
@@ -33,13 +33,19 @@
     <p class="subtitol">Un quart de segle de neu al Pirineu</p>
     <p class="tecnic">MODIS des del 2000 · ERA5-Land · estacions XEMA — superfície nevada, aigua a la neu, isoterma, fusió i rànquing</p>
     <nav>
-      <a href="./">← La neu en xifres</a>
-      <a href="#context">La temporada</a>
-      <a href="#aigua">Aigua a la neu</a>
-      <a href="#historia">Des del 2000</a>
-      <a href="#isoterma">Isoterma 0 °C</a>
-      <a href="#fusio">Fusió i albedo</a>
-      <a href="#ranquing">Rànquing</a>
+      <div class="pagines" aria-label="Pàgines del web">
+        <a class="pag" href="./">La neu en xifres</a>
+        <a class="pag" href="clima.html" aria-current="page">Clima i tendències</a>
+        <a class="pag" href="com-funciona.html">Com funciona</a>
+      </div>
+      <div class="seccions"><span class="et-seccions">En aquesta pàgina:</span>
+        <a href="#context">La temporada</a>
+        <a href="#aigua">Aigua a la neu</a>
+        <a href="#historia">Des del 2000</a>
+        <a href="#isoterma">Isoterma 0 °C</a>
+        <a href="#fusio">Fusió i albedo</a>
+        <a href="#ranquing">Rànquing</a>
+      </div>
     </nav>
   </div>
 <svg class="muntanyes" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
@@ -161,7 +167,7 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=3"></script>
+<script src="comu.js?v=4"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="clima.js?v=3"></script>

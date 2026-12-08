@@ -92,9 +92,38 @@ header h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2.2rem); }
 header p { margin: 0; opacity: .9; }
 header .subtitol { font-size: clamp(1.05rem, 2vw, 1.3rem); font-weight: 600; opacity: 1; margin-bottom: 6px; }
 header .tecnic { font-size: .88rem; opacity: .8; }
-nav { margin-top: 14px; display: flex; gap: 18px; flex-wrap: wrap; font-size: .95rem; }
+nav { margin-top: 16px; display: flex; flex-direction: column; gap: 12px; font-size: .95rem; }
 nav a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.5); }
 nav a:hover { border-bottom-color: #fff; }
+/* Pàgines del web: píndoles; seccions de la pàgina: enllaços subratllats a sota */
+nav .pagines { display: flex; flex-wrap: wrap; gap: 8px; }
+nav .pag {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; font-weight: 600;
+  border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.08); transition: background .2s, transform .2s;
+}
+nav .pag:hover { background: rgba(255,255,255,.2); border-color: #fff; }
+nav .pag[aria-current="page"] { background: #fff; color: #12345f; border-color: #fff; }
+nav .pag.destacada {
+  background: linear-gradient(135deg, #3b82f6, #22d3ee); border-color: transparent; box-shadow: 0 4px 16px rgba(34, 211, 238, .35);
+}
+nav .pag.destacada:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(34, 211, 238, .5); }
+nav .pag .nou { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 1px 6px; border-radius: 999px; background: #fff; color: #0e4a8a; }
+nav .pag .fl { transition: transform .2s; }
+nav .pag.destacada:hover .fl { transform: translateX(3px); }
+nav .seccions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: .9rem; }
+nav .et-seccions { opacity: .7; font-size: .82rem; }
+/* Targeta a la pàgina principal que porta a Clima i tendències */
+.avanc-clima {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; margin: 14px 0 4px; padding: 14px 18px;
+  border-radius: 12px; text-decoration: none; color: #fff; background: linear-gradient(135deg, #12345f, #1f6feb 60%, #22a6d6);
+  box-shadow: 0 8px 22px rgba(31, 111, 235, .25); transition: transform .2s, box-shadow .2s;
+}
+.avanc-clima:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(31, 111, 235, .35); }
+.avanc-clima .ic { font-size: 1.8rem; grid-row: 1 / span 2; }
+.avanc-clima b { font-size: 1.08rem; }
+.avanc-clima span.sub { grid-column: 2; font-size: .9rem; opacity: .88; }
+.avanc-clima .fl { grid-column: 3; grid-row: 1 / span 2; font-size: 1.6rem; transition: transform .2s; }
+.avanc-clima:hover .fl { transform: translateX(4px); }
 
 .visor {
   max-width: 1600px;
