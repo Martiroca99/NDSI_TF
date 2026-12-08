@@ -1,0 +1,403 @@
+"""Revisió diària del web «La neu en xifres».
+
+Comprova tot el que pot fallar i deixa un informe a revisio.json i al resum del workflow:
+  1. Workflows de GitHub Actions (últimes execucions).
+  2. Dades (dades/*.json): frescor, marques d'exemple, NaN, valors absurds, forats.
+  3. Mapa de neu (dades/mapa_neu_capa.png): existeix, és recent i té sentit (neu vs núvol/possible neu).
+  4. Fonts externes: XEMA (Socrata), InfoGruixNEU, BPA, Projecte 4 Estacions, teselles ICGC/OpenTopoMap.
+  5. Pàgines publicades: es carreguen sense errors de JavaScript (ordinador i mòbil) i els gràfics es dibuixen.
+
+Cada problema és un «error» (cal arreglar-ho) o un «avís» (cal vigilar-ho). Surt amb codi 1 si hi ha errors.
+"""
+import datetime as dt
+import json
+import math
+import os
+import sys
+import urllib.request
+from pathlib import Path
+
+ARREL = Path(__file__).resolve().parent.parent
+WEB = os.environ.get('WEB_URL', 'https://martiroca99.github.io/nivomarti/').rstrip('/') + '/'
+REPO = os.environ.get('GITHUB_REPOSITORY', 'Martiroca99/nivomarti')
+TOKEN = os.environ.get('GITHUB_TOKEN', '')
+# Gràfics que depenen de fonts externes (XEMA...): si són buits és un avís, no un error nostre
+CANVAS_EXTERNS = {'g-est'}
+AVUI = dt.datetime.now(dt.timezone.utc)
+
+informe = {'data': AVUI.strftime('%Y-%m-%dT%H:%MZ'), 'errors': [], 'avisos': [], 'ok': [], 'detalls': {}}
+
+
+def error(seccio, text):
+    informe['errors'].append(f'[{seccio}] {text}')
+
+
+def avis(seccio, text):
+    informe['avisos'].append(f'[{seccio}] {text}')
+
+
+def ok(seccio, text):
+    informe['ok'].append(f'[{seccio}] {text}')
+
+
+def baixa(url, capçaleres=None, temps=30):
+    req = urllib.request.Request(url, headers={'User-Agent': 'revisio-nivomarti/1.0', **(capçaleres or {})})
+    with urllib.request.urlopen(req, timeout=temps) as r:
+        return r.status, r.headers.get('Content-Type', ''), r.read()
+
+
+def dies_des_de(text):
+    """Dies entre una data/hora ISO (AAAA-MM-DD o AAAA-MM-DDTHH:MMZ) i ara."""
+    t = text.replace('Z', '+00:00')
+    d = dt.datetime.fromisoformat(t) if 'T' in t else dt.datetime.fromisoformat(t + 'T12:00+00:00')
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=dt.timezone.utc)
+    return (AVUI - d).total_seconds() / 86400
+
+
+def llegeix_json(ruta):
+    """Llegeix un JSON i detecta NaN/Infinity (Python els accepta, el navegador no)."""
+    dolents = []
+
+    def constant(nom):
+        dolents.append(nom)
+        return None
+    with open(ARREL / ruta, encoding='utf-8') as f:
+        dades = json.load(f, parse_constant=constant)
+    if dolents:
+        error('dades', f'{ruta} conté valors no vàlids en JSON ({", ".join(sorted(set(dolents)))}): el web no el podrà llegir')
+    return dades
+
+
+def temporada_actual():
+    """Any d'inici de la temporada (1 d'octubre)."""
+    return AVUI.year if AVUI.month >= 10 else AVUI.year - 1
+
+
+# ---------------------------------------------------------------- 1. Workflows
+
+def revisa_workflows():
+    if not TOKEN:
+        avis('workflows', 'sense GITHUB_TOKEN: no es poden revisar les execucions')
+        return
+    cap = {'Authorization': f'Bearer {TOKEN}', 'Accept': 'application/vnd.github+json'}
+    for fitxer, max_dies in [('actualitza.yml', 8), ('clima.yml', 8), ('temporades.yml', None)]:
+        try:
+            _, _, cos = baixa(f'https://api.github.com/repos/{REPO}/actions/workflows/{fitxer}/runs?per_page=30', cap)
+        except Exception as e:
+            avis('workflows', f'{fitxer}: no s\'ha pogut consultar ({e})')
+            continue
+        runs = [r for r in json.loads(cos)['workflow_runs'] if r['status'] == 'completed']
+        acabades = [r for r in runs if r['conclusion'] in ('success', 'failure', 'timed_out', 'startup_failure')]
+        if not acabades:
+            ok('workflows', f'{fitxer}: cap execució acabada encara')
+            continue
+        darrera = acabades[0]
+        if darrera['conclusion'] != 'success':
+            error('workflows', f'{fitxer}: l\'última execució ha fallat ({darrera["conclusion"]}, '
+                               f'{darrera["created_at"]}) {darrera["html_url"]}')
+        else:
+            ok('workflows', f'{fitxer}: última execució correcta ({darrera["created_at"]})')
+        if max_dies:
+            bones = [r for r in acabades if r['conclusion'] == 'success']
+            if not bones or dies_des_de(bones[0]['created_at']) > max_dies:
+                error('workflows', f'{fitxer}: fa més de {max_dies} dies que no acaba bé cap execució')
+
+
+# ---------------------------------------------------------------- 2. Dades
+
+def comprova_zona(nom_fitxer, dia, nom, z):
+    llocs = f'{nom_fitxer} {dia} «{nom}»'
+    for camp in ('pct_nevat', 'pct_sense_dades'):
+        v = z.get(camp)
+        if v is None or not (0 <= v <= 100):
+            error('dades', f'{llocs}: {camp} fora de rang ({v})')
+    for camp in ('neu_obs_ha', 'neu_est_ha'):
+        v = z.get(camp)
+        if v is None or v < 0:
+            error('dades', f'{llocs}: {camp} no vàlid ({v})')
+    if z.get('neu_obs_ha') is not None and z.get('neu_est_ha') is not None and z['neu_est_ha'] + 1 < z['neu_obs_ha']:
+        error('dades', f'{llocs}: la neu estimada ({z["neu_est_ha"]}) és menor que l\'observada ({z["neu_obs_ha"]})')
+    cotes = [z.get('cota')] + [o.get('cota') for o in (z.get('orient') or {}).values()]
+    for c in cotes:
+        if c is not None and not (900 <= c <= 3300):
+            error('dades', f'{llocs}: cota absurda ({c} m)')
+    r2 = z.get('r2')
+    if r2 is not None and r2 > 1.01:   # pot ser negatiu (ajust pitjor que la mitjana), no és un error
+        error('dades', f'{llocs}: r2 fora de rang ({r2})')
+
+
+def revisa_dades():
+    try:
+        act = llegeix_json('dades/actual.json')
+    except Exception as e:
+        error('dades', f'dades/actual.json no es pot llegir: {e}')
+        return None
+    if act.get('exemple'):
+        error('dades', 'dades/actual.json encara és de mostra ("exemple": true)')
+    d_act = dies_des_de(act['actualitzat'])
+    if d_act > 8:
+        error('dades', f'dades/actual.json fa {d_act:.0f} dies que no s\'actualitza ({act["actualitzat"]})')
+    d_obs = dies_des_de(act['data'])
+    if d_obs > 21:
+        error('dades', f'l\'última imatge útil és del {act["data"]} (fa {d_obs:.0f} dies)')
+    elif d_obs > 12:
+        avis('dades', f'l\'última imatge útil és del {act["data"]} (fa {d_obs:.0f} dies; pot ser per núvols)')
+    for nom, z in act.get('zones', {}).items():
+        comprova_zona('actual.json', act['data'], nom, z)
+        perfil = z.get('perfil') or {}
+        for clau, vals in perfil.items():
+            if clau == 'franges':
+                continue
+            for v in vals or []:
+                if v is not None and not (0 <= v <= 100):
+                    error('dades', f'actual.json «{nom}» perfil {clau}: valor fora de rang ({v})')
+                    break
+    informe['detalls']['actual'] = {'data': act['data'], 'actualitzat': act['actualitzat'], 'visible': act.get('visible'),
+                                    'pct_nevat': act['zones'].get("Tota l'àrea", {}).get('pct_nevat'),
+                                    'pct_sense_dades': act['zones'].get("Tota l'àrea", {}).get('pct_sense_dades')}
+
+    try:
+        serie = llegeix_json('dades/serie.json')
+    except Exception as e:
+        error('dades', f'dades/serie.json no es pot llegir: {e}')
+        return act
+    if serie.get('exemple'):
+        error('dades', 'dades/serie.json encara és de mostra ("exemple": true)')
+    dies = serie.get('dies', [])
+    dates = [d['data'] for d in dies]
+    if dates != sorted(dates):
+        error('dades', 'dades/serie.json: els dies no estan ordenats')
+    if len(dates) != len(set(dates)):
+        error('dades', 'dades/serie.json: hi ha dies repetits')
+    for d in dies:
+        for nom, z in d.get('zones', {}).items():
+            comprova_zona('serie.json', d['data'], nom, z)
+        if not (0 <= d.get('visible', -1) <= 100):
+            error('dades', f'serie.json {d["data"]}: visible fora de rang ({d.get("visible")})')
+    if dates and dates[-1] < act['data']:
+        error('dades', f'serie.json acaba el {dates[-1]} però actual.json és del {act["data"]}')
+    # Forats dins la temporada actual (de novembre a maig)
+    t = temporada_actual()
+    actuals = [dt.date.fromisoformat(x) for x in dates if x >= f'{t}-11-01']
+    for a, b in zip(actuals, actuals[1:]):
+        if (b - a).days > 20:
+            avis('dades', f'serie.json: {(b - a).days} dies sense dades entre {a} i {b}')
+    zones_serie = set(serie.get('zones', []))
+    zones_act = set(act.get('zones', {}))
+    if zones_serie and zones_act and zones_serie != zones_act:
+        error('dades', f'les zones de serie.json i actual.json no coincideixen: {sorted(zones_serie ^ zones_act)}')
+    ok('dades', f'serie.json: {len(dies)} dies, l\'últim {dates[-1] if dates else "-"}')
+
+    try:
+        perfils = llegeix_json('dades/perfils.json')
+        if dates and dates[-1] not in perfils.get('dies', {}):
+            avis('dades', f'perfils.json no té el perfil del {dates[-1]}')
+    except Exception as e:
+        error('dades', f'dades/perfils.json no es pot llegir: {e}')
+
+    # Clima
+    try:
+        resum = llegeix_json('dades/clima/resum.json')
+        if resum.get('exemple'):
+            error('clima', 'dades/clima/resum.json encara és de mostra')
+        if dies_des_de(resum['actualitzat']) > 9:
+            error('clima', f'dades/clima/resum.json fa més de 9 dies que no s\'actualitza ({resum["actualitzat"]})')
+        falten = [a for a in range(2000, t + 1) if not (ARREL / f'dades/clima/temporada_{a}.json').exists()]
+        if falten:
+            avis('clima', f'falten temporades: {falten}')
+        for a in range(2000, t + 1):
+            f = ARREL / f'dades/clima/temporada_{a}.json'
+            if f.exists():
+                tj = llegeix_json(f'dades/clima/temporada_{a}.json')
+                if a < t and not tj.get('complet'):
+                    avis('clima', f'temporada {a}-{a + 1} no està completa')
+        ok('clima', f'resum.json actualitzat {resum["actualitzat"]}')
+    except Exception as e:
+        error('clima', f'dades del clima no es poden llegir: {e}')
+    return act
+
+
+# ---------------------------------------------------------------- 3. Mapa
+
+def revisa_mapa(act):
+    if not act:
+        return
+    mapa = act.get('mapa') or {}
+    fitxers = [mapa.get('fitxer')] + list((mapa.get('zones') or {}).values()) + list((mapa.get('capes') or {}).values())
+    for f in filter(None, fitxers):
+        p = ARREL / f
+        if not p.exists():
+            error('mapa', f'falta {f}')
+        elif p.stat().st_size < 3000:
+            error('mapa', f'{f} és massa petit ({p.stat().st_size} bytes): segurament és buit o un error')
+    if mapa.get('data') and mapa['data'] != act['data']:
+        avis('mapa', f'el mapa és del {mapa["data"]} però les dades són del {act["data"]}')
+    capa = ARREL / ((mapa.get('capes') or {}).get('neu') or 'dades/mapa_neu_capa.png')
+    if not capa.exists():
+        return
+    try:
+        from PIL import Image
+    except ImportError:
+        avis('mapa', 'Pillow no instal·lat: no s\'analitza la capa')
+        return
+    im = Image.open(capa).convert('RGBA')
+    im.thumbnail((1000, 1000), Image.NEAREST)
+    neu = dubte = altres = 0
+    for r, g, b, a in (im.get_flattened_data() if hasattr(im, 'get_flattened_data') else im.getdata()):
+        if a < 20:
+            continue
+        if b > 150 and r < 90:          # blau: neu
+            neu += 1
+        elif r > 180 and g > 150 and b < 90:   # groc: núvol / possible neu
+            dubte += 1
+        else:
+            altres += 1
+    total = neu + dubte
+    frac_dubte = dubte / total if total else 0
+    informe['detalls']['mapa'] = {'pixels_neu': neu, 'pixels_dubte': dubte, 'pixels_altres': altres,
+                                  'fraccio_dubte': round(frac_dubte, 3)}
+    tota = act['zones'].get("Tota l'àrea", {})
+    if neu == 0 and (tota.get('pct_nevat') or 0) >= 1:
+        error('mapa', f'la capa de neu no té cap píxel de neu però les dades diuen {tota.get("pct_nevat")} % nevat')
+    if total and frac_dubte > 0.85 and (tota.get('pct_sense_dades') or 0) < 30:
+        avis('mapa', f'el {frac_dubte:.0%} del que es pinta és «núvol / possible neu» tot i que només hi ha '
+                     f'{tota.get("pct_sense_dades")} % sense dades: potser la màscara de núvols s\'emporta neu')
+    ok('mapa', f'capa de neu: {neu} píxels de neu, {dubte} de núvol/possible neu')
+
+
+# ---------------------------------------------------------------- 4. Fonts externes
+
+def revisa_fonts():
+    t = temporada_actual()
+    tt = f'{t % 100:02d}{(t + 1) % 100:02d}'
+    ahir = (AVUI - dt.timedelta(days=1)).strftime('%Y-%m-%d')
+    des_de = (AVUI - dt.timedelta(days=3)).strftime('%Y-%m-%dT%H:%M:%S')
+    proves = [
+        ('XEMA dades (Socrata)', f'https://analisi.transparenciacatalunya.cat/resource/nzvn-apee.json?'
+                                 f'$limit=5&codi_variable=38&$where=data_lectura>%27{des_de}%27', 'json-llista'),
+        ('XEMA estacions (Socrata)', 'https://analisi.transparenciacatalunya.cat/resource/yqwd-vj5e.json?$limit=1', 'json-llista'),
+        ('InfoGruixNEU (ICGC)', f'https://app.icgc.cat/allauscomact/gruixos/gruixos{tt}_bonaigua.png', 'imatge'),
+        ('BPA (ICGC)', f'https://bpa.icgc.cat/api/apiext/butlletiglobal?id=512&values={ahir};1', 'json'),
+        ('Projecte 4 Estacions', 'https://app.projecte4estacions.com/snapshots/pas-casa-mini.jpg', 'imatge'),
+        ('Teselles ICGC topogràfic', 'https://geoserveis.icgc.cat/servei/catalunya/mapa-base/wmts/topografic-gris/MON3857NW/8/129/95.png', 'imatge'),
+        ('Teselles ICGC orto', 'https://geoserveis.icgc.cat/servei/catalunya/mapa-base/wmts/orto/MON3857NW/8/129/95.png', 'imatge'),
+        ('Teselles OpenTopoMap', 'https://a.tile.opentopomap.org/8/129/95.png', 'imatge'),
+        ('Visor Earth Engine', 'https://eemartiroca.projects.earthengine.app/view/ndsitf', 'qualsevol'),
+    ]
+    resultat = {}
+    for nom, url, tipus in proves:
+        try:
+            estat, ctype, cos = baixa(url)
+            if tipus == 'imatge' and not ctype.startswith('image/'):
+                raise ValueError(f'no torna una imatge ({ctype})')
+            if tipus.startswith('json'):
+                d = json.loads(cos)
+                if tipus == 'json-llista' and not d:
+                    raise ValueError('resposta buida (sense dades recents)')
+            resultat[nom] = 'ok'
+            ok('fonts', f'{nom}: respon')
+        except Exception as e:
+            resultat[nom] = str(e)[:200]
+            # Les fonts externes no depenen de nosaltres: avís (el web ja ho gestiona), no error
+            avis('fonts', f'{nom} no respon bé: {str(e)[:200]} ({url})')
+    informe['detalls']['fonts'] = resultat
+
+
+# ---------------------------------------------------------------- 5. Pàgines al navegador
+
+def revisa_pagines():
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        avis('web', 'Playwright no instal·lat: no es revisen les pàgines')
+        return
+    pagines = ['', 'clima.html', 'com-funciona.html']
+    detalls = {}
+    with sync_playwright() as p:
+        nav = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None)
+        for perfil, opcions in [('ordinador', {'viewport': {'width': 1440, 'height': 900}}),
+                                ('mòbil', {**p.devices['Pixel 7']})]:
+            ctx = nav.new_context(**opcions)
+            for pag in pagines:
+                url = WEB + pag
+                pg = ctx.new_page()
+                errors_js, fallades = [], []
+                pg.on('pageerror', lambda e, l=errors_js: l.append(str(e)[:300]))
+                pg.on('console', lambda m, l=errors_js: l.append('console: ' + m.text[:300])
+                      if m.type == 'error' and 'Failed to load resource' not in m.text else None)
+                pg.on('requestfailed', lambda r, l=fallades: l.append(r.url) if WEB in r.url else None)
+                pg.on('response', lambda r, l=fallades: l.append(f'{r.status} {r.url}') if WEB in r.url and r.status >= 400 else None)
+                try:
+                    resp = pg.goto(url + ('?revisio=' + AVUI.strftime('%Y%m%d%H')), wait_until='networkidle', timeout=60000)
+                    if not resp or resp.status >= 400:
+                        error('web', f'{url} ({perfil}) respon {resp.status if resp else "res"}')
+                        continue
+                    # Baixa fins al final perquè es carreguin els gràfics «lazy»
+                    pg.evaluate('window.scrollTo(0, document.body.scrollHeight)')
+                    pg.wait_for_timeout(4000)
+                    canvas = pg.evaluate('''() => [...document.querySelectorAll('canvas')].map(c => {
+                        const r = c.getBoundingClientRect();
+                        let pintat = false;
+                        try {
+                          const x = c.getContext('2d'); const d = x.getImageData(0, 0, c.width, c.height).data;
+                          for (let i = 3; i < d.length; i += 64) { if (d[i] > 0) { pintat = true; break; } }
+                        } catch (e) { pintat = true; }
+                        return {id: c.id || c.parentElement.id || '', visible: r.width > 0 && r.height > 0 &&
+                                getComputedStyle(c).display !== 'none' && c.offsetParent !== null, pintat};
+                    })''')
+                    buits = [c['id'] for c in canvas if c['visible'] and not c['pintat']]
+                    desbordat = pg.evaluate('document.documentElement.scrollWidth > window.innerWidth + 2')
+                    detalls[f'{perfil} {pag or "index.html"}'] = {'canvas': len(canvas), 'buits': buits,
+                                                                  'errors_js': errors_js, 'fallades': fallades}
+                    nom = f'{pag or "index.html"} ({perfil})'
+                    for e in dict.fromkeys(errors_js):
+                        error('web', f'{nom}: error de JavaScript: {e}')
+                    for f in dict.fromkeys(fallades):
+                        error('web', f'{nom}: no es carrega {f}')
+                    externs = [b for b in buits if b in CANVAS_EXTERNS]
+                    buits = [b for b in buits if b not in CANVAS_EXTERNS]
+                    if externs:
+                        avis('web', f'{nom}: gràfics de fonts externes buits: {externs} (mira l\'estat de les fonts)')
+                    if buits:
+                        error('web', f'{nom}: gràfics visibles però buits: {buits}')
+                    if desbordat and perfil == 'mòbil':
+                        avis('web', f'{nom}: la pàgina és més ampla que la pantalla (scroll horitzontal)')
+                    if not errors_js and not fallades and not buits:
+                        ok('web', f'{nom}: carrega bé ({len(canvas)} gràfics)')
+                except Exception as e:
+                    error('web', f'{url} ({perfil}) no s\'ha pogut carregar: {str(e)[:200]}')
+                finally:
+                    pg.close()
+            ctx.close()
+        nav.close()
+    informe['detalls']['web'] = detalls
+
+
+def main():
+    for pas in (revisa_workflows, lambda: revisa_mapa(revisa_dades()), revisa_fonts, revisa_pagines):
+        try:
+            pas()
+        except Exception as e:
+            error('revisió', f'la comprovació ha petat: {type(e).__name__}: {e}')
+    (ARREL / 'revisio.json').write_text(json.dumps(informe, ensure_ascii=False, indent=1), encoding='utf-8')
+
+    linies = [f'# Revisió del web · {informe["data"]}', '']
+    linies.append('**Tot correcte** ✅' if not informe['errors'] and not informe['avisos'] else
+                  f'**{len(informe["errors"])} errors, {len(informe["avisos"])} avisos**')
+    for titol, clau in [('Errors', 'errors'), ('Avisos', 'avisos'), ('Correcte', 'ok')]:
+        if informe[clau]:
+            linies += ['', f'## {titol}'] + [f'- {x}' for x in informe[clau]]
+    text = '\n'.join(linies)
+    print(text)
+    print('\n=====REVISIO_JSON=====')
+    print(json.dumps(informe, ensure_ascii=False))
+    print('=====FI_REVISIO_JSON=====')
+    if os.environ.get('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+            f.write(text + '\n')
+    sys.exit(1 if informe['errors'] else 0)
+
+
+if __name__ == '__main__':
+    main()
