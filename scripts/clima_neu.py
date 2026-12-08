@@ -48,6 +48,7 @@ COTA_BASE = 1000                # només terreny per sobre d'aquesta cota (com l
 MOD = 'MODIS/061/MOD10A1'
 MYD = 'MODIS/061/MYD10A1'
 NDSI_MODIS = 40                 # NDSI_Snow_Cover >= 40 (NDSI 0,4) -> neu
+NDSI_ALBEDO = 70                # l'albedo només es fa amb píxels ben coberts (NDSI >= 0,7): treu bosc i neu a clapes
 MIN_CLAR = 0.5                  # fracció mínima sense núvols perquè un dia compti (si no, s'interpola)
 SRTM = 'CGIAR/SRTM90_V4'
 ERA5 = 'ECMWF/ERA5_LAND/DAILY_AGGR'
@@ -105,7 +106,7 @@ def prep_modis(img):
     valid = ndsi.lte(100)
     neu = ndsi.gte(NDSI_MODIS).And(valid)
     alb = img.select('Snow_Albedo_Daily_Tile')
-    alb = alb.updateMask(alb.gte(1).And(alb.lte(100)).And(neu))
+    alb = alb.updateMask(alb.gte(1).And(alb.lte(100)).And(ndsi.gte(NDSI_ALBEDO)).And(valid))   # només neu ben coberta
     return ee.Image.cat([neu.unmask(0).rename('neu'), valid.unmask(0).rename('clar'),
                          alb.rename('alb')]).toFloat()
 
@@ -310,7 +311,7 @@ def isoterma(any_ini, dies):
         raise RuntimeError('poques estacions XEMA (%d)' % len(est))
     llista = '(' + ','.join("'%s'" % k for k in sorted(est)) + ')'
     temps = {}
-    for tram in trams(dies, 62):     # per trams de 2 mesos perquè la consulta no sigui massa grossa
+    for tram in trams(dies, 160):    # dos trams per temporada (cada consulta tarda ~1 min)
         ini = tram[0] + 'T00:00:00'
         fi = (dt.date.fromisoformat(tram[-1]) + dt.timedelta(days=1)).isoformat() + 'T00:00:00'
         files = socrata(XEMA_DADES, {
