@@ -456,3 +456,34 @@ header .primer-pla { fill: var(--terra); }
 .opacitat-capes input { width: 110px; margin: 2px 0; }
 .mapa-int .leaflet-interactive:focus, .mapa-int path:focus { outline: none; }
 .mapa-int { -webkit-tap-highlight-color: transparent; }
+
+/* ===== Clima i tendències (clima.html) ===== */
+.tria-clima {
+  position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; align-items: center;
+  max-width: 1200px; margin: 0 auto 10px; padding: 9px 16px; border-radius: 0 0 12px 12px;
+  background: var(--pagina); border: 1px solid var(--pagina-vora); border-top: 0; box-shadow: 0 6px 18px rgba(13, 43, 85, .10);
+  font-size: .95rem;
+}
+.tria-clima select {
+  font: inherit; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--targeta-vora);
+  background: var(--targeta-b); color: var(--text); max-width: 62vw;
+}
+.intro-clima { margin: 2px 0 6px; color: var(--suau); max-width: 70em; }
+.franges { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; height: 20px; margin: 8px 0 18px; position: relative; }
+.franges i { display: block; border-radius: 3px; }
+.franges span { position: absolute; top: 22px; font-size: .72rem; color: var(--suau); }
+.franges span:last-child { right: 0; }
+.records { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 10px; margin-top: 14px; }
+.record {
+  display: grid; grid-template-columns: auto 1fr; gap: 0 10px; align-items: center; padding: 10px 14px; border-radius: 10px;
+  background: linear-gradient(160deg, var(--targeta-a), var(--targeta-b)); border: 1px solid var(--targeta-vora);
+}
+.record .ic { grid-row: 1 / span 3; font-size: 1.5rem; width: 1.6em; text-align: center; }
+.record .et { font-size: .8rem; color: var(--suau); }
+.record b { font-size: 1.25rem; color: var(--xifra); }
+.record .det { font-size: .82rem; color: var(--suau); }
+.taula th.ordenable { cursor: pointer; user-select: none; }
+.taula th.ordenable:hover, .taula th.actiu { color: var(--neu); }
+.taula tr.en-curs td { font-style: italic; opacity: .75; }
+.fonts-clima { padding-left: 1.2em; }
+.fonts-clima li { margin: .45em 0; }

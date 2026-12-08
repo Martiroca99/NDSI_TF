@@ -23,7 +23,7 @@
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=3">
+  <link rel="stylesheet" href="estil.css?v=4">
 </head>
 <body>
 <div class="portada" id="portada" hidden role="button" tabindex="0" aria-label="Entra a la pàgina">
@@ -57,6 +57,7 @@
       <a href="#estat" id="nav-estat" hidden>Estat actual</a>
       <a href="#visor">Visor</a>
       <a href="#observacio">Observació en directe</a>
+      <a href="clima.html">Clima i tendències</a>
       <a href="com-funciona.html">Com funciona</a>
       <a href="com-funciona.html#dades">Dades i crèdits</a>
     </nav>
@@ -212,6 +213,12 @@
 
 <main>
 
+  <a class="enllac-pagina revela" href="clima.html">
+    <strong>Clima i tendències</strong>
+    <span>25 anys de neu des del satèl·lit: tendència, temporades rècord, aigua a la neu, isoterma de 0 °C, fusió i rànquing.</span>
+    <span class="fletxa-pagina" aria-hidden="true">→</span>
+  </a>
+
   <a class="enllac-pagina revela" href="com-funciona.html">
     <strong>Com funciona?</strong>
     <span>Com es detecta la neu i es calcula la cota, com s'utilitza el visor, limitacions i dades i crèdits.</span>
@@ -222,7 +229,7 @@
 </main>
 
 <footer>
-  Martí Roca Camps · <span id="any"></span> · <a href="com-funciona.html">Com funciona</a> · <a href="com-funciona.html#dades">Dades i crèdits</a> ·
+  Martí Roca Camps · <span id="any"></span> · <a href="clima.html">Clima i tendències</a> · <a href="com-funciona.html">Com funciona</a> · <a href="com-funciona.html#dades">Dades i crèdits</a> ·
   Visor fet amb <a href="https://earthengine.google.com/" target="_blank" rel="noopener">Google Earth Engine</a>
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
