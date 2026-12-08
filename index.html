@@ -272,6 +272,27 @@
   // La cota només és fiable si hi ha prou neu i l'ajust és bo
   var MIN_PCT_COTA = 2, MIN_R2_COTA = 0.7;
   function fiable(z) { return z && z.pct_nevat != null && z.pct_nevat >= MIN_PCT_COTA && (z.r2 == null || z.r2 >= MIN_R2_COTA); }
+  // Suavitza la sèrie de cota perquè es llegeixi millor:
+  // 1) un punt aïllat que s'allunya molt dels veïns (±12 dies) es considera soroll (núvols, ombres) i es substitueix per la mediana;
+  // 2) mitjana ponderada gaussiana (σ = 5 dies). El valor mesurat es guarda a 'real' i es mostra al quadre d'informació.
+  function suavitza(pts) {
+    var DIA = 86400000, ms = function (x) { if (typeof x === 'number') { return x; } var p = String(x).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).getTime(); };
+    var v = pts.filter(function (p) { return p.y != null; }).map(function (p) { return { p: p, t: ms(p.x), y: p.y }; });
+    var net = v.map(function (a, i) {
+      var veins = v.filter(function (b, j) { return j !== i && Math.abs(b.t - a.t) <= 12 * DIA; }).map(function (b) { return b.y; }).sort(function (m, n) { return m - n; });
+      if (veins.length < 2) { return a.y; }
+      var med = veins.length % 2 ? veins[(veins.length - 1) / 2] : (veins[veins.length / 2 - 1] + veins[veins.length / 2]) / 2;
+      return Math.abs(a.y - med) > 350 ? med : a.y;
+    });
+    v.forEach(function (a, i) {
+      var s = 0, w = 0;
+      v.forEach(function (b, j) { var d = (b.t - a.t) / (5 * DIA); if (Math.abs(d) <= 2.5) { var k = Math.exp(-0.5 * d * d); s += k * net[j]; w += k; } });
+      a.p.real = a.p.y;
+      a.p.y = Math.round(s / w);
+    });
+    return pts;
+  }
+
   // Valor per al gràfic de cota (1000–3100 m): sense neu suficient → dalt de tot; neu fins a baix → a baix de tot
   function valorCota(z, v) {
     if (!z) { return null; }
@@ -406,16 +427,17 @@
     });
 
     // Total: línia gruixuda al davant; orientacions: línies fines. Línies contínues, sense buits.
-    var sets = [{ label: 'Total', data: ambInici(punts(function (r) { return valorCota(r, r); }), 3100),
+    var sets = [{ label: 'Total', data: suavitza(ambInici(punts(function (r) { return valorCota(r, r); }), 3100)),
                   borderColor: colorNeu, backgroundColor: colorNeu, borderWidth: 2.6, spanGaps: true, order: 0 }];
     ORIENT.forEach(function (o) {
-      sets.push({ label: o[0], data: ambInici(punts(function (r) { return valorCota(r, (r.orient || {})[o[0]]); }), 3100),
+      sets.push({ label: o[0], data: suavitza(ambInici(punts(function (r) { return valorCota(r, (r.orient || {})[o[0]]); }), 3100)),
         borderColor: o[2] + 'cc', backgroundColor: o[2], borderWidth: 1.2, spanGaps: true, order: 1,
         orient: o[0], hidden: !orientActives[o[0]] });
     });
     document.getElementById('cota-buit').hidden = dies.length > 0;
     dibuixa('g-cota', { type: 'line', data: { datasets: sets }, options: Chart.helpers.merge(opcionsBase({
-      plugins: { legend: { display: false } },
+      plugins: { legend: { display: false }, tooltip: { callbacks: {
+        label: function (it) { return it.dataset.label + ': ' + num(it.parsed.y) + ' m' + (it.raw.real != null && Math.abs(it.raw.real - it.parsed.y) >= 50 ? ' (mesurat: ' + num(it.raw.real) + ' m)' : ''); } } } },
       scales: { x: eixTemps, y: { min: 1000, max: 3100, ticks: { stepSize: 300 }, title: { display: true, text: 'm' } } } }), titolData) });
 
     // --- Comparació amb les altres temporades (mateix eix 1 nov. - 1 juny)
