@@ -37,6 +37,11 @@ MDE = 'projects/eemartiroca/assets/MDE_5X5'
 
 PAR = {'ndsi': 0.5, 'ndsiBosc': 0.5, 'nuvols': 0.6}
 LLINDAR_NIR = 0.11
+# Cloud Score+ de vegades marca la neu molt brillant com a núvol (sobretot a l'hivern amb sol baix).
+# Un píxel amb aspecte clar de neu (NDSI alt, verd brillant i SWIR fosc, a diferència dels núvols d'aigua,
+# que són brillants al SWIR) es considera visible encara que Cloud Score+ el marqui com a núvol.
+RESCAT_NEU = {'ndsi': 0.6, 'verd': 0.15, 'swir_max': 0.15}
+VERSIO_MASCARA = 2
 COTA_MIN, COTA_MAX, PAS = 1000, 3200, 100
 PENDENT_PLA = 5
 ESCALA = 30                     # resolució del càlcul automàtic (m), igual que la sèrie del visor
@@ -183,6 +188,15 @@ def cs_de(img):
         ee.Image(1).toFloat().rename('cs_cdf').updateMask(img.select('B2').mask())))
 
 
+def clar_de(img):
+    """Màscara de píxel visible: Cloud Score+ prou alt o aspecte inequívoc de neu (vegeu RESCAT_NEU)."""
+    b3 = img.select('B3').divide(10000)
+    b11 = img.select('B11').divide(10000)
+    ndsi = b3.subtract(b11).divide(b3.add(b11))
+    neu_clara = ndsi.gte(RESCAT_NEU['ndsi']).And(b3.gt(RESCAT_NEU['verd'])).And(b11.lt(RESCAT_NEU['swir_max']))
+    return cs_de(img).gte(PAR['nuvols']).Or(neu_clara.unmask(0))
+
+
 def amb_reintents(fn, descripcio, intents=6):
     """Executa una consulta a Earth Engine reintentant si el servidor va saturat (429)."""
     espera = 15
@@ -206,8 +220,9 @@ def fraccions_visibles(c, inici, fi):
     sortida = []
     for d in dies:
         d0 = ee.Date(d)
-        cs = col.filterDate(d0, d0.advance(1, 'day')).map(cs_de).mosaic()
-        consulta = cs.gte(PAR['nuvols']).unmask(0).rename('clar').reduceRegion(
+        clar = col.filterDate(d0, d0.advance(1, 'day')).map(
+            lambda img: clar_de(img).updateMask(img.select('B2').mask()).rename('clar').toFloat()).mosaic()
+        consulta = clar.unmask(0).rename('clar').reduceRegion(
             reducer=ee.Reducer.mean(), geometry=c['geom'], scale=200, crs=CRS,
             maxPixels=1e10, tileScale=4).get('clar')
         f = amb_reintents(consulta.getInfo, d)
@@ -221,7 +236,7 @@ def estadistiques(c, data):
     col = col_s2(c['geom'], d0, d0.advance(1, 'day'))
     bandes = ['B2', 'B3', 'B4', 'B8', 'B11']
     image = col.map(lambda img: img.select(bandes).divide(10000)
-                    .updateMask(cs_de(img).gte(PAR['nuvols']))).mosaic()
+                    .updateMask(clar_de(img))).mosaic()
     ndsi = image.normalizedDifference(['B3', 'B11'])
     observat = ndsi.mask().gt(0)
     llindar = ee.Image.constant(PAR['ndsi']).where(c['bosc'], PAR['ndsiBosc'])
@@ -246,7 +261,7 @@ def mapa_neu(c, data, fitxer, zona=None):
     col = col_s2(c['geom'], d0, d0.advance(1, 'day'))
     rgb = col.select(['B4', 'B3', 'B2']).mosaic().visualize(min=0, max=3500, gamma=1.3)
     image = col.map(lambda img: img.select(['B3', 'B8', 'B11']).divide(10000)
-                    .updateMask(cs_de(img).gte(PAR['nuvols']))).mosaic()
+                    .updateMask(clar_de(img))).mosaic()
     ndsi = image.normalizedDifference(['B3', 'B11'])
     llindar = ee.Image.constant(PAR['ndsi']).where(c['bosc'], PAR['ndsiBosc'])
     neu = ndsi.gte(llindar).And(image.select('B8').gt(LLINDAR_NIR))
@@ -298,7 +313,7 @@ def capes_mapa(c, data):
     rgb = col.select(['B4', 'B3', 'B2']).mosaic().visualize(min=0, max=3500, gamma=1.3)
     baixa_miniatura(rgb, dict(params, format='jpg'), 'dades/mapa_rgb.jpg')
     image = col.map(lambda img: img.select(['B3', 'B8', 'B11']).divide(10000)
-                    .updateMask(cs_de(img).gte(PAR['nuvols']))).mosaic()
+                    .updateMask(clar_de(img))).mosaic()
     ndsi = image.normalizedDifference(['B3', 'B11'])
     llindar = ee.Image.constant(PAR['ndsi']).where(c['bosc'], PAR['ndsiBosc'])
     neu = ndsi.gte(llindar).And(image.select('B8').gt(LLINDAR_NIR)).clip(c['geom'])
@@ -327,7 +342,8 @@ def zones_geojson(c):
 def mapes_neu(c, data, mapa_vell):
     """Mapa de tota l'àrea i un d'ampliat per a cada zona. Si un falla, es conserva l'anterior."""
     vell = mapa_vell if mapa_vell and mapa_vell.get('data') == data else {}
-    mapa = {'fitxer': 'dades/mapa_neu.jpg', 'data': data, 'zones': dict(vell.get('zones') or {})}
+    mapa = {'fitxer': 'dades/mapa_neu.jpg', 'data': data, 'm': VERSIO_MASCARA,
+            'zones': dict(vell.get('zones') or {})}
     # La imatge anterior es guarda per al comparador "abans / ara"
     if mapa_vell and mapa_vell.get('data') and mapa_vell['data'] != data:
         try:
@@ -525,7 +541,7 @@ def resultat_dia(files, noms_zones, data, vis, amb_perfil=False):
         z = resum_zona(files, lambda f, i=i: f['zona'] == i, amb_perfil)
         if z:
             zones[nom] = z
-    return {'data': data, 'visible': round(vis * 100), 'zones': zones}
+    return {'data': data, 'visible': round(vis * 100), 'm': VERSIO_MASCARA, 'zones': zones}
 
 
 # =====================================================================
@@ -565,7 +581,7 @@ def main():
         inici = dt.date(args.temporada, *INICI_TEMPORADA)
         fi = min(avui, dt.date(args.temporada + 1, *FI_TEMPORADA))
         ja = [k for k in registres if inici.isoformat() <= k <= fi.isoformat()]
-        if len(ja) >= 10 and all(k in perfils for k in ja):
+        if len(ja) >= 10 and all(k in perfils and registres[k].get('m') == VERSIO_MASCARA for k in ja):
             print('La temporada %d-%d ja té %d dies calculats: no es recalcula.' % (args.temporada, args.temporada + 1, len(ja)))
             return 0
     elif args.des:
@@ -639,7 +655,8 @@ def main():
     if actual:
         actual['mapa'] = mapa_vell
         if (not mapa_vell or mapa_vell.get('data') != actual['data'] or not mapa_vell.get('zones')
-                or not mapa_vell.get('capes') or not os.path.exists(F_MAPA)):
+                or not mapa_vell.get('capes') or mapa_vell.get('m') != VERSIO_MASCARA
+                or not os.path.exists(F_MAPA)):
             actual['mapa'] = mapes_neu(c, actual['data'], mapa_vell)
         if not actual.get('mapa'):
             actual.pop('mapa', None)
