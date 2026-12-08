@@ -1,0 +1,54 @@
+name: Revisió diària del web
+
+on:
+  schedule:
+    - cron: '30 5 * * *'       # cada dia a les 05:30 UTC (06:30 a Catalunya a l'hivern)
+  push:
+    paths:
+      - 'revisio/**'
+      - '.github/workflows/revisio.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: revisio-web
+  cancel-in-progress: true
+
+jobs:
+  revisio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      # Les dades es revisen sempre tal com són a main (el que es publica)
+      - name: Agafa les dades publicades (main)
+        run: |
+          git fetch -q --depth=1 origin main
+          git checkout FETCH_HEAD -- dades
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Instal·la dependències
+        run: |
+          pip install -q pillow playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Revisa el web
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PYTHONUNBUFFERED: '1'
+        run: python revisio/revisio.py
+
+      - name: Desa l'informe
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: revisio
+          path: revisio.json
+          retention-days: 14
