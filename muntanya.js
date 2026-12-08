@@ -360,7 +360,7 @@
         r.forEach(function (l) { if (!ult[l.codi_estacio]) { ult[l.codi_estacio] = { val: Number(l.valor_lectura), t: new Date(l.data_lectura.replace(/\.\d+$/, '') + 'Z') }; } });
         var codis = Object.keys(ult); if (!codis.length) { return []; }
         return socrata(XEMA_ESTACIONS, { $where: "codi_estacio in ('" + codis.join("','") + "')", $limit: 500 }).then(function (es) {
-          return es.map(function (e) { return { codi: e.codi_estacio, nom: e.nom_estacio, alt: Number(e.altitud), lat: Number(e.latitud), lon: Number(e.longitud), g: ult[e.codi_estacio] }; })
+          return es.map(function (e) { return { codi: e.codi_estacio, nom: String(e.nom_estacio).replace(/\s*\(.*\)\s*$/, ''), alt: Number(e.altitud), lat: Number(e.latitud), lon: Number(e.longitud), g: ult[e.codi_estacio] }; })
             .filter(function (e) { return isFinite(e.lat) && e.alt >= 1200; });
         });
       });
@@ -440,7 +440,7 @@
         var ratxa = d.wind_gusts_10m_max[k];
         return '<div class="m-dia' + (neu >= 1 ? ' amb-neu' : '') + '"><span class="m-dia-nom">' + nom + '</span><span class="m-cel" title="' + cel[1] + '">' + cel[0] + '</span>' +
           '<span class="m-neu-nova">' + (neu >= 0.5 ? nf(neu) + ' cm' : '—') + '</span><span class="m-et">neu nova</span>' +
-          '<span class="m-temp"><b>' + nf(d.temperature_2m_max[k]) + '°</b> / ' + nf(d.temperature_2m_min[k]) + '°</span>' +
+          '<span class="m-temp"><b>' + nf(Math.round(d.temperature_2m_max[k]) || 0) + '°</b> / ' + nf(Math.round(d.temperature_2m_min[k]) || 0) + '°</span>' +
           '<span class="m-linia' + (ratxa >= 60 ? ' fort' : '') + '">Ratxa ' + nf(ratxa) + ' km/h</span>' +
           (isoMin != null ? '<span class="m-linia">0 °C: ' + (Math.round(isoMin / 50) === Math.round(isoMax / 50) ? nf(Math.round(isoMin / 50) * 50) : nf(Math.round(isoMin / 50) * 50) + '–' + nf(Math.round(isoMax / 50) * 50)) + ' m</span>' : '') + '</div>';
       }).join('');
