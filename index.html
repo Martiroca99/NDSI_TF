@@ -38,6 +38,12 @@
   var p = document.getElementById('portada');
   // Surt cada cop que s'obre la pàgina (si s'entra amb un enllaç intern, #..., no)
   if (location.hash) { return; }
+  // Només quan s'entra de nou al web: no si es ve d'una altra pàgina del web ni si ja s'ha vist en aquesta pestanya
+  var intern = false;
+  try { intern = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+  var vista = false;
+  try { vista = sessionStorage.getItem('portada-vista') === '1'; sessionStorage.setItem('portada-vista', '1'); } catch (e) {}
+  if (intern || vista) { return; }
   p.style.backgroundImage = 'url(dades/mapa_neu.jpg)';
   p.hidden = false;
   var tanca = function () { p.classList.add('fora'); setTimeout(function () { p.hidden = true; }, 700); };
