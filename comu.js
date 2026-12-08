@@ -59,7 +59,7 @@
         e.target.querySelectorAll('[data-compta]').forEach(compta);
         io.unobserve(e.target);
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });   // amb 0 també funciona amb seccions molt altes (mòbil)
     revela.forEach(function (el) { io.observe(el); });
   } else {
     revela.forEach(function (el) { el.classList.add('visible'); });
