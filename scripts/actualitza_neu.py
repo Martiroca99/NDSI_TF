@@ -164,7 +164,7 @@ def capes():
             .add(orient.multiply(100)).add(franja).int().rename('clau'))
 
     return dict(geom=geom, bosc=bosc, area_ha=area_ha, dins_rang=dins_rang,
-                clau=clau, noms_zones=noms_zones)
+                clau=clau, noms_zones=noms_zones, zones_id=zones_id)
 
 
 

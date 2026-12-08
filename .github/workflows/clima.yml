@@ -1,0 +1,77 @@
+name: Clima i tendències
+
+# Calcula les dades de la pàgina "Clima i tendències" (MODIS, ERA5-Land i XEMA) temporada a temporada,
+# de la més recent a la més antiga. Les temporades acabades que ja estan calculades se salten,
+# així que cada setmana només es recalcula la temporada en curs.
+# Si s'atura per temps, torna-la a llançar: continua on ho havia deixat.
+on:
+  schedule:
+    - cron: '30 7 * * 1'        # cada dilluns a les 07:30 UTC, després de l'actualització principal
+  push:
+    paths:
+      - 'scripts/clima_neu.py'
+      - '.github/workflows/clima.yml'
+  workflow_dispatch:
+    inputs:
+      des_de:
+        description: "Primera temporada a calcular (any d'inici, p. ex. 2000)"
+        required: false
+        default: '2000'
+      forca:
+        description: "Recalcula també les temporades ja fetes (sí/no)"
+        required: false
+        default: 'no'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: clima-neu-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  clima:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Instal·la dependències
+        run: pip install -r requirements.txt
+
+      - name: Calcula i desa temporada a temporada
+        env:
+          EE_SERVICE_ACCOUNT_KEY: ${{ secrets.EE_SERVICE_ACCOUNT_KEY }}
+          EE_PROJECT: ${{ secrets.EE_PROJECT }}
+          DES_DE: ${{ github.event.inputs.des_de }}
+          FORCA: ${{ github.event.inputs.forca }}
+          BRANCA: ${{ github.ref_name }}
+        run: |
+          git config user.name "actualitzacio-neu[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          primer=${DES_DE:-2000}
+          extra=""
+          if [ "$FORCA" = "sí" ] || [ "$FORCA" = "si" ]; then extra="--forca"; fi
+          darrer=$(( 10#$(date -u +%m) >= 10 ? $(date -u +%Y) : $(date -u +%Y) - 1 ))   # inclou la temporada en curs
+          errors=0
+          for any in $(seq "$darrer" -1 "$primer"); do
+            echo "::group::Temporada $any-$((any + 1))"
+            for intent in 1 2 3 4; do
+              git fetch -q origin "$BRANCA" && git reset -q --hard "origin/$BRANCA"
+              if ! python scripts/clima_neu.py --temporada "$any" $extra; then
+                echo "::warning::La temporada $any-$((any + 1)) ha fallat"; errors=$((errors + 1)); break
+              fi
+              git add dades/clima/
+              if git diff --cached --quiet; then break; fi
+              git commit -q -m "Clima: temporada $any-$((any + 1)) calculada"
+              if git push origin "HEAD:$BRANCA"; then break; fi
+              echo "Hi ha hagut canvis al repositori mentre es calculava: es torna a provar."
+            done
+            echo "::endgroup::"
+          done
+          [ "$errors" -lt 3 ]
