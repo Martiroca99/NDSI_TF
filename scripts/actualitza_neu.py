@@ -44,8 +44,13 @@ RESCAT_NEU = {'ndsi': 0.6, 'verd': 0.15, 'swir_max': 0.15}
 # Neu a l'ombra (obagues ombrejades): reflectància baixa, el NIR no arriba a LLINDAR_NIR,
 # però l'NDSI continua sent molt alt. S'accepta amb NDSI més exigent i NIR més baix, fora de l'aigua.
 NEU_OMBRA = {'ndsi': 0.6, 'nir': 0.04, 'verd': 0.03}
-VERSIO_MASCARA = 3
-VERSIO_MAPA = 5
+# Neu barrejada amb roca (diagnosi 7 des. 2026: píxels blancs i clars amb NDSI 0,2-0,5 i SWIR 0,2-0,3).
+NEU_BARREJA = {'ndsi': 0.4, 'vermell': 0.2}
+# Clapes de neu (només al mapa, no compten a les xifres)
+CLAPES = {'ndsi': 0.2, 'verd': 0.3, 'vermell': 0.2}
+COLOR_CLAPES = '93c5fd'
+VERSIO_MASCARA = 4
+VERSIO_MAPA = 6
 MIDA_PIXEL_NEU = 20         # m per píxel de la capa de neu del mapa interactiu (la banda B11 és de 20 m)
 MAX_PECA = 3000             # píxels màxims per costat de cada peça          # augmenta-la força a refer el mapa (p. ex. si canvia el dibuix)
 COTA_MIN, COTA_MAX, PAS = 1000, 3200, 100
@@ -240,13 +245,22 @@ def fraccions_visibles(c, inici, fi):
 
 
 def es_neu(image, c):
-    """Classificació de neu (bandes B3, B8, B11 en reflectància): regla general + neu a l'ombra."""
+    """Classificació de neu (bandes B3, B4, B8, B11 en reflectància): regla general, neu barrejada amb roca
+    (NDSI >= 0,4 i vermell > 0,2, com la passada 1 de Theia/LIS) i neu a l'ombra."""
     ndsi = image.normalizedDifference(['B3', 'B11'])
     llindar = ee.Image.constant(PAR['ndsi']).where(c['bosc'], PAR['ndsiBosc'])
     general = ndsi.gte(llindar).And(image.select('B8').gt(LLINDAR_NIR))
     ombra = (ndsi.gte(NEU_OMBRA['ndsi']).And(image.select('B8').gt(NEU_OMBRA['nir']))
              .And(image.select('B3').gt(NEU_OMBRA['verd'])).And(c['aigua'].Not()))
-    return general.Or(ombra)
+    barreja = ndsi.gte(NEU_BARREJA['ndsi']).And(image.select('B4').gt(NEU_BARREJA['vermell']))
+    return general.Or(barreja).Or(ombra)
+
+
+def clapes_neu(image, c):
+    """Només per al mapa: píxels blancs i brillants amb NDSI 0,2-0,4 (neu en clapes, part del píxel és roca)."""
+    ndsi = image.normalizedDifference(['B3', 'B11'])
+    return (ndsi.gte(CLAPES['ndsi']).And(image.select('B3').gt(CLAPES['verd']))
+            .And(image.select('B4').gt(CLAPES['vermell'])).And(es_neu(image, c).Not()))
 
 
 def estadistiques(c, data):
@@ -286,12 +300,13 @@ def mapa_neu(c, data, fitxer, zona=None):
     d0 = ee.Date(data)
     col = col_s2(c['geom'], d0, d0.advance(1, 'day'))
     rgb = col.select(['B4', 'B3', 'B2']).mosaic().visualize(min=0, max=3500, gamma=1.3)
-    image = col.map(lambda img: img.select(['B3', 'B8', 'B11']).divide(10000)
+    image = col.map(lambda img: img.select(['B3', 'B4', 'B8', 'B11']).divide(10000)
                     .updateMask(clar_de(img))).mosaic()
     ndsi = image.normalizedDifference(['B3', 'B11'])
     neu = es_neu(image, c)
     neu_vis = neu.selfMask().visualize(palette=['22d3ee'], opacity=0.55)
     dubte_vis = no_vist(col).selfMask().visualize(palette=[COLOR_DUBTE], opacity=0.5)
+    clapes_vis = clapes_neu(image, c).selfMask().visualize(palette=[COLOR_CLAPES], opacity=0.55)
     zones = ee.FeatureCollection(ZONES)
     if zona is None:
         ambit = ee.FeatureCollection(AOI)
@@ -302,7 +317,7 @@ def mapa_neu(c, data, fitxer, zona=None):
     dins = ee.Image(0).paint(ambit, 1)
     fora = dins.eq(0).selfMask().visualize(palette=['0b1424'], opacity=0.6)
     vores = ee.Image().byte().paint(zones, 1, 1).visualize(palette=['ffffff'], opacity=0.6)
-    composicio = rgb.blend(dubte_vis).blend(neu_vis).blend(fora).blend(vores)
+    composicio = rgb.blend(dubte_vis).blend(clapes_vis).blend(neu_vis).blend(fora).blend(vores)
     if zona is not None:
         composicio = composicio.blend(ee.Image().byte().paint(ambit, 1, 3).visualize(palette=['ffffff']))
     url = composicio.getThumbURL({'region': regio, 'dimensions': 1600, 'format': 'jpg'})
@@ -338,12 +353,13 @@ def capes_mapa(c, data):
     params = {'region': regio, 'dimensions': 3000, 'format': 'png', 'crs': 'EPSG:3857'}
     rgb = col.select(['B4', 'B3', 'B2']).mosaic().visualize(min=0, max=3500, gamma=1.3)
     baixa_miniatura(rgb, dict(params, format='jpg'), 'dades/mapa_rgb.jpg')
-    image = col.map(lambda img: img.select(['B3', 'B8', 'B11']).divide(10000)
+    image = col.map(lambda img: img.select(['B3', 'B4', 'B8', 'B11']).divide(10000)
                     .updateMask(clar_de(img))).mosaic()
     ndsi = image.normalizedDifference(['B3', 'B11'])
     neu = es_neu(image, c).clip(c['geom'])
     dubte = no_vist(col).clip(c['geom']).selfMask().visualize(palette=[COLOR_DUBTE], opacity=0.55)
-    capa = dubte.blend(neu.selfMask().visualize(palette=['1d4ed8']))
+    clapes = clapes_neu(image, c).clip(c['geom']).selfMask().visualize(palette=[COLOR_CLAPES])
+    capa = dubte.blend(clapes).blend(neu.selfMask().visualize(palette=['1d4ed8']))
     baixa_miniatura(capa, params, 'dades/mapa_neu_capa.png')       # vista general (i reserva)
     parts = parts_neu(capa, w, e, s, n)
     return [[s, w], [n, e]], parts

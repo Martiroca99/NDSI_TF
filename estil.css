@@ -313,6 +313,7 @@ header .primer-pla { fill: var(--terra); }
 .llegenda-mapa .m-fora { background: #33405a; }
 /* Píxels nítids en fer zoom (sense difuminar) */
 .leaflet-image-layer.capa-neu { image-rendering: pixelated; image-rendering: crisp-edges; }
+.llegenda-mapa .m-clapes { background: #93c5fd; }
 .llegenda-mapa .m-dubte { background: rgba(250, 204, 21, .6); }
 .peu-mapa { flex-basis: 100%; opacity: .7; font-size: .8rem; }
 .grafics > *, .grafic, .grafic .lloc { min-width: 0; }

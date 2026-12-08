@@ -22,7 +22,7 @@
   <meta name="twitter:description" content="Superfície nevada, cota de neu i orientació al Pirineu de Catalunya, actualitzades cada setmana amb imatges Sentinel-2.">
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
   <meta name="theme-color" content="#12345f">
-  <link rel="stylesheet" href="estil.css?v=8">
+  <link rel="stylesheet" href="estil.css?v=9">
 </head>
 <body>
 
@@ -104,6 +104,7 @@
       <p>Índex de neu de diferència normalitzada:</p>
       <div class="formula">NDSI = (B3 − B11) / (B3 + B11)</div>
       <p>Un píxel és neu si l'NDSI supera el llindar (diferent en bosc i en zones obertes) i la reflectància a l'infraroig proper (B8) és superior a 0,11, per descartar l'aigua.</p>
+      <p>A més, es compta com a neu la neu barrejada amb roca (NDSI ≥ 0,4 i vermell B4 &gt; 0,2) i la neu de les obagues ombrejades (NDSI ≥ 0,6, encara que sigui fosca), fora dels llacs. Els píxels que el filtre de núvols marca com a núvol però tenen una signatura clara de neu es consideren vistos. Al mapa, les clapes de neu (NDSI 0,2–0,4 i píxel brillant) surten en blau clar, però no compten a les xifres.</p>
     </div>
     <div class="targeta">
       <h3>3 · Franges i estrats</h3>
