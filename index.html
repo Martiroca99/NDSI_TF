@@ -23,7 +23,7 @@
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=4">
+  <link rel="stylesheet" href="estil.css?v=5">
 </head>
 <body>
 <div class="portada" id="portada" hidden role="button" tabindex="0" aria-label="Entra a la pàgina">
@@ -54,12 +54,16 @@
     <p class="subtitol">Superfície, cota i orientació</p>
     <p class="tecnic">Sentinel-2 · NDSI · Cloud Score+ · MDE 5 m — visor interactiu fet amb Google Earth Engine</p>
     <nav>
-      <a href="#estat" id="nav-estat" hidden>Estat actual</a>
-      <a href="#visor">Visor</a>
-      <a href="#observacio">Observació en directe</a>
-      <a href="clima.html">Clima i tendències</a>
-      <a href="com-funciona.html">Com funciona</a>
-      <a href="com-funciona.html#dades">Dades i crèdits</a>
+      <div class="pagines" aria-label="Pàgines del web">
+        <a class="pag" href="./" aria-current="page">La neu en xifres</a>
+        <a class="pag destacada" href="clima.html">Clima i tendències <span class="nou">Nou</span><span class="fl" aria-hidden="true">→</span></a>
+        <a class="pag" href="com-funciona.html">Com funciona</a>
+      </div>
+      <div class="seccions"><span class="et-seccions">En aquesta pàgina:</span>
+        <a href="#estat" id="nav-estat" hidden>Estat actual</a>
+        <a href="#visor">Visor</a>
+        <a href="#observacio">Observació en directe</a>
+      </div>
     </nav>
   </div>
 <svg class="muntanyes" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
@@ -88,6 +92,12 @@
     <div class="xifra"><span class="etiqueta" id="e-orient-et">Cota de neu per orientació</span>
       <div class="orients" id="e-orient"></div><span class="detall" id="e-orient-nota"></span></div>
   </div>
+  <a class="avanc-clima" href="clima.html">
+    <span class="ic" aria-hidden="true">📈</span>
+    <b id="avanc-t">Com ha canviat la neu des del 2000?</b>
+    <span class="sub" id="avanc-s">Tendència, temporades rècord, aigua a la neu i isoterma de 0 °C · a la pàgina Clima i tendències</span>
+    <span class="fl" aria-hidden="true">→</span>
+  </a>
   <figure class="mapa-neu" id="mapa-neu" hidden>
     <div class="mapa-int" id="mapa-int" hidden></div>
     <a id="mapa-enllac" target="_blank" rel="noopener"><img id="mapa-img" alt="Mapa de la neu detectada a l'última imatge de satèl·lit" loading="lazy"></a>
@@ -235,7 +245,7 @@
 </footer>
 
 
-<script src="comu.js?v=3"></script>
+<script src="comu.js?v=4"></script>
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
@@ -958,6 +968,29 @@
                   x: { title: { display: true, text: 'Cota (m)' },
                        ticks: { maxRotation: 0, autoSkip: true, autoSkipPadding: 6, callback: function (v, i) { return etiq[i].split('–')[0]; } } } } }) });
   }
+})();
+</script>
+<script>
+// Dada destacada que porta a Clima i tendències: neu d'avui respecte a la mitjana des del 2000 (MODIS)
+(function () {
+  function j(f) { return fetch(f, { cache: 'no-cache' }).then(function (r) { if (!r.ok) { throw new Error(f); } return r.json(); }); }
+  j('dades/clima/resum.json').then(function (r) {
+    var a = r.temporades[r.temporades.length - 1], cl = ((r.clima || {})["Tota l'àrea"] || {}).neu;
+    if (!cl || !r.periode_clima) { return; }
+    return j('dades/clima/temporada_' + a + '.json').then(function (t) {
+      var v = t.modis.zones["Tota l'àrea"].total, i = v.length - 1;
+      while (i >= 0 && v[i] == null) { i--; }
+      if (i < 0) { return; }
+      var p = t.inici.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + i);
+      var md = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      var m = cl.mitjana[r.dies_clima.indexOf(md)];
+      if (!m) { return; }
+      var pct = Math.round(100 * v[i] / m);
+      document.getElementById('avanc-t').textContent = 'Ara hi ha un ' + pct + ' % de la neu habitual per aquesta data';
+      document.getElementById('avanc-s').textContent = 'Comparat amb les temporades ' + r.periode_clima[0] + '–' + (r.periode_clima[1] + 1) +
+        ' (satèl·lit MODIS). Mira la tendència, els rècords i el rànquing a Clima i tendències';
+    });
+  }).catch(function () {});
 })();
 </script>
 <script src="observacio.js?v=3"></script>
