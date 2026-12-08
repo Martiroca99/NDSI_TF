@@ -240,7 +240,7 @@
               ' % del que és normal aquell dia' + (vv > p90 ? ': de les temporades més nevades.' : vv < p10 ? ': de les temporades amb menys neu.' : '.');
       }
     }
-    document.getElementById('t-sca').textContent = txt + ' La banda grisa és on cauen 8 de cada 10 temporades.';
+    document.getElementById('t-sca').textContent = cl ? txt + ' La banda grisa és on cauen 8 de cada 10 temporades.' : 'La mitjana i el rang habitual sortiran quan s\'hagin calculat les temporades anteriors.';
   }
   function ultimDiaGrafic(t, i) {   // l'últim índex dins de l'eix (fins a l'1 de juny)
     var d0 = parseData(t.inici), fi = new Date(t.temporada + 1, 5, 1);
@@ -272,7 +272,7 @@
         title: function (it) { return it.length ? dataLlarga(it[0].parsed.x) : ''; },
         label: function (it) { return it.dataset.label + ': ' + num(Math.abs(it.parsed.y), 1) + ' mm'; } } } },
       scales: { x: Chart.helpers.merge(eix(t.temporada), { stacked: true, offset: false }), y: { stacked: true, title: { display: true, text: 'mm' },
-                ticks: { callback: function (v) { return num(Math.abs(v)); } } } } }) });
+                ticks: { callback: function (v) { return num(Math.abs(v), v % 1 ? 1 : 0); } } } } }) });
   }
 
   // ---------- 3. Història des del 2000
