@@ -42,6 +42,7 @@ LLINDAR_NIR = 0.11
 # que són brillants al SWIR) es considera visible encara que Cloud Score+ el marqui com a núvol.
 RESCAT_NEU = {'ndsi': 0.6, 'verd': 0.15, 'swir_max': 0.15}
 VERSIO_MASCARA = 2
+VERSIO_MAPA = 3          # augmenta-la força a refer el mapa (p. ex. si canvia el dibuix)
 COTA_MIN, COTA_MAX, PAS = 1000, 3200, 100
 PENDENT_PLA = 5
 ESCALA = 30                     # resolució del càlcul automàtic (m), igual que la sèrie del visor
@@ -254,6 +255,15 @@ def estadistiques(c, data):
     return ee.List(res.get('groups')).getInfo()
 
 
+def no_vist(col):
+    """Píxels amb imatge però cap observació clara: núvol o possible neu que el filtre no deixa confirmar."""
+    vist = col.map(lambda img: clar_de(img).unmask(0).updateMask(img.select('B2').mask()).toByte()).max()
+    return vist.eq(0)
+
+
+COLOR_DUBTE = 'facc15'      # groc: núvol / possible neu
+
+
 def mapa_neu(c, data, fitxer, zona=None):
     """Desa un PNG: color real Sentinel-2 del dia, neu detectada en cian i fora de l'àmbit (o de la zona) enfosquit.
     zona: índex (1..n) d'una zona nivoclimàtica per fer-ne un mapa ampliat; None = tota l'àrea."""
@@ -266,6 +276,7 @@ def mapa_neu(c, data, fitxer, zona=None):
     llindar = ee.Image.constant(PAR['ndsi']).where(c['bosc'], PAR['ndsiBosc'])
     neu = ndsi.gte(llindar).And(image.select('B8').gt(LLINDAR_NIR))
     neu_vis = neu.selfMask().visualize(palette=['22d3ee'], opacity=0.55)
+    dubte_vis = no_vist(col).selfMask().visualize(palette=[COLOR_DUBTE], opacity=0.5)
     zones = ee.FeatureCollection(ZONES)
     if zona is None:
         ambit = ee.FeatureCollection(AOI)
@@ -276,7 +287,7 @@ def mapa_neu(c, data, fitxer, zona=None):
     dins = ee.Image(0).paint(ambit, 1)
     fora = dins.eq(0).selfMask().visualize(palette=['0b1424'], opacity=0.6)
     vores = ee.Image().byte().paint(zones, 1, 1).visualize(palette=['ffffff'], opacity=0.6)
-    composicio = rgb.blend(neu_vis).blend(fora).blend(vores)
+    composicio = rgb.blend(dubte_vis).blend(neu_vis).blend(fora).blend(vores)
     if zona is not None:
         composicio = composicio.blend(ee.Image().byte().paint(ambit, 1, 3).visualize(palette=['ffffff']))
     url = composicio.getThumbURL({'region': regio, 'dimensions': 1600, 'format': 'jpg'})
@@ -317,7 +328,9 @@ def capes_mapa(c, data):
     ndsi = image.normalizedDifference(['B3', 'B11'])
     llindar = ee.Image.constant(PAR['ndsi']).where(c['bosc'], PAR['ndsiBosc'])
     neu = ndsi.gte(llindar).And(image.select('B8').gt(LLINDAR_NIR)).clip(c['geom'])
-    baixa_miniatura(neu.selfMask().visualize(palette=['1d4ed8']), params, 'dades/mapa_neu_capa.png')
+    dubte = no_vist(col).clip(c['geom']).selfMask().visualize(palette=[COLOR_DUBTE], opacity=0.55)
+    capa = dubte.blend(neu.selfMask().visualize(palette=['1d4ed8']))
+    baixa_miniatura(capa, params, 'dades/mapa_neu_capa.png')
     return [[s, w], [n, e]]
 
 
@@ -342,7 +355,7 @@ def zones_geojson(c):
 def mapes_neu(c, data, mapa_vell):
     """Mapa de tota l'àrea i un d'ampliat per a cada zona. Si un falla, es conserva l'anterior."""
     vell = mapa_vell if mapa_vell and mapa_vell.get('data') == data else {}
-    mapa = {'fitxer': 'dades/mapa_neu.jpg', 'data': data, 'm': VERSIO_MASCARA,
+    mapa = {'fitxer': 'dades/mapa_neu.jpg', 'data': data, 'm': VERSIO_MAPA,
             'zones': dict(vell.get('zones') or {})}
     # La imatge anterior es guarda per al comparador "abans / ara"
     if mapa_vell and mapa_vell.get('data') and mapa_vell['data'] != data:
@@ -655,7 +668,7 @@ def main():
     if actual:
         actual['mapa'] = mapa_vell
         if (not mapa_vell or mapa_vell.get('data') != actual['data'] or not mapa_vell.get('zones')
-                or not mapa_vell.get('capes') or mapa_vell.get('m') != VERSIO_MASCARA
+                or not mapa_vell.get('capes') or mapa_vell.get('m') != VERSIO_MAPA
                 or not os.path.exists(F_MAPA)):
             actual['mapa'] = mapes_neu(c, actual['data'], mapa_vell)
         if not actual.get('mapa'):

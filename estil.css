@@ -311,6 +311,7 @@ header .primer-pla { fill: var(--terra); }
 .llegenda-mapa i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin: 0 4px 0 6px; }
 .llegenda-mapa .m-neu { background: #22d3ee; }
 .llegenda-mapa .m-fora { background: #33405a; }
+.llegenda-mapa .m-dubte { background: rgba(250, 204, 21, .6); }
 .peu-mapa { flex-basis: 100%; opacity: .7; font-size: .8rem; }
 .grafics > *, .grafic, .grafic .lloc { min-width: 0; }
 .grafic .lloc canvas { max-width: 100%; }
