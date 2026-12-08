@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://martiroca99.github.io/nivomarti/sitemap.xml
