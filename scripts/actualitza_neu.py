@@ -45,7 +45,9 @@ RESCAT_NEU = {'ndsi': 0.6, 'verd': 0.15, 'swir_max': 0.15}
 # però l'NDSI continua sent molt alt. S'accepta amb NDSI més exigent i NIR més baix, fora de l'aigua.
 NEU_OMBRA = {'ndsi': 0.6, 'nir': 0.04, 'verd': 0.03}
 VERSIO_MASCARA = 3
-VERSIO_MAPA = 4          # augmenta-la força a refer el mapa (p. ex. si canvia el dibuix)
+VERSIO_MAPA = 5
+MIDA_PIXEL_NEU = 20         # m per píxel de la capa de neu del mapa interactiu (la banda B11 és de 20 m)
+MAX_PECA = 3000             # píxels màxims per costat de cada peça          # augmenta-la força a refer el mapa (p. ex. si canvia el dibuix)
 COTA_MIN, COTA_MAX, PAS = 1000, 3200, 100
 PENDENT_PLA = 5
 ESCALA = 30                     # resolució del càlcul automàtic (m), igual que la sèrie del visor
@@ -342,8 +344,42 @@ def capes_mapa(c, data):
     neu = es_neu(image, c).clip(c['geom'])
     dubte = no_vist(col).clip(c['geom']).selfMask().visualize(palette=[COLOR_DUBTE], opacity=0.55)
     capa = dubte.blend(neu.selfMask().visualize(palette=['1d4ed8']))
-    baixa_miniatura(capa, params, 'dades/mapa_neu_capa.png')
-    return [[s, w], [n, e]]
+    baixa_miniatura(capa, params, 'dades/mapa_neu_capa.png')       # vista general (i reserva)
+    parts = parts_neu(capa, w, e, s, n)
+    return [[s, w], [n, e]], parts
+
+
+def merc_y(lat):
+    return math.log(math.tan(math.pi / 4 + math.radians(lat) / 2))
+
+
+def lat_merc(y):
+    return math.degrees(2 * math.atan(math.exp(y)) - math.pi / 2)
+
+
+def parts_neu(capa, w, e, s, n):
+    """Capa de neu a resolució completa (~MIDA_PIXEL_NEU m), en una graella de peces perquè quedi nítida en fer zoom.
+    Les peces es tallen en Web Mercator perquè encaixin exactament. Retorna [{'fitxer', 'limits'}]."""
+    lat_mitja = math.radians((s + n) / 2)
+    ample_m = (e - w) * 111320 * math.cos(lat_mitja)
+    alt_m = (merc_y(n) - merc_y(s)) * 6378137 * math.cos(lat_mitja)
+    px_w, px_h = ample_m / MIDA_PIXEL_NEU, alt_m / MIDA_PIXEL_NEU
+    cols, files = max(1, math.ceil(px_w / MAX_PECA)), max(1, math.ceil(px_h / MAX_PECA))
+    dim_w, dim_h = int(round(px_w / cols)), int(round(px_h / files))
+    ys = [merc_y(s) + (merc_y(n) - merc_y(s)) * k / files for k in range(files + 1)]
+    xs = [w + (e - w) * k / cols for k in range(cols + 1)]
+    os.makedirs(os.path.join(ARREL, 'dades', 'neu'), exist_ok=True)
+    parts = []
+    for fi in range(files):
+        for co in range(cols):
+            ps, pn, pw, pe = lat_merc(ys[fi]), lat_merc(ys[fi + 1]), xs[co], xs[co + 1]
+            regio = ee.Geometry.Rectangle([pw, ps, pe, pn], 'EPSG:4326', False)
+            fitxer = 'dades/neu/neu_%d_%d.png' % (fi, co)
+            amb_reintents(lambda: baixa_miniatura(capa, {'region': regio, 'dimensions': '%dx%d' % (dim_w, dim_h),
+                                                         'format': 'png', 'crs': 'EPSG:3857'}, fitxer),
+                          'peça %s' % fitxer, intents=3)
+            parts.append({'fitxer': fitxer, 'limits': [[ps, pw], [pn, pe]]})
+    return parts
 
 
 def zones_geojson(c):
@@ -390,8 +426,8 @@ def mapes_neu(c, data, mapa_vell):
         print('No s\'ha pogut fer el mapa de neu: %s' % e)
         return mapa_vell
     try:
-        mapa['limits'] = amb_reintents(lambda: capes_mapa(c, data), 'capes del mapa interactiu', intents=3)
-        mapa['capes'] = {'rgb': 'dades/mapa_rgb.jpg', 'neu': 'dades/mapa_neu_capa.png'}
+        mapa['limits'], parts = amb_reintents(lambda: capes_mapa(c, data), 'capes del mapa interactiu', intents=3)
+        mapa['capes'] = {'rgb': 'dades/mapa_rgb.jpg', 'neu': 'dades/mapa_neu_capa.png', 'neu_parts': parts}
     except Exception as e:
         print('No s\'han pogut fer les capes del mapa interactiu: %s' % e)
     try:

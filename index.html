@@ -23,7 +23,7 @@
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=7">
+  <link rel="stylesheet" href="estil.css?v=8">
 </head>
 <body>
 <div class="portada" id="portada" hidden role="button" tabindex="0" aria-label="Entra a la pàgina">
@@ -872,7 +872,7 @@
 
   function creaMapa(m) {
     var v = '?v=' + encodeURIComponent(m.data);
-    mapaL = L.map('mapa-int', { scrollWheelZoom: false, zoomSnap: 0.25, attributionControl: true });
+    mapaL = L.map('mapa-int', { scrollWheelZoom: false, zoomSnap: 0.25, maxZoom: 15, attributionControl: true });
     // Mapes base de l'ICGC (cobertura mundial; a Catalunya, dades pròpies de l'ICGC)
     var ICGC = 'https://geoserveis.icgc.cat/servei/catalunya/mapa-base/wmts/';
     var ATR_ICGC = '© <a href="https://www.icgc.cat/" target="_blank" rel="noopener">Institut Cartogràfic i Geològic de Catalunya</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
@@ -882,7 +882,13 @@
       attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://opentopomap.org">OpenTopoMap</a> (CC BY-SA)' });
     gris.addTo(mapaL);
     var rgb = L.imageOverlay(m.capes.rgb + v, m.limits, { opacity: 1, attribution: 'Sentinel-2 © Copernicus' });   // opcional, apagada per defecte
-    var neu = L.imageOverlay(m.capes.neu + v, m.limits, { opacity: 0.9, attribution: 'Neu: Sentinel-2 © Copernicus' }).addTo(mapaL);
+    // Neu: peces a resolució completa (20 m) si n'hi ha; si no, la imatge general
+    var opNeu = { opacity: 0.9, className: 'capa-neu', attribution: 'Neu: Sentinel-2 © Copernicus' };
+    var neu = (m.capes.neu_parts && m.capes.neu_parts.length)
+      ? L.featureGroup(m.capes.neu_parts.map(function (p, i) { return L.imageOverlay(p.fitxer + v, p.limits, i ? { opacity: 0.9, className: 'capa-neu' } : opNeu); }))
+      : L.imageOverlay(m.capes.neu + v, m.limits, opNeu);
+    neu.setOpacity = neu.setOpacity || function (o) { neu.eachLayer(function (l) { l.setOpacity(o); }); return neu; };
+    neu.addTo(mapaL);
     var ctrlCapes = L.control.layers({ 'Topogràfic gris (ICGC)': gris, 'Ortofoto (ICGC)': orto, 'Topogràfic en color': topo },
                      { 'Imatge Sentinel-2 del dia': rgb, 'Neu detectada': neu }, { collapsed: true }).addTo(mapaL);
     // Transparència de les capes, dins del mateix botó de capes
