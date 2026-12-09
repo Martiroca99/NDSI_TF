@@ -14,6 +14,7 @@ import json
 import math
 import os
 import sys
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -395,12 +396,40 @@ def revisa_pagines():
     informe['detalls']['web'] = detalls
 
 
+def revisa_app():
+    """App instal·lable: els manifests (ca/es/en), les icones que hi surten i el service worker han de respondre."""
+    problemes = []
+    for man in ['manifest.webmanifest', 'es/manifest.webmanifest', 'en/manifest.webmanifest']:
+        try:
+            _, _, cos = baixa(WEB + man)
+            m = json.loads(cos)
+            base = urllib.parse.urljoin(WEB, man)
+            for ic in m.get('icons', []):
+                try:
+                    _, tipus, _ = baixa(urllib.parse.urljoin(base, ic['src']))
+                    if 'image' not in tipus:
+                        problemes.append(f'{ic["src"]} no és una imatge ({tipus})')
+                except Exception as e:
+                    problemes.append(f'icona {ic["src"]} de {man}: {e}')
+        except Exception as e:
+            problemes.append(f'{man}: {e}')
+    for f in ['sw.js', 'offline.html', 'img/app/apple-touch-icon.png']:
+        try:
+            baixa(WEB + f)
+        except Exception as e:
+            problemes.append(f'{f}: {e}')
+    for x in problemes:
+        error('app', x)
+    if not problemes:
+        ok('app', 'manifests, icones i service worker de l\'app instal·lable responen')
+
+
 def main():
     act = {}
 
     def dades():
         act['d'] = revisa_dades()
-    for pas in (revisa_workflows, dades, lambda: revisa_mapa(act.get('d')), revisa_fonts, revisa_pagines):
+    for pas in (revisa_workflows, dades, lambda: revisa_mapa(act.get('d')), revisa_fonts, revisa_app, revisa_pagines):
         try:
             pas()
         except Exception as e:

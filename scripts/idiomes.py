@@ -13,8 +13,8 @@ import json, os, re, sys, hashlib, html as htmlmod
 
 ARREL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = 'https://martiroca99.github.io/nivomarti/'
-IDIOMES = {'es': {'nom': 'Español', 'locale': 'es_ES'}, 'en': {'nom': 'English', 'locale': 'en_GB'}}
-EXCLOSES = re.compile(r'^google[0-9a-f]+\.html$')
+IDIOMES = {'es': {'nom': 'Español', 'locale': 'es_ES', 'app': 'Nieve en cifras'}, 'en': {'nom': 'English', 'locale': 'en_GB', 'app': 'Snow in Numbers'}}
+EXCLOSES = re.compile(r'^(google[0-9a-f]+|offline)\.html$')
 INLINE = {'a', 'b', 'i', 'strong', 'em', 'span', 'code', 'sub', 'sup', 'br', 'abbr', 'small', 'u', 'mark', 'time', 'kbd', 'q', 's', 'wbr'}
 ATRIBUTS = ('title', 'alt', 'aria-label', 'placeholder')
 META_TEXT = re.compile(r'^(description|og:title|og:description|og:image:alt|og:site_name|twitter:title|twitter:description)$')
@@ -256,6 +256,9 @@ def genera(idioma, dic, falten):
         for prop in ('canonical', ):
             nou = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + url_pagina(pag, idioma), nou)
         nou = nou.replace('/img/og.jpg"', '/img/og_%s.jpg"' % idioma)   # targeta per a xarxes en l'idioma (xarxes/targeta.py)
+        # App instal·lable: manifest de l'idioma (es/manifest.webmanifest) i nom a la pantalla d'inici
+        nou = nou.replace('<link rel="manifest" href="manifest.webmanifest">', '<link rel="manifest" href="%s/manifest.webmanifest">' % idioma)
+        nou = nou.replace('<meta name="apple-mobile-web-app-title" content="Neu en xifres">', '<meta name="apple-mobile-web-app-title" content="%s">' % IDIOMES[idioma]['app'])
         nou = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + url_pagina(pag, idioma), nou)
         nou = re.sub(r'(<meta charset="utf-8">)', '\\1\n  <base href="../">\n  <script src="i18n/%s.js?v=%s"></script>\n  <script src="i18n/idioma.js?v=2"></script>' % (idioma, VERSIO_DIC[idioma]), nou, count=1)
         nou = posa_blocs(nou, pag, idioma)

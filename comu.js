@@ -400,3 +400,83 @@ window.netejaGruix = function (punts, op) {
     });
   });
 })();
+
+// App instal·lable (PWA): service worker i, al mòbil, un avís discret per instal·lar-la
+(function () {
+  var js = document.currentScript && document.currentScript.src;
+  if (!js || !('serviceWorker' in navigator)) { return; }
+  var sw = new URL('sw.js', js);
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register(sw.href, { scope: new URL('./', sw).pathname }).catch(function () {});
+  });
+
+  var dins = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  var mobil = window.matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820;
+  if (dins || !mobil) { return; }
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  var visites = 0;
+  try {
+    if (localStorage.getItem('app-avis') === 'no') { return; }
+    visites = (parseInt(localStorage.getItem('app-visites'), 10) || 0) + 1;
+    localStorage.setItem('app-visites', String(visites));
+  } catch (e) { return; }
+
+  var lang = (document.documentElement.lang || 'ca').slice(0, 2);
+  var T = {
+    ca: { titol: 'Instal·la l\'app', boto: 'Instal·la', tanca: 'Tanca',
+          text: 'Tingues La neu en xifres a la pantalla d\'inici, també sense connexió.',
+          ios: 'Toca <b>Comparteix</b> <span aria-hidden="true">⬆︎</span> i després <b>Afegeix a la pantalla d\'inici</b>.' },
+    es: { titol: 'Instala la app', boto: 'Instalar', tanca: 'Cerrar',
+          text: 'Ten La nieve en cifras en la pantalla de inicio, también sin conexión.',
+          ios: 'Toca <b>Compartir</b> <span aria-hidden="true">⬆︎</span> y luego <b>Añadir a pantalla de inicio</b>.' },
+    en: { titol: 'Install the app', boto: 'Install', tanca: 'Close',
+          text: 'Keep Snow in Numbers on your home screen, offline too.',
+          ios: 'Tap <b>Share</b> <span aria-hidden="true">⬆︎</span> then <b>Add to Home Screen</b>.' }
+  }[lang] || null;
+  if (!T) { return; }
+
+  var peticio = null, caixa = null;
+  function amaga(perSempre) {
+    if (caixa) { caixa.remove(); caixa = null; }
+    if (perSempre) { try { localStorage.setItem('app-avis', 'no'); } catch (e) {} }
+  }
+  function mostra() {
+    if (caixa || (!peticio && !ios)) { return; }
+    var st = document.createElement('style');
+    st.textContent = '.avis-app{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2000;display:flex;gap:10px;align-items:center;' +
+      'padding:10px 12px;border-radius:14px;background:var(--pagina,#fff);color:var(--text,#1d2330);border:1px solid var(--targeta-vora,#d4e2f1);' +
+      'box-shadow:0 8px 28px rgba(8,22,46,.28);font-size:.88rem;line-height:1.35;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:avis-app .35s ease-out}' +
+      '.avis-app img{width:40px;height:40px;border-radius:10px;flex:none}.avis-app p{margin:0;flex:1}.avis-app strong{display:block;font-size:.95rem}' +
+      '.avis-app .instal{flex:none;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;background:#12345f;color:#fff}' +
+      '.avis-app .tanca{flex:none;border:0;background:none;color:var(--suau,#5b6475);font-size:1.4rem;line-height:1;padding:4px 6px}' +
+      '@keyframes avis-app{from{transform:translateY(120%);opacity:0}}@media (prefers-reduced-motion:reduce){.avis-app{animation:none}}';
+    document.head.appendChild(st);
+    caixa = document.createElement('div');
+    caixa.className = 'avis-app';
+    caixa.setAttribute('role', 'dialog');
+    caixa.setAttribute('aria-label', T.titol);
+    caixa.innerHTML = '<img src="' + new URL('img/app/icona-192.png', sw).href + '" alt="">' +
+      '<p><strong>' + T.titol + '</strong>' + (peticio ? T.text : T.ios) + '</p>' +
+      (peticio ? '<button type="button" class="instal">' + T.boto + '</button>' : '') +
+      '<button type="button" class="tanca" aria-label="' + T.tanca + '">×</button>';
+    caixa.querySelector('.tanca').addEventListener('click', function () { amaga(true); });
+    var b = caixa.querySelector('.instal');
+    if (b) {
+      b.addEventListener('click', function () {
+        var p = peticio; peticio = null;
+        amaga(false);
+        p.prompt();
+        p.userChoice.then(function (r) { if (r && r.outcome === 'dismissed') { amaga(true); } });
+      });
+    }
+    document.body.appendChild(caixa);
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    peticio = e;
+    if (visites >= 2) { setTimeout(mostra, 6000); }
+  });
+  window.addEventListener('appinstalled', function () { amaga(true); });
+  // A l'iPhone no hi ha avís del navegador: s'explica com fer-ho, a partir de la segona visita
+  if (ios && visites >= 2) { setTimeout(mostra, 8000); }
+})();
