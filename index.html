@@ -196,7 +196,7 @@
     <button role="tab" id="tab-gruix" aria-controls="p-gruix" aria-selected="true">Gruix de neu · InfoGruixNEU</button>
     <button role="tab" id="tab-xema" aria-controls="p-xema" aria-selected="false" tabindex="-1">Estacions Meteocat</button>
     <button role="tab" id="tab-bpa" aria-controls="p-bpa" aria-selected="false" tabindex="-1">Perill d'allaus · BPA</button>
-    <button role="tab" id="tab-cams" aria-controls="p-cams" aria-selected="false" tabindex="-1">Webcams · 4 Estacions</button>
+    <button role="tab" id="tab-cams" aria-controls="p-cams" aria-selected="false" tabindex="-1">Webcams</button>
   </div>
 
   <div class="panell" role="tabpanel" id="p-gruix" aria-labelledby="tab-gruix">
@@ -245,7 +245,26 @@
       <span class="etiq-directe">● EN DIRECTE</span>
       <div class="avis-directe" id="c-video-avis" hidden></div>
     </div>
-    <h3 style="margin:4px 0 8px">Darreres imatges</h3>
+    <h3 style="margin:18px 0 4px">Panoràmiques 360° de les estacions</h3>
+    <p class="obs-peu" style="margin:0 0 8px">Càmeres Roundshot de les pistes: pots girar la vista, fer zoom i tirar enrere dies i hores.</p>
+    <div class="cams-enllacos">
+      <a class="cam-enllac" href="https://baqueira.roundshot.com/" target="_blank" rel="noopener"><span class="cam-tipus rs">360°</span><span class="cam-text"><b>Baqueira Beret</b><span>Bosque, Teso, Blanhiblar… · Val d'Aran</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://fgc.roundshot.com/niu-d-aliga/" target="_blank" rel="noopener"><span class="cam-tipus rs">360°</span><span class="cam-text"><b>La Molina · Niu de l'Àliga</b><span>2.525 m · Cerdanya</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://fgc.roundshot.com/cap-de-comella-superior/" target="_blank" rel="noopener"><span class="cam-tipus rs">360°</span><span class="cam-text"><b>La Molina · Cap de Comella</b><span>2.070 m · Cerdanya</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://fgc.roundshot.com/pla-de-morens/" target="_blank" rel="noopener"><span class="cam-tipus rs">360°</span><span class="cam-text"><b>Vallter · Pla de Morens</b><span>2.100 m · Ripollès</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://fgc.roundshot.com/" target="_blank" rel="noopener"><span class="cam-tipus rs">360°</span><span class="cam-text"><b>Totes les estacions de FGC</b><span>Vall de Núria, Espot, Port Ainé, Boí Taüll… (tria la càmera al visor)</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+    </div>
+    <h3 style="margin:18px 0 4px">Càmeres del temps de TV3</h3>
+    <p class="obs-peu" style="margin:0 0 8px">Les càmeres que surten a El temps de TV3 (3Cat), amb imatge en directe.</p>
+    <div class="cams-enllacos">
+      <a class="cam-enllac" href="https://www.3cat.cat/el-temps/vaqueira/camera/18/" target="_blank" rel="noopener"><span class="cam-tipus tv3">TV3</span><span class="cam-text"><b>Baqueira Beret</b><span>2.500 m · Val d'Aran</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://www.3cat.cat/3catinfo/el-temps/camera/Vielha/17/" target="_blank" rel="noopener"><span class="cam-tipus tv3">TV3</span><span class="cam-text"><b>Vielha</b><span>Val d'Aran</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://www.3cat.cat/3catinfo/el-temps/camera/vall-de-nuria-2-000/12/" target="_blank" rel="noopener"><span class="cam-tipus tv3">TV3</span><span class="cam-text"><b>Vall de Núria</b><span>2.000 m · Ripollès</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://www.3cat.cat/3catinfo/el-temps/camera/port-comte/43/" target="_blank" rel="noopener"><span class="cam-tipus tv3">TV3</span><span class="cam-text"><b>Port del Comte</b><span>1.800 m · Solsonès</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://www.3cat.cat/3catinfo/el-temps/quin-temps-fa-ara/" target="_blank" rel="noopener"><span class="cam-tipus tv3">TV3</span><span class="cam-text"><b>Totes les càmeres de TV3</b><span>Pirineu, costa i ciutats</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+    </div>
+    <p class="obs-peu">Les panoràmiques 360° són de cada estació (Roundshot) i les càmeres de TV3 són de 3Cat. No tenen llicència oberta, per això no en copiem la imatge: cada enllaç s'obre a la seva web.</p>
+    <h3 style="margin:18px 0 8px">Darreres imatges</h3>
     <div class="filtre-cams">
       <label>Mostra: <select id="c-filtre">
         <option value="1500">Alta muntanya (≥ 1.500 m)</option>
@@ -650,6 +669,9 @@
       var dp = rPortada - 100;
       document.getElementById('portada-xifra').textContent = Math.abs(dp) < 1 ? 'Ara hi ha la neu habitual al Pirineu' :
         'La neu al Pirineu està un ' + Math.abs(dp) + ' % ' + (dp < 0 ? 'per sota' : 'per sobre') + ' de l\'habitual';
+      // El mateix percentatge (Sentinel-2, el de més detall) al recuadre de sota l'estat actual
+      window.habitualS2 = [rPortada, rang];
+      if (window.targetaHabitual) { window.targetaHabitual(rPortada, rang); }
     }
   }
 
@@ -1045,7 +1067,7 @@
 })();
 </script>
 <script>
-// Dada destacada que porta a Clima i tendències: neu d'avui respecte a la mitjana des del 2000 (MODIS),
+// Recuadre de la neu respecte a l'habitual (el valor ve de pintaComparacio, Sentinel-2)
 // i gràfic de la tendència des del 2000 (dies de neu per temporada, tota l'àrea)
 (function () {
   var ZT = "Tota l'àrea";
@@ -1053,21 +1075,24 @@
   function fosc() { var t = document.documentElement.getAttribute('data-tema'); return t ? t === 'fosc' : window.matchMedia('(prefers-color-scheme: dark)').matches; }
   function nomTemp(a) { return a + '-' + String(a + 1).slice(-2); }
   function num(x, d) { return Number(x).toLocaleString('ca-ES', { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 }); }
-  // Percentatge respecte a l'habitual: per sota, en ambre (dèficit); per sobre, en blau verdós
-  function pintaTargeta(pct, r) {
+  // Percentatge respecte a l'habitual (Sentinel-2, tota l'àrea, temporada actual): per sota, en ambre (dèficit); per sobre, en blau verdós.
+  // El crida pintaComparacio quan té el valor.
+  window.targetaHabitual = function (pct, rang) {
     var a = document.getElementById('avanc-clima'), dif = pct - 100, t;
     if (Math.abs(dif) < 1) { t = 'Hi ha la neu habitual per aquesta data'; }
     else if (dif < 0) { t = 'La neu està un ' + (-dif) + ' % per sota de l\'habitual per aquesta data'; }
     else { t = 'La neu està un ' + dif + ' % per sobre de l\'habitual per aquesta data'; }
+    a.classList.remove('deficit', 'superavit');
     a.classList.add(dif < 0 ? 'deficit' : 'superavit');
     document.getElementById('avanc-ic').textContent = dif < 0 ? '📉' : '📈';
     document.getElementById('avanc-t').textContent = t;
-    document.getElementById('avanc-s').textContent = 'Ara hi ha un ' + pct + ' % de la superfície nevada mitjana de les temporades ' +
-      r.periode_clima[0] + '–' + (r.periode_clima[1] + 1) + ' (satèl·lit MODIS). Mira la tendència i els rècords a Clima i tendències';
+    document.getElementById('avanc-s').textContent = 'Ara hi ha un ' + pct + ' % de la superfície nevada mitjana d\'aquesta data a les temporades ' +
+      rang + ' (Sentinel-2). Mira com ha canviat la neu des del 2000 a Clima i tendències';
     // Barra: 0–150 %, amb una marca a l'habitual (100 %)
     document.getElementById('avanc-ple').style.width = (Math.min(pct, 150) / 1.5) + '%';
     document.getElementById('avanc-mesura').hidden = false;
-  }
+  };
+  if (window.habitualS2) { window.targetaHabitual(window.habitualS2[0], window.habitualS2[1]); }
   function tendencia(xs, ys) {      // recta de mínims quadrats + test de Mann-Kendall (com a Clima i tendències)
     var n = xs.length; if (n < 5) { return null; }
     var mean = function (v) { return v.reduce(function (p, q) { return p + q; }, 0) / v.length; };
@@ -1118,18 +1143,6 @@
   j('dades/clima/resum.json').then(function (r) {
     resum = r;
     pintaTendencia();
-    var a = r.temporades[r.temporades.length - 1], cl = ((r.clima || {})[ZT] || {}).neu;
-    if (!cl || !r.periode_clima) { return; }
-    return j('dades/clima/temporada_' + a + '.json').then(function (t) {
-      var v = t.modis.zones[ZT].total, i = v.length - 1;
-      while (i >= 0 && v[i] == null) { i--; }
-      if (i < 0) { return; }
-      var p = t.inici.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + i);
-      var md = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-      var m = cl.mitjana[r.dies_clima.indexOf(md)];
-      if (!m) { return; }
-      pintaTargeta(Math.round(100 * v[i] / m), r);
-    });
   }).catch(function () {});
 })();
 </script>

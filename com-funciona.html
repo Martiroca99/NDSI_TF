@@ -114,8 +114,8 @@
       <h3>2 · Detecció de neu</h3>
       <p>Índex de neu de diferència normalitzada:</p>
       <div class="formula">NDSI = (B3 − B11) / (B3 + B11)</div>
-      <p>Un píxel és neu si l'NDSI supera el llindar (diferent en bosc i en zones obertes) i la reflectància a l'infraroig proper (B8) és superior a 0,11, per descartar l'aigua.</p>
-      <p>A més, es compta com a neu la neu barrejada amb roca (NDSI ≥ 0,4 i vermell B4 &gt; 0,2) i la neu de les obagues ombrejades (NDSI ≥ 0,6, encara que sigui fosca), fora dels llacs. Els píxels que el filtre de núvols marca com a núvol però tenen una signatura clara de neu es consideren vistos. Al mapa, les clapes de neu (NDSI 0,2–0,4 i píxel brillant) surten en blau clar, però no compten a les xifres.</p>
+      <p>Un píxel és neu si l'NDSI supera el llindar (0,5 en zones obertes i 0,4 en bosc) i la reflectància a l'infraroig proper (B8) és superior a 0,11, per descartar l'aigua.</p>
+      <p>A més, es compta com a neu la neu barrejada amb roca (NDSI ≥ 0,4 i vermell B4 &gt; 0,2) i la neu de les obagues ombrejades (NDSI ≥ 0,6, encara que sigui fosca; i a l'ombra profunda, NDSI ≥ 0,88 amb B11 gairebé nul), fora dels llacs. Els píxels que el filtre de núvols marca com a núvol però tenen una signatura clara de neu es consideren vistos. Al mapa, les clapes de neu (NDSI 0,2–0,4 i píxel brillant) surten en blau clar, però no compten a les xifres.</p>
     </div>
     <div class="targeta">
       <h3>3 · Franges i estrats</h3>
@@ -169,7 +169,7 @@
     <li>Processament i visor: <a href="https://earthengine.google.com/" target="_blank" rel="noopener">Google Earth Engine</a>.</li>
     <li><strong>Gruix de neu (InfoGruixNEU) i Butlletí de Perill d'Allaus</strong>: Institut Cartogràfic i Geològic de Catalunya (ICGC).</li>
     <li><strong>Estacions automàtiques (XEMA)</strong>: Servei Meteorològic de Catalunya, via el Portal de Dades Obertes de la Generalitat de Catalunya.</li>
-    <li><strong>Webcams</strong>: Projecte 4 Estacions, CC BY-NC-SA 4.0.</li>
+    <li><strong>Webcams</strong>: Projecte 4 Estacions, CC BY-NC-SA 4.0. Panoràmiques 360° (Roundshot) de cada estació d'esquí i càmeres de TV3 (3Cat): només enllaçades, sense copiar-ne la imatge.</li>
     <li><strong>Mapa interactiu</strong>: <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>; fons © OpenStreetMap i OpenTopoMap (CC BY-SA) i ortofoto © Esri.</li>
     <li><strong>Gràfics</strong>: <a href="https://www.chartjs.org/" target="_blank" rel="noopener">Chart.js</a>.</li>
   </ul>

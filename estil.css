@@ -638,3 +638,16 @@ section[hidden] { display: none !important; }
 .v-matriu td.error { background: rgba(224, 49, 49, .12); }
 .v-taula tbody tr { cursor: default; }
 .v-limits li { margin-bottom: 8px; }
+
+/* Enllaços a webcams externes (Roundshot, TV3): sense imatge, s'obren a la seva web */
+.cams-enllacos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 8px; }
+.cam-enllac { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--targeta-vora); border-radius: 10px; background: var(--targeta-b); color: inherit; text-decoration: none; }
+.cam-enllac:hover { border-color: var(--neu); }
+.cam-tipus { flex: none; min-width: 44px; text-align: center; padding: 3px 6px; border-radius: 6px; font-size: .75rem; font-weight: 700; letter-spacing: .02em; }
+.cam-tipus.rs { background: color-mix(in srgb, var(--neu) 16%, transparent); color: var(--neu); }
+.cam-tipus.tv3 { background: color-mix(in srgb, #e5484d 14%, transparent); color: #d33a3f; }
+.cam-text { flex: 1; min-width: 0; font-size: .85rem; line-height: 1.3; }
+.cam-text b { display: block; }
+.cam-text span { color: var(--suau); font-size: .78rem; }
+.cam-obre { flex: none; color: var(--suau); }
+.cam-enllac:hover .cam-obre { color: var(--neu); }

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=223d7fb6"></script>
+  <script src="i18n/en.js?v=6776aa84"></script>
   <script src="i18n/idioma.js?v=1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snow in Numbers · Snow in the Catalan Pyrenees every week</title>
@@ -30,7 +30,7 @@
   </script>
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=11">
+  <link rel="stylesheet" href="estil.css?v=13">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/">
@@ -189,7 +189,7 @@
     <button role="tab" id="tab-gruix" aria-controls="p-gruix" aria-selected="true">Snow depth · InfoGruixNEU</button>
     <button role="tab" id="tab-xema" aria-controls="p-xema" aria-selected="false" tabindex="-1">Meteocat stations</button>
     <button role="tab" id="tab-bpa" aria-controls="p-bpa" aria-selected="false" tabindex="-1">Avalanche danger · BPA</button>
-    <button role="tab" id="tab-cams" aria-controls="p-cams" aria-selected="false" tabindex="-1">Webcams · 4 Estacions</button>
+    <button role="tab" id="tab-cams" aria-controls="p-cams" aria-selected="false" tabindex="-1">Webcams</button>
   </div>
 
   <div class="panell" role="tabpanel" id="p-gruix" aria-labelledby="tab-gruix">
@@ -238,7 +238,26 @@
       <span class="etiq-directe">● LIVE</span>
       <div class="avis-directe" id="c-video-avis" hidden></div>
     </div>
-    <h3 style="margin:4px 0 8px">Latest images</h3>
+    <h3 style="margin:18px 0 4px">360° panoramas from the ski resorts</h3>
+    <p class="obs-peu" style="margin:0 0 8px">Roundshot cameras on the slopes: you can pan around, zoom in and go back hours or days.</p>
+    <div class="cams-enllacos">
+      <a class="cam-enllac" href="https://baqueira.roundshot.com/" target="_blank" rel="noopener"><span class="cam-tipus rs">360°</span><span class="cam-text"><b>Baqueira Beret</b><span>Bosque, Teso, Blanhiblar… · Val d'Aran</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://fgc.roundshot.com/niu-d-aliga/" target="_blank" rel="noopener"><span class="cam-tipus rs">360°</span><span class="cam-text"><b>La Molina · Niu de l'Àliga</b><span>2.525 m · Cerdanya</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://fgc.roundshot.com/cap-de-comella-superior/" target="_blank" rel="noopener"><span class="cam-tipus rs">360°</span><span class="cam-text"><b>La Molina · Cap de Comella</b><span>2.070 m · Cerdanya</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://fgc.roundshot.com/pla-de-morens/" target="_blank" rel="noopener"><span class="cam-tipus rs">360°</span><span class="cam-text"><b>Vallter · Pla de Morens</b><span>2.100 m · Ripollès</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://fgc.roundshot.com/" target="_blank" rel="noopener"><span class="cam-tipus rs">360°</span><span class="cam-text"><b>All FGC ski resorts</b><span>Vall de Núria, Espot, Port Ainé, Boí Taüll… (pick the camera in the viewer)</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+    </div>
+    <h3 style="margin:18px 0 4px">TV3 weather cameras</h3>
+    <p class="obs-peu" style="margin:0 0 8px">The cameras shown on TV3's weather forecast (3Cat), with a live picture.</p>
+    <div class="cams-enllacos">
+      <a class="cam-enllac" href="https://www.3cat.cat/el-temps/vaqueira/camera/18/" target="_blank" rel="noopener"><span class="cam-tipus tv3">TV3</span><span class="cam-text"><b>Baqueira Beret</b><span>2.500 m · Val d'Aran</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://www.3cat.cat/3catinfo/el-temps/camera/Vielha/17/" target="_blank" rel="noopener"><span class="cam-tipus tv3">TV3</span><span class="cam-text"><b>Vielha</b><span>Val d'Aran</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://www.3cat.cat/3catinfo/el-temps/camera/vall-de-nuria-2-000/12/" target="_blank" rel="noopener"><span class="cam-tipus tv3">TV3</span><span class="cam-text"><b>Vall de Núria</b><span>2.000 m · Ripollès</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://www.3cat.cat/3catinfo/el-temps/camera/port-comte/43/" target="_blank" rel="noopener"><span class="cam-tipus tv3">TV3</span><span class="cam-text"><b>Port del Comte</b><span>1.800 m · Solsonès</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://www.3cat.cat/3catinfo/el-temps/quin-temps-fa-ara/" target="_blank" rel="noopener"><span class="cam-tipus tv3">TV3</span><span class="cam-text"><b>All TV3 cameras</b><span>Pyrenees, coast and cities</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+    </div>
+    <p class="obs-peu">The 360° panoramas belong to each resort (Roundshot) and the TV3 cameras to 3Cat. They are not openly licensed, so we don't copy their images: each link opens on its own website.</p>
+    <h3 style="margin:18px 0 8px">Latest images</h3>
     <div class="filtre-cams">
       <label>Show: <select id="c-filtre">
         <option value="1500">High mountains (≥ 1,500 m)</option>
