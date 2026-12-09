@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ca">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('tema');if(t==='fosc'||t==='clar'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}</script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre el projecte · La neu en xifres</title>
+  <meta name="description" content="Qui fa La neu en xifres: Martí Roca Camps, geògraf. Per què existeix el projecte, com es calcula, d'on surten les dades i com citar-lo.">
+  <link rel="canonical" href="https://martiroca99.github.io/nivomarti/sobre.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ca_ES">
+  <meta property="og:site_name" content="La neu en xifres">
+  <meta property="og:title" content="Sobre el projecte · La neu en xifres">
+  <meta property="og:description" content="Qui fa La neu en xifres, per què existeix, d'on surten les dades i com citar-lo.">
+  <meta property="og:url" content="https://martiroca99.github.io/nivomarti/sobre.html">
+  <meta property="og:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La neu en xifres: muntanyes nevades sota un cel blau de nit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sobre el projecte · La neu en xifres">
+  <meta name="twitter:description" content="Qui fa La neu en xifres, per què existeix, d'on surten les dades i com citar-lo.">
+  <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"Person","@id":"https://martiroca99.github.io/nivomarti/sobre.html#autor","name":"Martí Roca Camps","givenName":"Martí","familyName":"Roca Camps","jobTitle":"Geògraf","description":"Geògraf col·legiat (núm. 3933 del Col·legi de Geògrafs), apassionat del muntanyisme, la neu, els sistemes d'informació geogràfica i la teledetecció.","memberOf":{"@type":"Organization","name":"Col·legi de Geògrafs"},"knowsAbout":["Geografia","Muntanyisme","Neu","Sistemes d'informació geogràfica","Teledetecció","Google Earth Engine"],"url":"https://martiroca99.github.io/nivomarti/sobre.html","sameAs":["https://github.com/martiroca99"]},
+    {"@type":"AboutPage","@id":"https://martiroca99.github.io/nivomarti/sobre.html#pagina","url":"https://martiroca99.github.io/nivomarti/sobre.html","name":"Sobre el projecte","inLanguage":"ca","isPartOf":{"@id":"https://martiroca99.github.io/nivomarti/#web"},"about":{"@id":"https://martiroca99.github.io/nivomarti/#web"},"mainEntity":{"@id":"https://martiroca99.github.io/nivomarti/sobre.html#autor"},"author":{"@id":"https://martiroca99.github.io/nivomarti/sobre.html#autor"}}
+  ]}
+  </script>
+  <meta name="theme-color" content="#12345f">
+  <link rel="stylesheet" href="estil.css?v=11">
+</head>
+<body>
+
+<header>
+  <canvas id="neu-cau" aria-hidden="true"></canvas>
+  <div class="contingut">
+    <h1>Sobre el projecte</h1>
+    <p class="subtitol">Qui hi ha darrere de La neu en xifres</p>
+    <p class="tecnic">L'autor · el projecte · el mètode · fonts de dades · com citar-lo</p>
+    <nav>
+      <div class="pagines" aria-label="Pàgines del web">
+        <a class="pag" href="./">La neu en xifres</a>
+        <a class="pag" href="clima.html">Clima i tendències</a>
+        <a class="pag destacada" href="muntanya.html">A la muntanya <span class="nou">Nou</span><span class="fl" aria-hidden="true">→</span></a>
+        <a class="pag" href="hidrologia.html">Hidrologia nival</a>
+        <a class="pag" href="com-funciona.html">Com funciona</a>
+        <a class="pag" href="sobre.html" aria-current="page">Sobre el projecte</a>
+      </div>
+      <div class="seccions"><span class="et-seccions">En aquesta pàgina:</span>
+        <a href="#autor">L'autor</a>
+        <a href="#projecte">El projecte</a>
+        <a href="#metode">El mètode</a>
+        <a href="#fonts">Fonts de dades</a>
+        <a href="#citar">Com citar-lo</a>
+      </div>
+    </nav>
+  </div>
+<svg class="muntanyes" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<clipPath id="clip-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath>
+<clipPath id="clip-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath>
+</defs>
+<path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z" fill="#a9c3e3" fill-opacity="0.55"/><clipPath id="ombra-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath><path d="M90 82 L160 104 L98 149Z M260 48 L340 96 L270 141Z M430 70 L520 108 L441 153Z M620 38 L720 94 L632 139Z M820 64 L900 100 L830 145Z M1010 42 L1100 88 L1021 133Z M1190 58 L1290 104 L1202 149Z" fill="#0c2a52" fill-opacity="0.22" clip-path="url(#ombra-far)"/>
+<path d="M1440 0 L0 0 L0 75 L22 71 L44 79 L66 72 L88 77 L110 70 L132 73 L154 69 L176 72 L198 69 L220 73 L242 71 L264 76 L286 67 L308 73 L330 71 L352 78 L374 66 L396 78 L418 70 L440 82 L462 72 L484 81 L506 70 L528 73 L550 71 L572 75 L594 67 L616 74 L638 69 L660 78 L682 70 L704 77 L726 72 L748 73 L770 71 L792 79 L814 69 L836 75 L858 68 L880 77 L902 70 L924 80 L946 68 L968 74 L990 69 L1012 77 L1034 67 L1056 79 L1078 70 L1100 82 L1122 71 L1144 76 L1166 67 L1188 74 L1210 69 L1232 72 L1254 68 L1276 80 L1298 69 L1320 81 L1342 70 L1364 79 L1386 68 L1408 78 L1430 69 L1440 72Z" fill="#ffffff" fill-opacity="0.7" clip-path="url(#clip-far)"/>
+<path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z" fill="#4f78ab" fill-opacity="0.9"/><clipPath id="ombra-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath><path d="M70 128 L150 150 L80 195Z M240 96 L300 126 L247 171Z M380 110 L470 146 L391 191Z M560 92 L640 132 L570 177Z M740 104 L830 146 L751 191Z M930 86 L1020 130 L941 175Z M1120 100 L1210 142 L1131 187Z M1300 98 L1380 132 L1310 177Z" fill="#0a2244" fill-opacity="0.3" clip-path="url(#ombra-mid)"/>
+<path d="M1440 0 L0 0 L0 130 L22 116 L44 127 L66 118 L88 123 L110 118 L132 128 L154 116 L176 130 L198 120 L220 126 L242 118 L264 122 L286 119 L308 124 L330 121 L352 123 L374 117 L396 123 L418 121 L440 126 L462 117 L484 123 L506 119 L528 127 L550 117 L572 130 L594 117 L616 125 L638 120 L660 126 L682 117 L704 132 L726 121 L748 124 L770 121 L792 124 L814 119 L836 128 L858 120 L880 122 L902 119 L924 126 L946 119 L968 132 L990 118 L1012 127 L1034 118 L1056 129 L1078 122 L1100 131 L1122 117 L1144 131 L1166 117 L1188 126 L1210 120 L1232 123 L1254 118 L1276 123 L1298 122 L1320 124 L1342 121 L1364 125 L1386 122 L1408 122 L1430 121 L1440 122Z" fill="#ffffff" fill-opacity="0.85" clip-path="url(#clip-mid)"/>
+<path d="M0 220 L0 176 L110 150 L200 176 L320 140 L420 180 L540 152 L650 184 L780 146 L900 182 L1010 156 L1130 186 L1250 150 L1360 178 L1440 160 L1440 220Z" class="primer-pla" fill="#ecf3fa" fill-opacity="1"/>
+</svg>
+</header>
+
+<main>
+
+  <h2 id="autor">L'autor</h2>
+  <p>Em dic <strong>Martí Roca Camps</strong> i sóc geògraf, col·legiat núm. 3933 del Col·legi de Geògrafs. Sóc un apassionat del muntanyisme i de la neu, i també dels sistemes d'informació geogràfica (SIG) i de la teledetecció. La neu en xifres neix d'ajuntar aquestes passions: mirar el Pirineu des del satèl·lit per entendre millor la neu que trepitjo a la muntanya.</p>
+  <p>El codi del web és públic a <a href="https://github.com/martiroca99/nivomarti" target="_blank" rel="noopener">GitHub</a>.</p>
+
+  <h2 id="projecte">El projecte</h2>
+  <p>La neu en xifres és un projecte personal i sense ànim de lucre que vol posar a l'abast de tothom, amb xifres senzilles, quanta neu hi ha al Pirineu de Catalunya, a quina cota arriba i com canvia d'un any a l'altre. Les dades s'actualitzen soles cada setmana a partir d'imatges de satèl·lit i dades obertes.</p>
+  <div class="targetes revela">
+    <div class="targeta">
+      <h3><a href="./">La neu en xifres</a></h3>
+      <p>Superfície nevada, cota de neu i orientació d'aquesta setmana, amb el visor de Google Earth Engine.</p>
+    </div>
+    <div class="targeta">
+      <h3><a href="clima.html">Clima i tendències</a></h3>
+      <p>25 anys de neu: sèrie MODIS des del 2000, aigua a la neu, isoterma i rànquing de temporades.</p>
+    </div>
+    <div class="targeta">
+      <h3><a href="muntanya.html">A la muntanya</a></h3>
+      <p>La neu als llocs on anem: gruix a les estacions, perill d'allaus, webcams i previsió.</p>
+    </div>
+    <div class="targeta">
+      <h3><a href="hidrologia.html">Hidrologia nival</a></h3>
+      <p>La neu com a reserva d'aigua: equivalent en aigua, fusió i embassaments.</p>
+    </div>
+  </div>
+
+  <h2 id="metode">El mètode, en resum</h2>
+  <p>Cada setmana un programa automàtic agafa les imatges Sentinel-2 dels últims dies, n'elimina els núvols amb Cloud Score+ i detecta la neu amb l'índex NDSI, que compara la llum verda amb l'infraroig d'ona curta. Després reparteix el territori en franges de 100 m d'altitud, per zona nivoclimàtica, orientació i bosc o terreny obert, i calcula la <strong>cota de neu</strong> com l'altitud on més de la meitat del terreny és blanc. La sèrie històrica des del 2000 surt de MODIS, i l'aigua acumulada a la neu, del reanàlisi ERA5-Land.</p>
+  <p>Tots els detalls, les fórmules i les limitacions són a <a href="com-funciona.html">Com funciona</a>.</p>
+
+  <h2 id="fonts">Fonts de dades</h2>
+  <ul>
+    <li><strong>Sentinel-2</strong> (Copernicus, ESA): imatges de 10–20 m cada 5 dies, processades amb <a href="https://earthengine.google.com/" target="_blank" rel="noopener">Google Earth Engine</a>. Núvols amb Cloud Score+ (Google).</li>
+    <li><strong>MODIS</strong> (NASA, MOD10A1/MYD10A1): superfície nevada diària a 500 m des del 2000.</li>
+    <li><strong>ERA5-Land</strong> (ECMWF / Copernicus Climate Change Service): aigua a la neu, neu caiguda, fusió i temperatura, a uns 9 km.</li>
+    <li><strong>XEMA</strong> (Servei Meteorològic de Catalunya, dades obertes): gruix de neu, temperatura i vent a les estacions automàtiques.</li>
+    <li><strong>BPA</strong> (Butlletí de Perill d'Allaus, ICGC): perill d'allaus per zones.</li>
+    <li><strong>ACA</strong> (Agència Catalana de l'Aigua, dades obertes): volum dels embassaments.</li>
+    <li>Model d'elevacions de 5 m, àrea d'estudi i zones nivoclimàtiques: dades pròpies de l'autor.</li>
+  </ul>
+  <p>La llista completa de crèdits i llicències és a <a href="com-funciona.html#dades">Dades i crèdits</a>.</p>
+
+  <h2 id="citar">Com citar-lo</h2>
+  <p>Si fas servir les dades o els gràfics d'aquest web en un treball, un article o una presentació, cita'l així:</p>
+  <div class="formula">Roca Camps, M. (2026). <em>La neu en xifres: superfície nevada del Pirineu de Catalunya</em> [web i conjunt de dades]. https://martiroca99.github.io/nivomarti/ (consultat el dd/mm/aaaa).</div>
+  <p>I recorda citar també les fonts originals de les dades (Copernicus, NASA, Meteocat, ICGC, ACA) segons les seves llicències.</p>
+
+  <p><a class="tornar" href="./">← Tornar a La neu en xifres</a></p>
+
+</main>
+
+<footer>
+  <a href="sobre.html" rel="author">Martí Roca Camps</a> · <span id="any"></span> · <a href="./">La neu en xifres</a> ·
+  Visor fet amb <a href="https://earthengine.google.com/" target="_blank" rel="noopener">Google Earth Engine</a>
+  <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
+</footer>
+
+<script src="comu.js?v=5"></script>
+</body>
+</html>
