@@ -38,6 +38,7 @@
         <a class="pag" href="./">La neu en xifres</a>
         <a class="pag" href="clima.html">Clima i tendències</a>
         <a class="pag" href="muntanya.html" aria-current="page">A la muntanya</a>
+        <a class="pag" href="hidrologia.html">Hidrologia nival</a>
         <a class="pag" href="com-funciona.html">Com funciona</a>
       </div>
       <div class="seccions"><span class="et-seccions">En aquesta pàgina:</span>
@@ -47,7 +48,7 @@
         <a href="#avui">On hi ha neu avui</a>
         <a href="#atles">Atles</a>
         <a href="#allaus">Allaus</a>
-        <a href="#aigua">Neu i aigua</a>
+        <a href="hidrologia.html">Neu i aigua →</a>
       </div>
     </nav>
   </div>
@@ -167,27 +168,16 @@
 
 <section class="dades revela" id="aigua">
   <h2>Neu i aigua</h2>
-  <p class="intro-clima">La neu és un embassament que no surt als mapes: a l'hivern guarda l'aigua i a la primavera, quan es fon, omple els rius. Aquí comparem l'aigua que hi ha ara a la neu del Pirineu català (ERA5-Land) amb els embassaments.</p>
-  <div class="estat">
-    <div class="xifra"><span class="etiqueta">Aigua guardada a la neu ara</span><span class="valor" id="w-ara">–</span><span class="detall" id="w-ara-d"></span></div>
-    <div class="xifra"><span class="etiqueta">Respecte a un any normal</span><span class="valor" id="w-norm">–</span><span class="detall" id="w-norm-d"></span></div>
-    <div class="xifra"><span class="etiqueta">Màxim de la temporada passada</span><span class="valor" id="w-max">–</span><span class="detall" id="w-max-d"></span></div>
-    <div class="xifra"><span class="etiqueta">Embassaments del Ter i el Llobregat</span><span class="valor" id="w-emb">–</span><span class="detall" id="w-emb-d"></span></div>
-  </div>
-  <div class="grafics">
-    <div class="grafic ample"><h3>Aigua a la neu (hm³) i embassaments de capçalera (% ple), últims 15 mesos</h3><div class="lloc"><canvas id="w-graf"></canvas></div>
-      <p class="peu">La neu es fon a la primavera i els embassaments de la Baells, la Llosa del Cavallé, Sant Ponç, Sau i Susqueda s'omplen. Aigua a la neu: ERA5-Land (Copernicus) per sobre de 1.000 m; embassaments: Agència Catalana de l'Aigua.</p></div>
-    <div class="grafic ample"><h3>Quants embassaments «hi caben» a la neu d'ara?</h3><div id="w-comp" class="m-comp"><p class="carregant">Carregant…</p></div>
-      <p class="peu">Capacitat total de cada embassament. Els del Segre i les Nogueres (conca de l'Ebre) no publiquen dades obertes amb accés des del navegador, per això en mostrem la capacitat.</p></div>
-  </div>
+  <p class="intro-clima">Quanta aigua guarda la neu del Pirineu, com evoluciona respecte als últims 25 anys, quant se n'ha fos i com es compara amb els embassaments: ara té una pàgina pròpia.</p>
+  <p><a class="m-comparteix" href="hidrologia.html">💧 Obre la pàgina d'Hidrologia nival →</a></p>
 </section>
 
 <main>
-  <p class="peu m-credits">Fonts: neu de Sentinel-2 (Copernicus) processada amb Google Earth Engine; gruix i vent de la XEMA (Meteocat, dades obertes); perill d'allaus del BPA (ICGC); webcams del Projecte 4 Estacions (CC BY-NC-SA); previsió i altituds d'Open-Meteo; superfície nevada MODIS (NASA) i aigua a la neu ERA5-Land (Copernicus); embassaments de l'ACA; mapes base de l'ICGC. Les coordenades dels llocs són aproximades. Aquesta pàgina no substitueix el butlletí d'allaus ni el teu criteri a la muntanya.</p>
+  <p class="peu m-credits">Fonts: neu de Sentinel-2 (Copernicus) processada amb Google Earth Engine; gruix i vent de la XEMA (Meteocat, dades obertes); perill d'allaus del BPA (ICGC); webcams del Projecte 4 Estacions (CC BY-NC-SA); previsió i altituds d'Open-Meteo; superfície nevada MODIS (NASA); mapes base de l'ICGC. Les coordenades dels llocs són aproximades. Aquesta pàgina no substitueix el butlletí d'allaus ni el teu criteri a la muntanya.</p>
 </main>
 
 <footer>
-  Martí Roca Camps · <span id="any"></span> · <a href="./">La neu en xifres</a> · <a href="clima.html">Clima i tendències</a> · <a href="com-funciona.html">Com funciona</a>
+  Martí Roca Camps · <span id="any"></span> · <a href="./">La neu en xifres</a> · <a href="clima.html">Clima i tendències</a> · <a href="hidrologia.html">Hidrologia nival</a> · <a href="com-funciona.html">Com funciona</a>
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
@@ -196,6 +186,6 @@
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="muntanya.js?v=2"></script>
-<script src="muntanya-seccions.js?v=1"></script>
+<script src="muntanya-seccions.js?v=2"></script>
 </body>
 </html>
