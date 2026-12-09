@@ -65,14 +65,20 @@
     revela.forEach(function (el) { el.classList.add('visible'); });
   }
 
-  // 3. Botó de mode clar / fosc (per defecte segueix el sistema; la tria es recorda)
-  var nav = document.querySelector('header nav .seccions') || document.querySelector('header nav');
-  if (nav) {
+  // 3. Botó de mode clar / fosc, al costat del selector d'idioma (per defecte segueix el sistema; la tria es recorda)
+  var lloc = document.querySelector('header .idiomes') || document.querySelector('header nav .seccions') || document.querySelector('header nav');
+  if (lloc) {
     var arrel = document.documentElement;
+    var TXT = { ca: ['Mode fosc', 'Mode clar'], es: ['Modo oscuro', 'Modo claro'], en: ['Dark mode', 'Light mode'] };
+    var txt = TXT[(arrel.lang || 'ca').slice(0, 2)] || TXT.ca;
     var esFosc = function () { var t = arrel.getAttribute('data-tema'); return t ? t === 'fosc' : window.matchMedia('(prefers-color-scheme: dark)').matches; };
     var boto = document.createElement('button');
     boto.type = 'button'; boto.className = 'boto-tema';
-    var etiqueta = function () { boto.textContent = esFosc() ? '☀ Mode clar' : '☾ Mode fosc'; };
+    var etiqueta = function () {
+      var f = esFosc(), t = f ? txt[1] : txt[0];
+      boto.textContent = f ? '☀' : '☾';
+      boto.title = t; boto.setAttribute('aria-label', t);
+    };
     etiqueta();
     boto.addEventListener('click', function () {
       var nou = esFosc() ? 'clar' : 'fosc';
@@ -82,7 +88,7 @@
       document.dispatchEvent(new Event('canvitema'));
     });
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', etiqueta);
-    nav.appendChild(boto);
+    lloc.appendChild(boto);
   }
 })();
 
