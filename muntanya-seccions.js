@@ -1,4 +1,4 @@
-// A la muntanya: Atles de la neu (MODIS 2000–ara) i Allaus i condicions (BPA + gruix XEMA). Neu i aigua és ara a hidrologia.js.
+// A la muntanya: Cota de neu prevista (Open-Meteo, 7 dies), Atles de la neu (MODIS 2000–ara) i Allaus i condicions (BPA + gruix XEMA). Neu i aigua és ara a hidrologia.js.
 // Cada secció es carrega només quan s'hi arriba fent scroll.
 (function () {
   'use strict';
@@ -174,6 +174,135 @@
       }).catch(function () { $('al-gruix').parentNode.innerHTML = '<p class="carregant">No s\'han pogut carregar les dades de la XEMA.</p>'; });
   }
 
+  // =================== COTA DE NEU PREVISTA (7 dies, Open-Meteo) ===================
+  // Un punt de muntanya representatiu per zona (mateixos noms que zones.geojson / actual.json).
+  var CP_ZONES = [
+    ['Aran - Franja Nord de la Pallaresa', 42.70, 0.95],
+    ['Ribagorçana - Vall Fosca', 42.55, 0.90],
+    ['Pallaresa', 42.60, 1.20],
+    ['Perafita - Puigpedrós', 42.45, 1.72],
+    ['Vessant Nord del Cadí - Moixeró', 42.31, 1.72],
+    ['Ter - Freser', 42.38, 2.15],
+    ['Prepirineu', 42.22, 1.75]
+  ];
+  var DIES = ['dg.', 'dl.', 'dt.', 'dc.', 'dj.', 'dv.', 'ds.'];
+  var CP_MARGE = 300;          // cota de neu ≈ isoterma de 0 °C − 300 m
+  var CP_PLUJA = 0.1;          // mm/h mínims per considerar que hi ha precipitació
+  var cp = { zona: 0, alt: 2000, dades: null, graf: null, sat: {} };
+  function cpNeu(pr, iso, alt) {   // cm de neu d'una hora a l'altitud alt: sòlida del tot per sota de la cota, aiguaneu fins a la isoterma
+    if (!pr || iso == null) { return 0; }
+    var f = Math.max(0, Math.min(1, (iso - alt) / CP_MARGE));
+    return pr * f;
+  }
+  function cpDies(z) {   // resum diari d'una zona
+    var h = z.hourly, dies = {}, ordre = [];
+    h.time.forEach(function (t, i) {
+      var d = t.slice(0, 10), iso = h.freezing_level_height[i], pr = h.precipitation[i] || 0;
+      if (!dies[d]) { dies[d] = { data: d, neu: 0, pr: 0, cotaMin: null, isoMin: null, isoMax: null }; ordre.push(d); }
+      var o = dies[d];
+      if (iso != null) { o.isoMin = o.isoMin == null ? iso : Math.min(o.isoMin, iso); o.isoMax = o.isoMax == null ? iso : Math.max(o.isoMax, iso); }
+      o.pr += pr; o.neu += cpNeu(pr, iso, cp.alt);
+      if (pr >= CP_PLUJA && iso != null) { var c = Math.max(0, iso - CP_MARGE); o.cotaMin = o.cotaMin == null ? c : Math.min(o.cotaMin, c); }
+    });
+    return ordre.slice(0, 7).map(function (d) { return dies[d]; });
+  }
+  function cpNomDia(d, k) {
+    var dt = new Date(d + 'T12:00:00');
+    return k === 0 ? 'Avui' : k === 1 ? 'Demà' : DIES[dt.getDay()] + ' ' + dt.getDate();
+  }
+  function cpArrod(v) { return nf(Math.round(v / 50) * 50); }
+  function cpColor(cm) {
+    if (cm < 0.5) { return ''; }
+    var a = Math.min(0.85, 0.12 + cm / 40);
+    return 'background:rgba(31,111,235,' + a.toFixed(2) + ');' + (a > 0.45 ? 'color:#fff;' : '');
+  }
+  function initCota() {
+    CP_ZONES.forEach(function (z, i) { $('cp-zona').add(new Option(z[0], i)); });
+    $('cp-zona').addEventListener('change', function () { cp.zona = Number(this.value); pintaCota(); });
+    $('cp-alt').addEventListener('change', function () { cp.alt = Number(this.value); pintaCota(); });
+    var u = 'https://api.open-meteo.com/v1/forecast?latitude=' + CP_ZONES.map(function (z) { return z[1]; }).join(',') +
+      '&longitude=' + CP_ZONES.map(function (z) { return z[2]; }).join(',') +
+      '&hourly=freezing_level_height,precipitation&timezone=Europe%2FMadrid&forecast_days=7';
+    Promise.all([json(u), json('dades/actual.json').catch(function () { return null; })]).then(function (r) {
+      cp.dades = Array.isArray(r[0]) ? r[0] : [r[0]];
+      if (r[1] && r[1].zones) {
+        CP_ZONES.forEach(function (z) { var a = r[1].zones[z[0]]; cp.sat[z[0]] = a && a.cota != null ? a.cota : null; });
+        $('cp-data-sat').textContent = dataCat(r[1].data);
+      }
+      pintaCota();
+      document.addEventListener('canvitema', pintaCota);
+    }).catch(function (e) {
+      if (window.console) { console.warn('cota prevista', e); }
+      $('cp-dies').innerHTML = '<p class="carregant">No s\'ha pogut carregar la previsió.</p>';
+      $('cp-taula').innerHTML = '';
+    });
+  }
+  function pintaCota() {
+    if (!cp.dades) { return; }
+    var zona = CP_ZONES[cp.zona][0], dz = cp.dades[cp.zona], dies = cpDies(dz);
+    // Targetes de la zona triada
+    $('cp-dies').innerHTML = dies.map(function (o, k) {
+      return '<div class="m-dia' + (o.neu >= 1 ? ' amb-neu' : '') + '"><span class="m-dia-nom">' + cpNomDia(o.data, k) + '</span>' +
+        '<span class="m-neu-nova">' + (o.neu >= 0.5 ? nf(o.neu) + ' cm' : '—') + '</span><span class="m-et">neu nova</span>' +
+        (o.cotaMin != null ? '<span class="m-linia"><b>Cota de neu ' + cpArrod(o.cotaMin) + ' m</b></span>' : '<span class="m-linia">Sense precipitació</span>') +
+        (o.isoMin != null ? '<span class="m-linia">0 °C: ' + (cpArrod(o.isoMin) === cpArrod(o.isoMax) ? cpArrod(o.isoMin) : cpArrod(o.isoMin) + '–' + cpArrod(o.isoMax)) + ' m</span>' : '') + '</div>';
+    }).join('');
+    // Gràfic hora a hora
+    var h = dz.hourly, s = estil(), f = fosc(), blau = f ? '#5aa2ff' : '#1f6feb';
+    var cota = [], iso = [], neu = [], plou = [];
+    h.time.forEach(function (t, i) {
+      var x = new Date(t).getTime(), v = h.freezing_level_height[i], pr = h.precipitation[i] || 0;
+      iso.push({ x: x, y: v });
+      cota.push({ x: x, y: v == null ? null : Math.max(0, v - CP_MARGE) });
+      plou.push(pr >= CP_PLUJA);
+      neu.push({ x: x, y: Math.round(cpNeu(pr, v, cp.alt) * 10) / 10 });
+    });
+    var sat = cp.sat[zona], x0 = cota[0].x, x1 = cota[cota.length - 1].x;
+    var dsets = [
+      { type: 'line', label: 'Cota de neu', data: cota, borderColor: blau, backgroundColor: blau, borderWidth: 2.5, pointRadius: 0, tension: 0.25, yAxisID: 'y', order: 1,
+        segment: { borderDash: function (c) { return plou[c.p0DataIndex] || plou[c.p1DataIndex] ? undefined : [2, 4]; } } },
+      { type: 'line', label: 'Isoterma 0 °C', data: iso, borderColor: f ? 'rgba(154,171,194,.6)' : 'rgba(91,100,117,.45)', borderWidth: 1.2, pointRadius: 0, tension: 0.25, yAxisID: 'y', order: 2 },
+      { type: 'bar', label: 'Neu nova a ' + nf(cp.alt) + ' m', data: neu, backgroundColor: f ? 'rgba(90,162,255,.45)' : 'rgba(31,111,235,.35)', yAxisID: 'y2', order: 3, barPercentage: 1, categoryPercentage: 1 }
+    ];
+    if (sat != null) {
+      dsets.push({ type: 'line', label: 'Cota vista pel satèl·lit', data: [{ x: x0, y: sat }, { x: x1, y: sat }], borderColor: '#f97316', borderDash: [6, 5], borderWidth: 2, pointRadius: 0, yAxisID: 'y', order: 0 });
+    }
+    var vals = cota.concat(iso).map(function (p) { return p.y; }).filter(function (v) { return v != null; });
+    if (sat != null) { vals.push(sat); }
+    var ymin = Math.max(0, Math.floor((Math.min.apply(null, vals) - 200) / 500) * 500), ymax = Math.ceil((Math.max.apply(null, vals) + 200) / 500) * 500;
+    var maxNeu = Math.max(2, Math.max.apply(null, neu.map(function (p) { return p.y; })));
+    $('cp-t').textContent = 'Cota de neu prevista hora a hora · ' + zona;
+    if (cp.graf) { cp.graf.destroy(); }
+    cp.graf = new Chart($('cp-graf'), {
+      data: { datasets: dsets },
+      options: { maintainAspectRatio: false, animation: { duration: 300 }, interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { labels: { color: s.c, boxWidth: 14 } },
+          tooltip: { filter: function (c) { return c.raw && c.raw.y != null && !(c.dataset.type === 'bar' && !c.raw.y); },
+            callbacks: { title: function (it) { var d = new Date(it[0].raw.x); return DIES[d.getDay()] + ' ' + d.getDate() + ' ' + MESOS[d.getMonth()] + ', ' + d.getHours() + ' h'; },
+              label: function (c) { return c.dataset.type === 'bar' ? c.dataset.label + ': ' + nf(c.raw.y, 1) + ' cm' : c.dataset.label + ': ' + cpArrod(c.raw.y) + ' m'; } } } },
+        scales: { x: { type: 'time', min: x0, max: x1, time: { unit: 'day' }, ticks: { color: s.c, maxRotation: 0, autoSkip: true, callback: function (v) { var d = new Date(v); return DIES[d.getDay()] + ' ' + d.getDate(); } }, grid: { color: s.gr } },
+                  y: { min: ymin, max: ymax, ticks: { color: s.c, callback: function (v) { return nf(v) + ' m'; } }, grid: { color: s.gr } },
+                  y2: { position: 'right', min: 0, max: Math.ceil(maxNeu * 2.5), ticks: { color: s.c, callback: function (v) { return v + ' cm'; } }, grid: { display: false } } } }
+    });
+    // Taula de totes les zones
+    var cap = '<thead><tr><th>Zona</th>' + dies.map(function (o, k) { return '<th>' + cpNomDia(o.data, k) + '</th>'; }).join('') + '<th>Total</th></tr></thead>';
+    var files = cp.dades.map(function (d, i) {
+      var dd = cpDies(d), tot = 0;
+      var cel = dd.map(function (o) {
+        tot += o.neu;
+        return '<td style="' + cpColor(o.neu) + '"><b>' + (o.neu >= 0.5 ? nf(o.neu) + ' cm' : '—') + '</b><small>' + (o.cotaMin != null ? cpArrod(o.cotaMin) + ' m' : 'sec') + '</small></td>';
+      }).join('');
+      return '<tr' + (i === cp.zona ? ' class="actiu"' : '') + ' data-i="' + i + '" tabindex="0"><th>' + esc(CP_ZONES[i][0]) + '</th>' + cel + '<td class="tot"><b>' + (tot >= 0.5 ? nf(tot) + ' cm' : '—') + '</b></td></tr>';
+    }).join('');
+    $('cp-taula').innerHTML = cap + '<tbody>' + files + '</tbody>';
+    Array.prototype.forEach.call($('cp-taula').querySelectorAll('tbody tr'), function (tr) {
+      function tria() { cp.zona = Number(tr.getAttribute('data-i')); $('cp-zona').value = cp.zona; pintaCota(); $('cp-dies').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+      tr.addEventListener('click', tria);
+      tr.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tria(); } });
+    });
+  }
+
+  quanEsVegi('cota-prev', initCota);
   quanEsVegi('atles', initAtles);
   quanEsVegi('allaus', initAllaus);
 })();
