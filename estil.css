@@ -103,12 +103,6 @@ nav .pag {
 }
 nav .pag:hover { background: rgba(255,255,255,.2); border-color: #fff; }
 nav .pag[aria-current="page"] { background: #fff; color: #12345f; border-color: #fff; }
-nav .pag.destacada {
-  background: linear-gradient(135deg, #3b82f6, #22d3ee); border-color: transparent; box-shadow: 0 4px 16px rgba(34, 211, 238, .35);
-}
-nav .pag.destacada:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(34, 211, 238, .5); }
-nav .pag .fl { transition: transform .2s; }
-nav .pag.destacada:hover .fl { transform: translateX(3px); }
 nav .seccions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: .9rem; }
 nav .et-seccions { opacity: .7; font-size: .82rem; }
 /* Targeta a la pàgina principal que porta a Clima i tendències */
