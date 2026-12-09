@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=d9488ee3"></script>
+  <script src="i18n/es.js?v=8fb5f511"></script>
   <script src="i18n/idioma.js?v=1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Validación · La nieve en cifras</title>
@@ -130,7 +130,7 @@
       <p class="nota-grafic">Exactitud y kappa de Sentinel-2 por franja de altitud.</p></div>
     <div class="grafic"><h3>Por mes</h3>
       <div class="lloc"><canvas id="g-mes"></canvas></div>
-      <p class="nota-grafic" id="n-mes">Exactitud de Sentinel-2 y MODIS según el mes. Diciembre y enero son los meses más difíciles: el sol está bajo, las umbrías quedan a la sombra todo el día y el viento redistribuye la nieve nueva.</p></div>
+      <p class="nota-grafic" id="n-mes">Exactitud de Sentinel-2 y MODIS según el mes. De diciembre a febrero son los meses más difíciles: el sol está bajo, las umbrías quedan a la sombra todo el día y el viento reparte la nieve nueva.</p></div>
     <div class="grafic"><h3>Según el espesor de nieve</h3>
       <div class="lloc"><canvas id="g-gruix"></canvas></div>
       <p class="nota-grafic">% de aciertos de Sentinel-2 según el espesor medido en la estación. Los errores se concentran en la nieve de pocos centímetros.</p></div>
@@ -149,6 +149,15 @@
   <h3>De dónde vienen los errores</h3>
   <p id="v-errors">Calculando…</p>
 
+  <h3 id="millora">Mejora del algoritmo (diciembre de 2026)</h3>
+  <p>Esta validación mostró un error claro del algoritmo: la nieve en sombra profunda (umbrías y bosque, de noviembre a enero) quedaba descartada. Con el sol tan bajo solo llega luz difusa del cielo, y el píxel es tan oscuro que la regla de sombra no lo aceptaba. Se han añadido dos reglas: <b>nieve en sombra profunda</b> (NDSI de 0,88 o más e infrarrojo de onda corta casi nulo, B11 ≤ 0,006, porque la nieve lo absorbe y el terreno sin nieve no) y un <b>umbral de NDSI de 0,4 dentro del bosque</b>, donde las copas ocultan parte de la nieve.</p>
+  <p>Para no hacer trampa, los umbrales nuevos se eligieron solo con las temporadas 2016-17 a 2020-21 y se comprueban con las temporadas siguientes, que no se han usado para ajustar nada:</p>
+  <div class="taula-wrap"><table class="taula v-taula" id="t-millora">
+    <thead><tr><th>Temporadas</th><th class="n">Parejas</th><th class="n">Exactitud</th><th class="n">IC 95 %</th><th class="n">Kappa</th><th class="n">F1</th><th class="n">Detección</th><th class="n">Falsa alarma</th><th class="n">Sesgo</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="nota-grafic" id="n-millora"></p>
+
   <h3>Nubes y visibilidad</h3>
   <p id="v-nuvols">Calculando…</p>
 
@@ -163,7 +172,7 @@
   <p>Las diferencias entre estaciones son grandes, y mirando las parejas una a una se entiende por qué:</p>
   <ul>
     <li><b>Ulldeter, Núria y Salòria</b> acumulan falsas alarmas en pleno invierno: el sensor marca 0 cm mientras el satélite ve nieve brillante en el píxel y en todo el entorno. Son lugares donde el viento barre la nieve (o el sensor falla), y es muy probable que el error sea de la referencia, no del satélite.</li>
-    <li><b>Cadí Nord</b> concentra las omisiones: está dentro del bosque y en umbría, y de diciembre a enero la nieve queda tan a la sombra que el píxel es muy oscuro. El NDSI es muy alto (cerca de 0,9), pero la regla actual lo descarta. Es el error del algoritmo más claro que ha salido, y se puede mejorar.</li>
+    <li><b>Cadí Nord</b> concentra las omisiones: está dentro del bosque y en umbría, y de diciembre a enero la nieve queda tan a la sombra que el píxel es muy oscuro. El NDSI es muy alto (cerca de 0,9), pero la regla anterior lo descartaba. Era el error del algoritmo más claro que salió, y desde diciembre de 2026 está corregido (ver <a href="es/validacio.html#millora">Mejora del algoritmo</a>).</li>
     <li><b>Malniu</b> mide mucha nieve mientras el satélite ve vegetación: el píxel incluye árboles o la estación está en un claro, y las copas ocultan la nieve de debajo.</li>
     <li>Las estaciones de <b>fondo de valle</b> (Das, Molló, Vielha) tienen poca nieve y a menudo de pocos centímetros; algunas omisiones son lecturas del sensor de 3-6 cm fuera del invierno (hierba o desajuste del cero), no nieve.</li>
     <li>Las estaciones con sensor y entorno representativos (Bonaigua, Certascan, Sasseuva, Port del Comte, Lac Redon) tienen kappas entre 0,76 y 0,90.</li>
@@ -177,7 +186,7 @@
     <li><b>Solo los días despejados.</b> Cuando el satélite ve nubes no hay comparación posible. Si la máscara de nubes deja pasar alguna nube como si fuera nieve, u oculta nieve como si fuera nube, esto solo se ve parcialmente (véase el apartado de nubes).</li>
     <li><b>El sensor también se equivoca.</b> El espesor por ultrasonidos tiene un ruido de 1-2 cm y a veces da lecturas erróneas (hierba alta, nieve que cae, escarcha). Se descartan valores imposibles y ventanas con saltos de más de 40 cm, pero los datos de la XEMA que se usan son los publicados en abierto, no todos revisados.</li>
     <li><b>Pocas estaciones.</b> Con menos de 20 estaciones, una sola con problemas puede mover los resultados. Por eso se muestran también estación a estación.</li>
-    <li><b>Sin ajuste a posteriori.</b> Los umbrales del algoritmo se eligieron antes de esta validación y no se han tocado para mejorar su resultado. Si en el futuro se cambian a partir de estos datos, habrá que validar con datos distintos (por ejemplo, temporadas nuevas).</li>
+    <li><b>Un solo ajuste, comprobado con datos aparte.</b> Los umbrales generales del algoritmo se eligieron antes de esta validación. Las dos reglas nuevas de diciembre de 2026 (sombra profunda y bosque) se ajustaron con las temporadas 2016-17 a 2020-21 y se comprueban con las posteriores. La mejora viene casi toda de una sola estación (Cadí Nord), porque es la única en sombra y dentro del bosque: es un resultado sólido para este tipo de lugar, pero no prueba nada sobre otros bosques.</li>
   </ul>
 
   <h2 id="dades">Datos y referencias</h2>
