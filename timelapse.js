@@ -92,7 +92,7 @@
       if (d.mida) { el('tl-marc').style.setProperty('--ratio', d.mida[0] + ' / ' + d.mida[1]); }
       el('tl-fons').src = d.fons;
       anys.forEach(function (a) { var o = document.createElement('option'); o.value = a; o.textContent = nomTemp(a); sel.appendChild(o); });
-      sel.closest('label').hidden = anys.length < 2;
+      sel.closest('label').style.display = anys.length < 2 ? 'none' : '';
       sel.addEventListener('change', function () { triaTemporada(sel.value); });
       llis.addEventListener('input', function () { atura(); mostra(Number(llis.value)); });
       boto.addEventListener('click', reprodueix);
@@ -104,9 +104,9 @@
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (e) {
       if (e.some(function (x) { return x.isIntersecting; })) { io.disconnect(); inicia(); }
-    }, { rootMargin: '600px 0px' });
-    // El bloc està amagat fins que hi ha dades: s'observa la secció que el conté
-    io.observe(bloc.parentElement);
+    }, { rootMargin: '400px 0px' });
+    // El bloc està amagat fins que hi ha dades: s'observa el que ve just després (el títol "Evolució de la temporada")
+    io.observe(bloc.nextElementSibling || bloc.parentElement);
   } else {
     inicia();
   }
