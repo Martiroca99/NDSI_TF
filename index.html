@@ -29,7 +29,7 @@
   </script>
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=11">
+  <link rel="stylesheet" href="estil.css?v=13">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/">
@@ -189,7 +189,7 @@
     <button role="tab" id="tab-gruix" aria-controls="p-gruix" aria-selected="true">Gruix de neu · InfoGruixNEU</button>
     <button role="tab" id="tab-xema" aria-controls="p-xema" aria-selected="false" tabindex="-1">Estacions Meteocat</button>
     <button role="tab" id="tab-bpa" aria-controls="p-bpa" aria-selected="false" tabindex="-1">Perill d'allaus · BPA</button>
-    <button role="tab" id="tab-cams" aria-controls="p-cams" aria-selected="false" tabindex="-1">Webcams · 4 Estacions</button>
+    <button role="tab" id="tab-cams" aria-controls="p-cams" aria-selected="false" tabindex="-1">Webcams</button>
   </div>
 
   <div class="panell" role="tabpanel" id="p-gruix" aria-labelledby="tab-gruix">
@@ -238,7 +238,26 @@
       <span class="etiq-directe">● EN DIRECTE</span>
       <div class="avis-directe" id="c-video-avis" hidden></div>
     </div>
-    <h3 style="margin:4px 0 8px">Darreres imatges</h3>
+    <h3 style="margin:18px 0 4px">Panoràmiques 360° de les estacions</h3>
+    <p class="obs-peu" style="margin:0 0 8px">Càmeres Roundshot de les pistes: pots girar la vista, fer zoom i tirar enrere dies i hores.</p>
+    <div class="cams-enllacos">
+      <a class="cam-enllac" href="https://baqueira.roundshot.com/" target="_blank" rel="noopener"><span class="cam-tipus rs">360°</span><span class="cam-text"><b>Baqueira Beret</b><span>Bosque, Teso, Blanhiblar… · Val d'Aran</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://fgc.roundshot.com/niu-d-aliga/" target="_blank" rel="noopener"><span class="cam-tipus rs">360°</span><span class="cam-text"><b>La Molina · Niu de l'Àliga</b><span>2.525 m · Cerdanya</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://fgc.roundshot.com/cap-de-comella-superior/" target="_blank" rel="noopener"><span class="cam-tipus rs">360°</span><span class="cam-text"><b>La Molina · Cap de Comella</b><span>2.070 m · Cerdanya</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://fgc.roundshot.com/pla-de-morens/" target="_blank" rel="noopener"><span class="cam-tipus rs">360°</span><span class="cam-text"><b>Vallter · Pla de Morens</b><span>2.100 m · Ripollès</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://fgc.roundshot.com/" target="_blank" rel="noopener"><span class="cam-tipus rs">360°</span><span class="cam-text"><b>Totes les estacions de FGC</b><span>Vall de Núria, Espot, Port Ainé, Boí Taüll… (tria la càmera al visor)</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+    </div>
+    <h3 style="margin:18px 0 4px">Càmeres del temps de TV3</h3>
+    <p class="obs-peu" style="margin:0 0 8px">Les càmeres que surten a El temps de TV3 (3Cat), amb imatge en directe.</p>
+    <div class="cams-enllacos">
+      <a class="cam-enllac" href="https://www.3cat.cat/el-temps/vaqueira/camera/18/" target="_blank" rel="noopener"><span class="cam-tipus tv3">TV3</span><span class="cam-text"><b>Baqueira Beret</b><span>2.500 m · Val d'Aran</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://www.3cat.cat/3catinfo/el-temps/camera/Vielha/17/" target="_blank" rel="noopener"><span class="cam-tipus tv3">TV3</span><span class="cam-text"><b>Vielha</b><span>Val d'Aran</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://www.3cat.cat/3catinfo/el-temps/camera/vall-de-nuria-2-000/12/" target="_blank" rel="noopener"><span class="cam-tipus tv3">TV3</span><span class="cam-text"><b>Vall de Núria</b><span>2.000 m · Ripollès</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://www.3cat.cat/3catinfo/el-temps/camera/port-comte/43/" target="_blank" rel="noopener"><span class="cam-tipus tv3">TV3</span><span class="cam-text"><b>Port del Comte</b><span>1.800 m · Solsonès</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://www.3cat.cat/3catinfo/el-temps/quin-temps-fa-ara/" target="_blank" rel="noopener"><span class="cam-tipus tv3">TV3</span><span class="cam-text"><b>Totes les càmeres de TV3</b><span>Pirineu, costa i ciutats</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+    </div>
+    <p class="obs-peu">Les panoràmiques 360° són de cada estació (Roundshot) i les càmeres de TV3 són de 3Cat. No tenen llicència oberta, per això no en copiem la imatge: cada enllaç s'obre a la seva web.</p>
+    <h3 style="margin:18px 0 8px">Darreres imatges</h3>
     <div class="filtre-cams">
       <label>Mostra: <select id="c-filtre">
         <option value="1500">Alta muntanya (≥ 1.500 m)</option>
