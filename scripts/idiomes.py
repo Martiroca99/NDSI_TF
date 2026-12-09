@@ -214,8 +214,9 @@ def selector(pag, actual):
 
 def posa_blocs(src, pag, idioma):
     src = re.sub(r'\s*<!-- idiomes:inici.*?<!-- idiomes:fi -->', '', src, flags=re.S)
-    src = re.sub(r'<!-- idiomes:selector -->.*?<!-- /idiomes:selector -->', '', src, flags=re.S)
+    src = re.sub(r'\n[ \t]*<!-- idiomes:selector -->.*?<!-- /idiomes:selector -->', '', src, flags=re.S)
     src = re.sub(r'(</head>)', bloc_cap(pag) + '\n\\1', src, count=1)
+    src = re.sub(r'(<header\b[^>]*>.*?<div class="contingut">)(?:\n[ \t]*(?=\n))+', r'\1', src, count=1, flags=re.S)
     src = re.sub(r'(<header\b[^>]*>.*?<div class="contingut">)', lambda m: m.group(1) + '\n    ' + selector(pag, idioma), src, count=1, flags=re.S)
     return src
 
@@ -246,7 +247,7 @@ def genera(idioma, dic, falten):
     for pag in pags:
         src = open(os.path.join(ARREL, pag), encoding='utf-8').read()
         src = re.sub(r'\s*<!-- idiomes:inici.*?<!-- idiomes:fi -->', '', src, flags=re.S)
-        src = re.sub(r'<!-- idiomes:selector -->.*?<!-- /idiomes:selector -->', '', src, flags=re.S)
+        src = re.sub(r'\n[ \t]*<!-- idiomes:selector -->.*?<!-- /idiomes:selector -->', '', src, flags=re.S)
         nou = tradueix_html(src, tr)
         nou = enllacos(nou, pag, idioma, pags)
         nou = re.sub(r'<html lang="ca"', '<html lang="%s"' % idioma, nou, count=1)
