@@ -29,7 +29,7 @@
   </script>
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=23">
+  <link rel="stylesheet" href="estil.css?v=24">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/">
@@ -194,6 +194,7 @@
     </div>
     <p class="nota-grafic tl-nota"><span class="llegenda-mapa"><i class="m-neu tl-neu"></i> neu <span><i class="m-dubte"></i> sense cap imatge clara</span></span>
       <span>Cada setmana mostra l'última observació sense núvols de cada punt dels 14 dies anteriors (Sentinel-2).</span></p>
+    <p class="tl-baixa" id="tl-baixa">⬇ Descarrega: <button type="button" id="tl-baixa-png">aquesta setmana (PNG)</button> · <button type="button" id="tl-baixa-zip">tota la temporada (ZIP)</button> <span class="tl-baixa-estat" id="tl-baixa-estat" aria-live="polite"></span></p>
   </div>
 
   <div class="barra" style="margin-top:18px">
@@ -1400,6 +1401,6 @@
 })();
 </script>
 <script src="observacio.js?v=4"></script>
-<script src="timelapse.js?v=1" defer></script>
+<script src="timelapse.js?v=2" defer></script>
 </body>
 </html>
