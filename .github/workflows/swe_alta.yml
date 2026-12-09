@@ -1,0 +1,86 @@
+name: Aigua de la neu d'alta resolució
+
+# Reducció d'escala de l'equivalent en aigua de la neu (SWE): màscara de neu de Sentinel-2 + gruix
+# d'ERA5-Land corregit amb la cota i calibrat amb les estacions de la XEMA (hidrologia/swe_alta.py).
+# Una estimació per setmana i per zona. Les temporades acabades ja calculades se salten, així que cada
+# setmana només es calcula la temporada en curs. Si s'atura per temps, torna-la a llançar.
+on:
+  schedule:
+    - cron: '30 8 * * 1'        # cada dilluns a les 08:30 UTC, després de Clima i tendències
+  push:
+    paths:
+      - 'hidrologia/**'
+      - '.github/workflows/swe_alta.yml'
+  workflow_dispatch:
+    inputs:
+      des_de:
+        description: "Primera temporada a calcular (any d'inici, p. ex. 2016)"
+        required: false
+        default: '2016'
+      recalibra:
+        description: "Torna a calibrar el model amb les estacions (sí/no). Recalcula totes les temporades"
+        required: false
+        default: 'no'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: swe-alta-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  swe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Instal·la dependències
+        run: pip install -r requirements.txt
+
+      - name: Calibra i calcula temporada a temporada
+        env:
+          EE_SERVICE_ACCOUNT_KEY: ${{ secrets.EE_SERVICE_ACCOUNT_KEY }}
+          EE_PROJECT: ${{ secrets.EE_PROJECT }}
+          DES_DE: ${{ github.event.inputs.des_de }}
+          RECALIBRA: ${{ github.event.inputs.recalibra }}
+          BRANCA: ${{ github.ref_name }}
+          PYTHONUNBUFFERED: '1'
+        run: |
+          git config user.name "actualitzacio-neu[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          desa() {
+            for intent in 1 2 3 4; do
+              git add dades/swe_alta/ dades/swe_alta.json 2>/dev/null || true
+              if git diff --cached --quiet; then return 0; fi
+              git commit -q -m "$1"
+              if git push origin "HEAD:$BRANCA"; then return 0; fi
+              echo "Hi ha hagut canvis al repositori: es combinen i es torna a provar."
+              git pull -q --rebase -X theirs origin "$BRANCA" || { git rebase --abort; git reset -q --soft "origin/$BRANCA"; }
+            done
+            return 1
+          }
+          extra=""
+          if [ "$RECALIBRA" = "sí" ] || [ "$RECALIBRA" = "si" ]; then extra="--forca"; fi
+          python hidrologia/swe_alta.py --calibra $extra | tee -a "$GITHUB_STEP_SUMMARY"
+          desa "Aigua de la neu d'alta resolució: calibració"
+          primer=${DES_DE:-2016}
+          darrer=$(( 10#$(date -u +%m) >= 10 ? $(date -u +%Y) : $(date -u +%Y) - 1 ))   # inclou la temporada en curs
+          errors=0
+          for any in $(seq "$darrer" -1 "$primer"); do
+            echo "::group::Temporada $any-$((any + 1))"
+            if ! python hidrologia/swe_alta.py --temporada "$any" --resum; then
+              echo "::warning::La temporada $any-$((any + 1)) ha fallat"; errors=$((errors + 1))
+            fi
+            desa "Aigua de la neu d'alta resolució: temporada $any-$((any + 1))"
+            echo "::endgroup::"
+          done
+          python hidrologia/swe_alta.py --resum
+          desa "Aigua de la neu d'alta resolució: resum"
+          [ "$errors" -lt 3 ]
