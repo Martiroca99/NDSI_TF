@@ -1010,5 +1010,22 @@
  "Si fas servir les dades o els gràfics d'aquest web en un treball, un article o una presentació, cita'l així:": "If you use the data or charts from this website in a paper, article or presentation, please cite it as:",
  "Roca Camps, M. (2026). <em>La neu en xifres: superfície nevada del Pirineu de Catalunya</em> [web i conjunt de dades]. https://martiroca99.github.io/nivomarti/ (consultat el dd/mm/aaaa).": "Roca Camps, M. (2026). <em>La neu en xifres: superfície nevada del Pirineu de Catalunya</em> [website and dataset]. https://martiroca99.github.io/nivomarti/ (accessed dd/mm/yyyy).",
  "I recorda citar també les fonts originals de les dades (Copernicus, NASA, Meteocat, ICGC, ACA) segons les seves llicències.": "Please also cite the original data sources (Copernicus, NASA, Meteocat, ICGC, ACA) according to their licences.",
- "<strong>LinkedIn</strong>: <a href=\"https://www.linkedin.com/in/mart%C3%AD-roca-camps-05831314a/\" target=\"_blank\" rel=\"noopener me\">Martí Roca Camps</a>": "<strong>LinkedIn</strong>: <a href=\"https://www.linkedin.com/in/mart%C3%AD-roca-camps-05831314a/\" target=\"_blank\" rel=\"noopener me\">Martí Roca Camps</a>"
+ "<strong>LinkedIn</strong>: <a href=\"https://www.linkedin.com/in/mart%C3%AD-roca-camps-05831314a/\" target=\"_blank\" rel=\"noopener me\">Martí Roca Camps</a>": "<strong>LinkedIn</strong>: <a href=\"https://www.linkedin.com/in/mart%C3%AD-roca-camps-05831314a/\" target=\"_blank\" rel=\"noopener me\">Martí Roca Camps</a>",
+ "A cada casella: neu nova prevista a l'altitud triada i, a sota, la cota de neu més baixa del dia mentre plou o neva. Toca una zona per veure-la al gràfic. Previsió d'Open-Meteo (model de millor ajust: ECMWF, ICON, AROME…), un punt de muntanya representatiu per zona; s'actualitza cada vegada que obres la pàgina. Neu nova = precipitació × part que cau en forma de neu, amb 1 cm de neu per cada litre.": "In each cell: forecast new snow at the chosen altitude and, below it, the lowest snow line of the day while it rains or snows. Tap a zone to see it on the chart. Forecast from Open-Meteo (best-match model: ECMWF, ICON, AROME…), one representative mountain point per zone; it updates every time you open the page. New snow = precipitation × share falling as snow, with 1 cm of snow per litre.",
+ "Carregant la previsió…": "Loading the forecast…",
+ "Cims, estacions i refugis · neu del satèl·lit · cota per orientació · gruix · allaus · webcam · previsió · cota de neu a 7 dies": "Peaks, ski resorts and huts · satellite snow · snow line by aspect · depth · avalanches · webcam · forecast · 7-day snow line",
+ "Com pujarà o baixarà la cota de neu i quanta neu nova pot caure a cada zona del Pirineu català durant la setmana, segons el model meteorològic. La cota de neu s'estima uns 300 m per sota de la isoterma de 0 °C, i només compta quan hi ha precipitació.": "How the snow line will rise or fall and how much new snow may fall in each zone of the Catalan Pyrenees over the week, according to the weather model. The snow line is estimated about 300 m below the 0 °C isotherm, and it only matters when there is precipitation.",
+ "Cota de neu prevista hora a hora": "Forecast snow line, hour by hour",
+ "Cota prevista": "Snow line forecast",
+ "Cota vista pel satèl·lit": "Snow line seen by satellite",
+ "La cota de neu, els pròxims 7 dies": "The snow line over the next 7 days",
+ "Línia contínua: hores amb precipitació (la cota que tindria la neu que cau). Línia de punts: hores seques. La línia taronja és la cota de neu que va veure el satèl·lit l'última vegada (<span id=\"cp-data-sat\">–</span>). Les barres són la neu nova de cada hora a l'altitud triada.": "Solid line: hours with precipitation (the level the falling snow would reach). Dotted line: dry hours. The orange line is the snow line the satellite last saw (<span id=\"cp-data-sat\">–</span>). The bars are the new snow each hour at the chosen altitude.",
+ "Neu nova a": "New snow at",
+ "Neu nova a:": "New snow at:",
+ "Sense precipitació": "No precipitation",
+ "Totes les zones d'un cop d'ull": "All zones at a glance",
+ "sec": "dry",
+ "1.500 m": "1,500 m",
+ "2.000 m": "2,000 m",
+ "2.500 m": "2,500 m"
 }
