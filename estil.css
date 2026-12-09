@@ -744,3 +744,17 @@ section[hidden] { display: none !important; }
 .tl-nota { display: flex; flex-wrap: wrap; gap: 2px 14px; }
 .tl-nota .llegenda-mapa .tl-neu { background: #1d4ed8; margin-left: 0; }
 @media (max-width: 600px) { .tl-rotul { font-size: .78rem; left: 6px; top: 6px; } }
+
+/* Text justificat als paràgrafs de prosa llarga (mètode, explicacions, Com funciona, Validació, Sobre).
+   Només en pantalles amples: en columnes estretes el justificat obre forats entre paraules.
+   La partició de mots segueix l'idioma de cada pàgina (lang="ca|es|en"). */
+@media (min-width: 601px) {
+  main > p:not(.peu):not(.nota-grafic),
+  .m-metode > p,
+  .dades > p:not([class]),
+  .dades > p.intro-clima {
+    text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+}
