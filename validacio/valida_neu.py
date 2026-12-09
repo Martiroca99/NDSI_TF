@@ -41,7 +41,8 @@ import urllib.request
 ARREL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ARREL, 'scripts'))
 
-VERSIO = 1                       # puja-la si canvia el càlcul: es recalcularan totes les temporades
+VERSIO = 2                       # puja-la si canvia el càlcul: es recalcularan totes les temporades
+                                 # 2 (des. 2026): nova regla de neu a l'ombra profunda i en bosc
 DIR = os.path.join(ARREL, 'dades', 'validacio')
 F_METRIQUES = os.path.join(ARREL, 'dades', 'validacio.json')
 F_CSV = os.path.join(ARREL, 'dades', 'validacio_parelles.csv')
@@ -358,6 +359,44 @@ def classe_gruix(g):
     return '>= 100 cm'
 
 
+# Regla de neu anterior i actual reproduïdes en Python a partir de les reflectàncies desades a cada parella
+# (b3, b4, b8, b11, bosc). Serveixen per comparar-les amb les mateixes dades, sense tornar a Earth Engine.
+TEMPORADES_AJUST = (2016, 2020)  # temporades amb què es van triar els llindars nous (2016-17 a 2020-21);
+                                 # la resta (2021-22 en endavant) són dades que no s'han fet servir
+
+
+def neu_regla(p, versio):
+    if p['ndsi'] <= -9:
+        return bool(p['neu'])
+    n, b3, b4, b8, b11 = p['ndsi'], p['b3'], p['b4'], p['b8'], p['b11']
+    llindar = 0.4 if (versio >= 2 and p['bosc']) else 0.5
+    neu = (n >= llindar and b8 > 0.11) or (n >= 0.6 and b8 > 0.04 and b3 > 0.03) or (n >= 0.4 and b4 > 0.2)
+    if versio >= 2:
+        neu = neu or (n >= 0.88 and b11 <= 0.006 and b3 >= 0.04)
+    return neu
+
+
+def millora(s2c, obs, est):
+    """Abans / després del canvi de regla (des. 2026), separant les temporades d'ajust de les de prova."""
+    ajust = lambda p: TEMPORADES_AJUST[0] <= p['temporada'] <= TEMPORADES_AJUST[1]   # noqa: E731
+    grups = [('ajust', lambda p: ajust(p)), ('prova', lambda p: not ajust(p)), ('tot', lambda p: True)]
+    r = {'temporades_ajust': ['%d-%02d' % (a, (a + 1) % 100) for a in TEMPORADES_AJUST]}
+    for nom, f in grups:
+        sub = [p for p in s2c if f(p)]
+        r[nom] = {'abans': matriu([(neu_regla(p, 1), obs(p)) for p in sub]),
+                  'despres': matriu([(neu_regla(p, 2), obs(p)) for p in sub])}
+    canvis = [p for p in s2c if neu_regla(p, 1) != neu_regla(p, 2)]
+    r['canvis'] = {'n': len(canvis), 'encerts': sum(1 for p in canvis if neu_regla(p, 2) == obs(p))}
+    per_est = {}
+    for p in canvis:
+        per_est[est[p['codi']]['nom']] = per_est.get(est[p['codi']]['nom'], 0) + 1
+    r['canvis']['per_estacio'] = dict(sorted(per_est.items(), key=lambda kv: -kv[1]))
+    sense = [p for p in s2c if not p['bosc']]
+    r['sense_estacions_bosc'] = {'abans': matriu([(neu_regla(p, 1), obs(p)) for p in sense]),
+                                 'despres': matriu([(neu_regla(p, 2), obs(p)) for p in sense])}
+    return r
+
+
 def fes_metriques():
     temporades = [llegeix(f, None) for f in sorted(glob.glob(os.path.join(DIR, 'temporada_*.json')))]
     temporades = [t for t in temporades if t]
@@ -466,6 +505,7 @@ def fes_metriques():
                    'modis': matriu([(sat_md(b), obs(b)) for a, b in comuns]),
                    'acord_s2_modis': matriu([(sat_s2(a), sat_md(b)) for a, b in comuns])},
         'sensibilitat_gruix': sens_gruix,
+        'millora': millora(s2c, obs, est),
         'estacions': estacions,
     }
     desa(F_METRIQUES, resultat)

@@ -40,7 +40,9 @@ ZONES = 'users/Marti_roca/zn'                                 # zones nivoclimà
 CAMP_NOM_ZONA = 'NOM'
 MDE = 'projects/eemartiroca/assets/MDE_5X5'
 
-PAR = {'ndsi': 0.5, 'ndsiBosc': 0.5, 'nuvols': 0.6}
+# En bosc la capçada amaga part de la neu i l'NDSI baixa: llindar 0,4 (com la passada 1 de Theia/LIS i
+# Klein et al. 1998). Validació (des. 2026): triat només amb les temporades 2016-17 a 2020-21.
+PAR = {'ndsi': 0.5, 'ndsiBosc': 0.4, 'nuvols': 0.6}
 LLINDAR_NIR = 0.11
 # Cloud Score+ de vegades marca la neu molt brillant com a núvol (sobretot a l'hivern amb sol baix).
 # Un píxel amb aspecte clar de neu (NDSI alt, verd brillant i SWIR fosc, a diferència dels núvols d'aigua,
@@ -49,12 +51,17 @@ RESCAT_NEU = {'ndsi': 0.6, 'verd': 0.15, 'swir_max': 0.15}
 # Neu a l'ombra (obagues ombrejades): reflectància baixa, el NIR no arriba a LLINDAR_NIR,
 # però l'NDSI continua sent molt alt. S'accepta amb NDSI més exigent i NIR més baix, fora de l'aigua.
 NEU_OMBRA = {'ndsi': 0.6, 'nir': 0.04, 'verd': 0.03}
+# Neu a l'ombra profunda (obagues i bosc a l'hivern, sol molt baix): només arriba llum difusa del cel,
+# el NIR queda per sota de 0,04 i l'NDSI s'infla també en terreny sense neu (0,7-0,85). La neu, però,
+# absorbeix gairebé tot el SWIR: B11 < 0,006 i NDSI >= 0,88. Validació amb estacions XEMA (des. 2026):
+# triat amb 2016-17 a 2020-21 i comprovat amb 2021-22 a 2026-27 (cap falsa alarma nova).
+NEU_OMBRA_PROFUNDA = {'ndsi': 0.88, 'swir_max': 0.006, 'verd': 0.04}
 # Neu barrejada amb roca (diagnosi 7 des. 2026: píxels blancs i clars amb NDSI 0,2-0,5 i SWIR 0,2-0,3).
 NEU_BARREJA = {'ndsi': 0.4, 'vermell': 0.2}
 # Clapes de neu (només al mapa, no compten a les xifres)
 CLAPES = {'ndsi': 0.2, 'verd': 0.3, 'vermell': 0.2}
 COLOR_CLAPES = '93c5fd'
-VERSIO_MASCARA = 4
+VERSIO_MASCARA = 5          # 5: neu a l'ombra profunda i llindar de bosc 0,4 (des. 2026)
 VERSIO_MAPA = 6
 MIDA_PIXEL_NEU = 20         # m per píxel de la capa de neu del mapa interactiu (la banda B11 és de 20 m)
 MAX_PECA = 3000             # píxels màxims per costat de cada peça          # augmenta-la força a refer el mapa (p. ex. si canvia el dibuix)
@@ -251,14 +258,16 @@ def fraccions_visibles(c, inici, fi):
 
 def es_neu(image, c):
     """Classificació de neu (bandes B3, B4, B8, B11 en reflectància): regla general, neu barrejada amb roca
-    (NDSI >= 0,4 i vermell > 0,2, com la passada 1 de Theia/LIS) i neu a l'ombra."""
+    (NDSI >= 0,4 i vermell > 0,2, com la passada 1 de Theia/LIS), neu a l'ombra i neu a l'ombra profunda."""
     ndsi = image.normalizedDifference(['B3', 'B11'])
     llindar = ee.Image.constant(PAR['ndsi']).where(c['bosc'], PAR['ndsiBosc'])
     general = ndsi.gte(llindar).And(image.select('B8').gt(LLINDAR_NIR))
     ombra = (ndsi.gte(NEU_OMBRA['ndsi']).And(image.select('B8').gt(NEU_OMBRA['nir']))
              .And(image.select('B3').gt(NEU_OMBRA['verd'])).And(c['aigua'].Not()))
     barreja = ndsi.gte(NEU_BARREJA['ndsi']).And(image.select('B4').gt(NEU_BARREJA['vermell']))
-    return general.Or(barreja).Or(ombra)
+    profunda = (ndsi.gte(NEU_OMBRA_PROFUNDA['ndsi']).And(image.select('B11').lte(NEU_OMBRA_PROFUNDA['swir_max']))
+                .And(image.select('B3').gte(NEU_OMBRA_PROFUNDA['verd'])).And(c['aigua'].Not()))
+    return general.Or(barreja).Or(ombra).Or(profunda)
 
 
 def clapes_neu(image, c):
