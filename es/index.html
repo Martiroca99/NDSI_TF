@@ -341,7 +341,7 @@
 </footer>
 
 
-<script src="comu.js?v=7"></script>
+<script src="comu.js?v=8"></script>
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
@@ -873,7 +873,9 @@
           var d = f.data_lectura.slice(0, 10), v = Math.max(0, Number(f.valor_lectura));
           if (!isNaN(v) && (perDia[d] == null || v > perDia[d])) { perDia[d] = v; }
         });
-        return Object.keys(perDia).sort().map(function (d) { return { x: d, y: perDia[d] }; });
+        var punts = Object.keys(perDia).sort().map(function (d) { return { x: Date.parse(d + 'T12:00:00Z'), y: perDia[d] }; });
+        // treu els dies amb lectures errònies del sensor (pics aïllats, valors > 400 cm)
+        return netejaGruix(punts, { finestra: 3 * 86400000, marge: 15, margeVora: 40 }).map(function (p) { return { x: new Date(p.x).toISOString().slice(0, 10), y: p.y }; });
       });
     gruixCache[clau].catch(function () { delete gruixCache[clau]; });
     return gruixCache[clau];
@@ -1344,7 +1346,7 @@
   }).catch(function () {});
 })();
 </script>
-<script src="observacio.js?v=3"></script>
+<script src="observacio.js?v=4"></script>
 <script src="timelapse.js?v=1" defer></script>
 </body>
 </html>

@@ -140,11 +140,12 @@
       var v = $('g-ara'), d = $('g-ara-d');
       if (!g[5]) { v.textContent = '–'; d.textContent = 'Estació manual: sense sensor automàtic'; return; }
       v.textContent = '…'; d.textContent = '';
-      socrata(XEMA_DADES, { codi_estacio: g[5], codi_variable: V_GRUIX, $order: 'data_lectura DESC', $limit: 1 }).then(function (r) {
+      socrata(XEMA_DADES, { codi_estacio: g[5], codi_variable: V_GRUIX, $order: 'data_lectura DESC', $limit: 48 }).then(function (r) {
         if (selE.value !== String(GRUIX.indexOf(g))) { return; }
-        if (!r.length) { v.textContent = '–'; d.textContent = 'Sense lectures recents'; return; }
-        v.textContent = nf(Math.max(0, Number(r[0].valor_lectura))) + ' cm';
-        d.textContent = 'Lectura de ' + hora(dataXema(r[0].data_lectura)) + ' · XEMA ' + g[5];
+        var s = netejaGruix(r.map(function (l) { return { x: dataXema(l.data_lectura).getTime(), y: Number(l.valor_lectura) }; }).reverse()), u = s[s.length - 1];
+        if (!u) { v.textContent = '–'; d.textContent = 'Sense lectures recents'; return; }
+        v.textContent = nf(u.y) + ' cm';
+        d.textContent = 'Lectura de ' + hora(new Date(u.x)) + ' · XEMA ' + g[5];
       }).catch(function () { v.textContent = '–'; d.textContent = 'No s\'han pogut obtenir les dades'; });
     }
     selE.addEventListener('change', pinta); selT.addEventListener('change', pinta);
@@ -174,8 +175,14 @@
     }).then(function (res) {
       res[0].forEach(function (e) { estXema[e.codi_estacio] = { codi: e.codi_estacio, nom: e.nom_estacio, alt: Number(e.altitud), comarca: e.nom_comarca, v: {} }; });
       res[1].forEach(function (l) {      // ordenat de més nou a més antic: ens quedem la primera lectura de cada variable
-        var e = estXema[l.codi_estacio]; if (!e || e.v[l.codi_variable]) { return; }
+        var e = estXema[l.codi_estacio]; if (!e) { return; }
+        if (l.codi_variable === V_GRUIX) { (e.sg = e.sg || []).unshift({ x: dataXema(l.data_lectura).getTime(), y: Number(l.valor_lectura) }); return; }
+        if (e.v[l.codi_variable]) { return; }
         e.v[l.codi_variable] = { val: Number(l.valor_lectura), t: dataXema(l.data_lectura) };
+      });
+      Object.keys(estXema).forEach(function (k) {   // gruix: última lectura bona després de treure les errònies del sensor
+        var e = estXema[k], s = e.sg ? netejaGruix(e.sg) : [], u = s[s.length - 1];
+        if (u) { e.v[V_GRUIX] = { val: u.y, t: new Date(u.x) }; }
       });
       var llista = Object.keys(estXema).map(function (k) { return estXema[k]; })
         .filter(function (e) { return e.alt >= ALT_MIN_XEMA; }).sort(function (a, b) { return b.alt - a.alt; });
@@ -217,7 +224,7 @@
         var p = { x: dataXema(l.data_lectura).getTime(), y: Number(l.valor_lectura) };
         if (l.codi_variable === V_GRUIX) { p.y = Math.max(0, p.y); gruix.push(p); } else { temp.push(p); }
       });
-      gruix = medianaMobil(gruix, 2);   // elimina pics aïllats del sensor (lectures errònies)
+      gruix = medianaMobil(netejaGruix(gruix), 2);   // treu les lectures errònies del sensor i suavitza
       var c = fosc() ? '#9aabc2' : '#5b6475', gr = fosc() ? 'rgba(154,171,194,.15)' : 'rgba(91,100,117,.12)';
       var neu = fosc() ? '#5aa2ff' : '#1f6feb';
       if (grafXema) { grafXema.destroy(); }
