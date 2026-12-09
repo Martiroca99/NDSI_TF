@@ -60,7 +60,11 @@
   if (intern || vista) { return; }
   // En tornar enrere amb el navegador (pàgina restaurada de la memòria cau) no ha de tornar a sortir
   window.addEventListener('pageshow', function (e) { if (e.persisted) { p.hidden = true; } });
-  p.style.backgroundImage = 'url(dades/mapa_neu.jpg)';
+  // Versió petita de la imatge (molt més lleugera al mòbil); si encara no existeix, la gran
+  var fons = new Image();
+  fons.onload = function () { p.style.backgroundImage = 'url(' + fons.src + ')'; };
+  fons.onerror = function () { p.style.backgroundImage = 'url(dades/mapa_neu.jpg)'; };
+  fons.src = 'dades/mapa_neu_petit.jpg';
   p.hidden = false;
   var tanca = function () { p.classList.add('fora'); setTimeout(function () { p.hidden = true; }, 700); };
   p.addEventListener('click', tanca);
@@ -73,6 +77,7 @@
   <canvas id="neu-cau" aria-hidden="true"></canvas>
   <div class="contingut">
     <!-- idiomes:selector --><div class="idiomes" role="navigation" aria-label="Idioma · Language"><a href="./" hreflang="ca" lang="ca" title="Català">CA</a><a href="es/" hreflang="es" lang="es" title="Español" aria-current="true">ES</a><a href="en/" hreflang="en" lang="en" title="English">EN</a></div><!-- /idiomes:selector -->
+    
     
     
     
@@ -139,8 +144,8 @@
     <h3>Antes y ahora</h3>
     <p class="nota-grafic" style="margin-top:0">Arrastra la línea para comparar la última imagen con la anterior.</p>
     <div class="comparador" id="comparador-neu">
-      <img class="abans" id="comp-img-abans" alt="Imagen de satélite anterior">
-      <img class="despres" id="comp-img-ara" alt="Última imagen de satélite">
+      <img class="abans" id="comp-img-abans" alt="Imagen de satélite anterior" loading="lazy" decoding="async">
+      <img class="despres" id="comp-img-ara" alt="Última imagen de satélite" loading="lazy" decoding="async">
       <span class="rotul esq" id="comp-et-abans"></span>
       <span class="rotul dre" id="comp-et-ara"></span>
       <div class="linia"></div>
@@ -272,7 +277,7 @@
 </footer>
 
 
-<script src="comu.js?v=5"></script>
+<script src="comu.js?v=6"></script>
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
@@ -878,7 +883,7 @@
       document.getElementById('mapa-ajuda').hidden = false;
       document.getElementById('mapa-peu-estatic').hidden = true;
       document.getElementById('mapa-neu').classList.add('interactiu');
-      if (!mapaL) { creaMapa(m); }
+      if (!mapaL) { creaMapaQuanCalgui(m); }
       enfocaZona(zona);
       return;
     }
@@ -889,6 +894,21 @@
     document.getElementById('mapa-fora').textContent = teZona ? 'fora de la zona' : 'fora de l\'àmbit';
   }
 
+  // El mapa (i les seves imatges) només es crea quan s'hi arriba fent scroll: la pàgina carrega més ràpid al mòbil
+  var esperantMapa = false;
+  function creaMapaQuanCalgui(m) {
+    if (esperantMapa) { return; }
+    var lloc = document.getElementById('mapa-int');
+    if (!('IntersectionObserver' in window)) { creaMapa(m); return; }
+    esperantMapa = true;
+    var obs = new IntersectionObserver(function (ent) {
+      if (!ent.some(function (e) { return e.isIntersecting; })) { return; }
+      obs.disconnect();
+      creaMapa(m);
+      enfocaZona(document.getElementById('sel-zona').value);
+    }, { rootMargin: '400px 0px' });
+    obs.observe(lloc);
+  }
   function creaMapa(m) {
     var v = '?v=' + encodeURIComponent(m.data);
     mapaL = L.map('mapa-int', { scrollWheelZoom: false, zoomSnap: 0.25, maxZoom: 15, attributionControl: true });
@@ -902,11 +922,7 @@
     gris.addTo(mapaL);
     var rgb = L.imageOverlay(m.capes.rgb + v, m.limits, { opacity: 1, attribution: 'Sentinel-2 © Copernicus' });   // opcional, apagada per defecte
     // Neu: peces a resolució completa (20 m) si n'hi ha; si no, la imatge general
-    var opNeu = { opacity: 0.9, className: 'capa-neu', attribution: 'Neu: Sentinel-2 © Copernicus' };
-    var neu = (m.capes.neu_parts && m.capes.neu_parts.length)
-      ? L.featureGroup(m.capes.neu_parts.map(function (p, i) { return L.imageOverlay(p.fitxer + v, p.limits, i ? { opacity: 0.9, className: 'capa-neu' } : opNeu); }))
-      : L.imageOverlay(m.capes.neu + v, m.limits, opNeu);
-    neu.setOpacity = neu.setOpacity || function (o) { neu.eachLayer(function (l) { l.setOpacity(o); }); return neu; };
+    var neu = capaNeu(m, { opacity: 0.9, className: 'capa-neu', attribution: 'Neu: Sentinel-2 © Copernicus' });
     neu.addTo(mapaL);
     var ctrlCapes = L.control.layers({ 'Topogràfic gris (ICGC)': gris, 'Ortofoto (ICGC)': orto, 'Topogràfic en color': topo },
                      { 'Imatge Sentinel-2 del dia': rgb, 'Neu detectada': neu }, { collapsed: true }).addTo(mapaL);
