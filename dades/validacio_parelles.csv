@@ -1,0 +1,725 @@
+sensor,codi_estacio,estacio,altitud_m,data,gruix_cm,neu_terreny,satel_lit_clar,satel_lit_neu,ndsi
+Sentinel-2,CG,Molló - Fabert,1405,2026-11-02,0.0,0,1,0,-0.402
+Sentinel-2,CG,Molló - Fabert,1405,2026-11-04,0.0,0,0,,0.057
+Sentinel-2,CG,Molló - Fabert,1405,2026-11-07,0.0,0,1,0,-0.183
+Sentinel-2,CG,Molló - Fabert,1405,2026-11-12,0.0,0,1,0,-0.379
+Sentinel-2,CG,Molló - Fabert,1405,2026-11-14,0.0,0,0,,0.3
+Sentinel-2,CG,Molló - Fabert,1405,2026-11-17,0.0,0,0,,0.093
+Sentinel-2,CG,Molló - Fabert,1405,2026-11-22,0.0,0,1,0,-0.414
+Sentinel-2,CG,Molló - Fabert,1405,2026-11-24,0.0,0,0,,0.178
+Sentinel-2,CG,Molló - Fabert,1405,2026-11-27,0.0,0,1,0,-0.432
+Sentinel-2,CG,Molló - Fabert,1405,2026-12-02,0.0,0,1,0,-0.455
+Sentinel-2,CG,Molló - Fabert,1405,2026-12-04,0.0,0,1,0,-0.173
+Sentinel-2,CG,Molló - Fabert,1405,2026-12-07,0.0,0,1,0,-0.5
+Sentinel-2,DG,Núria (1.971 m),1971,2026-11-02,0.0,0,1,0,-0.191
+Sentinel-2,DG,Núria (1.971 m),1971,2026-11-04,0.4,0,1,0,0.415
+Sentinel-2,DG,Núria (1.971 m),1971,2026-11-05,0.0,0,0,,0.113
+Sentinel-2,DG,Núria (1.971 m),1971,2026-11-07,0.0,0,1,0,-0.108
+Sentinel-2,DG,Núria (1.971 m),1971,2026-11-10,0.0,0,0,,-0.06
+Sentinel-2,DG,Núria (1.971 m),1971,2026-11-12,0.0,0,0,,-0.017
+Sentinel-2,DG,Núria (1.971 m),1971,2026-11-14,0.0,0,1,0,-0.033
+Sentinel-2,DG,Núria (1.971 m),1971,2026-11-15,0.0,0,0,,0.129
+Sentinel-2,DG,Núria (1.971 m),1971,2026-11-17,0.0,0,0,,0.222
+Sentinel-2,DG,Núria (1.971 m),1971,2026-11-20,0.0,0,1,0,-0.121
+Sentinel-2,DG,Núria (1.971 m),1971,2026-11-22,0.0,0,1,0,-0.132
+Sentinel-2,DG,Núria (1.971 m),1971,2026-11-24,0.0,0,0,,0.272
+Sentinel-2,DG,Núria (1.971 m),1971,2026-11-25,0.2,0,0,,0.018
+Sentinel-2,DG,Núria (1.971 m),1971,2026-11-27,0.2,0,1,1,0.605
+Sentinel-2,DG,Núria (1.971 m),1971,2026-11-30,0.0,0,1,1,0.452
+Sentinel-2,DG,Núria (1.971 m),1971,2026-12-02,3.5,1,1,0,0.363
+Sentinel-2,DG,Núria (1.971 m),1971,2026-12-04,2.6,1,0,,-0.061
+Sentinel-2,DG,Núria (1.971 m),1971,2026-12-05,4.6,1,0,,0.131
+Sentinel-2,DG,Núria (1.971 m),1971,2026-12-07,1.1,0,1,0,0.187
+Sentinel-2,DP,Das - Aeròdrom,1096,2026-11-02,0.0,0,1,0,-0.439
+Sentinel-2,DP,Das - Aeròdrom,1096,2026-11-04,0.0,0,1,0,-0.374
+Sentinel-2,DP,Das - Aeròdrom,1096,2026-11-05,0.0,0,0,,-0.044
+Sentinel-2,DP,Das - Aeròdrom,1096,2026-11-07,0.0,0,1,0,-0.348
+Sentinel-2,DP,Das - Aeròdrom,1096,2026-11-10,0.0,0,0,,-0.15
+Sentinel-2,DP,Das - Aeròdrom,1096,2026-11-12,0.0,0,0,,0.082
+Sentinel-2,DP,Das - Aeròdrom,1096,2026-11-14,0.0,0,1,0,-0.183
+Sentinel-2,DP,Das - Aeròdrom,1096,2026-11-15,0.0,0,0,,0.282
+Sentinel-2,DP,Das - Aeròdrom,1096,2026-11-17,0.0,0,0,,0.117
+Sentinel-2,DP,Das - Aeròdrom,1096,2026-11-20,0.0,0,1,0,-0.354
+Sentinel-2,DP,Das - Aeròdrom,1096,2026-11-22,0.0,0,1,0,-0.408
+Sentinel-2,DP,Das - Aeròdrom,1096,2026-11-24,0.0,0,0,,0.068
+Sentinel-2,DP,Das - Aeròdrom,1096,2026-11-25,0.0,0,0,,0.435
+Sentinel-2,DP,Das - Aeròdrom,1096,2026-11-27,0.0,0,1,0,-0.176
+Sentinel-2,DP,Das - Aeròdrom,1096,2026-11-30,0.0,0,1,0,-0.397
+Sentinel-2,DP,Das - Aeròdrom,1096,2026-12-02,1.4,0,1,0,-0.396
+Sentinel-2,DP,Das - Aeròdrom,1096,2026-12-04,0.1,0,0,,-0.142
+Sentinel-2,DP,Das - Aeròdrom,1096,2026-12-05,0.6,0,0,,-0.187
+Sentinel-2,DP,Das - Aeròdrom,1096,2026-12-07,0.2,0,1,0,-0.396
+Sentinel-2,VS,Lac Redon (2.245 m),2245,2026-11-05,1.0,0,1,0,0.194
+Sentinel-2,VS,Lac Redon (2.245 m),2245,2026-11-07,0.0,0,1,0,-0.246
+Sentinel-2,VS,Lac Redon (2.245 m),2245,2026-11-10,0.0,0,0,,-0.109
+Sentinel-2,VS,Lac Redon (2.245 m),2245,2026-11-15,0.0,0,0,,0.223
+Sentinel-2,VS,Lac Redon (2.245 m),2245,2026-11-17,0.0,0,0,,0.409
+Sentinel-2,VS,Lac Redon (2.245 m),2245,2026-11-20,0.0,0,1,0,0.078
+Sentinel-2,VS,Lac Redon (2.245 m),2245,2026-11-25,2.5,1,0,,0.379
+Sentinel-2,VS,Lac Redon (2.245 m),2245,2026-11-27,2.5,1,1,1,0.691
+Sentinel-2,VS,Lac Redon (2.245 m),2245,2026-11-30,1.0,0,1,1,0.591
+Sentinel-2,VS,Lac Redon (2.245 m),2245,2026-12-05,0.8,0,1,0,0.252
+Sentinel-2,VS,Lac Redon (2.245 m),2245,2026-12-07,1.2,0,1,1,0.468
+Sentinel-2,YN,Vielha - Elipòrt,1029,2026-11-05,0.0,0,1,0,-0.393
+Sentinel-2,YN,Vielha - Elipòrt,1029,2026-11-07,0.0,0,1,0,-0.407
+Sentinel-2,YN,Vielha - Elipòrt,1029,2026-11-10,0.0,0,0,,-0.037
+Sentinel-2,YN,Vielha - Elipòrt,1029,2026-11-15,0.0,0,0,,0.315
+Sentinel-2,YN,Vielha - Elipòrt,1029,2026-11-17,0.0,0,0,,0.377
+Sentinel-2,YN,Vielha - Elipòrt,1029,2026-11-20,0.0,0,1,0,-0.052
+Sentinel-2,YN,Vielha - Elipòrt,1029,2026-11-25,0.0,0,0,,0.415
+Sentinel-2,YN,Vielha - Elipòrt,1029,2026-11-27,0.0,0,1,0,-0.177
+Sentinel-2,YN,Vielha - Elipòrt,1029,2026-11-30,0.0,0,1,0,-0.243
+Sentinel-2,YN,Vielha - Elipòrt,1029,2026-12-05,1.8,0,0,,-0.129
+Sentinel-2,YN,Vielha - Elipòrt,1029,2026-12-07,0.8,0,1,0,0.145
+Sentinel-2,YT,Bonabé (1.691 m),1691,2026-11-05,0.0,0,0,,-0.342
+Sentinel-2,YT,Bonabé (1.691 m),1691,2026-11-07,0.0,0,1,0,-0.405
+Sentinel-2,YT,Bonabé (1.691 m),1691,2026-11-10,0.0,0,1,0,-0.25
+Sentinel-2,YT,Bonabé (1.691 m),1691,2026-11-15,0.0,0,0,,0.167
+Sentinel-2,YT,Bonabé (1.691 m),1691,2026-11-17,0.0,0,0,,0.39
+Sentinel-2,YT,Bonabé (1.691 m),1691,2026-11-20,0.0,0,1,0,-0.18
+Sentinel-2,YT,Bonabé (1.691 m),1691,2026-11-25,0.6,0,0,,0.484
+Sentinel-2,YT,Bonabé (1.691 m),1691,2026-11-27,7.1,1,1,1,0.847
+Sentinel-2,YT,Bonabé (1.691 m),1691,2026-11-30,0.0,0,1,1,0.815
+Sentinel-2,YT,Bonabé (1.691 m),1691,2026-12-07,0.0,0,1,0,-0.231
+Sentinel-2,Z1,Bonaigua (2.262 m),2262,2026-11-05,0.4,0,1,0,-0.145
+Sentinel-2,Z1,Bonaigua (2.262 m),2262,2026-11-07,0.0,0,1,0,-0.39
+Sentinel-2,Z1,Bonaigua (2.262 m),2262,2026-11-10,0.0,0,0,,0.082
+Sentinel-2,Z1,Bonaigua (2.262 m),2262,2026-11-15,0.0,0,0,,0.282
+Sentinel-2,Z1,Bonaigua (2.262 m),2262,2026-11-17,0.0,0,0,,0.308
+Sentinel-2,Z1,Bonaigua (2.262 m),2262,2026-11-20,0.0,0,1,0,-0.124
+Sentinel-2,Z1,Bonaigua (2.262 m),2262,2026-11-25,3.5,1,0,,0.419
+Sentinel-2,Z1,Bonaigua (2.262 m),2262,2026-11-27,14.4,1,1,1,0.82
+Sentinel-2,Z1,Bonaigua (2.262 m),2262,2026-11-30,8.0,1,1,1,0.903
+Sentinel-2,Z1,Bonaigua (2.262 m),2262,2026-12-05,7.0,1,1,1,0.808
+Sentinel-2,Z1,Bonaigua (2.262 m),2262,2026-12-07,10.2,1,1,1,0.809
+Sentinel-2,Z2,Boí (2.537 m),2537,2026-11-05,7.0,1,0,,0.086
+Sentinel-2,Z2,Boí (2.537 m),2537,2026-11-07,5.0,1,1,1,0.78
+Sentinel-2,Z2,Boí (2.537 m),2537,2026-11-10,0.0,0,0,,-0.089
+Sentinel-2,Z2,Boí (2.537 m),2537,2026-11-15,6.0,1,0,,0.326
+Sentinel-2,Z2,Boí (2.537 m),2537,2026-11-17,0.0,0,0,,0.435
+Sentinel-2,Z2,Boí (2.537 m),2537,2026-11-20,0.0,0,1,0,0.027
+Sentinel-2,Z2,Boí (2.537 m),2537,2026-11-25,14.2,1,0,,0.401
+Sentinel-2,Z2,Boí (2.537 m),2537,2026-11-27,8.0,1,1,1,0.742
+Sentinel-2,Z2,Boí (2.537 m),2537,2026-11-30,7.0,1,1,1,0.465
+Sentinel-2,Z2,Boí (2.537 m),2537,2026-12-05,5.1,1,1,0,0.141
+Sentinel-2,Z2,Boí (2.537 m),2537,2026-12-07,19.5,1,1,1,0.802
+Sentinel-2,Z3,Malniu (2.229 m),2229,2026-11-02,0.0,0,1,0,-0.445
+Sentinel-2,Z3,Malniu (2.229 m),2229,2026-11-04,0.2,0,0,,0.116
+Sentinel-2,Z3,Malniu (2.229 m),2229,2026-11-05,0.0,0,0,,0.15
+Sentinel-2,Z3,Malniu (2.229 m),2229,2026-11-07,0.0,0,1,0,-0.368
+Sentinel-2,Z3,Malniu (2.229 m),2229,2026-11-10,0.0,0,1,0,-0.42
+Sentinel-2,Z3,Malniu (2.229 m),2229,2026-11-12,0.0,0,0,,0.024
+Sentinel-2,Z3,Malniu (2.229 m),2229,2026-11-14,0.0,0,0,,0.118
+Sentinel-2,Z3,Malniu (2.229 m),2229,2026-11-15,0.0,0,0,,0.331
+Sentinel-2,Z3,Malniu (2.229 m),2229,2026-11-17,0.0,0,0,,0.258
+Sentinel-2,Z3,Malniu (2.229 m),2229,2026-11-20,0.0,0,1,0,-0.342
+Sentinel-2,Z3,Malniu (2.229 m),2229,2026-11-22,0.6,0,1,0,-0.346
+Sentinel-2,Z3,Malniu (2.229 m),2229,2026-11-24,0.0,0,0,,-0.002
+Sentinel-2,Z3,Malniu (2.229 m),2229,2026-11-25,1.0,0,0,,0.366
+Sentinel-2,Z3,Malniu (2.229 m),2229,2026-11-27,1.1,0,1,1,0.559
+Sentinel-2,Z3,Malniu (2.229 m),2229,2026-11-30,0.0,0,1,0,-0.377
+Sentinel-2,Z3,Malniu (2.229 m),2229,2026-12-04,0.0,0,0,,-0.154
+Sentinel-2,Z3,Malniu (2.229 m),2229,2026-12-07,0.0,0,1,0,-0.032
+Sentinel-2,Z5,Certascan (2.398 m),2398,2026-11-05,5.0,1,0,,0.136
+Sentinel-2,Z5,Certascan (2.398 m),2398,2026-11-07,1.9,0,1,0,-0.238
+Sentinel-2,Z5,Certascan (2.398 m),2398,2026-11-10,0.0,0,0,,-0.136
+Sentinel-2,Z5,Certascan (2.398 m),2398,2026-11-15,0.0,0,0,,0.219
+Sentinel-2,Z5,Certascan (2.398 m),2398,2026-11-17,0.0,0,0,,0.368
+Sentinel-2,Z5,Certascan (2.398 m),2398,2026-11-20,0.0,0,1,0,-0.218
+Sentinel-2,Z5,Certascan (2.398 m),2398,2026-11-25,5.6,1,0,,0.436
+Sentinel-2,Z5,Certascan (2.398 m),2398,2026-11-27,5.0,1,1,1,0.709
+Sentinel-2,Z5,Certascan (2.398 m),2398,2026-11-30,0.0,0,1,1,0.684
+Sentinel-2,Z5,Certascan (2.398 m),2398,2026-12-05,1.0,0,1,1,0.519
+Sentinel-2,Z5,Certascan (2.398 m),2398,2026-12-07,1.4,0,1,0,0.399
+Sentinel-2,Z6,Sasseuva (2.226 m),2226,2026-11-05,0.0,0,0,,0.147
+Sentinel-2,Z6,Sasseuva (2.226 m),2226,2026-11-07,0.0,0,1,0,-0.225
+Sentinel-2,Z6,Sasseuva (2.226 m),2226,2026-11-10,0.0,0,1,0,-0.12
+Sentinel-2,Z6,Sasseuva (2.226 m),2226,2026-11-15,0.0,0,0,,0.282
+Sentinel-2,Z6,Sasseuva (2.226 m),2226,2026-11-17,0.0,0,0,,0.404
+Sentinel-2,Z6,Sasseuva (2.226 m),2226,2026-11-20,0.0,0,1,0,0.039
+Sentinel-2,Z6,Sasseuva (2.226 m),2226,2026-11-25,2.4,1,0,,0.549
+Sentinel-2,Z6,Sasseuva (2.226 m),2226,2026-11-27,24.4,1,1,1,0.866
+Sentinel-2,Z6,Sasseuva (2.226 m),2226,2026-11-30,17.9,1,1,1,0.823
+Sentinel-2,Z6,Sasseuva (2.226 m),2226,2026-12-05,13.8,1,1,1,0.651
+Sentinel-2,Z6,Sasseuva (2.226 m),2226,2026-12-07,13.4,1,1,1,0.732
+Sentinel-2,Z7,Espot (2.519 m),2519,2026-11-05,1.0,0,0,,0.171
+Sentinel-2,Z7,Espot (2.519 m),2519,2026-11-07,1.0,0,1,0,0.505
+Sentinel-2,Z7,Espot (2.519 m),2519,2026-11-10,0.0,0,0,,-0.032
+Sentinel-2,Z7,Espot (2.519 m),2519,2026-11-15,2.9,1,0,,0.373
+Sentinel-2,Z7,Espot (2.519 m),2519,2026-11-17,0.0,0,0,,0.355
+Sentinel-2,Z7,Espot (2.519 m),2519,2026-11-20,1.0,0,1,0,0.376
+Sentinel-2,Z7,Espot (2.519 m),2519,2026-11-25,4.4,1,1,1,0.7
+Sentinel-2,Z7,Espot (2.519 m),2519,2026-11-27,1.0,0,1,1,0.899
+Sentinel-2,Z7,Espot (2.519 m),2519,2026-11-30,0.0,0,1,0,0.871
+Sentinel-2,Z7,Espot (2.519 m),2519,2026-12-07,6.9,1,1,1,0.912
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-02,0.0,0,1,0,0.084
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-04,4.5,1,1,1,0.862
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-05,5.0,1,0,,0.465
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-07,5.0,1,1,0,0.391
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-10,0.0,0,1,0,0.396
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-12,0.0,0,0,,0.077
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-14,0.0,0,0,,0.36
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-15,0.0,0,0,,0.137
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-17,0.0,0,0,,0.127
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-20,0.0,0,1,0,0.346
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-22,0.0,0,1,0,0.722
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-24,0.0,0,0,,-0.049
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-25,1.8,0,0,,0.422
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-27,2.0,1,1,0,0.929
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-30,2.0,1,1,0,0.924
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-12-02,1.2,0,1,0,0.856
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-12-04,1.0,0,0,,-0.037
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-12-05,1.1,0,1,0,0.714
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-12-07,12.8,1,1,0,0.933
+Sentinel-2,ZB,Salòria (2.451 m),2451,2026-11-02,0.0,0,1,0,-0.387
+Sentinel-2,ZB,Salòria (2.451 m),2451,2026-11-04,7.9,1,0,,0.186
+Sentinel-2,ZB,Salòria (2.451 m),2451,2026-11-05,7.0,1,0,,0.112
+Sentinel-2,ZB,Salòria (2.451 m),2451,2026-11-07,5.0,1,1,1,0.78
+Sentinel-2,ZB,Salòria (2.451 m),2451,2026-11-10,0.0,0,1,0,-0.278
+Sentinel-2,ZB,Salòria (2.451 m),2451,2026-11-12,0.0,0,0,,0.033
+Sentinel-2,ZB,Salòria (2.451 m),2451,2026-11-14,0.1,0,0,,0.149
+Sentinel-2,ZB,Salòria (2.451 m),2451,2026-11-15,2.1,1,0,,0.474
+Sentinel-2,ZB,Salòria (2.451 m),2451,2026-11-17,0.0,0,0,,0.269
+Sentinel-2,ZB,Salòria (2.451 m),2451,2026-11-20,0.0,0,1,0,-0.235
+Sentinel-2,ZB,Salòria (2.451 m),2451,2026-11-22,1.0,0,0,,0.267
+Sentinel-2,ZB,Salòria (2.451 m),2451,2026-11-24,1.0,0,0,,0.06
+Sentinel-2,ZB,Salòria (2.451 m),2451,2026-11-25,3.4,1,0,,0.34
+Sentinel-2,ZB,Salòria (2.451 m),2451,2026-11-27,4.0,1,1,1,0.813
+Sentinel-2,ZB,Salòria (2.451 m),2451,2026-11-30,2.0,1,1,1,0.872
+Sentinel-2,ZB,Salòria (2.451 m),2451,2026-12-02,1.6,0,1,1,0.848
+Sentinel-2,ZB,Salòria (2.451 m),2451,2026-12-04,0.8,0,1,1,0.583
+Sentinel-2,ZB,Salòria (2.451 m),2451,2026-12-05,0.2,0,0,,0.504
+Sentinel-2,ZB,Salòria (2.451 m),2451,2026-12-07,4.0,1,1,1,0.789
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2026-11-02,0.0,0,1,0,-0.412
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2026-11-04,2.0,1,0,,0.298
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2026-11-05,0.9,0,1,0,0.289
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2026-11-07,0.0,0,1,0,-0.255
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2026-11-10,0.0,0,0,,0.178
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2026-11-12,0.0,0,1,0,-0.343
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2026-11-14,0.0,0,0,,-0.113
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2026-11-15,0.0,0,0,,0.257
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2026-11-17,0.0,0,0,,0.308
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2026-11-20,0.0,0,1,0,-0.382
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2026-11-22,0.0,0,0,,-0.118
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2026-11-24,0.0,0,0,,0.153
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2026-11-25,0.0,0,0,,-0.034
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2026-11-27,0.4,0,1,1,0.578
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2026-11-30,0.0,0,1,0,-0.041
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2026-12-04,0.0,0,0,,-0.101
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2026-12-05,0.0,0,0,,0.579
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2026-12-07,0.9,0,1,1,0.743
+Sentinel-2,ZE,el Port del Comte (2.288 m),2288,2026-11-02,0.0,0,1,0,-0.43
+Sentinel-2,ZE,el Port del Comte (2.288 m),2288,2026-11-04,10.6,1,1,1,0.722
+Sentinel-2,ZE,el Port del Comte (2.288 m),2288,2026-11-05,8.1,1,1,1,0.606
+Sentinel-2,ZE,el Port del Comte (2.288 m),2288,2026-11-07,7.0,1,1,1,0.731
+Sentinel-2,ZE,el Port del Comte (2.288 m),2288,2026-11-10,0.0,0,1,0,-0.344
+Sentinel-2,ZE,el Port del Comte (2.288 m),2288,2026-11-12,0.0,0,0,,0.104
+Sentinel-2,ZE,el Port del Comte (2.288 m),2288,2026-11-14,0.0,0,1,1,0.685
+Sentinel-2,ZE,el Port del Comte (2.288 m),2288,2026-11-15,0.0,0,1,0,-0.062
+Sentinel-2,ZE,el Port del Comte (2.288 m),2288,2026-11-17,0.0,0,0,,0.04
+Sentinel-2,ZE,el Port del Comte (2.288 m),2288,2026-11-20,0.0,0,1,0,-0.198
+Sentinel-2,ZE,el Port del Comte (2.288 m),2288,2026-11-22,0.0,0,1,0,-0.382
+Sentinel-2,ZE,el Port del Comte (2.288 m),2288,2026-11-24,0.0,0,0,,0
+Sentinel-2,ZE,el Port del Comte (2.288 m),2288,2026-11-25,1.6,0,0,,0.413
+Sentinel-2,ZE,el Port del Comte (2.288 m),2288,2026-11-27,3.0,1,1,1,0.855
+Sentinel-2,ZE,el Port del Comte (2.288 m),2288,2026-11-30,0.0,0,1,0,0.396
+Sentinel-2,ZE,el Port del Comte (2.288 m),2288,2026-12-02,0.9,0,1,0,-0.386
+Sentinel-2,ZE,el Port del Comte (2.288 m),2288,2026-12-04,0.2,0,1,0,-0.313
+Sentinel-2,ZE,el Port del Comte (2.288 m),2288,2026-12-05,1.0,0,1,0,-0.256
+Sentinel-2,ZE,el Port del Comte (2.288 m),2288,2026-12-07,13.0,1,1,1,0.84
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-01,0.0,0,1,0,0.0
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-02,0.0,0,1,0,0.0
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-03,0.0,0,1,0,0.0
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-04,0.0,0,0,,
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-05,0.0,0,0,,
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-06,0.0,0,1,0,0.0
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-07,0.0,0,1,0,0.0
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-08,0.0,0,1,0,0.0
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-09,0.0,0,0,,
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-10,0.0,0,0,,
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-11,0.0,0,0,,
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-12,0.0,0,1,0,0.0
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-13,0.0,0,1,0,0.0
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-14,0.0,0,0,,
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-15,0.0,0,0,,
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-16,0.0,0,0,,
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-17,0.0,0,0,,
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-18,0.0,0,0,,
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-19,0.0,0,1,0,0.0
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-20,0.0,0,0,,
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-21,0.0,0,0,,
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-22,0.0,0,0,,
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-23,0.0,0,0,,
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-24,0.0,0,0,,
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-25,0.0,0,0,,
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-26,0.0,0,0,,
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-27,0.0,0,0,,
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-28,0.0,0,1,0,0.0
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-29,0.0,0,0,,
+MODIS Terra,CG,Molló - Fabert,1405,2026-11-30,0.0,0,1,0,0.0
+MODIS Terra,CG,Molló - Fabert,1405,2026-12-01,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-01,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-02,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-03,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-04,0.4,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-05,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-06,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-07,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-08,0.0,0,1,0,0.12
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-09,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-10,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-11,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-12,0.0,0,1,0,0.23
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-13,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-14,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-15,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-16,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-17,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-18,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-19,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-20,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-21,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-22,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-23,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-24,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-25,0.2,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-26,0.1,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-27,0.2,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-28,0.0,0,1,0,0.23
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-29,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2026-11-30,0.0,0,1,0,0.33
+MODIS Terra,DG,Núria (1.971 m),1971,2026-12-01,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-01,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-02,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-03,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-04,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-05,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-06,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-07,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-08,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-09,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-10,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-11,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-12,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-13,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-14,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-15,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-16,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-17,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-18,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-19,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-20,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-21,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-22,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-23,0.8,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-24,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-25,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-26,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-27,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-28,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-29,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-11-30,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2026-12-01,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-01,0.0,0,1,0,0.0
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-02,0.0,0,1,0,0.0
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-03,0.0,0,1,0,0.0
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-04,1.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-05,1.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-06,1.0,0,1,0,0.0
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-07,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-08,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-09,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-10,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-11,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-12,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-13,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-14,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-15,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-16,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-17,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-18,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-19,1.0,0,1,0,0.25
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-20,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-21,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-22,1.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-23,2.0,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-24,0.1,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-25,2.5,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-26,4.0,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-27,2.5,1,1,1,0.65
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-28,0.0,0,1,1,0.72
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-29,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-11-30,1.0,0,1,1,0.74
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2026-12-01,0.6,0,1,1,0.55
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-01,0.0,0,1,0,0.0
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-02,0.0,0,1,0,0.14
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-03,0.0,0,1,0,0.0
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-04,0.0,0,0,,
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-05,0.0,0,1,0,0.0
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-06,0.0,0,1,0,0.17
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-07,0.0,0,0,,
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-08,0.0,0,0,,
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-09,0.0,0,0,,
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-10,0.0,0,0,,
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-11,0.0,0,0,,
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-12,0.0,0,0,,
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-13,0.0,0,1,0,0.17
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-14,0.0,0,0,,
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-15,0.0,0,0,,
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-16,0.0,0,0,,
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-17,0.0,0,0,,
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-18,0.0,0,0,,
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-19,0.0,0,0,,
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-20,0.0,0,0,,
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-21,0.0,0,0,,
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-22,0.0,0,1,0,0.3
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-23,0.8,0,0,,
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-24,0.0,0,0,,
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-25,0.0,0,0,,
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-26,0.0,0,0,,
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-27,0.0,0,1,1,0.59
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-28,0.0,0,0,,
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-29,0.0,0,0,,
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-11-30,0.0,0,0,,
+MODIS Terra,YN,Vielha - Elipòrt,1029,2026-12-01,0.0,0,0,,
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-01,0.0,0,1,0,0.0
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-02,0.0,0,1,0,0.0
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-03,0.0,0,1,0,0.0
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-04,0.0,0,0,,
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-05,0.0,0,0,,
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-06,0.0,0,1,0,0.24
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-07,0.0,0,1,0,0.0
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-08,0.0,0,0,,
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-09,0.0,0,0,,
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-10,0.0,0,0,,
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-11,0.0,0,0,,
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-12,0.0,0,0,,
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-13,0.0,0,0,,
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-14,0.0,0,0,,
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-15,0.0,0,0,,
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-16,0.0,0,0,,
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-17,0.0,0,0,,
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-18,0.0,0,0,,
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-19,0.0,0,0,,
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-20,0.0,0,0,,
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-21,0.0,0,0,,
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-22,0.0,0,1,0,0.11
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-23,0.0,0,0,,
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-24,0.0,0,0,,
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-25,0.6,0,0,,
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-26,6.6,1,0,,
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-27,7.1,1,1,1,0.71
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-28,3.4,1,1,1,0.58
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-29,0.0,0,0,,
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-11-30,0.0,0,1,0,0.17
+MODIS Terra,YT,Bonabé (1.691 m),1691,2026-12-01,0.0,0,1,0,0.38
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-01,0.0,0,1,0,0.0
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-02,0.0,0,1,0,0.0
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-03,0.0,0,1,0,0.0
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-04,2.5,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-05,0.4,0,1,0,0.11
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-06,0.0,0,1,0,0.14
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-07,0.0,0,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-08,0.0,0,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-09,0.0,0,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-10,0.0,0,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-11,0.0,0,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-12,0.0,0,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-13,0.0,0,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-14,0.0,0,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-15,0.0,0,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-16,0.0,0,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-17,0.0,0,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-18,0.0,0,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-19,1.4,0,1,1,0.61
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-20,0.0,0,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-21,0.0,0,1,0,0.0
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-22,1.0,0,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-23,1.1,0,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-24,0.5,0,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-25,3.5,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-26,8.1,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-27,14.4,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-28,10.6,1,1,1,0.7
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-29,8.0,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-11-30,8.0,1,1,1,0.81
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2026-12-01,8.0,1,1,1,0.66
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-01,0.0,0,1,0,0.0
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-02,0.0,0,1,0,0.0
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-03,0.2,0,1,0,0.0
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-04,7.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-05,7.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-06,6.0,1,1,1,0.49
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-07,5.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-08,5.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-09,3.1,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-10,0.0,0,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-11,0.0,0,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-12,0.0,0,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-13,0.0,0,1,0,0.0
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-14,1.8,0,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-15,6.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-16,5.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-17,0.0,0,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-18,0.0,0,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-19,0.0,0,1,0,0.11
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-20,0.0,0,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-21,3.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-22,4.0,1,1,1,0.47
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-23,1.9,0,1,0,0.0
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-24,4.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-25,14.2,1,1,1,0.48
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-26,10.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-27,8.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-28,7.2,1,1,1,0.68
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-29,7.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-11-30,7.0,1,1,1,0.68
+MODIS Terra,Z2,Boí (2.537 m),2537,2026-12-01,7.0,1,1,1,0.7
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-01,0.0,0,1,0,0.0
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-02,0.0,0,1,0,0.0
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-03,0.0,0,1,0,0.0
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-04,0.2,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-05,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-06,0.0,0,1,0,0.0
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-07,0.0,0,1,0,0.0
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-08,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-09,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-10,0.0,0,1,0,0.0
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-11,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-12,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-13,0.0,0,1,0,0.0
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-14,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-15,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-16,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-17,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-18,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-19,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-20,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-21,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-22,0.6,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-23,0.0,0,1,0,0.0
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-24,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-25,1.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-26,1.1,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-27,1.1,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-28,0.0,0,1,0,0.0
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-29,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-11-30,0.0,0,1,0,0.0
+MODIS Terra,Z3,Malniu (2.229 m),2229,2026-12-01,0.0,0,1,0,0.0
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-01,0.0,0,1,0,0.0
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-02,0.0,0,1,0,0.0
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-03,0.0,0,1,0,0.0
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-04,4.9,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-05,5.0,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-06,3.4,1,1,0,0.39
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-07,1.9,0,1,0,0.13
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-08,0.0,0,1,0,0.1
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-09,0.0,0,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-10,0.0,0,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-11,0.0,0,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-12,0.0,0,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-13,0.4,0,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-14,0.0,0,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-15,0.0,0,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-16,0.0,0,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-17,0.0,0,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-18,0.0,0,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-19,0.0,0,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-20,0.0,0,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-21,1.0,0,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-22,4.0,1,1,1,0.45
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-23,4.8,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-24,4.0,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-25,5.6,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-26,14.6,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-27,5.0,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-28,3.4,1,1,1,0.7
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-29,1.0,0,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-11-30,0.0,0,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2026-12-01,0.0,0,1,1,0.53
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-01,0.0,0,1,0,0.2
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-02,0.0,0,1,0,0.0
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-03,0.0,0,1,0,0.0
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-04,0.2,0,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-05,0.0,0,1,0,0.0
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-06,0.0,0,1,0,0.28
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-07,0.0,0,1,0,0.0
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-08,0.0,0,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-09,0.0,0,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-10,0.0,0,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-11,0.0,0,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-12,0.0,0,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-13,0.0,0,1,0,0.11
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-14,0.0,0,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-15,0.0,0,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-16,0.0,0,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-17,0.0,0,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-18,0.0,0,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-19,1.0,0,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-20,0.0,0,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-21,0.0,0,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-22,1.5,0,1,0,0.29
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-23,1.0,0,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-24,0.0,0,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-25,2.4,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-26,15.2,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-27,24.4,1,1,1,0.77
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-28,20.4,1,1,1,0.76
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-29,18.5,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-11-30,17.9,1,1,1,0.72
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2026-12-01,17.0,1,1,1,0.57
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-01,0.0,0,1,0,0.0
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-02,0.0,0,1,0,0.0
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-03,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-04,1.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-05,1.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-06,1.0,0,1,1,0.41
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-07,1.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-08,1.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-09,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-10,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-11,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-12,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-13,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-14,0.6,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-15,2.9,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-16,0.9,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-17,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-18,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-19,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-20,1.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-21,0.8,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-22,0.1,0,1,1,0.61
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-23,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-24,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-25,4.4,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-26,1.2,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-27,1.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-28,0.0,0,1,1,0.55
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-29,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-11-30,0.0,0,1,0,0.16
+MODIS Terra,Z7,Espot (2.519 m),2519,2026-12-01,0.0,0,1,1,0.47
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-01,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-02,0.0,0,1,0,0.0
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-03,0.0,0,1,0,0.11
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-04,4.5,1,1,1,0.7
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-05,5.0,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-06,5.0,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-07,5.0,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-08,5.0,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-09,1.1,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-10,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-11,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-12,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-13,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-14,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-15,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-16,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-17,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-18,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-19,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-20,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-21,1.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-22,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-23,0.0,0,1,0,0.0
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-24,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-25,1.8,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-26,2.0,1,1,1,0.72
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-27,2.0,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-28,2.0,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-29,2.0,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-11-30,2.0,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2026-12-01,2.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-01,0.0,0,1,0,0.0
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-02,0.0,0,1,0,0.0
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-03,0.0,0,1,0,0.0
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-04,7.9,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-05,7.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-06,5.0,1,1,1,0.51
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-07,5.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-08,3.9,1,1,1,0.57
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-09,0.1,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-10,0.0,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-11,0.0,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-12,0.0,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-13,0.0,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-14,0.1,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-15,2.1,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-16,1.5,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-17,0.0,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-18,0.0,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-19,0.0,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-20,0.0,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-21,1.0,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-22,1.0,0,1,1,0.72
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-23,1.1,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-24,1.0,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-25,3.4,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-26,4.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-27,4.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-28,4.0,1,1,1,0.44
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-29,3.2,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-11-30,2.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2026-12-01,2.0,1,1,0,0.2
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-01,0.0,0,1,0,0.0
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-02,0.0,0,1,0,0.0
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-03,0.0,0,1,0,0.0
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-04,2.0,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-05,0.9,0,1,1,0.54
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-06,0.0,0,1,0,0.0
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-07,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-08,0.0,0,1,0,0.0
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-09,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-10,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-11,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-12,0.0,0,1,0,0.0
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-13,0.0,0,1,0,0.0
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-14,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-15,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-16,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-17,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-18,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-19,0.0,0,1,0,0.0
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-20,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-21,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-22,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-23,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-24,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-25,0.0,0,1,1,0.55
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-26,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-27,0.4,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-28,0.0,0,1,1,0.4
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-29,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-11-30,0.0,0,1,0,0.0
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2026-12-01,0.0,0,0,,
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-01,0.0,0,1,0,0.0
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-02,0.0,0,1,0,0.0
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-03,0.5,0,0,,
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-04,10.6,1,1,1,0.68
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-05,8.1,1,1,1,0.53
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-06,7.8,1,1,1,0.63
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-07,7.0,1,0,,
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-08,4.9,1,0,,
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-09,0.0,0,0,,
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-10,0.0,0,0,,
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-11,0.0,0,0,,
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-12,0.0,0,0,,
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-13,0.0,0,1,0,0.0
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-14,0.0,0,0,,
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-15,0.0,0,0,,
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-16,0.0,0,0,,
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-17,0.0,0,0,,
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-18,0.0,0,0,,
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-19,0.0,0,0,,
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-20,0.0,0,0,,
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-21,0.8,0,0,,
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-22,0.0,0,0,,
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-23,0.0,0,1,0,0.0
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-24,0.0,0,0,,
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-25,1.6,0,0,,
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-26,3.0,1,1,1,0.69
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-27,3.0,1,0,,
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-28,2.0,1,1,1,0.46
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-29,0.0,0,0,,
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-11-30,0.0,0,1,0,0.0
+MODIS Terra,ZE,el Port del Comte (2.288 m),2288,2026-12-01,0.0,0,1,0,0.17
