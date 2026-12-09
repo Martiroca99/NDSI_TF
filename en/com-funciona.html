@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=433cf60c"></script>
+  <script src="i18n/en.js?v=b161eb3f"></script>
   <script src="i18n/idioma.js?v=1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How it works · Snow in Numbers</title>
@@ -89,7 +89,7 @@
   <div class="xifres revela" aria-label="The project in numbers">
     <div class="xifra"><span class="valor" data-compta="2015">2015</span><span class="etiqueta">first year with images</span></div>
     <div class="xifra"><span class="valor"><span data-compta="5">5</span><span class="unitat">days</span></span><span class="etiqueta">Sentinel-2 revisit</span></div>
-    <div class="xifra"><span class="valor"><span data-compta="10">10</span><span class="unitat">m</span></span><span class="etiqueta">analysis resolution</span></div>
+    <div class="xifra"><span class="valor"><span data-compta="10">10</span><span class="unitat">m</span></span><span class="etiqueta">analysis resolution in the viewer (automatic series: 30 m)</span></div>
     <div class="xifra"><span class="valor" data-compta="22">22</span><span class="etiqueta">100 m bands (1,000–3,200 m)</span></div>
     <div class="xifra"><span class="valor"><span data-compta="5">5</span><span class="unitat">m</span></span><span class="etiqueta">elevation model resolution</span></div>
   </div>
@@ -137,6 +137,8 @@
 
   <h3>6 · Validation</h3>
   <p>For each day the detected snow is compared with the "snow" class of the scene classification (SCL) in ESA's Sentinel-2 L2A product, on the pixels both sources consider valid. The viewer shows the % agreement and the hectares of disagreement in each direction.</p>
+
+  <p class="nota-tecnica"><strong>Technical note.</strong> The full method, data sources, uncertainties and the comparison between sensors (Sentinel-2 and MODIS) and with the literature are described in the <a href="docs/nota-tecnica-metode.pdf" target="_blank" rel="noopener">technical note on the method (PDF in Catalan, 8 pages)</a>.</p>
 
   <h2 id="limitacions">Limitations</h2>
   <ul>

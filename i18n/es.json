@@ -754,5 +754,7 @@
  "❄ Neu d'ara": "❄ Nieve actual",
  "❄ Pic de la temporada passada": "❄ Pico de la temporada pasada",
  "💧 Obre la pàgina d'Hidrologia nival →": "💧 Abrir la página de Hidrología nival →",
- "📍 Punt triat al mapa": "📍 Punto elegido en el mapa"
+ "📍 Punt triat al mapa": "📍 Punto elegido en el mapa",
+ "<strong>Nota tècnica.</strong> El mètode complet, les fonts, les incerteses i la comparació entre sensors (Sentinel-2 i MODIS) i amb la literatura estan descrits a la <a href=\"docs/nota-tecnica-metode.pdf\" target=\"_blank\" rel=\"noopener\">nota tècnica del mètode (PDF, 8 pàgines)</a>.": "<strong>Nota técnica.</strong> El método completo, las fuentes, las incertidumbres y la comparación entre sensores (Sentinel-2 y MODIS) y con la literatura se describen en la <a href=\"docs/nota-tecnica-metode.pdf\" target=\"_blank\" rel=\"noopener\">nota técnica del método (PDF en catalán, 8 páginas)</a>.",
+ "resolució de l'anàlisi al visor (sèrie automàtica: 30 m)": "resolución del análisis en el visor (serie automática: 30 m)"
 }
