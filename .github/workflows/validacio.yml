@@ -1,0 +1,79 @@
+name: Validació amb estacions
+
+# Compara la neu detectada pel satèl·lit (Sentinel-2 amb el mateix algorisme del web, i MODIS)
+# amb el gruix de neu mesurat per les estacions de la XEMA, temporada a temporada (de la més
+# recent a la més antiga). Les temporades acabades ja calculades se salten, així que cada mes
+# només es recalcula la temporada en curs. Resultats: dades/validacio.json (pàgina validacio.html).
+on:
+  schedule:
+    - cron: '0 8 1 * *'         # el dia 1 de cada mes a les 08:00 UTC
+  push:
+    paths:
+      - 'validacio/**'
+      - '.github/workflows/validacio.yml'
+  workflow_dispatch:
+    inputs:
+      des_de:
+        description: "Primera temporada a calcular (any d'inici, p. ex. 2016)"
+        required: false
+        default: '2016'
+      forca:
+        description: "Recalcula també les temporades ja fetes (sí/no)"
+        required: false
+        default: 'no'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: validacio-neu-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  valida:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Instal·la dependències
+        run: pip install -r requirements.txt
+
+      - name: Calcula temporada a temporada
+        env:
+          EE_SERVICE_ACCOUNT_KEY: ${{ secrets.EE_SERVICE_ACCOUNT_KEY }}
+          EE_PROJECT: ${{ secrets.EE_PROJECT }}
+          DES_DE: ${{ github.event.inputs.des_de }}
+          FORCA: ${{ github.event.inputs.forca }}
+          BRANCA: ${{ github.ref_name }}
+          PYTHONUNBUFFERED: '1'
+        run: |
+          git config user.name "actualitzacio-neu[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          primer=${DES_DE:-2016}
+          extra=""
+          if [ "$FORCA" = "sí" ] || [ "$FORCA" = "si" ]; then extra="--forca"; fi
+          darrer=$(( 10#$(date -u +%m) >= 11 ? $(date -u +%Y) : $(date -u +%Y) - 1 ))   # inclou la temporada en curs
+          errors=0
+          for any in $(seq "$darrer" -1 "$primer"); do
+            echo "::group::Temporada $any-$((any + 1))"
+            for intent in 1 2 3 4; do
+              git fetch -q origin "$BRANCA" && git reset -q --hard "origin/$BRANCA"
+              if ! python validacio/valida_neu.py --temporada "$any" $extra; then
+                echo "::warning::La temporada $any-$((any + 1)) ha fallat"; errors=$((errors + 1)); break
+              fi
+              git add dades/validacio/ dades/validacio.json dades/validacio_parelles.csv
+              if git diff --cached --quiet; then break; fi
+              git commit -q -m "Validació: temporada $any-$((any + 1)) calculada"
+              if git push origin "HEAD:$BRANCA"; then break; fi
+              echo "Hi ha hagut canvis al repositori mentre es calculava: es torna a provar."
+            done
+            echo "::endgroup::"
+          done
+          python validacio/valida_neu.py --metriques | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$errors" -lt 3 ]

@@ -1,0 +1,205 @@
+<!-- Pàgina generada automàticament per scripts/idiomes.py a partir de ../validacio.html. No l'editis a mà. -->
+<!DOCTYPE html>
+<html lang="es">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('tema');if(t==='fosc'||t==='clar'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}</script>
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <script src="i18n/es.js?v=bd177ffc"></script>
+  <script src="i18n/idioma.js?v=1"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Validación · La nieve en cifras</title>
+  <meta name="description" content="Validación de la nieve detectada por satélite (Sentinel-2 y MODIS) con el espesor de nieve medido en las estaciones de la XEMA: exactitud, kappa, F1, errores y limitaciones.">
+  <link rel="canonical" href="https://martiroca99.github.io/nivomarti/es/validacio.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="La nieve en cifras">
+  <meta property="og:title" content="Validación · La nieve en cifras">
+  <meta property="og:description" content="Superficie nevada, cota de nieve y orientación en el Pirineo de Cataluña, actualizadas cada semana con imágenes Sentinel-2.">
+  <meta property="og:url" content="https://martiroca99.github.io/nivomarti/es/validacio.html">
+  <meta property="og:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La nieve en cifras: montañas nevadas bajo un cielo azul de noche">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Validación · La nieve en cifras">
+  <meta name="twitter:description" content="Superficie nevada, cota de nieve y orientación en el Pirineo de Cataluña, actualizadas cada semana con imágenes Sentinel-2.">
+  <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta name="theme-color" content="#12345f">
+  <link rel="stylesheet" href="estil.css?v=12">
+<!-- idiomes:inici (generat per scripts/idiomes.py) -->
+  <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/validacio.html">
+  <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/validacio.html">
+  <link rel="alternate" hreflang="en" href="https://martiroca99.github.io/nivomarti/en/validacio.html">
+  <link rel="alternate" hreflang="x-default" href="https://martiroca99.github.io/nivomarti/validacio.html">
+  <style>.idiomes{position:absolute;top:0;right:0;z-index:3;display:flex;gap:2px;font-size:.82rem;font-weight:600}.idiomes a{color:#fff;text-decoration:none;padding:3px 7px;border-radius:6px;opacity:.75;letter-spacing:.03em}.idiomes a:hover{opacity:1;background:rgba(255,255,255,.15)}.idiomes a[aria-current]{opacity:1;background:rgba(255,255,255,.22)}header .contingut{padding-right:0}@media(max-width:600px){.idiomes{font-size:.75rem}}</style>
+  <!-- idiomes:fi -->
+</head>
+<body>
+
+<header>
+  <canvas id="neu-cau" aria-hidden="true"></canvas>
+  <div class="contingut">
+    <!-- idiomes:selector --><div class="idiomes" role="navigation" aria-label="Idioma · Language"><a href="validacio.html" hreflang="ca" lang="ca" title="Català">CA</a><a href="es/validacio.html" hreflang="es" lang="es" title="Español" aria-current="true">ES</a><a href="en/validacio.html" hreflang="en" lang="en" title="English">EN</a></div><!-- /idiomes:selector -->
+    <h1>Validación</h1>
+    <p class="subtitol">¿Acierta el satélite? Comparación con el espesor de nieve medido en las estaciones</p>
+    <p class="tecnic">Sentinel-2 y MODIS · estaciones de la XEMA · matriz de confusión · limitaciones</p>
+    <nav>
+      <div class="pagines" aria-label="Páginas de la web">
+        <a class="pag" href="es/">La nieve en cifras</a>
+        <a class="pag" href="es/clima.html">Clima y tendencias</a>
+        <a class="pag destacada" href="es/muntanya.html">En la montaña <span class="nou">Nuevo</span><span class="fl" aria-hidden="true">→</span></a>
+        <a class="pag" href="es/hidrologia.html">Hidrología nival</a>
+        <a class="pag" href="es/com-funciona.html">Cómo funciona</a>
+        <a class="pag" href="es/validacio.html" aria-current="page">Validación</a>
+      </div>
+      <div class="seccions"><span class="et-seccions">En esta página:</span>
+        <a href="es/validacio.html#resum">Resumen</a>
+        <a href="es/validacio.html#metode">Cómo se ha hecho</a>
+        <a href="es/validacio.html#resultats">Resultados</a>
+        <a href="es/validacio.html#estacions">Por estación</a>
+        <a href="es/validacio.html#limitacions">Limitaciones</a>
+        <a href="es/validacio.html#dades">Datos y referencias</a>
+      </div>
+    </nav>
+  </div>
+<svg class="muntanyes" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<clipPath id="clip-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath>
+<clipPath id="clip-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath>
+</defs>
+<path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z" fill="#a9c3e3" fill-opacity="0.55"/><clipPath id="ombra-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath><path d="M90 82 L160 104 L98 149Z M260 48 L340 96 L270 141Z M430 70 L520 108 L441 153Z M620 38 L720 94 L632 139Z M820 64 L900 100 L830 145Z M1010 42 L1100 88 L1021 133Z M1190 58 L1290 104 L1202 149Z" fill="#0c2a52" fill-opacity="0.22" clip-path="url(#ombra-far)"/>
+<path d="M1440 0 L0 0 L0 75 L22 71 L44 79 L66 72 L88 77 L110 70 L132 73 L154 69 L176 72 L198 69 L220 73 L242 71 L264 76 L286 67 L308 73 L330 71 L352 78 L374 66 L396 78 L418 70 L440 82 L462 72 L484 81 L506 70 L528 73 L550 71 L572 75 L594 67 L616 74 L638 69 L660 78 L682 70 L704 77 L726 72 L748 73 L770 71 L792 79 L814 69 L836 75 L858 68 L880 77 L902 70 L924 80 L946 68 L968 74 L990 69 L1012 77 L1034 67 L1056 79 L1078 70 L1100 82 L1122 71 L1144 76 L1166 67 L1188 74 L1210 69 L1232 72 L1254 68 L1276 80 L1298 69 L1320 81 L1342 70 L1364 79 L1386 68 L1408 78 L1430 69 L1440 72Z" fill="#ffffff" fill-opacity="0.7" clip-path="url(#clip-far)"/>
+<path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z" fill="#4f78ab" fill-opacity="0.9"/><clipPath id="ombra-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath><path d="M70 128 L150 150 L80 195Z M240 96 L300 126 L247 171Z M380 110 L470 146 L391 191Z M560 92 L640 132 L570 177Z M740 104 L830 146 L751 191Z M930 86 L1020 130 L941 175Z M1120 100 L1210 142 L1131 187Z M1300 98 L1380 132 L1310 177Z" fill="#0a2244" fill-opacity="0.3" clip-path="url(#ombra-mid)"/>
+<path d="M1440 0 L0 0 L0 130 L22 116 L44 127 L66 118 L88 123 L110 118 L132 128 L154 116 L176 130 L198 120 L220 126 L242 118 L264 122 L286 119 L308 124 L330 121 L352 123 L374 117 L396 123 L418 121 L440 126 L462 117 L484 123 L506 119 L528 127 L550 117 L572 130 L594 117 L616 125 L638 120 L660 126 L682 117 L704 132 L726 121 L748 124 L770 121 L792 124 L814 119 L836 128 L858 120 L880 122 L902 119 L924 126 L946 119 L968 132 L990 118 L1012 127 L1034 118 L1056 129 L1078 122 L1100 131 L1122 117 L1144 131 L1166 117 L1188 126 L1210 120 L1232 123 L1254 118 L1276 123 L1298 122 L1320 124 L1342 121 L1364 125 L1386 122 L1408 122 L1430 121 L1440 122Z" fill="#ffffff" fill-opacity="0.85" clip-path="url(#clip-mid)"/>
+<path d="M0 220 L0 176 L110 150 L200 176 L320 140 L420 180 L540 152 L650 184 L780 146 L900 182 L1010 156 L1130 186 L1250 150 L1360 178 L1440 160 L1440 220Z" class="primer-pla" fill="#ecf3fa" fill-opacity="1"/>
+</svg>
+</header>
+
+<main>
+
+  <div class="avis" id="v-avis" hidden></div>
+
+  <h2 id="resum">Resumen</h2>
+  <p>Una cifra de nieve solo es útil si sabemos cuándo se equivoca. Para comprobarlo, comparamos lo que dice el satélite con lo que miden las estaciones automáticas del Servei Meteorològic de Catalunya (XEMA) que tienen sensor de espesor de nieve: día a día y estación a estación, desde la temporada 2016-17. Las estaciones nunca se han usado para ajustar el algoritmo, así que son una referencia independiente.</p>
+  <p class="v-veredicte" id="v-veredicte">Calculando…</p>
+
+  <div class="xifres revela" aria-label="Resultados principales">
+    <div class="xifra"><span class="valor"><span id="x-oa">–</span><span class="unitat">%</span></span><span class="etiqueta">exactitud global (Sentinel-2)</span></div>
+    <div class="xifra"><span class="valor" id="x-kappa">–</span><span class="etiqueta">índice kappa de Cohen</span></div>
+    <div class="xifra"><span class="valor" id="x-f1">–</span><span class="etiqueta">F1 de la clase nieve</span></div>
+    <div class="xifra"><span class="valor" id="x-n">–</span><span class="etiqueta">parejas satélite-estación sin nubes</span></div>
+    <div class="xifra"><span class="valor" id="x-est">–</span><span class="etiqueta">estaciones de la XEMA</span></div>
+  </div>
+
+  <h2 id="metode">Cómo se ha hecho</h2>
+  <div class="targetes revela">
+    <div class="targeta">
+      <h3>1 · La referencia: el espesor de nieve</h3>
+      <p>Estaciones de la XEMA del Pirineo y el Prepirineo, a partir de 1.000 m, con sensor de ultrasonidos de espesor de nieve (datos abiertos de la Generalitat). Para cada día se promedian las lecturas entre las 9 y las 13 h UTC, la hora en que pasan los satélites. Se considera que <b>hay nieve en el suelo si el espesor es de 2 cm o más</b>, por encima del ruido del sensor.</p>
+    </div>
+    <div class="targeta">
+      <h3>2 · El satélite: el mismo cálculo de la web</h3>
+      <p><b>Sentinel-2</b>: se mira el píxel de 20 m donde está la estación, con exactamente la misma máscara de nubes (Cloud Score+) y la misma regla de nieve que usan las cifras de la web. Solo cuentan los días en que el satélite ve despejado.</p>
+      <p><b>MODIS Terra</b> (500 m, el de la página Clima y tendencias): nieve si el NDSI es de 0,4 o más.</p>
+    </div>
+    <div class="targeta">
+      <h3>3 · Las métricas</h3>
+      <p>Cada pareja es un acierto o un error. Con la matriz de confusión se calculan la <b>exactitud global</b> (% de aciertos, con intervalo de confianza del 95 %), el <b>kappa</b> (aciertos por encima de los que se harían por azar: más de 0,8 es un acuerdo muy bueno), el <b>F1</b>, la <b>probabilidad de detección</b> (de cada 100 días con nieve, cuántos la ve el satélite) y la <b>falsa alarma</b> (de cada 100 días que el satélite dice nieve, cuántos no la hay).</p>
+    </div>
+  </div>
+
+  <h2 id="resultats">Resultados</h2>
+
+  <h3>Matriz de confusión</h3>
+  <p>Todas las parejas sin nubes de todas las temporadas. En la diagonal, los aciertos.</p>
+  <div class="v-matrius">
+    <div class="v-matriu" id="m-s2"></div>
+    <div class="v-matriu" id="m-modis"></div>
+  </div>
+
+  <div class="taula-wrap"><table class="taula v-taula" id="t-metriques">
+    <thead><tr><th>Producto</th><th class="n">Parejas</th><th class="n">Exactitud</th><th class="n">Intervalo 95 %</th><th class="n">Kappa</th><th class="n">F1</th><th class="n">Detección</th><th class="n">Falsa alarma</th><th class="n">Sesgo</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="nota-grafic"><b>Sesgo</b>: días que el satélite dice nieve dividido por los días que la hay. Más de 1 significa que la sobreestima; menos de 1, que la subestima. Las filas «mismos días» comparan Sentinel-2 y MODIS solo los días y estaciones que ambos ven despejados, para que la comparación sea justa.</p>
+
+  <div class="grafics">
+    <div class="grafic"><h3>Por altitud de la estación</h3>
+      <div class="lloc"><canvas id="g-alt"></canvas></div>
+      <p class="nota-grafic">Exactitud y kappa de Sentinel-2 por franja de altitud.</p></div>
+    <div class="grafic"><h3>Por mes</h3>
+      <div class="lloc"><canvas id="g-mes"></canvas></div>
+      <p class="nota-grafic" id="n-mes">Exactitud de Sentinel-2 y MODIS según el mes. Diciembre y enero son los meses más difíciles: el sol está bajo, las umbrías quedan a la sombra todo el día y el viento redistribuye la nieve nueva.</p></div>
+    <div class="grafic"><h3>Según el espesor de nieve</h3>
+      <div class="lloc"><canvas id="g-gruix"></canvas></div>
+      <p class="nota-grafic">% de aciertos de Sentinel-2 según el espesor medido en la estación. Los errores se concentran en la nieve de pocos centímetros.</p></div>
+    <div class="grafic"><h3>Sensibilidad al umbral de espesor</h3>
+      <div class="lloc"><canvas id="g-llindar"></canvas></div>
+      <p class="nota-grafic">Kappa según cuántos centímetros hacen falta para decir que hay nieve en el suelo. Si el resultado no depende mucho del umbral elegido, la validación es robusta.</p></div>
+    <div class="grafic"><h3>Sensibilidad al umbral de NDSI</h3>
+      <div class="lloc"><canvas id="g-ndsi"></canvas></div>
+      <p class="nota-grafic">Cómo cambiaría el acuerdo con las estaciones si la regla de nieve usara otro umbral de NDSI (solo la regla general, NDSI e infrarrojo cercano). La web usa 0,5.</p>
+      <p class="nota-grafic" id="n-ndsi-extra"></p></div>
+    <div class="grafic"><h3>Por temporada</h3>
+      <div class="lloc"><canvas id="g-temp"></canvas></div>
+      <p class="nota-grafic">Kappa de Sentinel-2 y MODIS en cada temporada. La temporada en curso tiene pocas parejas.</p></div>
+  </div>
+
+  <h3>De dónde vienen los errores</h3>
+  <p id="v-errors">Calculando…</p>
+
+  <h3>Nubes y visibilidad</h3>
+  <p id="v-nuvols">Calculando…</p>
+
+  <h2 id="estacions">Por estación</h2>
+  <p>Cada estación es un punto, y el satélite ve un píxel. Si una estación tiene muchos errores puede ser por el satélite, pero también porque el sensor está en un lugar donde el viento quita o acumula la nieve, distinto del terreno de alrededor.</p>
+  <div class="taula-wrap"><table class="taula v-taula" id="t-estacions">
+    <thead><tr><th>Estación</th><th class="n">Altitud</th><th class="n">Parejas S2</th><th class="n">Días con nieve</th><th class="n">Exactitud S2</th><th class="n">Kappa S2</th><th class="n">Detección S2</th><th class="n">Falsa alarma S2</th><th class="n">Exactitud MODIS</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="nota-grafic">Las estaciones marcadas con * están fuera del área de estudio de la web, pero en el Pirineo. La kappa no se puede calcular bien con pocas parejas o si casi todos los días son iguales (todo nieve o todo sin nieve).</p>
+
+  <p>Las diferencias entre estaciones son grandes, y mirando las parejas una a una se entiende por qué:</p>
+  <ul>
+    <li><b>Ulldeter, Núria y Salòria</b> acumulan falsas alarmas en pleno invierno: el sensor marca 0 cm mientras el satélite ve nieve brillante en el píxel y en todo el entorno. Son lugares donde el viento barre la nieve (o el sensor falla), y es muy probable que el error sea de la referencia, no del satélite.</li>
+    <li><b>Cadí Nord</b> concentra las omisiones: está dentro del bosque y en umbría, y de diciembre a enero la nieve queda tan a la sombra que el píxel es muy oscuro. El NDSI es muy alto (cerca de 0,9), pero la regla actual lo descarta. Es el error del algoritmo más claro que ha salido, y se puede mejorar.</li>
+    <li><b>Malniu</b> mide mucha nieve mientras el satélite ve vegetación: el píxel incluye árboles o la estación está en un claro, y las copas ocultan la nieve de debajo.</li>
+    <li>Las estaciones de <b>fondo de valle</b> (Das, Molló, Vielha) tienen poca nieve y a menudo de pocos centímetros; algunas omisiones son lecturas del sensor de 3-6 cm fuera del invierno (hierba o desajuste del cero), no nieve.</li>
+    <li>Las estaciones con sensor y entorno representativos (Bonaigua, Certascan, Sasseuva, Port del Comte, Lac Redon) tienen kappas entre 0,76 y 0,90.</li>
+  </ul>
+
+  <h2 id="limitacions">Limitaciones</h2>
+  <ul class="v-limits">
+    <li><b>Un punto contra un píxel.</b> El sensor mide la nieve en unos pocos metros cuadrados; Sentinel-2 ve 400 m² y MODIS, 25 hectáreas. Alrededor de una estación la nieve puede ser muy diferente por el viento, el relieve o el sol. Parte de los «errores» son diferencias reales entre el punto y el píxel.</li>
+    <li><b>Las estaciones no están en cualquier sitio.</b> Están en lugares llanos y abiertos, la mayoría entre 2.100 y 2.550 m. Casi no hay dentro del bosque, en laderas empinadas ni por encima de los 2.600 m, terrenos donde la detección es más difícil (bosque) o donde hay más nieve (cumbres). Los resultados no se pueden extrapolar directamente a estos terrenos.</li>
+    <li><b>Se valida la presencia de nieve, no las cifras derivadas.</b> La superficie nevada y la cota de nieve de la web se obtienen sumando millones de píxeles; aquí se comprueba la pieza básica, si cada píxel está bien clasificado. Los errores de píxeles aislados tienden a compensarse en las sumas, pero un sesgo sistemático no.</li>
+    <li><b>Solo los días despejados.</b> Cuando el satélite ve nubes no hay comparación posible. Si la máscara de nubes deja pasar alguna nube como si fuera nieve, u oculta nieve como si fuera nube, esto solo se ve parcialmente (véase el apartado de nubes).</li>
+    <li><b>El sensor también se equivoca.</b> El espesor por ultrasonidos tiene un ruido de 1-2 cm y a veces da lecturas erróneas (hierba alta, nieve que cae, escarcha). Se descartan valores imposibles y ventanas con saltos de más de 40 cm, pero los datos de la XEMA que se usan son los publicados en abierto, no todos revisados.</li>
+    <li><b>Pocas estaciones.</b> Con menos de 20 estaciones, una sola con problemas puede mover los resultados. Por eso se muestran también estación a estación.</li>
+    <li><b>Sin ajuste a posteriori.</b> Los umbrales del algoritmo se eligieron antes de esta validación y no se han tocado para mejorar su resultado. Si en el futuro se cambian a partir de estos datos, habrá que validar con datos distintos (por ejemplo, temporadas nuevas).</li>
+  </ul>
+
+  <h2 id="dades">Datos y referencias</h2>
+  <ul>
+    <li><a href="dades/validacio_parelles.csv" download>Todas las parejas satélite-estación (CSV)</a> y <a href="dades/validacio.json">métricas (JSON)</a>. Se recalculan automáticamente el día 1 de cada mes.</li>
+    <li>Código: <a href="https://github.com/Martiroca99/nivomarti/blob/main/validacio/valida_neu.py" target="_blank" rel="noopener">validacio/valida_neu.py</a> (todo el proceso es reproducible).</li>
+    <li>Espesor de nieve: <a href="https://analisi.transparenciacatalunya.cat/d/nzvn-apee" target="_blank" rel="noopener">XEMA, Servei Meteorològic de Catalunya</a> (datos abiertos, variable 38).</li>
+    <li>Gascoin, S. et al. (2019). Theia Snow collection: high-resolution operational snow cover maps from Sentinel-2 and Landsat-8 data. <i>Earth System Science Data</i>, 11, 493–514. <a href="https://doi.org/10.5194/essd-11-493-2019" target="_blank" rel="noopener">doi:10.5194/essd-11-493-2019</a>. Método de validación similar en el Pirineo y los Alpes: exactitud del 94 % y kappa de 0,83.</li>
+    <li>Gascoin, S. et al. (2015). A snow cover climatology for the Pyrenees from MODIS snow products. <i>Hydrology and Earth System Sciences</i>, 19, 2337–2351. <a href="https://doi.org/10.5194/hess-19-2337-2015" target="_blank" rel="noopener">doi:10.5194/hess-19-2337-2015</a>. Validación de MODIS con estaciones del Pirineo (kappa entre 0,74 y 0,92).</li>
+  </ul>
+
+  <p><a class="tornar" href="es/com-funciona.html">← Cómo funciona</a></p>
+
+</main>
+
+<footer>
+  Martí Roca Camps · <span id="any"></span> · <a href="es/">La nieve en cifras</a> · <a href="es/com-funciona.html">Cómo funciona</a>
+  <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
+</footer>
+
+<script src="comu.js?v=5"></script>
+<script src="vendor/chart.umd.js"></script>
+<script src="validacio.js?v=1"></script>
+</body>
+</html>
