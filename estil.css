@@ -899,3 +899,17 @@ footer .peu-llicencia time { color: #fff; font-weight: 600; }
 [data-tema="fosc"] .menu-comparteix a:hover, [data-tema="fosc"] .menu-comparteix button:hover { background: #1d3358; }
 @media (prefers-color-scheme: dark) { :root:not([data-tema="clar"]) .menu-comparteix { background: #13243f; color: #e5edf8; }
   :root:not([data-tema="clar"]) .menu-comparteix a:hover, :root:not([data-tema="clar"]) .menu-comparteix button:hover { background: #1d3358; } }
+
+/* ===== Glossari (com-funciona.html#glossari) ===== */
+.glossari-index { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 18px; }
+.glossari-index a { font-size: .85rem; padding: 3px 10px; border: 1px solid var(--vora); border-radius: 999px; background: var(--targeta-a); text-decoration: none; }
+.glossari-index a:hover, .glossari-index a:focus-visible { border-color: var(--neu); }
+.glossari { margin: 6px 0 22px; display: grid; grid-template-columns: minmax(10em, 15em) 1fr; gap: 0 22px; }
+.glossari dt { font-weight: 650; padding: 10px 0 0; border-top: 1px solid var(--vora); scroll-margin-top: 16px; }
+.glossari dd { margin: 0; padding: 10px 0; border-top: 1px solid var(--vora); }
+.glossari dt:target, .glossari dt:target + dd { background: rgba(31,111,235,.10); }
+.glossari dt:target { box-shadow: inset 3px 0 0 var(--neu); padding-left: 8px; }
+@media (max-width: 640px) {
+  .glossari { grid-template-columns: 1fr; }
+  .glossari dd { border-top: 0; padding-top: 2px; }
+}
