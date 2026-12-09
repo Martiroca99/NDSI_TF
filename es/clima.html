@@ -1,0 +1,192 @@
+<!-- Pàgina generada automàticament per scripts/idiomes.py a partir de ../clima.html. No l'editis a mà. -->
+<!DOCTYPE html>
+<html lang="es">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('tema');if(t==='fosc'||t==='clar'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}</script>
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <script src="i18n/es.js?v=133d7fa8"></script>
+  <script src="i18n/idioma.js?v=1"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clima y tendencias · La nieve en cifras</title>
+  <meta name="description" content="25 años de nieve en el Pirineo de Cataluña: superficie nevada desde 2000 (MODIS), agua acumulada en la nieve (ERA5-Land), isoterma de 0 °C (XEMA), fusión, albedo y ranking de temporadas.">
+  <link rel="canonical" href="https://martiroca99.github.io/nivomarti/es/clima.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="La nieve en cifras">
+  <meta property="og:title" content="Clima y tendencias · La nieve en cifras">
+  <meta property="og:description" content="Cómo ha cambiado la nieve en el Pirineo desde 2000: tendencia, temporadas récord, agua en la nieve, isoterma de 0 °C y fusión.">
+  <meta property="og:url" content="https://martiroca99.github.io/nivomarti/es/clima.html">
+  <meta property="og:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La nieve en cifras: montañas nevadas bajo un cielo azul de noche">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Clima y tendencias · La nieve en cifras">
+  <meta name="twitter:description" content="Cómo ha cambiado la nieve en el Pirineo desde 2000: tendencia, temporadas récord, agua en la nieve, isoterma de 0 °C y fusión.">
+  <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta name="theme-color" content="#12345f">
+  <link rel="stylesheet" href="estil.css?v=11">
+<!-- idiomes:inici (generat per scripts/idiomes.py) -->
+  <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/clima.html">
+  <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/clima.html">
+  <link rel="alternate" hreflang="en" href="https://martiroca99.github.io/nivomarti/en/clima.html">
+  <link rel="alternate" hreflang="x-default" href="https://martiroca99.github.io/nivomarti/clima.html">
+  <style>.idiomes{position:absolute;top:0;right:0;z-index:3;display:flex;gap:2px;font-size:.82rem;font-weight:600}.idiomes a{color:#fff;text-decoration:none;padding:3px 7px;border-radius:6px;opacity:.75;letter-spacing:.03em}.idiomes a:hover{opacity:1;background:rgba(255,255,255,.15)}.idiomes a[aria-current]{opacity:1;background:rgba(255,255,255,.22)}header .contingut{padding-right:0}@media(max-width:600px){.idiomes{font-size:.75rem}}</style>
+  <!-- idiomes:fi -->
+</head>
+<body>
+
+<header>
+  <canvas id="neu-cau" aria-hidden="true"></canvas>
+  <div class="contingut">
+    <!-- idiomes:selector --><div class="idiomes" role="navigation" aria-label="Idioma · Language"><a href="clima.html" hreflang="ca" lang="ca" title="Català">CA</a><a href="es/clima.html" hreflang="es" lang="es" title="Español" aria-current="true">ES</a><a href="en/clima.html" hreflang="en" lang="en" title="English">EN</a></div><!-- /idiomes:selector -->
+    
+    
+    
+    
+    <h1>Clima y tendencias</h1>
+    <p class="subtitol">Un cuarto de siglo de nieve en el Pirineo</p>
+    <p class="tecnic">MODIS desde 2000 · ERA5-Land · estaciones XEMA — superficie nevada, agua en la nieve, isoterma, fusión y ranking</p>
+    <nav>
+      <div class="pagines" aria-label="Páginas de la web">
+        <a class="pag" href="es/">La nieve en cifras</a>
+        <a class="pag" href="es/clima.html" aria-current="page">Clima y tendencias</a>
+        <a class="pag destacada" href="es/muntanya.html">En la montaña <span class="nou">Nuevo</span><span class="fl" aria-hidden="true">→</span></a>
+        <a class="pag" href="es/hidrologia.html">Hidrología nival</a>
+        <a class="pag" href="es/com-funciona.html">Cómo funciona</a>
+      </div>
+      <div class="seccions"><span class="et-seccions">En esta página:</span>
+        <a href="es/clima.html#context">La temporada</a>
+        <a href="es/clima.html#aigua">Agua en la nieve</a>
+        <a href="es/clima.html#historia">Desde 2000</a>
+        <a href="es/clima.html#isoterma">Isoterma 0 °C</a>
+        <a href="es/clima.html#fusio">Fusión y albedo</a>
+        <a href="es/clima.html#ranquing">Ranking</a>
+      </div>
+    </nav>
+  </div>
+<svg class="muntanyes" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<clipPath id="clip-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath>
+<clipPath id="clip-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath>
+</defs>
+<path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z" fill="#a9c3e3" fill-opacity="0.55"/><clipPath id="ombra-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath><path d="M90 82 L160 104 L98 149Z M260 48 L340 96 L270 141Z M430 70 L520 108 L441 153Z M620 38 L720 94 L632 139Z M820 64 L900 100 L830 145Z M1010 42 L1100 88 L1021 133Z M1190 58 L1290 104 L1202 149Z" fill="#0c2a52" fill-opacity="0.22" clip-path="url(#ombra-far)"/>
+<path d="M1440 0 L0 0 L0 75 L22 71 L44 79 L66 72 L88 77 L110 70 L132 73 L154 69 L176 72 L198 69 L220 73 L242 71 L264 76 L286 67 L308 73 L330 71 L352 78 L374 66 L396 78 L418 70 L440 82 L462 72 L484 81 L506 70 L528 73 L550 71 L572 75 L594 67 L616 74 L638 69 L660 78 L682 70 L704 77 L726 72 L748 73 L770 71 L792 79 L814 69 L836 75 L858 68 L880 77 L902 70 L924 80 L946 68 L968 74 L990 69 L1012 77 L1034 67 L1056 79 L1078 70 L1100 82 L1122 71 L1144 76 L1166 67 L1188 74 L1210 69 L1232 72 L1254 68 L1276 80 L1298 69 L1320 81 L1342 70 L1364 79 L1386 68 L1408 78 L1430 69 L1440 72Z" fill="#ffffff" fill-opacity="0.7" clip-path="url(#clip-far)"/>
+<path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z" fill="#4f78ab" fill-opacity="0.9"/><clipPath id="ombra-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath><path d="M70 128 L150 150 L80 195Z M240 96 L300 126 L247 171Z M380 110 L470 146 L391 191Z M560 92 L640 132 L570 177Z M740 104 L830 146 L751 191Z M930 86 L1020 130 L941 175Z M1120 100 L1210 142 L1131 187Z M1300 98 L1380 132 L1310 177Z" fill="#0a2244" fill-opacity="0.3" clip-path="url(#ombra-mid)"/>
+<path d="M1440 0 L0 0 L0 130 L22 116 L44 127 L66 118 L88 123 L110 118 L132 128 L154 116 L176 130 L198 120 L220 126 L242 118 L264 122 L286 119 L308 124 L330 121 L352 123 L374 117 L396 123 L418 121 L440 126 L462 117 L484 123 L506 119 L528 127 L550 117 L572 130 L594 117 L616 125 L638 120 L660 126 L682 117 L704 132 L726 121 L748 124 L770 121 L792 124 L814 119 L836 128 L858 120 L880 122 L902 119 L924 126 L946 119 L968 132 L990 118 L1012 127 L1034 118 L1056 129 L1078 122 L1100 131 L1122 117 L1144 131 L1166 117 L1188 126 L1210 120 L1232 123 L1254 118 L1276 123 L1298 122 L1320 124 L1342 121 L1364 125 L1386 122 L1408 122 L1430 121 L1440 122Z" fill="#ffffff" fill-opacity="0.85" clip-path="url(#clip-mid)"/>
+<path d="M0 220 L0 176 L110 150 L200 176 L320 140 L420 180 L540 152 L650 184 L780 146 L900 182 L1010 156 L1130 186 L1250 150 L1360 178 L1440 160 L1440 220Z" class="primer-pla" fill="#ecf3fa" fill-opacity="1"/>
+</svg>
+</header>
+
+<div class="tria-clima" id="tria">
+  <label>Zona: <select id="c-zona"></select></label>
+  <label>Temporada: <select id="c-temp"></select></label>
+</div>
+
+<section class="dades revela" id="context">
+  <h2>La temporada en contexto</h2>
+  <div class="avis" id="c-avis" hidden></div>
+  <p class="intro-clima">Cómo va esta temporada comparada con todas las de los últimos 25 años. La superficie nevada sale de los satélites MODIS, que fotografían el Pirineo cada día desde 2000.</p>
+  <div class="estat">
+    <div class="xifra"><span class="etiqueta">Superficie nevada</span><span class="valor" id="k-sup">–</span><span class="detall" id="k-sup-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Agua almacenada en la nieve</span><span class="valor" id="k-swe">–</span><span class="detall" id="k-swe-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Días de nieve acumulados</span><span class="valor" id="k-dies">–</span><span class="detall" id="k-dies-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Isoterma de 0 °C</span><span class="valor" id="k-iso">–</span><span class="detall" id="k-iso-d"></span></div>
+  </div>
+  <div class="grafics">
+    <div class="grafic ample"><div class="cap-grafic"><h3>% de superficie nevada vs. 2000–actualidad</h3><div class="xips" data-xips></div></div>
+      <div class="lloc lloc-alt"><canvas id="g-sca"></canvas></div>
+      <p class="nota-grafic" id="t-sca"></p></div>
+  </div>
+</section>
+
+<section class="dades revela" id="aigua">
+  <h2>Agua en la nieve</h2>
+  <p class="intro-clima">El equivalente en agua de la nieve (SWE) es el agua que saldría si se fundiera toda. Es la reserva que alimentará los ríos y los embalses en primavera. Viene del reanálisis ERA5-Land de Copernicus (≈ 9 km).</p>
+  <div class="grafics">
+    <div class="grafic ample"><div class="cap-grafic"><h3>Agua almacenada en la nieve (hm³)</h3></div>
+      <div class="lloc"><canvas id="g-swe"></canvas></div><p class="nota-grafic" id="t-swe"></p></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>Nieve caída y fusión (mm de agua por día)</h3></div>
+      <div class="lloc"><canvas id="g-bal"></canvas></div>
+      <p class="nota-grafic">Barras hacia arriba: nieve nueva. Barras hacia abajo: nieve fundida. 1 mm = 1 litro por metro cuadrado.</p></div>
+  </div>
+</section>
+
+<section class="dades revela" id="historia">
+  <h2>Desde 2000: la tendencia</h2>
+  <p class="intro-clima">Cada barra es una temporada. La línea discontinua es la tendencia lineal: si baja, cada año hay menos.</p>
+  <div class="grafics">
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="h-titol">Días de nieve por temporada</h3>
+      <div class="xips" id="h-xips"></div></div>
+      <div class="lloc lloc-alt"><canvas id="g-hist"></canvas></div>
+      <div class="franges" id="h-franges" aria-hidden="true"></div>
+      <p class="nota-grafic" id="t-hist"></p></div>
+  </div>
+  <div class="records" id="h-records"></div>
+</section>
+
+<section class="dades revela" id="isoterma">
+  <h2>Temperatura e isoterma de 0 °C</h2>
+  <p class="intro-clima">La isoterma de 0 °C es la altitud donde la temperatura media del día es de 0 °C. Se calcula cada día con las estaciones automáticas del Meteocat del Pirineo por encima de 900 m. Se compara con la cota de nieve medida con Sentinel-2 en la página principal.</p>
+  <div class="grafics">
+    <div class="grafic ample"><div class="cap-grafic"><h3>Isoterma de 0 °C y cota de nieve (m)</h3></div>
+      <div class="lloc lloc-alt"><canvas id="g-iso"></canvas><div class="sense-dades" id="iso-buit" hidden><span id="iso-buit-t">Todavía no hay datos de las estaciones para esta temporada.</span></div></div>
+      <p class="nota-grafic" id="t-iso"></p></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>Temperatura media diaria de la zona (°C)</h3></div>
+      <div class="lloc"><canvas id="g-temp"></canvas></div>
+      <p class="nota-grafic">Temperatura a 2 m de ERA5-Land por encima de 1.000 m, comparada con la media de todas las temporadas.</p></div>
+  </div>
+</section>
+
+<section class="dades revela" id="fusio">
+  <h2>Fusión y albedo</h2>
+  <p class="intro-clima">Cuándo llega la nieve, cuándo empieza a fundirse y a qué velocidad, en cada zona. El albedo es la parte de la luz que refleja la nieve: la nieve nueva refleja más del 80 %; cuando envejece y se ensucia baja, absorbe más energía y se funde más deprisa.</p>
+  <div class="taula-wrap"><table class="taula" id="f-taula">
+    <thead><tr><th>Zona</th><th class="n">Máximo de nieve</th><th class="n">Inicio de la fusión</th><th class="n">Mitad fundida</th><th class="n">Velocidad</th><th class="n">Fusión del agua</th><th class="n">Sin nieve</th></tr></thead>
+    <tbody id="f-files"></tbody>
+  </table></div>
+  <p class="nota-grafic"><b>Máximo de nieve</b>: día con más superficie nevada (MODIS). <b>Inicio de la fusión</b>: día con más agua en la nieve (ERA5-Land); a partir de aquí se pierde más de la que cae. <b>Mitad fundida</b>: primer día en que la superficie nevada baja definitivamente por debajo de la mitad del máximo. <b>Velocidad</b>: km² de nieve que se pierden cada día en plena fusión. <b>Fusión del agua</b>: mm de agua que se funden cada día, de media, desde el máximo hasta que queda menos del 10 %. Pulsa una fila para verla en los gráficos.</p>
+  <div class="grafics">
+    <div class="grafic ample"><div class="cap-grafic"><h3>Albedo de la nieve (%)</h3></div>
+      <div class="lloc"><canvas id="g-alb"></canvas></div><p class="nota-grafic" id="t-alb">Albedo medio de los píxeles nevados (MODIS), comparado con la media de todas las temporadas.</p></div>
+  </div>
+</section>
+
+<section class="dades revela" id="ranquing">
+  <h2>Ranking de temporadas</h2>
+  <p class="intro-clima">Todas las temporadas desde 2000, de la más nevada a la que menos. Pulsa una columna para ordenar y una fila para ver esa temporada en toda la página.</p>
+  <div class="taula-wrap"><table class="taula taula-rank" id="r-taula">
+    <thead><tr id="r-cap"></tr></thead>
+    <tbody id="r-files"></tbody>
+  </table></div>
+  <p class="nota-grafic">La temporada en curso sale en cursiva y no cuenta para las posiciones hasta que termina.</p>
+</section>
+
+<main>
+  <h2 id="metode">De dónde salen los datos</h2>
+  <ul class="fonts-clima">
+    <li><strong>Superficie nevada y albedo</strong>: MODIS (satélites Terra y Aqua de la NASA), producto MOD10A1/MYD10A1 versión 6.1, 500 m, una imagen diaria desde febrero de 2000. Un píxel cuenta como nevado si el índice NDSI es ≥ 0,4. Los días con más de la mitad de la zona tapada por nubes no se usan y se interpolan entre los días despejados. Solo se cuenta el terreno por encima de 1.000 m.</li>
+    <li><strong>Agua en la nieve, nieve caída, fusión y temperatura</strong>: ERA5-Land (ECMWF / Copernicus Climate Change Service), reanálisis diario a ~9 km. Es un modelo ajustado con observaciones: reproduce bien la evolución y las diferencias entre años, pero suaviza los valores de las cumbres. El volumen (hm³) es el agua media por la superficie de la zona por encima de 1.000 m.</li>
+    <li><strong>Isoterma de 0 °C</strong>: temperatura media diaria de las estaciones de la XEMA (Servei Meteorològic de Catalunya, datos abiertos de la Generalitat) del Pirineo y el Prepirineo por encima de 900 m. Cada día se ajusta una recta temperatura–altitud y se busca dónde da 0 °C. Los días con inversión térmica no se calculan.</li>
+    <li><strong>Cota de nieve</strong>: la misma de la página principal (Sentinel-2, 10–20 m, desde 2017).</li>
+    <li>Todo se calcula con <a href="https://earthengine.google.com/" target="_blank" rel="noopener">Google Earth Engine</a> y se actualiza solo cada lunes. Una temporada va del 1 de noviembre al 1 de junio en los gráficos; los cálculos de fusión llegan hasta el 31 de julio.</li>
+  </ul>
+  <a class="enllac-pagina revela" href="es/com-funciona.html">
+    <strong>¿Cómo funciona?</strong>
+    <span>El método de la página principal: cómo se detecta la nieve con Sentinel-2 y se calcula la cota.</span>
+    <span class="fletxa-pagina" aria-hidden="true">→</span>
+  </a>
+</main>
+
+<footer>
+  Martí Roca Camps · <span id="any"></span> · <a href="es/">La nieve en cifras</a> · <a href="es/muntanya.html">En la montaña</a> · <a href="es/hidrologia.html">Hidrología nival</a> · <a href="es/com-funciona.html">Cómo funciona</a> · Datos: NASA MODIS, Copernicus ERA5-Land, Meteocat (XEMA)
+  <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
+</footer>
+
+<script src="comu.js?v=5"></script>
+<script src="vendor/chart.umd.js"></script>
+<script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
+<script src="clima.js?v=3"></script>
+</body>
+</html>

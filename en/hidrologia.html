@@ -1,0 +1,190 @@
+<!-- Pàgina generada automàticament per scripts/idiomes.py a partir de ../hidrologia.html. No l'editis a mà. -->
+<!DOCTYPE html>
+<html lang="en">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('tema');if(t==='fosc'||t==='clar'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}</script>
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <script src="i18n/en.js?v=433cf60c"></script>
+  <script src="i18n/idioma.js?v=1"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snow hydrology · Snow in Numbers</title>
+  <meta name="description" content="Snow hydrology of the Catalan Pyrenees: snow water equivalent (SWE) in hm³, anomaly relative to 2000–2025, accumulation and melt balance, volume by river basin and comparison with reservoirs.">
+  <link rel="canonical" href="https://martiroca99.github.io/nivomarti/en/hidrologia.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Snow in Numbers">
+  <meta property="og:title" content="Snow hydrology · Snow in Numbers">
+  <meta property="og:description" content="How much water does the Pyrenean snowpack hold? Volume in hm³, anomaly, mass balance, basins and reservoirs.">
+  <meta property="og:url" content="https://martiroca99.github.io/nivomarti/en/hidrologia.html">
+  <meta property="og:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Snow in Numbers: snowy mountains under a blue night sky">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Snow hydrology · Snow in Numbers">
+  <meta name="twitter:description" content="How much water does the Pyrenean snowpack hold? Volume in hm³, anomaly, mass balance, basins and reservoirs.">
+  <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta name="theme-color" content="#12345f">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="estil.css?v=11">
+<!-- idiomes:inici (generat per scripts/idiomes.py) -->
+  <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/hidrologia.html">
+  <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/hidrologia.html">
+  <link rel="alternate" hreflang="en" href="https://martiroca99.github.io/nivomarti/en/hidrologia.html">
+  <link rel="alternate" hreflang="x-default" href="https://martiroca99.github.io/nivomarti/hidrologia.html">
+  <style>.idiomes{position:absolute;top:0;right:0;z-index:3;display:flex;gap:2px;font-size:.82rem;font-weight:600}.idiomes a{color:#fff;text-decoration:none;padding:3px 7px;border-radius:6px;opacity:.75;letter-spacing:.03em}.idiomes a:hover{opacity:1;background:rgba(255,255,255,.15)}.idiomes a[aria-current]{opacity:1;background:rgba(255,255,255,.22)}header .contingut{padding-right:0}@media(max-width:600px){.idiomes{font-size:.75rem}}</style>
+  <!-- idiomes:fi -->
+</head>
+<body>
+
+<header>
+  <canvas id="neu-cau" aria-hidden="true"></canvas>
+  <div class="contingut">
+    <!-- idiomes:selector --><div class="idiomes" role="navigation" aria-label="Idioma · Language"><a href="hidrologia.html" hreflang="ca" lang="ca" title="Català">CA</a><a href="es/hidrologia.html" hreflang="es" lang="es" title="Español">ES</a><a href="en/hidrologia.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a></div><!-- /idiomes:selector -->
+    
+    
+    
+    
+    <h1>Snow hydrology</h1>
+    <p class="subtitol">Snow as the water reserve of the Pyrenees</p>
+    <p class="tecnic">Snow water equivalent (SWE) · anomaly and percentiles · mass balance · volume by basin · reservoirs</p>
+    <nav>
+      <div class="pagines" aria-label="Site pages">
+        <a class="pag" href="en/">Snow in Numbers</a>
+        <a class="pag" href="en/clima.html">Climate and trends</a>
+        <a class="pag" href="en/muntanya.html">In the mountains</a>
+        <a class="pag" href="en/hidrologia.html" aria-current="page">Snow hydrology</a>
+        <a class="pag" href="en/com-funciona.html">How it works</a>
+      </div>
+      <div class="seccions"><span class="et-seccions">On this page:</span>
+        <a href="en/hidrologia.html#reserva">Snow reserve</a>
+        <a href="en/hidrologia.html#corba">SWE evolution</a>
+        <a href="en/hidrologia.html#balanc">Mass balance</a>
+        <a href="en/hidrologia.html#conques">By basin</a>
+        <a href="en/hidrologia.html#historic">2000–present series</a>
+        <a href="en/hidrologia.html#embassaments">Reservoirs</a>
+        <a href="en/hidrologia.html#metode">Method</a>
+      </div>
+    </nav>
+  </div>
+<svg class="muntanyes" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<clipPath id="clip-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath>
+<clipPath id="clip-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath>
+</defs>
+<path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z" fill="#a9c3e3" fill-opacity="0.55"/><clipPath id="ombra-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath><path d="M90 82 L160 104 L98 149Z M260 48 L340 96 L270 141Z M430 70 L520 108 L441 153Z M620 38 L720 94 L632 139Z M820 64 L900 100 L830 145Z M1010 42 L1100 88 L1021 133Z M1190 58 L1290 104 L1202 149Z" fill="#0c2a52" fill-opacity="0.22" clip-path="url(#ombra-far)"/>
+<path d="M1440 0 L0 0 L0 75 L22 71 L44 79 L66 72 L88 77 L110 70 L132 73 L154 69 L176 72 L198 69 L220 73 L242 71 L264 76 L286 67 L308 73 L330 71 L352 78 L374 66 L396 78 L418 70 L440 82 L462 72 L484 81 L506 70 L528 73 L550 71 L572 75 L594 67 L616 74 L638 69 L660 78 L682 70 L704 77 L726 72 L748 73 L770 71 L792 79 L814 69 L836 75 L858 68 L880 77 L902 70 L924 80 L946 68 L968 74 L990 69 L1012 77 L1034 67 L1056 79 L1078 70 L1100 82 L1122 71 L1144 76 L1166 67 L1188 74 L1210 69 L1232 72 L1254 68 L1276 80 L1298 69 L1320 81 L1342 70 L1364 79 L1386 68 L1408 78 L1430 69 L1440 72Z" fill="#ffffff" fill-opacity="0.7" clip-path="url(#clip-far)"/>
+<path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z" fill="#4f78ab" fill-opacity="0.9"/><clipPath id="ombra-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath><path d="M70 128 L150 150 L80 195Z M240 96 L300 126 L247 171Z M380 110 L470 146 L391 191Z M560 92 L640 132 L570 177Z M740 104 L830 146 L751 191Z M930 86 L1020 130 L941 175Z M1120 100 L1210 142 L1131 187Z M1300 98 L1380 132 L1310 177Z" fill="#0a2244" fill-opacity="0.3" clip-path="url(#ombra-mid)"/>
+<path d="M1440 0 L0 0 L0 130 L22 116 L44 127 L66 118 L88 123 L110 118 L132 128 L154 116 L176 130 L198 120 L220 126 L242 118 L264 122 L286 119 L308 124 L330 121 L352 123 L374 117 L396 123 L418 121 L440 126 L462 117 L484 123 L506 119 L528 127 L550 117 L572 130 L594 117 L616 125 L638 120 L660 126 L682 117 L704 132 L726 121 L748 124 L770 121 L792 124 L814 119 L836 128 L858 120 L880 122 L902 119 L924 126 L946 119 L968 132 L990 118 L1012 127 L1034 118 L1056 129 L1078 122 L1100 131 L1122 117 L1144 131 L1166 117 L1188 126 L1210 120 L1232 123 L1254 118 L1276 123 L1298 122 L1320 124 L1342 121 L1364 125 L1386 122 L1408 122 L1430 121 L1440 122Z" fill="#ffffff" fill-opacity="0.85" clip-path="url(#clip-mid)"/>
+<path d="M0 220 L0 176 L110 150 L200 176 L320 140 L420 180 L540 152 L650 184 L780 146 L900 182 L1010 156 L1130 186 L1250 150 L1360 178 L1440 160 L1440 220Z" class="primer-pla" fill="#ecf3fa" fill-opacity="1"/>
+</svg>
+</header>
+
+<div class="tria-clima" id="tria">
+  <label>Zone: <select id="h-zona"></select></label>
+  <label>Season: <select id="h-temp"></select></label>
+  <label>Units: <select id="h-unitat"><option value="hm3">Volume (hm³)</option><option value="mm">Water depth (mm)</option></select></label>
+</div>
+
+<section class="dades revela" id="reserva">
+  <h2>Snow reserve</h2>
+  <div class="avis" id="h-avis" hidden></div>
+  <p class="intro-clima">The snow water equivalent (<abbr title="Snow Water Equivalent">SWE</abbr>) is the depth of water you would get by melting the whole snowpack. Multiplied by the area of the zone it gives the volume of water stored as snow: the reserve that will feed meltwater runoff in Pyrenean rivers in spring.</p>
+  <div class="estat">
+    <div class="xifra"><span class="etiqueta">Volume of water in the snow (SWE)</span><span class="valor" id="k-vol">–</span><span class="detall" id="k-vol-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Mean water depth</span><span class="valor" id="k-mm">–</span><span class="detall" id="k-mm-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Anomaly relative to 2000–2025</span><span class="valor" id="k-anom">–</span><span class="detall" id="k-anom-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Headwater reservoirs (Ter and Llobregat)</span><span class="valor" id="k-emb">–</span><span class="detall" id="k-emb-d"></span></div>
+  </div>
+</section>
+
+<section class="dades revela" id="corba">
+  <h2>SWE evolution and climatology</h2>
+  <p class="intro-clima">The current season compared with the distribution of all 2000–2025 seasons for each day of the snow hydrological year (1 October – 31 July): minimum–maximum, 10th–90th percentiles and mean.</p>
+  <div class="grafics">
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-corba">Snow water equivalent</h3></div>
+      <div class="lloc lloc-alt"><canvas id="g-corba"></canvas></div>
+      <p class="nota-grafic" id="n-corba"></p></div>
+  </div>
+</section>
+
+<section class="dades revela" id="balanc">
+  <h2>Seasonal mass balance</h2>
+  <p class="intro-clima">The snowpack is a store with inputs and outputs: <b>accumulation</b> (precipitation falling as snow) and <b>ablation</b> (melt, which goes into the soil and rivers). The difference is what remains stored. The balance residual corresponds to sublimation, rain-on-snow and model adjustments.</p>
+  <div class="estat">
+    <div class="xifra"><span class="etiqueta">Accumulation (snowfall)</span><span class="valor" id="b-acu">–</span><span class="detall" id="b-acu-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Ablation (melt)</span><span class="valor" id="b-abl">–</span><span class="detall" id="b-abl-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Stored (latest value)</span><span class="valor" id="b-emm">–</span><span class="detall" id="b-emm-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Melt rate (7 days)</span><span class="valor" id="b-taxa">–</span><span class="detall" id="b-taxa-d"></span></div>
+  </div>
+  <div class="grafics">
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-balanc">Cumulative accumulation, ablation and storage</h3></div>
+      <div class="lloc lloc-alt"><canvas id="g-balanc"></canvas></div>
+      <p class="nota-grafic">Cumulative curves since 1 October. Cumulative ablation is, as a first approximation, the meltwater the snow has already released to the river network.</p></div>
+  </div>
+</section>
+
+<section class="dades revela" id="conques">
+  <h2>Distribution by basin</h2>
+  <p class="intro-clima">Snow reserve of each zone of the Catalan Pyrenees above 1,000 m and the main river that collects its melt. The Val d'Aran drains to the Garonne (Atlantic side); the Noguera rivers and the Segre to the Ebro; the Ter and the Llobregat are Catalonia's internal basins.</p>
+  <div class="grafics">
+    <div class="grafic"><h3>SWE anomaly by zone</h3><div class="m-mapa-lloc" id="c-mapa"></div>
+      <div class="bpa-escala" id="c-escala"></div></div>
+    <div class="grafic"><h3>Contribution of each zone to the total volume</h3><div id="c-barres" class="m-comp"><p class="carregant">Loading…</p></div></div>
+  </div>
+  <div class="taula-wrap" style="margin-top:14px"><table class="taula" id="c-taula">
+    <thead><tr><th>Zone</th><th class="n">SWE</th><th class="n">Volume</th><th class="n">% of normal</th><th class="n" id="c-th-max">Last season's peak</th><th class="n">Area &gt; 1,000 m</th><th>Main river</th><th>Drainage</th></tr></thead>
+    <tbody></tbody></table></div>
+  <p class="peu">Tap a row or a zone on the map to see it across the rest of the page. Basin assignment is approximate: some zones (Pre-Pyrenees, Ribagorçana – Vall Fosca) drain into more than one.</p>
+</section>
+
+<section class="dades revela" id="historic">
+  <h2>2000–present series</h2>
+  <p class="intro-clima">Annual maximum of the snow reserve (peak SWE) for each season and melt calendar: from the day of the peak until the model has no snow left in the zone.</p>
+  <div class="grafics">
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-pic">Peak SWE per season</h3></div>
+      <div class="lloc lloc-alt"><canvas id="g-pic"></canvas></div>
+      <p class="nota-grafic" id="n-pic"></p></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>Melt period: from the peak until the snow disappears</h3></div>
+      <div class="lloc lloc-alt"><canvas id="g-fusio"></canvas></div>
+      <p class="nota-grafic">Each bar runs from the day of maximum SWE to the day the zone's SWE reaches zero. The mean melt rate is that of the period between these two days.</p></div>
+  </div>
+  <div class="records" id="h-records"></div>
+</section>
+
+<section class="dades revela" id="embassaments">
+  <h2>Snow and reservoirs</h2>
+  <p class="intro-clima">Snow acts as a natural reservoir that regulates river flow: it holds back winter precipitation and releases it in spring. Here the snow reserve of the whole Catalan Pyrenees is compared with the reservoirs.</p>
+  <div class="grafics">
+    <div class="grafic ample"><h3>Water in the snow (hm³) and headwater reservoirs (% full), last 15 months</h3><div class="lloc"><canvas id="w-graf"></canvas></div>
+      <p class="peu">La Baells, La Llosa del Cavall, Sant Ponç, Sau and Susqueda reservoirs (Catalan Water Agency, daily open data). Water in the snow: ERA5-Land above 1,000 m.</p></div>
+    <div class="grafic ample"><h3>How many reservoirs would today's snow fill?</h3><div id="w-comp" class="m-comp"><p class="carregant">Loading…</p></div>
+      <p class="peu">Total capacity of each reservoir. Those on the Segre and the Noguera rivers (Ebro basin) do not publish open data that can be read from the browser, so we show their capacity.</p></div>
+  </div>
+</section>
+
+<section class="dades revela" id="metode">
+  <h2>Method and limitations</h2>
+  <div class="m-metode">
+    <p><b>Source.</b> Daily SWE, snowfall and melt from the <a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land" target="_blank" rel="noopener">ERA5-Land</a> reanalysis (Copernicus/ECMWF, ≈ 9 km), aggregated by zone with Google Earth Engine over pixels above 1,000 m only (SRTM). Recalculated every week; ERA5-Land lags about 5 days behind.</p>
+    <p><b>Volume.</b> V (hm³) = SWE (mm) × A (km²) / 1,000, where A is the area of the zone above 1,000 m. 1 mm of SWE over 1 km² is 1,000 m³.</p>
+    <p><b>Climatology.</b> Daily mean, 10th and 90th percentiles, minimum and maximum of the complete seasons 2000–01 to 2025–26. The anomaly is the current volume divided by the mean for the same day.</p>
+    <p><b>Limitations.</b> With 9 km cells the relief is heavily smoothed: ridges and high ground, where there is more snow, carry little weight, and ERA5-Land tends to underestimate absolute SWE in the Pyrenees. The values should be read mainly as a relative index (comparing years and zones) rather than an exact volume. Melt is not the same as river flow: part of it infiltrates, evaporates or reaches the rivers weeks later.</p>
+    <p><b>Reservoirs.</b> Daily volume of the reservoirs in Catalonia's internal basins (<a href="https://analisi.transparenciacatalunya.cat/d/gn9e-3qhr" target="_blank" rel="noopener">ACA, open data</a>). Capacities of the Ebro basin reservoirs according to the CHE.</p>
+    <p>More details on how everything is calculated in <a href="en/com-funciona.html">How it works</a>, and the long-term trend in <a href="en/clima.html#aigua">Climate and trends</a>.</p>
+  </div>
+</section>
+
+<footer>
+  Martí Roca Camps · <span id="any"></span> · <a href="en/">Snow in Numbers</a> · <a href="en/clima.html">Climate and trends</a> · <a href="en/muntanya.html">In the mountains</a> · <a href="en/com-funciona.html">How it works</a>
+  <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
+</footer>
+
+<script src="comu.js?v=5"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/chart.umd.js"></script>
+<script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
+<script src="hidrologia.js?v=1"></script>
+</body>
+</html>

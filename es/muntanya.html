@@ -1,0 +1,207 @@
+<!-- Pàgina generada automàticament per scripts/idiomes.py a partir de ../muntanya.html. No l'editis a mà. -->
+<!DOCTYPE html>
+<html lang="es">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('tema');if(t==='fosc'||t==='clar'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}</script>
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <script src="i18n/es.js?v=133d7fa8"></script>
+  <script src="i18n/idioma.js?v=1"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>En la montaña · La nieve en cifras</title>
+  <meta name="description" content="Elige una cumbre, una estación de esquí o un refugio del Pirineo y mira si hay nieve: satélite Sentinel-2, cota de nieve por orientación, espesor más cercano, peligro de aludes, webcam y previsión.">
+  <link rel="canonical" href="https://martiroca99.github.io/nivomarti/es/muntanya.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="La nieve en cifras">
+  <meta property="og:title" content="En la montaña · La nieve en cifras">
+  <meta property="og:description" content="¿Habrá nieve donde vas? Elige una cumbre, una estación o un refugio y lo tienes todo en una sola ficha.">
+  <meta property="og:url" content="https://martiroca99.github.io/nivomarti/es/muntanya.html">
+  <meta property="og:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La nieve en cifras: montañas nevadas bajo un cielo azul de noche">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="En la montaña · La nieve en cifras">
+  <meta name="twitter:description" content="¿Habrá nieve donde vas? Elige una cumbre, una estación o un refugio y lo tienes todo en una sola ficha.">
+  <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta name="theme-color" content="#12345f">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="estil.css?v=11">
+<!-- idiomes:inici (generat per scripts/idiomes.py) -->
+  <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/muntanya.html">
+  <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/muntanya.html">
+  <link rel="alternate" hreflang="en" href="https://martiroca99.github.io/nivomarti/en/muntanya.html">
+  <link rel="alternate" hreflang="x-default" href="https://martiroca99.github.io/nivomarti/muntanya.html">
+  <style>.idiomes{position:absolute;top:0;right:0;z-index:3;display:flex;gap:2px;font-size:.82rem;font-weight:600}.idiomes a{color:#fff;text-decoration:none;padding:3px 7px;border-radius:6px;opacity:.75;letter-spacing:.03em}.idiomes a:hover{opacity:1;background:rgba(255,255,255,.15)}.idiomes a[aria-current]{opacity:1;background:rgba(255,255,255,.22)}header .contingut{padding-right:0}@media(max-width:600px){.idiomes{font-size:.75rem}}</style>
+  <!-- idiomes:fi -->
+</head>
+<body>
+
+<header>
+  <canvas id="neu-cau" aria-hidden="true"></canvas>
+  <div class="contingut">
+    <!-- idiomes:selector --><div class="idiomes" role="navigation" aria-label="Idioma · Language"><a href="muntanya.html" hreflang="ca" lang="ca" title="Català">CA</a><a href="es/muntanya.html" hreflang="es" lang="es" title="Español" aria-current="true">ES</a><a href="en/muntanya.html" hreflang="en" lang="en" title="English">EN</a></div><!-- /idiomes:selector -->
+    
+    
+    
+    
+    <h1>En la montaña</h1>
+    <p class="subtitol">¿Habrá nieve donde vas?</p>
+    <p class="tecnic">Cumbres, estaciones y refugios · nieve del satélite · cota por orientación · espesor · aludes · webcam · previsión</p>
+    <nav>
+      <div class="pagines" aria-label="Páginas de la web">
+        <a class="pag" href="es/">La nieve en cifras</a>
+        <a class="pag" href="es/clima.html">Clima y tendencias</a>
+        <a class="pag" href="es/muntanya.html" aria-current="page">En la montaña</a>
+        <a class="pag" href="es/hidrologia.html">Hidrología nival</a>
+        <a class="pag" href="es/com-funciona.html">Cómo funciona</a>
+      </div>
+      <div class="seccions"><span class="et-seccions">En esta página:</span>
+        <a href="es/muntanya.html#tria">Elige un lugar</a>
+        <a href="es/muntanya.html#fitxa">La ficha</a>
+        <a href="es/muntanya.html#previsio">Previsión</a>
+        <a href="es/muntanya.html#avui">Dónde hay nieve hoy</a>
+        <a href="es/muntanya.html#atles">Atlas</a>
+        <a href="es/muntanya.html#allaus">Aludes</a>
+        <a href="es/hidrologia.html">Nieve y agua →</a>
+      </div>
+    </nav>
+  </div>
+<svg class="muntanyes" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<clipPath id="clip-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath>
+<clipPath id="clip-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath>
+</defs>
+<path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z" fill="#a9c3e3" fill-opacity="0.55"/><clipPath id="ombra-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath><path d="M90 82 L160 104 L98 149Z M260 48 L340 96 L270 141Z M430 70 L520 108 L441 153Z M620 38 L720 94 L632 139Z M820 64 L900 100 L830 145Z M1010 42 L1100 88 L1021 133Z M1190 58 L1290 104 L1202 149Z" fill="#0c2a52" fill-opacity="0.22" clip-path="url(#ombra-far)"/>
+<path d="M1440 0 L0 0 L0 75 L22 71 L44 79 L66 72 L88 77 L110 70 L132 73 L154 69 L176 72 L198 69 L220 73 L242 71 L264 76 L286 67 L308 73 L330 71 L352 78 L374 66 L396 78 L418 70 L440 82 L462 72 L484 81 L506 70 L528 73 L550 71 L572 75 L594 67 L616 74 L638 69 L660 78 L682 70 L704 77 L726 72 L748 73 L770 71 L792 79 L814 69 L836 75 L858 68 L880 77 L902 70 L924 80 L946 68 L968 74 L990 69 L1012 77 L1034 67 L1056 79 L1078 70 L1100 82 L1122 71 L1144 76 L1166 67 L1188 74 L1210 69 L1232 72 L1254 68 L1276 80 L1298 69 L1320 81 L1342 70 L1364 79 L1386 68 L1408 78 L1430 69 L1440 72Z" fill="#ffffff" fill-opacity="0.7" clip-path="url(#clip-far)"/>
+<path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z" fill="#4f78ab" fill-opacity="0.9"/><clipPath id="ombra-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath><path d="M70 128 L150 150 L80 195Z M240 96 L300 126 L247 171Z M380 110 L470 146 L391 191Z M560 92 L640 132 L570 177Z M740 104 L830 146 L751 191Z M930 86 L1020 130 L941 175Z M1120 100 L1210 142 L1131 187Z M1300 98 L1380 132 L1310 177Z" fill="#0a2244" fill-opacity="0.3" clip-path="url(#ombra-mid)"/>
+<path d="M1440 0 L0 0 L0 130 L22 116 L44 127 L66 118 L88 123 L110 118 L132 128 L154 116 L176 130 L198 120 L220 126 L242 118 L264 122 L286 119 L308 124 L330 121 L352 123 L374 117 L396 123 L418 121 L440 126 L462 117 L484 123 L506 119 L528 127 L550 117 L572 130 L594 117 L616 125 L638 120 L660 126 L682 117 L704 132 L726 121 L748 124 L770 121 L792 124 L814 119 L836 128 L858 120 L880 122 L902 119 L924 126 L946 119 L968 132 L990 118 L1012 127 L1034 118 L1056 129 L1078 122 L1100 131 L1122 117 L1144 131 L1166 117 L1188 126 L1210 120 L1232 123 L1254 118 L1276 123 L1298 122 L1320 124 L1342 121 L1364 125 L1386 122 L1408 122 L1430 121 L1440 122Z" fill="#ffffff" fill-opacity="0.85" clip-path="url(#clip-mid)"/>
+<path d="M0 220 L0 176 L110 150 L200 176 L320 140 L420 180 L540 152 L650 184 L780 146 L900 182 L1010 156 L1130 186 L1250 150 L1360 178 L1440 160 L1440 220Z" class="primer-pla" fill="#ecf3fa" fill-opacity="1"/>
+</svg>
+</header>
+
+<section class="dades revela visible" id="tria">
+  <h2>Mi montaña</h2>
+  <p class="intro-clima">Elige una cumbre, una estación de esquí o un refugio, o <b>toca cualquier punto del mapa</b>. Te decimos si hay nieve, a qué cota empieza en su orientación, cuánto espesor marca la estación más cercana, el peligro de aludes y qué dice la previsión.</p>
+  <div class="m-cerca">
+    <input id="m-cerca" type="search" list="m-llista" placeholder="Busca: Pica d'Estats, Baqueira, refugio de Colomers…" autocomplete="off" aria-label="Busca un lugar">
+    <datalist id="m-llista"></datalist>
+    <div class="m-filtres" role="group" aria-label="Tipo de lugar">
+      <button type="button" class="m-filtre actiu" data-tipus="">Todos</button>
+      <button type="button" class="m-filtre" data-tipus="cim">⛰ Cumbres</button>
+      <button type="button" class="m-filtre" data-tipus="estacio">⛷ Estaciones</button>
+      <button type="button" class="m-filtre" data-tipus="refugi">⌂ Refugios</button>
+    </div>
+  </div>
+  <div class="m-mapa-tria" id="m-mapa"></div>
+  <p class="peu">El color de cada punto es la probabilidad de encontrar nieve según la última imagen Sentinel-2 (<span id="m-data-sat">–</span>). Toca donde quieras del mapa para hacer la ficha de ese punto exacto.</p>
+</section>
+
+<section class="dades revela visible" id="fitxa" hidden>
+  <div class="m-cap">
+    <div>
+      <span class="m-tipus" id="f-tipus"></span>
+      <h2 id="f-nom">–</h2>
+      <p class="m-sub" id="f-sub"></p>
+    </div>
+    <button type="button" class="m-comparteix" id="f-comparteix">Copiar el enlace</button>
+  </div>
+
+  <div class="m-veredicte" id="f-veredicte">
+    <svg viewBox="0 0 120 70" class="m-indicador" aria-hidden="true">
+      <path d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke="var(--targeta-vora)" stroke-width="12" stroke-linecap="round"/>
+      <path id="f-arc" d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke="#1f6feb" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+      <text x="60" y="58" text-anchor="middle" id="f-pct" class="m-pct">–</text>
+    </svg>
+    <div>
+      <p class="m-frase" id="f-frase">–</p>
+      <p class="m-explica" id="f-explica"></p>
+    </div>
+  </div>
+
+  <div class="estat">
+    <div class="xifra"><span class="etiqueta">Cota de nieve en su orientación</span><span class="valor" id="k-cota">–</span><span class="detall" id="k-cota-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Espesor en la estación más cercana</span><span class="valor" id="k-gruix">–</span><span class="detall" id="k-gruix-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Peligro de aludes (BPA)</span><span class="valor" id="k-bpa">–</span><span class="detall" id="k-bpa-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Nieve nueva prevista (4 días)</span><span class="valor" id="k-nova">–</span><span class="detall" id="k-nova-d"></span></div>
+  </div>
+
+  <div class="grafics">
+    <div class="grafic"><h3>El lugar, visto por el satélite</h3><div class="m-mapa-lloc" id="f-mapa"></div>
+      <p class="peu">En azul, la nieve detectada el <span id="f-data-mapa">–</span>. El círculo marca el radio de 500 m que usamos para la cifra.</p></div>
+    <div class="grafic"><h3 id="f-perfil-t">% nevado por altitud en la zona</h3><div class="lloc"><canvas id="g-perfil"></canvas></div>
+      <p class="peu">La barra resaltada es la franja de altitud del lugar.</p></div>
+    <div class="grafic ample"><h3 id="f-cota-t">La cota de nieve esta temporada vs. la altitud del lugar</h3><div class="lloc"><canvas id="g-cota"></canvas></div>
+      <p class="peu">Cuando la línea de la cota está por debajo de la línea discontinua, el lugar queda dentro de la nieve.</p></div>
+  </div>
+
+  <div class="grafics">
+    <div class="grafic"><h3>Webcam más cercana</h3><div id="f-cam" class="m-cam"><p class="carregant">Cargando…</p></div></div>
+    <div class="grafic"><h3>Aludes en la zona</h3><div id="f-bpa" class="m-bpa"><p class="carregant">Cargando…</p></div></div>
+  </div>
+</section>
+
+<section class="dades revela visible" id="previsio" hidden>
+  <h2>Previsión en <span id="p-nom">–</span></h2>
+  <p class="intro-clima">Previsión para la altitud exacta del lugar (<span id="p-alt">–</span>): nieve nueva, temperaturas, viento y altura de la isoterma de 0 °C. Cuando la isoterma está por debajo del lugar, la precipitación cae en forma de nieve.</p>
+  <div class="m-dies" id="p-dies"><p class="carregant">Cargando…</p></div>
+  <p class="peu">Previsión: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (modelos ECMWF, ICON, AROME…, ajustados a la altitud del lugar). Es orientativa: antes de salir, consulta el <a href="https://www.meteo.cat/" target="_blank" rel="noopener">Meteocat</a> y el <a href="https://bpa.icgc.cat/" target="_blank" rel="noopener">BPA</a>.</p>
+</section>
+
+<section class="dades revela" id="avui">
+  <h2>Dónde hay nieve hoy</h2>
+  <p class="intro-clima">Todos los lugares ordenados por la probabilidad de encontrar nieve según la última imagen del satélite. Toca uno para ver su ficha.</p>
+  <div class="m-ranquing" id="r-llista"><p class="carregant">Cargando…</p></div>
+</section>
+
+<section class="dades revela" id="atles">
+  <h2>Atlas de la nieve</h2>
+  <p class="intro-clima">Cada fila es una temporada y cada columna un día, del 1 de octubre al 31 de julio: cuanto más azul, más superficie nevada (satélites MODIS, desde 2000). Debajo, el calendario típico: la probabilidad de que, en cada semana del año, la zona tenga más de un cuarto del terreno nevado.</p>
+  <div class="barra m-tria-atles">
+    <label>Zona: <select id="a-zona"></select></label>
+    <label>Orientación: <select id="a-or"><option value="total">Todas</option><option value="N">Norte</option><option value="E">Este</option><option value="S">Sur</option><option value="O">Oeste</option></select></label>
+  </div>
+  <div class="m-atles-cont"><canvas id="a-mapa" class="m-atles" height="300"></canvas><div class="m-atles-info" id="a-info">Pasa por encima del gráfico para ver su valor.</div></div>
+  <div class="m-atles-eix"><span>oct.</span><span>nov.</span><span>dic.</span><span>ene.</span><span>feb.</span><span>mar.</span><span>abr.</span><span>may.</span><span>jun.</span><span>jul.</span></div>
+  <h3 class="m-h3">Calendario típico: probabilidad de encontrar nieve (2000–2025)</h3>
+  <div class="m-setmanes" id="a-setmanes"><p class="carregant">Cargando…</p></div>
+  <p class="peu">Probabilidad = % de temporadas en que, esa semana, más de un cuarto de la zona estaba nevado. Datos: MODIS MOD10A1/MYD10A1 (500 m), por encima de 1.000 m.</p>
+</section>
+
+<section class="dades revela" id="allaus">
+  <h2>Aludes y condiciones</h2>
+  <p class="intro-clima">El peligro de aludes de hoy por zonas (Boletín de Peligro de Aludes del ICGC) y cómo ha evolucionado el espesor de nieve en las estaciones automáticas de alta montaña los últimos 10 días.</p>
+  <p class="peu" id="al-dates"></p>
+  <div class="grafics">
+    <div class="grafic"><h3>Peligro de aludes por zona</h3><div class="m-mapa-lloc" id="al-mapa"></div>
+      <div class="bpa-escala"><span><i style="background:#ccff66"></i>1 Débil</span><span><i style="background:#ffff00"></i>2 Limitado</span><span><i style="background:#ff9900"></i>3 Notable</span><span><i style="background:#ff0000"></i>4 Fuerte</span><span><i style="background:#000"></i>5 Muy fuerte</span><span><i style="background:#cfd6e0"></i>Sin grado</span></div></div>
+    <div class="grafic"><h3 id="al-zona-t">Toca una zona del mapa</h3><div id="al-zona" class="m-bpa"><p class="carregant">Cargando el boletín…</p></div></div>
+    <div class="grafic ample"><h3>Espesor de nieve en los últimos 10 días (estaciones XEMA ≥ 1.800 m)</h3><div class="lloc"><canvas id="al-gruix"></canvas></div>
+      <p class="peu">Datos abiertos de la XEMA (Meteocat), cada 30 minutos. Toca la leyenda para ocultar o mostrar estaciones.</p></div>
+  </div>
+</section>
+
+<section class="dades revela" id="aigua">
+  <h2>Nieve y agua</h2>
+  <p class="intro-clima">Cuánta agua guarda la nieve del Pirineo, cómo evoluciona respecto a los últimos 25 años, cuánta se ha fundido y cómo se compara con los embalses: ahora tiene una página propia.</p>
+  <p><a class="m-comparteix" href="es/hidrologia.html">💧 Abrir la página de Hidrología nival →</a></p>
+</section>
+
+<main>
+  <p class="peu m-credits">Fuentes: nieve de Sentinel-2 (Copernicus) procesada con Google Earth Engine; espesor y viento de la XEMA (Meteocat, datos abiertos); peligro de aludes del BPA (ICGC); webcams del Projecte 4 Estacions (CC BY-NC-SA); previsión y altitudes de Open-Meteo; superficie nevada MODIS (NASA); mapas base del ICGC. Las coordenadas de los lugares son aproximadas. Esta página no sustituye al boletín de aludes ni a tu criterio en la montaña.</p>
+</main>
+
+<footer>
+  Martí Roca Camps · <span id="any"></span> · <a href="es/">La nieve en cifras</a> · <a href="es/clima.html">Clima y tendencias</a> · <a href="es/hidrologia.html">Hidrología nival</a> · <a href="es/com-funciona.html">Cómo funciona</a>
+  <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
+</footer>
+
+<script src="comu.js?v=5"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/chart.umd.js"></script>
+<script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
+<script src="muntanya.js?v=2"></script>
+<script src="muntanya-seccions.js?v=2"></script>
+</body>
+</html>
