@@ -923,3 +923,17 @@ h2 .boto-ajuda { width: 22px; height: 22px; margin-left: 10px; font-size: 13px; 
   color: var(--suau); font-size: 20px; line-height: 1; cursor: pointer; }
 .ajuda-tanca:hover, .ajuda-tanca:focus-visible { background: rgba(127, 127, 127, .14); color: var(--text); }
 @media print { .boto-ajuda, .ajuda { display: none !important; } }
+
+/* ===== Glossari (com-funciona.html#glossari) ===== */
+.glossari-index { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 18px; }
+.glossari-index a { font-size: .85rem; padding: 3px 10px; border: 1px solid var(--vora); border-radius: 999px; background: var(--targeta-a); text-decoration: none; }
+.glossari-index a:hover, .glossari-index a:focus-visible { border-color: var(--neu); }
+.glossari { margin: 6px 0 22px; display: grid; grid-template-columns: minmax(10em, 15em) 1fr; gap: 0 22px; }
+.glossari dt { font-weight: 650; padding: 10px 0 0; border-top: 1px solid var(--vora); scroll-margin-top: 16px; }
+.glossari dd { margin: 0; padding: 10px 0; border-top: 1px solid var(--vora); }
+.glossari dt:target, .glossari dt:target + dd { background: rgba(31,111,235,.10); }
+.glossari dt:target { box-shadow: inset 3px 0 0 var(--neu); padding-left: 8px; }
+@media (max-width: 640px) {
+  .glossari { grid-template-columns: 1fr; }
+  .glossari dd { border-top: 0; padding-top: 2px; }
+}
