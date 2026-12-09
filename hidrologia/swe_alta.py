@@ -15,7 +15,7 @@ s'hi mesura. Aquí el volum d'aigua es calcula a 50 m combinant:
      2.100 m que tenen neu (G_ref), multiplicat per un factor de cota h(z): 1 per sobre de 2.200 m,
      h_baix per sota de 1.900 m i lineal entremig. h_baix s'ajusta amb les estacions de menys de
      1.900 m (pes igual per estació). Es descarten les lectures de més de 4 m (sensors encallats) i
-     els salts de gruix que la neu caiguda (ERA5-Land al punt de l'estació) no justifica.
+     els salts de gruix que la precipitació (ERA5-Land al punt de l'estació) no justifica.
   3. Densitat: model de Sturm et al. (2010) per a neu alpina, en funció del gruix i del dia de la
      temporada. SWE (mm) = gruix (cm) × densitat (g/cm³) × 10.
 
@@ -50,7 +50,7 @@ ARREL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ARREL, 'scripts'))
 sys.path.insert(0, os.path.join(ARREL, 'validacio'))
 
-VERSIO = 4                      # puja-la si canvia el càlcul: es recalcularan totes les temporades
+VERSIO = 5                      # puja-la si canvia el càlcul: es recalcularan totes les temporades
 DIR = os.path.join(ARREL, 'dades', 'swe_alta')
 F_CALIB = os.path.join(DIR, 'calibracio.json')
 F_RESUM = os.path.join(ARREL, 'dades', 'swe_alta.json')
@@ -73,8 +73,9 @@ MIN_NEU = 2                     # cm: per sota, l'estació no té neu (com la p�
 MIN_EST = 3                     # estacions de referència mínimes per fer servir un dia
 MAX_GRUIX = 400                 # cm: lectures més altes es descarten (sensors encallats o mal calibrats:
                                 # n'hi ha sèries seguides de 5-6 m a 2.300 m, físicament improbables)
-PUJADA_NEU = 3                  # cm de pujada de gruix admesos per mm de neu caiguda (ERA5-Land; ERA5
-                                # subestima la neu a les cotes altes i la neu nova fa ~1 cm per mm)
+PUJADA_NEU = 3                  # cm de pujada de gruix admesos per mm de precipitació d'ERA5-Land. Es fa servir
+                                # la precipitació total i no la neu caiguda perquè a la cel·la (més baixa que
+                                # l'estació) pot ploure quan a l'estació neva; la neu nova fa ~1 cm per mm
 PUJADA_MARGE = 20               # cm de pujada admesos sense nevada (vent, soroll del sensor)
 PUJADA_SENSE_ERA5 = 80          # cm/dia admesos els dies que ERA5-Land encara no té dades
 BAIXADA_MAX = 40                # cm/dia de baixada màxima (fusió + compactació)
@@ -165,7 +166,7 @@ def filtra_salts(serie, nevada):
 
 
 def nevada_era5(est, ini, fi):
-    """{codi: {data: mm d'aigua}} de neu caiguda diària d'ERA5-Land (bilineal) a cada estació."""
+    """{codi: {data: mm}} de precipitació diària d'ERA5-Land (bilineal) a cada estació."""
     import ee
     from actualitza_neu import amb_reintents
     punts = ee.FeatureCollection([ee.Feature(ee.Geometry.Point([v['lon'], v['lat']]), {'codi': k})
@@ -174,7 +175,7 @@ def nevada_era5(est, ini, fi):
     a = ini
     while a <= fi:
         b = min(a + dt.timedelta(days=90), fi + dt.timedelta(days=1))
-        col = ee.ImageCollection(ERA5).filterDate(a.isoformat(), b.isoformat()).select('snowfall_sum')
+        col = ee.ImageCollection(ERA5).filterDate(a.isoformat(), b.isoformat()).select('total_precipitation_sum')
 
         def mostra(img):
             data = ee.Date(img.get('system:time_start')).format('YYYY-MM-dd')
