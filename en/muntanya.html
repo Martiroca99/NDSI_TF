@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=1e954ffb"></script>
+  <script src="i18n/en.js?v=aaf624fa"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>In the mountains · Snow in Numbers</title>
@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og_en.jpg">
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=21">
+  <link rel="stylesheet" href="estil.css?v=23">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/muntanya.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/muntanya.html">
@@ -209,12 +209,13 @@
   <p class="peu m-credits">Sources: Sentinel-2 snow (Copernicus) processed with Google Earth Engine; depth and wind from XEMA (Meteocat, open data); avalanche danger from the BPA (ICGC); webcams from Projecte 4 Estacions (CC BY-NC-SA); forecast and altitudes from Open-Meteo; MODIS snow cover (NASA); ICGC basemaps. Place coordinates are approximate. This page does not replace the avalanche bulletin or your own judgement in the mountains.</p>
 </main>
 
-<footer>
+<footer data-dades="dades/actual.json" data-camp="actualitzat">
   <a href="en/sobre.html" rel="author">Martí Roca Camps</a> · <span id="any"></span> · <a href="en/">Snow in Numbers</a> · <a href="en/clima.html">Climate and trends</a> · <a href="en/hidrologia.html">Snow hydrology</a> · <a href="en/com-funciona.html">How it works</a>
+  <p class="peu-llicencia">Data updated on <time id="dades-act">…</time> · Data and maps licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en" rel="license noopener" target="_blank">CC BY-NC 4.0</a> · Sources: Copernicus Sentinel-2 (ESA), NASA MODIS, ECMWF ERA5-Land, Meteocat (XEMA) and ICGC · <a href="en/sobre.html#citar">How to cite</a></p>
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=11"></script>
+<script src="comu.js?v=12"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>

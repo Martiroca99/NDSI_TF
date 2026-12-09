@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=1e954ffb"></script>
+  <script src="i18n/en.js?v=aaf624fa"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snow in Numbers · Snow in the Catalan Pyrenees every week</title>
@@ -26,11 +26,11 @@
   <meta name="twitter:description" content="Snow-covered area, snow line and aspect in the Catalan Pyrenees, updated every week with Sentinel-2 images.">
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og_en.jpg">
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://martiroca99.github.io/nivomarti/#web", "name": "Snow in Numbers", "alternateName": "Snow in Numbers", "url": "https://martiroca99.github.io/nivomarti/", "inLanguage": "en", "description": "Snow in the Catalan Pyrenees in numbers: snow-covered area, snow line and aspect every week from Sentinel-2 images."}, {"@type": "Dataset", "name": "Snow in Numbers: snow-covered area of the Catalan Pyrenees", "description": "Snow-covered area, snow line and aspect in the Catalan Pyrenees, calculated every week from Sentinel-2 images (NDSI index) and Google Earth Engine, with a MODIS historical series since 2000.", "url": "https://martiroca99.github.io/nivomarti/", "inLanguage": "en", "isAccessibleForFree": true, "keywords": ["snow", "Pyrenees", "Catalonia", "snow line", "Sentinel-2", "NDSI", "MODIS"], "spatialCoverage": {"@type": "Place", "name": "Catalan Pyrenees"}, "temporalCoverage": "2000/..", "creator": {"@type": "Person", "@id": "https://martiroca99.github.io/nivomarti/sobre.html#autor", "name": "Martí Roca Camps", "url": "https://martiroca99.github.io/nivomarti/sobre.html"}}]}
+  {"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://martiroca99.github.io/nivomarti/#web", "name": "Snow in Numbers", "alternateName": "Snow in Numbers", "url": "https://martiroca99.github.io/nivomarti/", "inLanguage": "en", "description": "Snow in the Catalan Pyrenees in numbers: snow-covered area, snow line and aspect every week from Sentinel-2 images."}, {"@type": "Dataset", "name": "Snow in Numbers: snow-covered area of the Catalan Pyrenees", "description": "Snow-covered area, snow line and aspect in the Catalan Pyrenees, calculated every week from Sentinel-2 images (NDSI index) and Google Earth Engine, with a MODIS historical series since 2000.", "url": "https://martiroca99.github.io/nivomarti/", "inLanguage": "en", "isAccessibleForFree": true, "keywords": ["snow", "Pyrenees", "Catalonia", "snow line", "Sentinel-2", "NDSI", "MODIS"], "spatialCoverage": {"@type": "Place", "name": "Catalan Pyrenees"}, "temporalCoverage": "2000/..", "creator": {"@type": "Person", "@id": "https://martiroca99.github.io/nivomarti/sobre.html#autor", "name": "Martí Roca Camps", "url": "https://martiroca99.github.io/nivomarti/sobre.html"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/", "version": "1.2", "creditText": "Roca Camps, M. (2026). La neu en xifres: superfície nevada del Pirineu de Catalunya (mètode v1.2). https://martiroca99.github.io/nivomarti/", "copyrightHolder": {"@id": "https://martiroca99.github.io/nivomarti/sobre.html#autor"}, "isBasedOn": [{"@type": "Dataset", "name": "Copernicus Sentinel-2", "url": "https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-2"}, {"@type": "Dataset", "name": "MODIS MOD10A1/MYD10A1 Snow Cover (NASA)", "url": "https://nsidc.org/data/mod10a1"}, {"@type": "Dataset", "name": "ERA5-Land (ECMWF / Copernicus Climate Change Service)", "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land"}, {"@type": "Dataset", "name": "XEMA, Servei Meteorològic de Catalunya", "url": "https://analisi.transparenciacatalunya.cat/"}, {"@type": "Dataset", "name": "InfoGruixNEU and Avalanche Danger Bulletin (ICGC)", "url": "https://www.icgc.cat/"}]}]}
   </script>
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=21">
+  <link rel="stylesheet" href="estil.css?v=23">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/">
@@ -335,13 +335,14 @@
 
 </main>
 
-<footer>
-  <a href="en/sobre.html" rel="author">Martí Roca Camps</a> · <span id="any"></span> · <a href="en/clima.html">Climate and trends</a> · <a href="en/muntanya.html">In the mountains</a> · <a href="en/hidrologia.html">Snow hydrology</a> · <a href="en/com-funciona.html">How it works</a> · <a href="en/com-funciona.html#dades">Data and credits</a> · <a href="en/sobre.html">About</a> · Viewer built with <a href="https://earthengine.google.com/" target="_blank" rel="noopener">Google Earth Engine</a>
+<footer data-dades="dades/actual.json" data-camp="actualitzat">
+  <a href="en/sobre.html" rel="author">Martí Roca Camps</a> · <span id="any"></span> · <a href="en/clima.html">Climate and trends</a> · <a href="en/muntanya.html">In the mountains</a> · <a href="en/hidrologia.html">Snow hydrology</a> · <a href="en/com-funciona.html">How it works</a> · <a href="en/com-funciona.html#dades">Data and credits</a> · <a href="en/com-funciona.html#descarrega">Download the data (CSV)</a> · <a href="en/sobre.html">About</a> · Viewer built with <a href="https://earthengine.google.com/" target="_blank" rel="noopener">Google Earth Engine</a>
+  <p class="peu-llicencia">Data updated on <time id="dades-act">…</time> · Data and maps licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en" rel="license noopener" target="_blank">CC BY-NC 4.0</a> · Sources: Copernicus Sentinel-2 (ESA), NASA MODIS, ECMWF ERA5-Land, Meteocat (XEMA) and ICGC · <a href="en/sobre.html#citar">How to cite</a></p>
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
 
-<script src="comu.js?v=11"></script>
+<script src="comu.js?v=12"></script>
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=0a4a5f23"></script>
+  <script src="i18n/es.js?v=01b2eda8"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sobre el proyecto · La nieve en cifras</title>
@@ -29,7 +29,7 @@
   {"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://martiroca99.github.io/nivomarti/sobre.html#autor", "name": "Martí Roca Camps", "givenName": "Martí", "familyName": "Roca Camps", "jobTitle": "Geògraf", "description": "Geógrafo colegiado (n.º 3933 del Colegio de Geógrafos), apasionado del montañismo, la nieve, los sistemas de información geográfica y la teledetección.", "memberOf": {"@type": "Organization", "name": "Colegio de Geógrafos"}, "knowsAbout": ["Geografia", "Muntanyisme", "Neu", "Sistemes d'informació geogràfica", "Teledetecció", "Google Earth Engine"], "url": "https://martiroca99.github.io/nivomarti/sobre.html", "email": "mailto:maartiroca@gmail.com", "sameAs": ["https://www.linkedin.com/in/mart%C3%AD-roca-camps-05831314a/", "https://www.instagram.com/martiroca_/"]}, {"@type": "AboutPage", "@id": "https://martiroca99.github.io/nivomarti/sobre.html#pagina", "url": "https://martiroca99.github.io/nivomarti/sobre.html", "name": "Sobre el proyecto", "inLanguage": "es", "isPartOf": {"@id": "https://martiroca99.github.io/nivomarti/#web"}, "about": {"@id": "https://martiroca99.github.io/nivomarti/#web"}, "mainEntity": {"@id": "https://martiroca99.github.io/nivomarti/sobre.html#autor"}, "author": {"@id": "https://martiroca99.github.io/nivomarti/sobre.html#autor"}}]}
   </script>
   <meta name="theme-color" content="#12345f">
-  <link rel="stylesheet" href="estil.css?v=21">
+  <link rel="stylesheet" href="estil.css?v=23">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/sobre.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/sobre.html">
@@ -129,18 +129,24 @@
 
   <h2 id="citar">Cómo citarlo</h2>
   <p>Si usas los datos o los gráficos de esta web en un trabajo, un artículo o una presentación, cítala así:</p>
-  <div class="formula">Roca Camps, M. (2026). <em>La neu en xifres: superfície nevada del Pirineu de Catalunya</em> [web y conjunto de datos]. https://martiroca99.github.io/nivomarti/ (consultado el dd/mm/aaaa).</div>
-  <p>Y recuerda citar también las fuentes originales de los datos (Copernicus, NASA, Meteocat, ICGC, ACA) según sus licencias.</p>
+  <div class="formula cita"><span id="cita-text">Roca Camps, M. (2026). <em>La neu en xifres: superficie nevada del Pirineo de Cataluña</em> (método v1.2) [web y conjunto de datos]. https://martiroca99.github.io/nivomarti/ (consultado el <span class="cita-avui">dd/mm/aaaa</span>).</span><button type="button" class="boto-play" id="cita-copia">Copiar</button></div>
+  <p>Recuerda citar también las fuentes originales de los datos (Copernicus, NASA, ECMWF, Meteocat, ICGC, ACA) según sus licencias.</p>
+  <p><strong>Versión del método.</strong> v1.2 (diciembre de 2026): nieve por NDSI con Sentinel-2 y Cloud Score+, umbrales distintos para bosque y terreno abierto y regla para la nieve en sombra profunda, cota de nieve por franjas de 100 m y serie histórica MODIS desde 2000. Los detalles y el historial de versiones están en la <a href="docs/nota-tecnica-metode.pdf">nota técnica del método</a> (PDF, en catalán).</p>
+
+  <h2 id="llicencia">Licencia</h2>
+  <p>Los datos, mapas y gráficos elaborados en esta web se publican con licencia <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es" rel="license noopener" target="_blank">Creative Commons Reconocimiento-NoComercial 4.0 (CC BY-NC 4.0)</a>: puedes usarlos, copiarlos y adaptarlos para usos no comerciales siempre que cites su autoría. Para un uso comercial, escríbeme.</p>
+  <p>Los datos originales conservan su propia licencia: Copernicus Sentinel-2 (ESA) y ERA5-Land (ECMWF / Copernicus), MODIS (NASA), XEMA (Meteocat, datos abiertos de la Generalitat), InfoGruixNEU y Boletín de Peligro de Aludes (ICGC) y embalses (ACA). La lista completa está en <a href="es/com-funciona.html#dades">Datos y créditos</a>.</p>
 
   <p><a class="tornar" href="es/">← Volver a La nieve en cifras</a></p>
 
 </main>
 
-<footer>
+<footer data-dades="dades/actual.json" data-camp="actualitzat">
   <a href="es/sobre.html" rel="author">Martí Roca Camps</a> · <span id="any"></span> · <a href="es/">La nieve en cifras</a> · Visor hecho con <a href="https://earthengine.google.com/" target="_blank" rel="noopener">Google Earth Engine</a>
+  <p class="peu-llicencia">Datos actualizados el <time id="dades-act">…</time> · Datos y mapas bajo licencia <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es" rel="license noopener" target="_blank">CC BY-NC 4.0</a> · Fuentes: Copernicus Sentinel-2 (ESA), NASA MODIS, ECMWF ERA5-Land, Meteocat (XEMA) e ICGC · <a href="es/sobre.html#citar">Cómo citarlo</a></p>
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=11"></script>
+<script src="comu.js?v=12"></script>
 </body>
 </html>
