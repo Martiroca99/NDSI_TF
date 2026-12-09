@@ -107,7 +107,6 @@ nav .pag.destacada {
   background: linear-gradient(135deg, #3b82f6, #22d3ee); border-color: transparent; box-shadow: 0 4px 16px rgba(34, 211, 238, .35);
 }
 nav .pag.destacada:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(34, 211, 238, .5); }
-nav .pag .nou { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 1px 6px; border-radius: 999px; background: #fff; color: #0e4a8a; }
 nav .pag .fl { transition: transform .2s; }
 nav .pag.destacada:hover .fl { transform: translateX(3px); }
 nav .seccions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: .9rem; }
