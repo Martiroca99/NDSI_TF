@@ -10,10 +10,11 @@ s'hi mesura. Aquí el volum d'aigua es calcula a 50 m combinant:
      l'última observació clara de cada píxel dels 7 dies anteriors. Els píxels que cap imatge no ha
      vist (núvols) prenen la fracció nevada dels píxels vistos de la mateixa zona, franja de 100 m,
      orientació i bosc/no bosc.
+     Les setmanes en què s'ha vist menys del 30 % de la zona no es mostren.
   2. Quant gruix: el gruix mitjà del dia a les estacions automàtiques de la XEMA per sobre de
      2.100 m que tenen neu (G_ref), multiplicat per un factor de cota h(z): 1 per sobre de 2.200 m,
      h_baix per sota de 1.900 m i lineal entremig. h_baix s'ajusta amb les estacions de menys de
-     1.900 m (pes igual per estació).
+     1.900 m (pes igual per estació). Es descarten les lectures de més de 4 m (sensors encallats).
   3. Densitat: model de Sturm et al. (2010) per a neu alpina, en funció del gruix i del dia de la
      temporada. SWE (mm) = gruix (cm) × densitat (g/cm³) × 10.
 
@@ -48,7 +49,7 @@ ARREL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ARREL, 'scripts'))
 sys.path.insert(0, os.path.join(ARREL, 'validacio'))
 
-VERSIO = 2                      # puja-la si canvia el càlcul: es recalcularan totes les temporades
+VERSIO = 3                      # puja-la si canvia el càlcul: es recalcularan totes les temporades
 DIR = os.path.join(ARREL, 'dades', 'swe_alta')
 F_CALIB = os.path.join(DIR, 'calibracio.json')
 F_RESUM = os.path.join(ARREL, 'dades', 'swe_alta.json')
@@ -69,6 +70,9 @@ ALT_REF = 2100                  # estacions de referència (alta muntanya)
 Z_BAIX, Z_ALT = 1900, 2200      # rampa del factor de cota h(z)
 MIN_NEU = 2                     # cm: per sota, l'estació no té neu (com la pàgina de validació)
 MIN_EST = 3                     # estacions de referència mínimes per fer servir un dia
+MAX_GRUIX = 400                 # cm: lectures més altes es descarten (sensors encallats o mal calibrats:
+                                # n'hi ha sèries seguides de 5-6 m a 2.300 m, físicament improbables)
+MIN_VIST = 0.3                  # fracció mínima vista en 7 dies perquè la setmana es mostri al web
 STURM = {'rho_max': 0.5975, 'rho_0': 0.2237, 'k1': 0.0012, 'k2': 0.0038}   # alpina, Sturm et al. 2010
 RHO_MIN = 0.10
 INC_DENSITAT = 0.15             # incertesa relativa de la densitat (RMSE típic dels models de densitat)
@@ -146,6 +150,8 @@ def carrega_validacio():
         ix = {k: i for i, k in enumerate(camps)}
         est.update(t.get('estacions') or {})
         for x in t.get('s2') or []:
+            if x[ix['gruix_cm']] > MAX_GRUIX:
+                continue
             per_dia.setdefault(x[ix['data']], {})[x[ix['codi']]] = x[ix['gruix_cm']]
             if x[ix['clar']]:
                 files.append({'codi': x[ix['codi']], 'data': x[ix['data']], 'g': x[ix['gruix_cm']],
@@ -336,7 +342,7 @@ def gruix_xema(codis, dates):
                 g, gmin, gmax, n = float(f['g']), float(f['gmin']), float(f['gmax']), int(float(f['n']))
             except (KeyError, TypeError, ValueError):
                 continue
-            if g < -5 or g > 600 or n < 3 or (gmax - gmin) > 40:
+            if g < -5 or g > MAX_GRUIX or n < 3 or (gmax - gmin) > 40:
                 continue
             sortida.setdefault(d, {})[f['codi_estacio']] = round(max(g, 0.0), 1)
     return sortida
@@ -521,7 +527,10 @@ def resum():
             v = t['dies'][d]
             if v.get('buit'):
                 return buit
-            return (v['zones'].get(z) or {}).get(k)
+            x = v['zones'].get(z) or {}
+            if k != 'vist' and (x.get('vist') or 0) < MIN_VIST:
+                return None                      # setmana gairebé tota tapada: no es mostra
+            return x.get(k)
         s = {'dies': dates, 'ref_cm': [t['dies'][d].get('ref_cm') for d in dates], 'zones': {}}
         for z in zones:
             s['zones'][z] = {'mm': [camp(d, z, 'swe_mm') for d in dates],
