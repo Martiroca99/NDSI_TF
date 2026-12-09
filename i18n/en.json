@@ -1065,5 +1065,10 @@
  "sense cap imatge clara": "no clear image",
  "km² amb neu": "km² of snow",
  "Cada setmana mostra l'última observació sense núvols de cada punt dels 14 dies anteriors (Sentinel-2).": "Each week shows the latest cloud-free observation of every point over the previous 14 days (Sentinel-2).",
- "<i class=\"m-neu tl-neu\"></i> neu <span><i class=\"m-dubte\"></i> sense cap imatge clara</span>": "<i class=\"m-neu tl-neu\"></i> snow <span><i class=\"m-dubte\"></i> no clear image</span>"
+ "<i class=\"m-neu tl-neu\"></i> neu <span><i class=\"m-dubte\"></i> sense cap imatge clara</span>": "<i class=\"m-neu tl-neu\"></i> snow <span><i class=\"m-dubte\"></i> no clear image</span>",
+ "Superfície nevada per dia i temporada des del 2000": "Snow-covered area per day and season since 2000",
+ "Superfície nevada:": "Snow-covered area:",
+ "80 % o més": "80 % or more",
+ "<i></i>Sense dades": "<i></i>No data",
+ "Passa per sobre del gràfic (o toca'l) per veure el valor de cada dia. La marca taronja indica fins on arriben les dades de la temporada en curs.": "Hover over the chart (or tap it) to see each day's value. The orange mark shows how far the current season's data go."
 }

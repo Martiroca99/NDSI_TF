@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=7ae4ebb4"></script>
+  <script src="i18n/en.js?v=26b2a165"></script>
   <script src="i18n/idioma.js?v=1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>In the mountains · Snow in Numbers</title>
@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=15">
+  <link rel="stylesheet" href="estil.css?v=16">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/muntanya.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/muntanya.html">
@@ -178,8 +178,9 @@
     <label>Zone: <select id="a-zona"></select></label>
     <label>Aspect: <select id="a-or"><option value="total">All</option><option value="N">North</option><option value="E">East</option><option value="S">South</option><option value="O">West</option></select></label>
   </div>
-  <div class="m-atles-cont"><canvas id="a-mapa" class="m-atles" height="300"></canvas><div class="m-atles-info" id="a-info">Hover over the chart to see the value.</div></div>
-  <div class="m-atles-eix"><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span></div>
+  <div class="m-atles-cont"><canvas id="a-mapa" class="m-atles" height="300" role="img" aria-label="Snow-covered area per day and season since 2000"></canvas><div class="m-atles-tip" id="a-tip" hidden></div></div>
+  <div class="m-atles-llegenda"><span>Snow-covered area:</span><span>0 %</span><i class="m-atles-grad" id="a-grad"></i><span>80 % or more</span><span class="m-atles-nd"><i></i>No data</span></div>
+  <p class="m-atles-info">Hover over the chart (or tap it) to see each day's value. The orange mark shows how far the current season's data go.</p>
   <h3 class="m-h3">Typical calendar: probability of finding snow (2000–2025)</h3>
   <div class="m-setmanes" id="a-setmanes"><p class="carregant">Loading…</p></div>
   <p class="peu">Probability = % of seasons in which, that week, more than a quarter of the zone was snow-covered. Data: MODIS MOD10A1/MYD10A1 (500 m), above 1,000 m.</p>
@@ -218,6 +219,6 @@
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="muntanya.js?v=3"></script>
-<script src="muntanya-seccions.js?v=3"></script>
+<script src="muntanya-seccions.js?v=4"></script>
 </body>
 </html>

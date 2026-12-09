@@ -1062,5 +1062,10 @@
  "sense cap imatge clara": "sin ninguna imagen despejada",
  "km² amb neu": "km² con nieve",
  "Cada setmana mostra l'última observació sense núvols de cada punt dels 14 dies anteriors (Sentinel-2).": "Cada semana muestra la última observación sin nubes de cada punto en los 14 días anteriores (Sentinel-2).",
- "<i class=\"m-neu tl-neu\"></i> neu <span><i class=\"m-dubte\"></i> sense cap imatge clara</span>": "<i class=\"m-neu tl-neu\"></i> nieve <span><i class=\"m-dubte\"></i> sin ninguna imagen despejada</span>"
+ "<i class=\"m-neu tl-neu\"></i> neu <span><i class=\"m-dubte\"></i> sense cap imatge clara</span>": "<i class=\"m-neu tl-neu\"></i> nieve <span><i class=\"m-dubte\"></i> sin ninguna imagen despejada</span>",
+ "Superfície nevada per dia i temporada des del 2000": "Superficie nevada por día y temporada desde 2000",
+ "Superfície nevada:": "Superficie nevada:",
+ "80 % o més": "80 % o más",
+ "<i></i>Sense dades": "<i></i>Sin datos",
+ "Passa per sobre del gràfic (o toca'l) per veure el valor de cada dia. La marca taronja indica fins on arriben les dades de la temporada en curs.": "Pasa por encima del gráfico (o tócalo) para ver el valor de cada día. La marca naranja indica hasta dónde llegan los datos de la temporada en curso."
 }
