@@ -725,3 +725,21 @@ section[hidden] { display: none !important; }
   .m-cp-taula tbody th { position: sticky; left: 0; z-index: 1; background: var(--targeta-b); min-width: 7.5em; font-size: .8rem; }
   .m-cp-taula thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--targeta-b); }
 }
+
+/* La temporada setmana a setmana (timelapse.js) */
+.tl-bloc { margin: 18px 0 0; }
+.tl-bloc .barra h3 { margin: 0; }
+.tl-marc { position: relative; aspect-ratio: var(--ratio, 16 / 9); margin-top: 8px; border: 1px solid var(--targeta-vora);
+  border-radius: 10px; overflow: hidden; background: #d6d6d3; }
+.tl-marc img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: fill; }
+.tl-marc .tl-capa:not([src]) { visibility: hidden; }
+.tl-rotul { position: absolute; left: 10px; top: 10px; padding: 3px 10px; border-radius: 999px; font-size: .85rem;
+  background: rgba(15, 23, 42, .78); color: #fff; font-variant-numeric: tabular-nums; }
+.tl-carrega { position: absolute; right: 10px; top: 10px; padding: 3px 10px; border-radius: 999px; font-size: .8rem;
+  background: rgba(15, 23, 42, .6); color: #fff; }
+.tl-control { margin-top: 6px; }
+.tl-control input[type=range] { width: 100%; accent-color: var(--neu); margin: 4px 0 0; }
+.tl-eix { display: flex; justify-content: space-between; font-size: .78rem; color: var(--suau); }
+.tl-nota { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.tl-nota .llegenda-mapa .tl-neu { background: #1d4ed8; margin-left: 0; }
+@media (max-width: 600px) { .tl-rotul { font-size: .78rem; left: 6px; top: 6px; } }

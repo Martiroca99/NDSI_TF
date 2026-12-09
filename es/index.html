@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=88ac69f1"></script>
+  <script src="i18n/es.js?v=dc86a002"></script>
   <script src="i18n/idioma.js?v=1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La nieve en cifras · Nieve en el Pirineo de Cataluña cada semana</title>
@@ -175,6 +175,26 @@
       <div class="linia"></div>
       <input type="range" min="0" max="100" value="50" aria-label="Posición del comparador">
     </div>
+  </div>
+
+  <div class="tl-bloc" id="tl-bloc" hidden>
+    <div class="barra">
+      <h3>La temporada semana a semana</h3>
+      <div class="accions"><button type="button" class="boto-play" id="tl-play" aria-pressed="false">▶ Reproducir</button>
+      <label>Temporada: <select id="tl-temporada"></select></label></div>
+    </div>
+    <div class="tl-marc" id="tl-marc">
+      <img class="tl-fons" id="tl-fons" alt="" decoding="async">
+      <img class="tl-capa" id="tl-capa" alt="Nieve detectada en la semana elegida" decoding="async">
+      <span class="tl-rotul" id="tl-rotul"><b id="tl-data">–</b> <span id="tl-xifra"></span></span>
+      <span class="tl-carrega" id="tl-carrega" hidden>Cargando…</span>
+    </div>
+    <div class="tl-control">
+      <input type="range" id="tl-lliscador" min="0" max="0" value="0" step="1" aria-label="Semana de la temporada">
+      <div class="tl-eix"><span id="tl-ini"></span><span id="tl-fi"></span></div>
+    </div>
+    <p class="nota-grafic tl-nota"><span class="llegenda-mapa"><i class="m-neu tl-neu"></i> nieve <span><i class="m-dubte"></i> sin ninguna imagen despejada</span></span>
+      <span>Cada semana muestra la última observación sin nubes de cada punto en los 14 días anteriores (Sentinel-2).</span></p>
   </div>
 
   <div class="barra" style="margin-top:18px">
@@ -1325,5 +1345,6 @@
 })();
 </script>
 <script src="observacio.js?v=3"></script>
+<script src="timelapse.js?v=1" defer></script>
 </body>
 </html>
