@@ -401,7 +401,7 @@ window.netejaGruix = function (punts, op) {
   });
 })();
 
-// App instal·lable (PWA): service worker i, al mòbil, un avís discret per instal·lar-la
+// App instal·lable (PWA): service worker, botó «Instal·la l'app» al peu i, al mòbil, un avís discret
 (function () {
   var js = document.currentScript && document.currentScript.src;
   if (!js || !('serviceWorker' in navigator)) { return; }
@@ -411,64 +411,137 @@ window.netejaGruix = function (punts, op) {
   });
 
   var dins = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (dins) { return; }   // ja s'està fent servir com a app
+  var ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
   var mobil = window.matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820;
-  if (dins || !mobil) { return; }
-  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-  var visites = 0;
-  try {
-    if (localStorage.getItem('app-avis') === 'no') { return; }
-    visites = (parseInt(localStorage.getItem('app-visites'), 10) || 0) + 1;
-    localStorage.setItem('app-visites', String(visites));
-  } catch (e) { return; }
-
   var lang = (document.documentElement.lang || 'ca').slice(0, 2);
   var T = {
-    ca: { titol: 'Instal·la l\'app', boto: 'Instal·la', tanca: 'Tanca',
+    ca: { titol: 'Instal·la l\'app', boto: 'Instal·la', tanca: 'Tanca', peu: 'Instal·la l\'app',
           text: 'Tingues La neu en xifres a la pantalla d\'inici, també sense connexió.',
-          ios: 'Toca <b>Comparteix</b> <span aria-hidden="true">⬆︎</span> i després <b>Afegeix a la pantalla d\'inici</b>.' },
-    es: { titol: 'Instala la app', boto: 'Instalar', tanca: 'Cerrar',
+          ios: 'Toca <b>Comparteix</b> <span aria-hidden="true">⬆︎</span> i després <b>Afegeix a la pantalla d\'inici</b>.',
+          passosIos: ['Obre aquesta pàgina amb <b>Safari</b>.', 'Toca el botó <b>Comparteix</b> {C} a la barra de baix.',
+                      'Tria <b>Afegeix a la pantalla d\'inici</b> i toca <b>Afegeix</b>.'],
+          passosAndroid: ['Toca el menú <b>⋮</b> de Chrome (a dalt a la dreta).', 'Tria <b>Instal·la l\'aplicació</b> o <b>Afegeix a la pantalla d\'inici</b>.'],
+          passosPc: ['Al Chrome o l\'Edge, fes clic a la icona d\'instal·lar {I} de la barra d\'adreces.', 'O al menú <b>⋮</b>: <b>Desa i comparteix › Instal·la la pàgina com a aplicació</b>.'],
+          fet: 'L\'app s\'obrirà sola, a pantalla completa, i les pàgines que hagis vist es podran consultar sense connexió.' },
+    es: { titol: 'Instala la app', boto: 'Instalar', tanca: 'Cerrar', peu: 'Instala la app',
           text: 'Ten La nieve en cifras en la pantalla de inicio, también sin conexión.',
-          ios: 'Toca <b>Compartir</b> <span aria-hidden="true">⬆︎</span> y luego <b>Añadir a pantalla de inicio</b>.' },
-    en: { titol: 'Install the app', boto: 'Install', tanca: 'Close',
+          ios: 'Toca <b>Compartir</b> <span aria-hidden="true">⬆︎</span> y luego <b>Añadir a pantalla de inicio</b>.',
+          passosIos: ['Abre esta página con <b>Safari</b>.', 'Toca el botón <b>Compartir</b> {C} en la barra inferior.',
+                      'Elige <b>Añadir a pantalla de inicio</b> y toca <b>Añadir</b>.'],
+          passosAndroid: ['Toca el menú <b>⋮</b> de Chrome (arriba a la derecha).', 'Elige <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.'],
+          passosPc: ['En Chrome o Edge, haz clic en el icono de instalar {I} de la barra de direcciones.', 'O en el menú <b>⋮</b>: <b>Guardar y compartir › Instalar página como aplicación</b>.'],
+          fet: 'La app se abrirá a pantalla completa y las páginas que hayas visto se podrán consultar sin conexión.' },
+    en: { titol: 'Install the app', boto: 'Install', tanca: 'Close', peu: 'Install the app',
           text: 'Keep Snow in Numbers on your home screen, offline too.',
-          ios: 'Tap <b>Share</b> <span aria-hidden="true">⬆︎</span> then <b>Add to Home Screen</b>.' }
-  }[lang] || null;
+          ios: 'Tap <b>Share</b> <span aria-hidden="true">⬆︎</span> then <b>Add to Home Screen</b>.',
+          passosIos: ['Open this page in <b>Safari</b>.', 'Tap the <b>Share</b> button {C} in the bottom bar.',
+                      'Choose <b>Add to Home Screen</b> and tap <b>Add</b>.'],
+          passosAndroid: ['Tap Chrome\'s <b>⋮</b> menu (top right).', 'Choose <b>Install app</b> or <b>Add to Home screen</b>.'],
+          passosPc: ['In Chrome or Edge, click the install icon {I} in the address bar.', 'Or in the <b>⋮</b> menu: <b>Save and share › Install page as app</b>.'],
+          fet: 'The app opens full screen, and pages you have visited stay available offline.' }
+  }[lang];
   if (!T) { return; }
+  var ICONA_COMPARTIR = '<svg class="ic" viewBox="0 0 24 24" width="18" height="18" aria-label="⬆︎"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var ICONA_INSTAL = '<svg class="ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5v6M9.5 11 12 13.5 14.5 11M8 20h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ICONA_MOBIL = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v7M9.5 11.5 12 14l2.5-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var iconaApp = new URL('img/app/icona-192.png', sw).href;
 
-  var peticio = null, caixa = null;
+  var st = document.createElement('style');
+  st.textContent = '.avis-app{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2000;display:flex;gap:10px;align-items:center;' +
+    'padding:10px 12px;border-radius:14px;background:var(--pagina,#fff);color:var(--text,#1d2330);border:1px solid var(--targeta-vora,#d4e2f1);' +
+    'box-shadow:0 8px 28px rgba(8,22,46,.28);font-size:.88rem;line-height:1.35;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:avis-app .35s ease-out}' +
+    '.avis-app img{width:40px;height:40px;border-radius:10px;flex:none}.avis-app p{margin:0;flex:1}.avis-app strong{display:block;font-size:.95rem}' +
+    '.avis-app .instal{flex:none;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;background:#12345f;color:#fff;cursor:pointer}' +
+    '.avis-app .tanca,.guia-app .tanca{flex:none;border:0;background:none;color:var(--suau,#5b6475);font-size:1.4rem;line-height:1;padding:4px 6px;cursor:pointer}' +
+    '@keyframes avis-app{from{transform:translateY(120%);opacity:0}}' +
+    'footer .boto-app{display:inline-flex;align-items:center;gap:7px;margin:4px 0 10px;padding:7px 16px;border-radius:999px;border:1px solid rgba(143,193,255,.5);' +
+    'background:rgba(143,193,255,.12);color:#fff;font:inherit;font-weight:600;line-height:1.3;cursor:pointer;transition:background .15s,border-color .15s}' +
+    'footer .boto-app:hover,footer .boto-app:focus-visible{background:rgba(143,193,255,.24);border-color:#fff}' +
+    '.guia-app-fons{position:fixed;inset:0;z-index:2001;background:rgba(8,22,46,.45);display:flex;align-items:flex-end;justify-content:center;padding:12px;animation:guia-fons .2s ease-out}' +
+    '@media(min-width:700px){.guia-app-fons{align-items:center}}' +
+    '.guia-app{position:relative;max-width:420px;width:100%;box-sizing:border-box;padding:18px 20px 16px;border-radius:18px;background:var(--targeta-b,#fff);color:var(--text,#1d2330);' +
+    'border:1px solid var(--targeta-vora,#d4e2f1);box-shadow:0 14px 40px rgba(8,22,46,.35);font-size:.95rem;line-height:1.45;animation:avis-app .3s ease-out;margin-bottom:env(safe-area-inset-bottom)}' +
+    '.guia-app .cap{display:flex;align-items:center;gap:12px;margin-bottom:10px}.guia-app .cap img{width:48px;height:48px;border-radius:12px}' +
+    '.guia-app .tit{margin:0;font-size:1.1rem;flex:1}.guia-app ol{margin:0 0 10px;padding-left:1.3em}.guia-app li{margin:6px 0}' +
+    '.guia-app .ic{vertical-align:-3px;color:var(--neu,#1f6feb)}.guia-app .nota{margin:0;font-size:.85rem;color:var(--suau,#5b6475)}' +
+    '@keyframes guia-fons{from{opacity:0}}' +
+    '@media (prefers-reduced-motion:reduce){.avis-app,.guia-app,.guia-app-fons{animation:none}}';
+  document.head.appendChild(st);
+
+  var peticio = null, caixa = null, boto = null;
+
+  // Finestreta amb els passos (iPhone, o quan el navegador no ofereix el diàleg d'instal·lació)
+  function guia() {
+    var passos = ios ? T.passosIos : (android ? T.passosAndroid : T.passosPc);
+    var fons = document.createElement('div');
+    fons.className = 'guia-app-fons';
+    fons.innerHTML = '<div class="guia-app" role="dialog" aria-modal="true" aria-labelledby="guia-app-t">' +
+      '<div class="cap"><img src="' + iconaApp + '" alt=""><strong class="tit" id="guia-app-t">' + T.titol + '</strong>' +
+      '<button type="button" class="tanca" aria-label="' + T.tanca + '">×</button></div>' +
+      '<ol>' + passos.map(function (p) { return '<li>' + p.replace('{C}', ICONA_COMPARTIR).replace('{I}', ICONA_INSTAL) + '</li>'; }).join('') + '</ol>' +
+      '<p class="nota">' + T.fet + '</p></div>';
+    var abans = document.activeElement;
+    function tanca() { fons.remove(); document.removeEventListener('keydown', tecla); if (abans && abans.focus) { abans.focus(); } }
+    function tecla(e) { if (e.key === 'Escape') { tanca(); } }
+    fons.addEventListener('click', function (e) { if (e.target === fons) { tanca(); } });
+    fons.querySelector('.tanca').addEventListener('click', tanca);
+    document.addEventListener('keydown', tecla);
+    document.body.appendChild(fons);
+    fons.querySelector('.tanca').focus();
+  }
+
+  function instala() {
+    if (!peticio) { guia(); return; }
+    var p = peticio; peticio = null;
+    amaga(false);
+    p.prompt();
+    p.userChoice.then(function (r) { if (r && r.outcome === 'dismissed') { amaga(true); } }).catch(function () {});
+  }
+
+  // Botó al peu de totes les pàgines
+  var peu = document.querySelector('footer');
+  if (peu) {
+    boto = document.createElement('button');
+    boto.type = 'button';
+    boto.className = 'boto-app';
+    boto.innerHTML = ICONA_MOBIL + '<span>' + T.peu + '</span>';
+    boto.addEventListener('click', instala);
+    var envol = document.createElement('div');
+    envol.appendChild(boto);
+    peu.insertBefore(envol, peu.firstChild);
+  }
+
   function amaga(perSempre) {
     if (caixa) { caixa.remove(); caixa = null; }
     if (perSempre) { try { localStorage.setItem('app-avis', 'no'); } catch (e) {} }
   }
+
+  // Avís flotant: només al mòbil, a partir de la segona visita, i fins que es tanca
+  var visites = 0, avisOk = mobil;
+  try {
+    if (localStorage.getItem('app-avis') === 'no') { avisOk = false; }
+    if (avisOk) {
+      visites = (parseInt(localStorage.getItem('app-visites'), 10) || 0) + 1;
+      localStorage.setItem('app-visites', String(visites));
+    }
+  } catch (e) { avisOk = false; }
+
   function mostra() {
-    if (caixa || (!peticio && !ios)) { return; }
-    var st = document.createElement('style');
-    st.textContent = '.avis-app{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2000;display:flex;gap:10px;align-items:center;' +
-      'padding:10px 12px;border-radius:14px;background:var(--pagina,#fff);color:var(--text,#1d2330);border:1px solid var(--targeta-vora,#d4e2f1);' +
-      'box-shadow:0 8px 28px rgba(8,22,46,.28);font-size:.88rem;line-height:1.35;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:avis-app .35s ease-out}' +
-      '.avis-app img{width:40px;height:40px;border-radius:10px;flex:none}.avis-app p{margin:0;flex:1}.avis-app strong{display:block;font-size:.95rem}' +
-      '.avis-app .instal{flex:none;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;background:#12345f;color:#fff}' +
-      '.avis-app .tanca{flex:none;border:0;background:none;color:var(--suau,#5b6475);font-size:1.4rem;line-height:1;padding:4px 6px}' +
-      '@keyframes avis-app{from{transform:translateY(120%);opacity:0}}@media (prefers-reduced-motion:reduce){.avis-app{animation:none}}';
-    document.head.appendChild(st);
+    if (!avisOk || caixa || (!peticio && !ios)) { return; }
     caixa = document.createElement('div');
     caixa.className = 'avis-app';
     caixa.setAttribute('role', 'dialog');
     caixa.setAttribute('aria-label', T.titol);
-    caixa.innerHTML = '<img src="' + new URL('img/app/icona-192.png', sw).href + '" alt="">' +
+    caixa.innerHTML = '<img src="' + iconaApp + '" alt="">' +
       '<p><strong>' + T.titol + '</strong>' + (peticio ? T.text : T.ios) + '</p>' +
       (peticio ? '<button type="button" class="instal">' + T.boto + '</button>' : '') +
       '<button type="button" class="tanca" aria-label="' + T.tanca + '">×</button>';
     caixa.querySelector('.tanca').addEventListener('click', function () { amaga(true); });
     var b = caixa.querySelector('.instal');
-    if (b) {
-      b.addEventListener('click', function () {
-        var p = peticio; peticio = null;
-        amaga(false);
-        p.prompt();
-        p.userChoice.then(function (r) { if (r && r.outcome === 'dismissed') { amaga(true); } });
-      });
-    }
+    if (b) { b.addEventListener('click', instala); }
     document.body.appendChild(caixa);
   }
   window.addEventListener('beforeinstallprompt', function (e) {
@@ -476,7 +549,10 @@ window.netejaGruix = function (punts, op) {
     peticio = e;
     if (visites >= 2) { setTimeout(mostra, 6000); }
   });
-  window.addEventListener('appinstalled', function () { amaga(true); });
+  window.addEventListener('appinstalled', function () {
+    amaga(true);
+    if (boto) { boto.parentNode.remove(); boto = null; }
+  });
   // A l'iPhone no hi ha avís del navegador: s'explica com fer-ho, a partir de la segona visita
   if (ios && visites >= 2) { setTimeout(mostra, 8000); }
 })();
