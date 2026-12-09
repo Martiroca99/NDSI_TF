@@ -30,6 +30,7 @@ import actualitza_neu as an  # noqa: E402
 ARREL = an.ARREL
 DIR = os.path.join(ARREL, 'dades', 'timelapse')
 F_INDEX = os.path.join(DIR, 'index.json')
+VERSIO_FONS = 2             # augmenta-la per refer només el fons
 VERSIO = 1                  # augmenta-la per refer tots els fotogrames (p. ex. si canvia el dibuix)
 FINESTRA = 14               # dies enrere on es busca l'última observació clara de cada píxel
 AMPLE = 1000                # píxels d'amplada dels fotogrames (prou per al mòbil i lleuger)
@@ -74,7 +75,7 @@ def fons(c, lim, mida):
     dem = ee.Image('USGS/SRTMGL1_003').select('elevation')
     ombra = ee.Terrain.hillshade(dem, 315, 40)
     relleu = ombra.visualize(min=60, max=255, palette=['8b8f98', 'f5f5f4'])
-    fora = ee.Image(1).clip(c['geom']).unmask(0).eq(0).selfMask().visualize(palette=['1e293b'], opacity=0.55)
+    fora = ee.Image(1).clip(c['geom']).unmask(0, False).eq(0).selfMask().visualize(palette=['1e293b'], opacity=0.6)
     zones = ee.Image().byte().paint(ee.FeatureCollection(an.ZONES), 1, 1).visualize(palette=['475569'], opacity=0.8)
     ambit = ee.Image().byte().paint(ee.FeatureCollection(an.AOI), 1, 2).visualize(palette=['1e293b'])
     imatge = relleu.blend(fora).blend(zones).blend(ambit)
@@ -152,8 +153,9 @@ def main():
         idx = {'temporades': {}}
     idx.update({'v': VERSIO, 'm': an.VERSIO_MASCARA, 'finestra': FINESTRA, 'mida': list(mida),
                 'limits': [[lim[2], lim[0]], [lim[3], lim[1]]], 'fons': 'dades/timelapse/fons.jpg'})
-    if not mateix_marc or not os.path.exists(os.path.join(DIR, 'fons.jpg')):
+    if not mateix_marc or idx.get('vf') != VERSIO_FONS or not os.path.exists(os.path.join(DIR, 'fons.jpg')):
         an.amb_reintents(lambda: fons(c, lim, mida), 'fons', intents=3)
+        idx['vf'] = VERSIO_FONS
     desa_index(idx)
 
     vells = {f['d']: f for f in idx['temporades'].get(str(any_), [])}
