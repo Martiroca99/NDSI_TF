@@ -1,4 +1,4 @@
-// A la muntanya: Atles de la neu (MODIS 2000–ara), Allaus i condicions (BPA + gruix XEMA) i Neu i aigua (ERA5-Land + ACA).
+// A la muntanya: Atles de la neu (MODIS 2000–ara) i Allaus i condicions (BPA + gruix XEMA). Neu i aigua és ara a hidrologia.js.
 // Cada secció es carrega només quan s'hi arriba fent scroll.
 (function () {
   'use strict';
@@ -174,84 +174,6 @@
       }).catch(function () { $('al-gruix').parentNode.innerHTML = '<p class="carregant">No s\'han pogut carregar les dades de la XEMA.</p>'; });
   }
 
-  // =================== NEU I AIGUA ===================
-  var EMB_ACA = ['Embassament de la Baells (Cercs)', 'Embassament de la Llosa del Cavall (Navès)', 'Embassament de Sant Ponç (Clariana de Cardener)', 'Embassament de Sau (Vilanova de Sau)', 'Embassament de Susqueda (Osor)'];
-  var CAPACITATS = [['Canelles (Noguera Ribagorçana)', 679], ['Rialb (Segre)', 404], ['Santa Anna (Noguera Ribagorçana)', 237], ['Susqueda (Ter)', 233], ['Talarn (Noguera Pallaresa)', 205], ['Sau (Ter)', 165], ['Camarasa (Segre)', 163], ['Escales (Noguera Ribagorçana)', 152], ['La Baells (Llobregat)', 109], ['Oliana (Segre)', 101], ['La Llosa del Cavallé (Cardener)', 80]];
-  function initAigua() {
-    resum().then(function (r) {
-      var a = r.temporades[r.temporades.length - 1], zona = "Tota l'àrea", area = r.arees_km2[zona].total;
-      return Promise.all([temporada(a - 1), temporada(a)]).then(function (t) {
-        var punts = [];
-        t.forEach(function (tt) {
-          var s = tt.era5[zona].swe, d0 = new Date(tt.inici + 'T00:00:00');
-          s.forEach(function (v, i) { if (v != null) { punts.push({ x: d0.getTime() + i * 86400000, y: v * area / 1000 }); } });
-        });
-        var ult = punts[punts.length - 1], hm3 = ult ? ult.y : 0;
-        var dia = new Date(ult.x), md = String(dia.getMonth() + 1).padStart(2, '0') + '-' + String(dia.getDate()).padStart(2, '0');
-        var idx = r.dies_clima.indexOf(md), normal = idx >= 0 ? r.clima[zona].swe.mitjana[idx] * area / 1000 : null;
-        $('w-ara').innerHTML = nf(hm3) + '<span class="unitat">hm³</span>';
-        $('w-ara-d').textContent = 'Pirineu català per sobre de 1.000 m · ' + dia.getDate() + ' ' + MESOS[dia.getMonth()];
-        if (normal) {
-          var pc = Math.round(100 * hm3 / normal);
-          $('w-norm').textContent = pc + ' %';
-          $('w-norm-d').textContent = 'Mitjana 2000–2025 per a aquest dia: ' + nf(normal) + ' hm³';
-        }
-        var ant = r.indicadors[String(a - 1)] && r.indicadors[String(a - 1)][zona];
-        if (ant && ant.swe_max_hm3) { $('w-max').innerHTML = nf(ant.swe_max_hm3) + '<span class="unitat">hm³</span>'; $('w-max-d').textContent = 'El ' + dataCat(ant.data_swe_max) + ' (temporada ' + (a - 1) + '–' + String(a).slice(2) + ')'; }
-        comparacio(hm3, ant && ant.swe_max_hm3);
-        return embassaments(punts);
-      });
-    }).catch(function () { $('w-comp').innerHTML = '<p class="carregant">No s\'han pogut carregar les dades.</p>'; });
-  }
-  function comparacio(hm3, maxAnt) {
-    var max = Math.max.apply(null, CAPACITATS.map(function (c) { return c[1]; }).concat([hm3, maxAnt || 0]));
-    $('w-comp').innerHTML = '<div class="m-comp-fila m-comp-neu"><span>❄ Neu d\'ara</span><span class="m-barra"><i style="width:' + (100 * hm3 / max) + '%"></i></span><b>' + nf(hm3) + ' hm³</b></div>' +
-      (maxAnt ? '<div class="m-comp-fila m-comp-neu2"><span>❄ Màxim de l\'any passat</span><span class="m-barra"><i style="width:' + (100 * maxAnt / max) + '%"></i></span><b>' + nf(maxAnt) + ' hm³</b></div>' : '') +
-      CAPACITATS.map(function (c) {
-        var pc = Math.round(100 * hm3 / c[1]);
-        return '<div class="m-comp-fila"><span>' + esc(c[0]) + '</span><span class="m-barra"><i style="width:' + (100 * c[1] / max) + '%"></i></span><b>' + nf(c[1]) + ' hm³</b>' +
-          '<small>' + quant(hm3, c[1], 'la neu d\'ara') + (maxAnt ? ' · ' + quant(maxAnt, c[1], 'el màxim de l\'any passat') : '') + '</small></div>';
-      }).join('');
-  }
-  function quant(v, cap, qui) {
-    return v >= cap ? qui + ' l\'omple ' + nf(v / cap, 1) + ' cops' : qui + ' n\'ompliria el ' + Math.round(100 * v / cap) + ' %';
-  }
-  function embassaments(neu) {
-    var desde = new Date(neu[0].x).toISOString().slice(0, 19);
-    return socrata('gn9e-3qhr', { $select: 'dia, estaci, volum_embassat, percentatge_volum_embassat', $where: "dia >= '" + desde + "' AND estaci in ('" + EMB_ACA.join("','") + "')", $order: 'dia', $limit: 5000 })
-      .then(function (r) {
-        var cap = {}, perDia = {};
-        r.forEach(function (l) {
-          var v = Number(l.volum_embassat), p = Number(l.percentatge_volum_embassat);
-          if (p > 0) { cap[l.estaci] = v / (p / 100); }
-          (perDia[l.dia.slice(0, 10)] = perDia[l.dia.slice(0, 10)] || {})[l.estaci] = v;
-        });
-        var capTot = EMB_ACA.reduce(function (s, e) { return s + (cap[e] || 0); }, 0);
-        var punts = Object.keys(perDia).sort().filter(function (d) { return Object.keys(perDia[d]).length === EMB_ACA.length; })
-          .map(function (d) { var v = 0; for (var e in perDia[d]) { v += perDia[d][e]; } return { x: new Date(d + 'T00:00:00').getTime(), y: 100 * v / capTot, v: v }; });
-        var ult = punts[punts.length - 1];
-        if (ult) { $('w-emb').textContent = nf(ult.y) + ' %'; $('w-emb-d').textContent = nf(ult.v) + ' de ' + nf(capTot) + ' hm³ · Baells, Llosa, Sant Ponç, Sau i Susqueda'; }
-        grafAigua(neu, punts);
-      }).catch(function () { grafAigua(neu, []); });
-  }
-  function grafAigua(neu, emb) {
-    var s = estil();
-    new Chart($('w-graf'), {
-      type: 'line',
-      data: { datasets: [
-        { label: 'Aigua a la neu (hm³)', data: neu, yAxisID: 'y', borderColor: fosc() ? '#5aa2ff' : '#1f6feb', backgroundColor: 'rgba(31,111,235,.18)', fill: 'origin', pointRadius: 0, borderWidth: 2, tension: 0.2 },
-        { label: 'Embassaments de capçalera (% ple)', data: emb, yAxisID: 'y2', borderColor: '#10b981', pointRadius: 0, borderWidth: 2, tension: 0.2 }
-      ] },
-      options: { maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false },
-        plugins: { legend: { labels: { color: s.c, boxWidth: 14 } },
-          tooltip: { callbacks: { title: function (it) { var d = new Date(it[0].raw.x); return d.getDate() + ' ' + MESOS[d.getMonth()] + ' ' + d.getFullYear(); }, label: function (c) { return c.dataset.label + ': ' + nf(c.raw.y); } } } },
-        scales: { x: { type: 'time', time: { unit: 'month' }, ticks: { color: s.c, callback: function (v) { return MESOS[new Date(v).getMonth()]; } }, grid: { color: s.gr } },
-                  y: { min: 0, position: 'left', title: { display: true, text: 'hm³ a la neu', color: s.c }, ticks: { color: s.c }, grid: { color: s.gr } },
-                  y2: { min: 0, max: 100, position: 'right', title: { display: true, text: '% embassaments', color: s.c }, ticks: { color: s.c, callback: function (v) { return v + ' %'; } }, grid: { display: false } } } }
-    });
-  }
-
   quanEsVegi('atles', initAtles);
   quanEsVegi('allaus', initAllaus);
-  quanEsVegi('aigua', initAigua);
 })();

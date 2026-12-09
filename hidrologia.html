@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ca">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('tema');if(t==='fosc'||t==='clar'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}</script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hidrologia nival · La neu en xifres</title>
+  <meta name="description" content="Hidrologia nival del Pirineu català: equivalent en aigua de la neu (SWE) en hm³, anomalia respecte a 2000–2025, balanç d'acumulació i fusió, volum per conques i comparació amb els embassaments.">
+  <link rel="canonical" href="https://martiroca99.github.io/nivomarti/hidrologia.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ca_ES">
+  <meta property="og:site_name" content="La neu en xifres">
+  <meta property="og:title" content="Hidrologia nival · La neu en xifres">
+  <meta property="og:description" content="Quanta aigua guarda la neu del Pirineu? Volum en hm³, anomalia, balanç de massa, conques i embassaments.">
+  <meta property="og:url" content="https://martiroca99.github.io/nivomarti/hidrologia.html">
+  <meta property="og:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La neu en xifres: muntanyes nevades sota un cel blau de nit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hidrologia nival · La neu en xifres">
+  <meta name="twitter:description" content="Quanta aigua guarda la neu del Pirineu? Volum en hm³, anomalia, balanç de massa, conques i embassaments.">
+  <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta name="theme-color" content="#12345f">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="estil.css?v=11">
+</head>
+<body>
+
+<header>
+  <canvas id="neu-cau" aria-hidden="true"></canvas>
+  <div class="contingut">
+    <h1>Hidrologia nival</h1>
+    <p class="subtitol">La neu com a reserva d'aigua del Pirineu</p>
+    <p class="tecnic">Equivalent en aigua de la neu (SWE) · anomalia i percentils · balanç de massa · volum per conques · embassaments</p>
+    <nav>
+      <div class="pagines" aria-label="Pàgines del web">
+        <a class="pag" href="./">La neu en xifres</a>
+        <a class="pag" href="clima.html">Clima i tendències</a>
+        <a class="pag" href="muntanya.html">A la muntanya</a>
+        <a class="pag" href="hidrologia.html" aria-current="page">Hidrologia nival</a>
+        <a class="pag" href="com-funciona.html">Com funciona</a>
+      </div>
+      <div class="seccions"><span class="et-seccions">En aquesta pàgina:</span>
+        <a href="#reserva">Reserva nival</a>
+        <a href="#corba">Evolució del SWE</a>
+        <a href="#balanc">Balanç de massa</a>
+        <a href="#conques">Per conques</a>
+        <a href="#historic">Sèrie 2000–ara</a>
+        <a href="#embassaments">Embassaments</a>
+        <a href="#metode">Mètode</a>
+      </div>
+    </nav>
+  </div>
+<svg class="muntanyes" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<clipPath id="clip-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath>
+<clipPath id="clip-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath>
+</defs>
+<path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z" fill="#a9c3e3" fill-opacity="0.55"/><clipPath id="ombra-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath><path d="M90 82 L160 104 L98 149Z M260 48 L340 96 L270 141Z M430 70 L520 108 L441 153Z M620 38 L720 94 L632 139Z M820 64 L900 100 L830 145Z M1010 42 L1100 88 L1021 133Z M1190 58 L1290 104 L1202 149Z" fill="#0c2a52" fill-opacity="0.22" clip-path="url(#ombra-far)"/>
+<path d="M1440 0 L0 0 L0 75 L22 71 L44 79 L66 72 L88 77 L110 70 L132 73 L154 69 L176 72 L198 69 L220 73 L242 71 L264 76 L286 67 L308 73 L330 71 L352 78 L374 66 L396 78 L418 70 L440 82 L462 72 L484 81 L506 70 L528 73 L550 71 L572 75 L594 67 L616 74 L638 69 L660 78 L682 70 L704 77 L726 72 L748 73 L770 71 L792 79 L814 69 L836 75 L858 68 L880 77 L902 70 L924 80 L946 68 L968 74 L990 69 L1012 77 L1034 67 L1056 79 L1078 70 L1100 82 L1122 71 L1144 76 L1166 67 L1188 74 L1210 69 L1232 72 L1254 68 L1276 80 L1298 69 L1320 81 L1342 70 L1364 79 L1386 68 L1408 78 L1430 69 L1440 72Z" fill="#ffffff" fill-opacity="0.7" clip-path="url(#clip-far)"/>
+<path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z" fill="#4f78ab" fill-opacity="0.9"/><clipPath id="ombra-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath><path d="M70 128 L150 150 L80 195Z M240 96 L300 126 L247 171Z M380 110 L470 146 L391 191Z M560 92 L640 132 L570 177Z M740 104 L830 146 L751 191Z M930 86 L1020 130 L941 175Z M1120 100 L1210 142 L1131 187Z M1300 98 L1380 132 L1310 177Z" fill="#0a2244" fill-opacity="0.3" clip-path="url(#ombra-mid)"/>
+<path d="M1440 0 L0 0 L0 130 L22 116 L44 127 L66 118 L88 123 L110 118 L132 128 L154 116 L176 130 L198 120 L220 126 L242 118 L264 122 L286 119 L308 124 L330 121 L352 123 L374 117 L396 123 L418 121 L440 126 L462 117 L484 123 L506 119 L528 127 L550 117 L572 130 L594 117 L616 125 L638 120 L660 126 L682 117 L704 132 L726 121 L748 124 L770 121 L792 124 L814 119 L836 128 L858 120 L880 122 L902 119 L924 126 L946 119 L968 132 L990 118 L1012 127 L1034 118 L1056 129 L1078 122 L1100 131 L1122 117 L1144 131 L1166 117 L1188 126 L1210 120 L1232 123 L1254 118 L1276 123 L1298 122 L1320 124 L1342 121 L1364 125 L1386 122 L1408 122 L1430 121 L1440 122Z" fill="#ffffff" fill-opacity="0.85" clip-path="url(#clip-mid)"/>
+<path d="M0 220 L0 176 L110 150 L200 176 L320 140 L420 180 L540 152 L650 184 L780 146 L900 182 L1010 156 L1130 186 L1250 150 L1360 178 L1440 160 L1440 220Z" class="primer-pla" fill="#ecf3fa" fill-opacity="1"/>
+</svg>
+</header>
+
+<div class="tria-clima" id="tria">
+  <label>Zona: <select id="h-zona"></select></label>
+  <label>Temporada: <select id="h-temp"></select></label>
+  <label>Unitats: <select id="h-unitat"><option value="hm3">Volum (hm³)</option><option value="mm">Làmina d'aigua (mm)</option></select></label>
+</div>
+
+<section class="dades revela" id="reserva">
+  <h2>Reserva nival</h2>
+  <div class="avis" id="h-avis" hidden></div>
+  <p class="intro-clima">L'equivalent en aigua de la neu (<abbr title="Snow Water Equivalent">SWE</abbr>) és la làmina d'aigua que resultaria de fondre tot el mantell. Multiplicat per la superfície de la zona dona el volum d'aigua emmagatzemat en forma de neu: la reserva que alimentarà l'escolament de fusió dels rius pirinencs a la primavera.</p>
+  <div class="estat">
+    <div class="xifra"><span class="etiqueta">Volum d'aigua a la neu (SWE)</span><span class="valor" id="k-vol">–</span><span class="detall" id="k-vol-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Làmina d'aigua mitjana</span><span class="valor" id="k-mm">–</span><span class="detall" id="k-mm-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Anomalia respecte a 2000–2025</span><span class="valor" id="k-anom">–</span><span class="detall" id="k-anom-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Embassaments de capçalera (Ter i Llobregat)</span><span class="valor" id="k-emb">–</span><span class="detall" id="k-emb-d"></span></div>
+  </div>
+</section>
+
+<section class="dades revela" id="corba">
+  <h2>Evolució del SWE i climatologia</h2>
+  <p class="intro-clima">La temporada actual comparada amb la distribució de totes les temporades 2000–2025 per a cada dia de l'any hidrològic nival (1 d'octubre – 31 de juliol): mínim–màxim, percentils 10–90 i mitjana.</p>
+  <div class="grafics">
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-corba">Equivalent en aigua de la neu</h3></div>
+      <div class="lloc lloc-alt"><canvas id="g-corba"></canvas></div>
+      <p class="nota-grafic" id="n-corba"></p></div>
+  </div>
+</section>
+
+<section class="dades revela" id="balanc">
+  <h2>Balanç de massa de la temporada</h2>
+  <p class="intro-clima">El mantell és un dipòsit amb entrades i sortides: <b>acumulació</b> (precipitació en forma de neu) i <b>ablació</b> (fusió, que passa al sòl i als rius). La diferència és el que queda emmagatzemat. El residu del balanç correspon a sublimació, pluja sobre neu i ajustos del model.</p>
+  <div class="estat">
+    <div class="xifra"><span class="etiqueta">Acumulació (neu caiguda)</span><span class="valor" id="b-acu">–</span><span class="detall" id="b-acu-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Ablació (fusió)</span><span class="valor" id="b-abl">–</span><span class="detall" id="b-abl-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Emmagatzemat (última dada)</span><span class="valor" id="b-emm">–</span><span class="detall" id="b-emm-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Taxa de fusió (7 dies)</span><span class="valor" id="b-taxa">–</span><span class="detall" id="b-taxa-d"></span></div>
+  </div>
+  <div class="grafics">
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-balanc">Acumulació, ablació i emmagatzematge acumulats</h3></div>
+      <div class="lloc lloc-alt"><canvas id="g-balanc"></canvas></div>
+      <p class="nota-grafic">Corbes acumulades des de l'1 d'octubre. L'ablació acumulada és, en primera aproximació, l'aigua de fusió que la neu ja ha cedit a la xarxa fluvial.</p></div>
+  </div>
+</section>
+
+<section class="dades revela" id="conques">
+  <h2>Distribució per conques</h2>
+  <p class="intro-clima">Reserva nival de cada zona del Pirineu català per sobre de 1.000 m i riu principal que en recull la fusió. La Val d'Aran drena cap a la Garona (vessant atlàntic); les Nogueres i el Segre cap a l'Ebre; el Ter i el Llobregat són conques internes de Catalunya.</p>
+  <div class="grafics">
+    <div class="grafic"><h3>Anomalia del SWE per zona</h3><div class="m-mapa-lloc" id="c-mapa"></div>
+      <div class="bpa-escala" id="c-escala"></div></div>
+    <div class="grafic"><h3>Contribució de cada zona al volum total</h3><div id="c-barres" class="m-comp"><p class="carregant">Carregant…</p></div></div>
+  </div>
+  <div class="taula-wrap" style="margin-top:14px"><table class="taula" id="c-taula">
+    <thead><tr><th>Zona</th><th class="n">SWE</th><th class="n">Volum</th><th class="n">% normal</th><th class="n" id="c-th-max">Pic temporada passada</th><th class="n">Àrea &gt; 1.000 m</th><th>Riu principal</th><th>Vessant</th></tr></thead>
+    <tbody></tbody></table></div>
+  <p class="peu">Toca una fila o una zona del mapa per veure-la a la resta de la pàgina. Assignació a conques aproximada: algunes zones (Prepirineu, Ribagorçana – Vall Fosca) en drenen més d'una.</p>
+</section>
+
+<section class="dades revela" id="historic">
+  <h2>Sèrie 2000–ara</h2>
+  <p class="intro-clima">Màxim anual de la reserva nival (pic de SWE) de cada temporada i calendari de fusió: des del dia del pic fins que el model deixa de tenir neu a la zona.</p>
+  <div class="grafics">
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-pic">Pic de SWE per temporada</h3></div>
+      <div class="lloc lloc-alt"><canvas id="g-pic"></canvas></div>
+      <p class="nota-grafic" id="n-pic"></p></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>Període de fusió: del pic a la desaparició de la neu</h3></div>
+      <div class="lloc lloc-alt"><canvas id="g-fusio"></canvas></div>
+      <p class="nota-grafic">Cada barra va del dia del màxim de SWE al dia en què el SWE de la zona arriba a zero. La taxa de fusió mitjana és la del període entre aquests dos dies.</p></div>
+  </div>
+  <div class="records" id="h-records"></div>
+</section>
+
+<section class="dades revela" id="embassaments">
+  <h2>Neu i embassaments</h2>
+  <p class="intro-clima">La neu actua com un embassament natural que regula el règim dels rius: reté la precipitació hivernal i l'allibera a la primavera. Aquí es compara la reserva nival de tot el Pirineu català amb els embassaments.</p>
+  <div class="grafics">
+    <div class="grafic ample"><h3>Aigua a la neu (hm³) i embassaments de capçalera (% ple), últims 15 mesos</h3><div class="lloc"><canvas id="w-graf"></canvas></div>
+      <p class="peu">Embassaments de la Baells, la Llosa del Cavallé, Sant Ponç, Sau i Susqueda (Agència Catalana de l'Aigua, dades obertes diàries). Aigua a la neu: ERA5-Land per sobre de 1.000 m.</p></div>
+    <div class="grafic ample"><h3>Quants embassaments «hi caben» a la neu d'ara?</h3><div id="w-comp" class="m-comp"><p class="carregant">Carregant…</p></div>
+      <p class="peu">Capacitat total de cada embassament. Els del Segre i les Nogueres (conca de l'Ebre) no publiquen dades obertes accessibles des del navegador, per això en mostrem la capacitat.</p></div>
+  </div>
+</section>
+
+<section class="dades revela" id="metode">
+  <h2>Mètode i limitacions</h2>
+  <div class="m-metode">
+    <p><b>Font.</b> SWE, neu caiguda i fusió diàries del reanàlisi <a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land" target="_blank" rel="noopener">ERA5-Land</a> (Copernicus/ECMWF, ≈ 9 km), agregades per zona amb Google Earth Engine només als píxels per sobre de 1.000 m (SRTM). Es recalcula cada setmana; ERA5-Land té uns 5 dies de retard.</p>
+    <p><b>Volum.</b> V (hm³) = SWE (mm) × A (km²) / 1.000, on A és la superfície de la zona per sobre de 1.000 m. 1 mm de SWE sobre 1 km² són 1.000 m³.</p>
+    <p><b>Climatologia.</b> Mitjana, percentils 10 i 90, mínim i màxim diaris de les temporades completes 2000–01 a 2025–26. L'anomalia és el volum actual dividit per la mitjana del mateix dia.</p>
+    <p><b>Limitacions.</b> Amb cel·les de 9 km el relleu queda molt suavitzat: les carenes i les cotes altes, on hi ha més neu, pesen poc, i ERA5-Land tendeix a subestimar el SWE absolut al Pirineu. Els valors s'han de llegir sobretot com un índex relatiu (comparació entre anys i zones) més que com un volum exacte. La fusió no equival directament a cabal: part s'infiltra, s'evapora o arriba als rius setmanes després.</p>
+    <p><b>Embassaments.</b> Volum diari dels embassaments de les conques internes (<a href="https://analisi.transparenciacatalunya.cat/d/gn9e-3qhr" target="_blank" rel="noopener">ACA, dades obertes</a>). Capacitats dels de la conca de l'Ebre segons la CHE.</p>
+    <p>Més detalls de com es calcula tot a <a href="com-funciona.html">Com funciona</a> i la tendència a llarg termini a <a href="clima.html#aigua">Clima i tendències</a>.</p>
+  </div>
+</section>
+
+<footer>
+  Martí Roca Camps · <span id="any"></span> · <a href="./">La neu en xifres</a> · <a href="clima.html">Clima i tendències</a> · <a href="muntanya.html">A la muntanya</a> · <a href="com-funciona.html">Com funciona</a>
+  <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
+</footer>
+
+<script src="comu.js?v=5"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/chart.umd.js"></script>
+<script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
+<script src="hidrologia.js?v=1"></script>
+</body>
+</html>
