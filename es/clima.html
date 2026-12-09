@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=8fb5f511"></script>
+  <script src="i18n/es.js?v=44d5a5b7"></script>
   <script src="i18n/idioma.js?v=1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clima y tendencias · La nieve en cifras</title>
@@ -26,7 +26,7 @@
   <meta name="twitter:description" content="Cómo ha cambiado la nieve en el Pirineo desde 2000: tendencia, temporadas récord, agua en la nieve, isoterma de 0 °C y fusión.">
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
   <meta name="theme-color" content="#12345f">
-  <link rel="stylesheet" href="estil.css?v=11">
+  <link rel="stylesheet" href="estil.css?v=13">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/clima.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/clima.html">
@@ -54,9 +54,9 @@
         <a class="pag" href="es/validacio.html">Validación</a>
       </div>
       <div class="seccions"><span class="et-seccions">En esta página:</span>
+        <a href="es/clima.html#historia">Desde 2000</a>
         <a href="es/clima.html#context">La temporada</a>
         <a href="es/clima.html#aigua">Agua en la nieve</a>
-        <a href="es/clima.html#historia">Desde 2000</a>
         <a href="es/clima.html#isoterma">Isoterma 0 °C</a>
         <a href="es/clima.html#fusio">Fusión y albedo</a>
         <a href="es/clima.html#ranquing">Ranking</a>
@@ -80,6 +80,19 @@
   <label>Zona: <select id="c-zona"></select></label>
   <label>Temporada: <select id="c-temp"></select></label>
 </div>
+
+<section class="dades revela" id="historia">
+  <h2>Desde 2000: la tendencia</h2>
+  <p class="intro-clima">Cada barra es una temporada. La línea discontinua es la tendencia lineal: si baja, cada año hay menos.</p>
+  <div class="grafics">
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="h-titol">Días de nieve por temporada</h3>
+      <div class="xips" id="h-xips"></div></div>
+      <div class="lloc lloc-alt"><canvas id="g-hist"></canvas></div>
+      <div class="franges" id="h-franges" aria-hidden="true"></div>
+      <p class="nota-grafic" id="t-hist"></p></div>
+  </div>
+  <div class="records" id="h-records"></div>
+</section>
 
 <section class="dades revela" id="context">
   <h2>La temporada en contexto</h2>
@@ -108,19 +121,6 @@
       <div class="lloc"><canvas id="g-bal"></canvas></div>
       <p class="nota-grafic">Barras hacia arriba: nieve nueva. Barras hacia abajo: nieve fundida. 1 mm = 1 litro por metro cuadrado.</p></div>
   </div>
-</section>
-
-<section class="dades revela" id="historia">
-  <h2>Desde 2000: la tendencia</h2>
-  <p class="intro-clima">Cada barra es una temporada. La línea discontinua es la tendencia lineal: si baja, cada año hay menos.</p>
-  <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3 id="h-titol">Días de nieve por temporada</h3>
-      <div class="xips" id="h-xips"></div></div>
-      <div class="lloc lloc-alt"><canvas id="g-hist"></canvas></div>
-      <div class="franges" id="h-franges" aria-hidden="true"></div>
-      <p class="nota-grafic" id="t-hist"></p></div>
-  </div>
-  <div class="records" id="h-records"></div>
 </section>
 
 <section class="dades revela" id="isoterma">
@@ -181,7 +181,7 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=5"></script>
+<script src="comu.js?v=7"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="clima.js?v=3"></script>
