@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=1a15a707"></script>
+  <script src="i18n/en.js?v=36ac88c5"></script>
   <script src="i18n/idioma.js?v=1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How it works · Snow in Numbers</title>
@@ -120,7 +120,7 @@
       <p>Normalised Difference Snow Index:</p>
       <div class="formula">NDSI = (B3 − B11) / (B3 + B11)</div>
       <p>A pixel is snow if NDSI exceeds the threshold (0.5 in open areas and 0.4 in forest) and near-infrared reflectance (B8) is above 0.11, to rule out water.</p>
-      <p>Snow mixed with rock (NDSI ≥ 0.4 and red B4 &gt; 0.2) and snow on shaded north-facing slopes (NDSI ≥ 0.6, even if dark; and in deep shade, NDSI ≥ 0.88 with almost zero B11) also count as snow, outside lakes. Pixels that the cloud filter flags as cloud but have a clear snow signature are treated as seen. On the map, snow patches (NDSI 0.2–0.4 and a bright pixel) are shown in light blue, but they do not count in the numbers.</p>
+      <p>Snow mixed with rock (NDSI ≥ 0.4 and red B4 &gt; 0.2) and snow on shaded north-facing slopes (NDSI ≥ 0.6, even if dark; and in deep shade, NDSI ≥ 0.88 with almost zero B11) also count as snow, outside lakes. Pixels that the cloud filter flags as cloud but have a clear snow signature are treated as seen. On the map, snow patches (bright pixels with NDSI ≥ 0.1 that fall short of snow: snow mixed with rock or with sparse trees) are shown in light blue, but they do not count in the numbers.</p>
     </div>
     <div class="targeta">
       <h3>3 · Bands and strata</h3>
