@@ -37,6 +37,36 @@
   function ultim(s) { for (var i = s.length - 1; i >= 0; i--) { if (s[i] != null) { return i; } } return -1; }
 
   var E = { zona: TOT, unitat: 'hm3', grafs: {}, temps: {} };
+
+  // =================== ALTA RESOLUCIÓ (Sentinel-2 + ERA5-Land + XEMA) ===================
+  var LILA = '#7c3aed';
+  function alta(a, z) {
+    var t = E.alta && E.alta.temporades[String(a)], s = t && t.zones[z || E.zona];
+    if (!s) { return null; }
+    var ar = E.alta.arees_km2[z || E.zona] || area(z);
+    function conv(v) { return v == null ? null : (E.unitat === 'hm3' ? v * ar / 1000 : v); }
+    return { t: t, s: s, area: ar, conv: conv };
+  }
+  function idxDia(iso) { return E.r.dies_clima.indexOf(iso.slice(5, 10) === '02-29' ? '02-28' : iso.slice(5, 10)); }
+  function ultimAlta(a, z) {
+    var x = alta(a, z);
+    if (!x) { return null; }
+    for (var i = x.t.dies.length - 1; i >= 0; i--) {
+      if (x.s.mm[i] != null) { return { x: x, i: i, d: x.t.dies[i], mm: x.s.mm[i], era5: x.s.era5[i] }; }
+    }
+    return null;
+  }
+  function metodeAlta() {
+    var v = E.alta.validacio, m = v.estacions.loso, e = v.era5.loso, md = v.estacions.mitjana_diaria;
+    function pc(x) { return (x > 0 ? '+' : '') + Math.round(100 * x) + ' %'; }
+    $('m-alta-v').hidden = false;
+    $('m-alta-v').innerHTML = '<b>' + esc('Validació amb les estacions') + '.</b> ' + esc('Deixant fora cada estació i predint-la amb les altres') + ' (' + nf(m.n) + ' ' + esc('dies-estació amb neu') + ', ' + E.alta.n_estacions + ' ' + esc('estacions') + '): ' +
+      esc('biaix del gruix') + ' ' + pc(m.biaix_rel) + ' (' + esc('ERA5-Land sol') + ': ' + pc(e.biaix_rel) + ') · ' +
+      esc('error absolut mitjà') + ' ' + nf(m.mae_cm) + ' cm (' + esc('ERA5-Land sol') + ': ' + nf(e.mae_cm) + ' cm) · ' +
+      esc('eficiència de Nash-Sutcliffe') + ' ' + nf(m.nse, 2) + ' (' + esc('ERA5-Land sol') + ': ' + nf(e.nse, 2) + '). ' +
+      '<span> ' + esc('Un punt concret pot tenir molta més o molta menys neu (vent, ombra, relleu), però l\'error de la mitjana de totes les estacions d\'un dia és molt menor') + '.</span>' +
+      '<span> ' + esc('Error de la mitjana diària') + ' (80 % ' + esc('dels dies') + '): ' + pc(Math.exp(-md.ln_q90) - 1) + ' / ' + pc(Math.exp(-md.ln_q10) - 1) + '.</span>';
+  }
   function area(z) { return E.r.arees_km2[z || E.zona].total; }
   function u(mm, z) { return mm == null ? null : (E.unitat === 'hm3' ? mm * area(z) / 1000 : mm); }
   function uTxt() { return E.unitat === 'hm3' ? 'hm³' : 'mm'; }
@@ -74,8 +104,10 @@
     $('h-temp').addEventListener('change', function () { E.temp = Number(this.value); pintaTemporada(); });
     $('h-unitat').addEventListener('change', function () { E.unitat = this.value; pintaTot(); });
     $('c-th-max').textContent = 'Pic ' + nomTemp(E.actual - 1);
-    return Promise.all([temporada(E.actual), temporada(E.actual - 1)]);
+    return Promise.all([temporada(E.actual), temporada(E.actual - 1),
+      json('dades/swe_alta.json').then(function (a) { E.alta = a && a.temporades && Object.keys(a.temporades).length ? a : null; }, function () {})]);
   }).then(function () {
+    if (E.alta) { $('k-alta-c').hidden = false; $('m-alta-p').hidden = false; document.querySelectorAll('.c-alta').forEach(function (x) { x.hidden = false; }); metodeAlta(); }
     pintaTot();
     mapaConques();
     initEmbassaments();
@@ -110,6 +142,13 @@
         $('k-anom').textContent = pc + ' %';
         $('k-anom-d').textContent = posicio(s) + ' · mitjana ' + nf(s.mitjana * area() / 1000) + ' hm³';
       } else { $('k-anom').textContent = '–'; $('k-anom-d').textContent = 'En aquesta data normalment encara no hi ha neu'; }
+      var a = ultimAlta(E.actual);
+      if (a) {
+        var cv = a.x.conv, fb = E.alta.factor_baix, fa = E.alta.factor_alt, dd = new Date(a.d + 'T00:00:00'), d = E.unitat === 'mm' ? 1 : 0;
+        $('k-alta').innerHTML = nf(cv(a.mm), d) + '<span class="unitat">' + uTxt() + '</span>';
+        $('k-alta-d').textContent = 'Interval del 80 %: ' + nf(cv(a.mm * fb), d) + '–' + nf(cv(a.mm * fa), d) + ' ' + uTxt() + ' · ' +
+          (a.era5 > 0.05 ? nf(a.mm / a.era5, 1) + ' vegades ERA5-Land · ' : '') + dd.getDate() + ' ' + MESOS[dd.getMonth()];
+      } else if (E.alta) { $('k-alta').textContent = '–'; $('k-alta-d').textContent = 'Encara no hi ha cap estimació aquesta temporada'; }
     });
   }
 
@@ -127,17 +166,32 @@
     if (ant) { ds.push({ label: nomTemp(E.temp - 1), data: m(ant.era5[E.zona].swe), borderColor: '#94a3b8', borderWidth: 1.5, pointRadius: 0 }); }
     ds.push({ label: nomTemp(E.temp), data: m(t.era5[E.zona].swe), borderColor: '#e11d48', borderWidth: 2.5, pointRadius: 0 });
     ds.forEach(function (d) { d.tension = 0.2; d.spanGaps = false; });
+    var x = alta(E.temp);
+    if (x) {
+      var lin = dies.map(function () { return null; }), baix = lin.slice(), alt = lin.slice();
+      x.t.dies.forEach(function (d, i) {
+        var k = idxDia(d);
+        if (k < 0) { return; }
+        if (x.s.mm[i] == null) { return; }
+        lin[k] = x.conv(x.s.mm[i]); baix[k] = x.conv(x.s.mm[i] * E.alta.factor_baix); alt[k] = x.conv(x.s.mm[i] * E.alta.factor_alt);
+      });
+      ds.push({ label: 'Alta res. P90', data: alt, borderWidth: 0, pointRadius: 0, fill: false, spanGaps: true, tension: 0.2 });
+      ds.push({ label: 'Interval 80 % (alta res.)', data: baix, borderWidth: 0, pointRadius: 0, fill: '-1', spanGaps: true, tension: 0.2, backgroundColor: fosc() ? 'rgba(167,139,250,.22)' : 'rgba(124,58,237,.13)' });
+      ds.push({ label: 'Alta resolució (Sentinel-2 + estacions)', data: lin, borderColor: LILA, backgroundColor: LILA, borderWidth: 2, pointRadius: 2.5, spanGaps: true, tension: 0.2 });
+    }
     $('t-corba').textContent = 'Equivalent en aigua de la neu (' + uTxt() + ') · ' + nomZona(E.zona);
     graf('g-corba', {
       type: 'line', data: { labels: dies.map(etDia), datasets: ds },
       options: { maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false },
-        plugins: { legend: { labels: { color: s.c, boxWidth: 12, filter: function (l) { return l.text !== 'Màxim' && l.text !== 'P90'; } } },
-          tooltip: { filter: function (it) { return it.raw != null; }, callbacks: { label: function (x) { return x.dataset.label.replace('Mínim–màxim', 'Mínim').replace('Percentils 10–90', 'P10') + ': ' + nf(x.raw, E.unitat === 'mm' ? 1 : 0) + ' ' + uTxt(); } } } },
+        plugins: { legend: { labels: { color: s.c, boxWidth: 12, filter: function (l) { return l.text !== 'Màxim' && l.text !== 'P90' && l.text !== 'Alta res. P90'; } } },
+          tooltip: { filter: function (it) { return it.raw != null; }, callbacks: { label: function (x) { return x.dataset.label.replace('Mínim–màxim', 'Mínim').replace('Percentils 10–90', 'P10').replace('Interval 80 % (alta res.)', 'Alta res. P10') + ': ' + nf(x.raw, E.unitat === 'mm' ? 1 : 0) + ' ' + uTxt(); } } } },
         scales: { x: { ticks: { color: s.c, autoSkip: false, maxRotation: 0, callback: function (v, i) { return dies[i].slice(3) === '01' ? MESOS[Number(dies[i].slice(0, 2)) - 1] : null; } }, grid: { color: s.gr } },
                   y: { min: 0, title: { display: true, text: uTxt(), color: s.c }, ticks: { color: s.c }, grid: { color: s.gr } } } }
     });
     var st = estat(t, E.zona);
     $('n-corba').textContent = st ? 'Última dada (' + etDia(st.md) + '): ' + fmtU(st.swe) + (st.mitjana > 0.05 ? ', ' + Math.round(100 * st.swe / st.mitjana) + ' % de la mitjana. ' + posicio(st) + '.' : '.') : '';
+    var na = x ? 'En lila, l\'estimació setmanal d\'alta resolució (Sentinel-2 + estacions), que recupera la neu de les cotes altes.' : (E.alta && E.temp < 2016 ? 'L\'estimació d\'alta resolució comença la temporada 2016–17.' : '');
+    if (na) { var sp = document.createElement('span'); sp.textContent = na; $('n-corba').appendChild(document.createTextNode(' ')); $('n-corba').appendChild(sp); }
   }
 
   // =================== BALANÇ ===================
@@ -177,7 +231,8 @@
     return E.r.zones.filter(function (z) { return z !== TOT; }).map(function (z) {
       var s = estat(t, z), ind = E.r.indicadors[String(E.actual - 1)] && E.r.indicadors[String(E.actual - 1)][z];
       var swe = s ? s.swe : 0, mit = s ? s.mitjana : null;
-      return { z: z, swe: swe, vol: swe * area(z) / 1000, pc: mit > 0.05 ? Math.round(100 * swe / mit) : null, pic: ind && ind.swe_max_hm3 };
+      var a = ultimAlta(E.actual, z);
+      return { z: z, swe: swe, vol: swe * area(z) / 1000, pc: mit > 0.05 ? Math.round(100 * swe / mit) : null, pic: ind && ind.swe_max_hm3, alta: a ? a.mm * a.x.area / 1000 : null };
     });
   }
   function pintaConques() {
@@ -185,7 +240,7 @@
       var f = filesConques(t); E.files = f; var tot = f.reduce(function (x, y) { return x + y.vol; }, 0);
       $('c-taula').querySelector('tbody').innerHTML = f.map(function (r) {
         return '<tr data-z="' + esc(r.z) + '"' + (r.z === E.zona ? ' class="triada"' : '') + '><td>' + esc(r.z) + '</td>' +
-          '<td class="n">' + nf(r.swe, r.swe < 10 ? 1 : 0) + ' mm</td><td class="n">' + nf(r.vol, r.vol < 10 ? 1 : 0) + ' hm³</td>' +
+          '<td class="n">' + nf(r.swe, r.swe < 10 ? 1 : 0) + ' mm</td><td class="n">' + nf(r.vol, r.vol < 10 ? 1 : 0) + ' hm³</td>' + (E.alta ? '<td class="n c-alta">' + (r.alta == null ? '–' : nf(r.alta, r.alta < 10 ? 1 : 0) + ' hm³') + '</td>' : '') +
           '<td class="n"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:' + colorAnom(r.pc) + '"></i>' + (r.pc == null ? '–' : r.pc + ' %') + '</td><td class="n">' + (r.pic ? nf(r.pic) + ' hm³' : '–') + '</td>' +
           '<td class="n">' + nf(area(r.z)) + ' km²</td><td>' + esc(RIUS[r.z] ? RIUS[r.z][0] : '') + '</td><td>' + esc(RIUS[r.z] ? RIUS[r.z][1] : '') + '</td></tr>';
       }).join('');
@@ -197,7 +252,31 @@
       }).join('');
       $('c-escala').innerHTML = ESCALA.map(function (e) { return '<span><i style="background:' + e[1] + '"></i>' + e[2] + '</span>'; }).join('') + '<span><i style="background:#cfd6e0"></i>Sense referència</span>';
       if (E.capa) { E.capa.setStyle(estilZona); }
+      pintaFranges();
     });
+  }
+  function pintaFranges() {
+    var t = E.alta && E.alta.temporades[String(E.actual)];
+    if (!t || !t.franges) { return; }
+    var cl = Object.keys(t.franges).sort(function (a, b) { return a - b; }), s = estil();
+    var et = cl.map(function (c) { var c2 = Number(c) + 200; return c2 > 3000 ? '> ' + nf(Number(c)) + ' m' : nf(Number(c)) + '–' + nf(c2) + ' m'; });
+    var fb = E.alta.factor_baix, fa = E.alta.factor_alt, dd = new Date(t.data_franges + 'T00:00:00');
+    $('c-franges-g').hidden = false;
+    $('t-franges').textContent = 'On és l\'aigua: volum per franja de cota · Tot el Pirineu català · ' + dd.getDate() + ' ' + MESOS[dd.getMonth()];
+    graf('g-franges', {
+      type: 'bar', data: { labels: et, datasets: [
+        { label: 'Alta resolució (Sentinel-2 + estacions)', data: cl.map(function (c) { return t.franges[c].hm3; }), backgroundColor: LILA, borderRadius: 3 },
+        { label: 'ERA5-Land', data: cl.map(function (c) { return t.franges[c].era5_hm3; }), backgroundColor: s.neu, borderRadius: 3 }
+      ] },
+      options: { maintainAspectRatio: false, animation: false,
+        plugins: { legend: { labels: { color: s.c, boxWidth: 12 } },
+          tooltip: { callbacks: { label: function (x) { var f = t.franges[cl[x.dataIndex]]; return x.dataset.label + ': ' + nf(x.raw, x.raw < 10 ? 1 : 0) + ' hm³' + (x.datasetIndex === 0 ? ' · ' + nf(f.neu_km2) + ' km² nevats' + (f.gruix_cm != null ? ' · ' + nf(f.gruix_cm) + ' cm de gruix mitjà' : '') : ''); } } } },
+        scales: { x: { ticks: { color: s.c, maxRotation: 0, autoSkip: true }, grid: { display: false } }, y: { min: 0, title: { display: true, text: 'hm³', color: s.c }, ticks: { color: s.c }, grid: { color: s.gr } } } }
+    });
+    var tot = cl.reduce(function (a, c) { return a + (t.franges[c].hm3 || 0); }, 0), e5 = cl.reduce(function (a, c) { return a + (t.franges[c].era5_hm3 || 0); }, 0);
+    var alts = cl.filter(function (c) { return Number(c) >= 2200; }).reduce(function (a, c) { return a + (t.franges[c].hm3 || 0); }, 0);
+    $('n-franges').textContent = 'Total: ' + nf(tot) + ' hm³ (interval del 80 %: ' + nf(tot * fb) + '–' + nf(tot * fa) + ' hm³), davant de ' + nf(e5) + ' hm³ d\'ERA5-Land a la mateixa àrea. ' +
+      (tot > 0 ? Math.round(100 * alts / tot) + ' % de l\'aigua és per sobre de 2.200 m.' : '');
   }
   function estilZona(f) {
     var r = (E.files || []).filter(function (x) { return x.z === f.properties.nom; })[0];

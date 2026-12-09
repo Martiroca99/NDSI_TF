@@ -88,6 +88,7 @@
     <div class="xifra"><span class="etiqueta">Volum d'aigua a la neu (SWE)</span><span class="valor" id="k-vol">–</span><span class="detall" id="k-vol-d"></span></div>
     <div class="xifra"><span class="etiqueta">Làmina d'aigua mitjana</span><span class="valor" id="k-mm">–</span><span class="detall" id="k-mm-d"></span></div>
     <div class="xifra"><span class="etiqueta">Anomalia respecte a 2000–2025</span><span class="valor" id="k-anom">–</span><span class="detall" id="k-anom-d"></span></div>
+    <div class="xifra" id="k-alta-c" hidden><span class="etiqueta">Estimació d'alta resolució (Sentinel-2 + estacions)</span><span class="valor" id="k-alta">–</span><span class="detall" id="k-alta-d"></span></div>
     <div class="xifra"><span class="etiqueta">Embassaments de capçalera (Ter i Llobregat)</span><span class="valor" id="k-emb">–</span><span class="detall" id="k-emb-d"></span></div>
   </div>
 </section>
@@ -127,8 +128,13 @@
     <div class="grafic"><h3>Contribució de cada zona al volum total</h3><div id="c-barres" class="m-comp"><p class="carregant">Carregant…</p></div></div>
   </div>
   <div class="taula-wrap" style="margin-top:14px"><table class="taula" id="c-taula">
-    <thead><tr><th>Zona</th><th class="n">SWE</th><th class="n">Volum</th><th class="n">% normal</th><th class="n" id="c-th-max">Pic temporada passada</th><th class="n">Àrea &gt; 1.000 m</th><th>Riu principal</th><th>Vessant</th></tr></thead>
+    <thead><tr><th>Zona</th><th class="n">SWE</th><th class="n">Volum</th><th class="n c-alta" hidden title="Sentinel-2 + ERA5-Land + estacions XEMA">Alta resolució</th><th class="n">% normal</th><th class="n" id="c-th-max">Pic temporada passada</th><th class="n">Àrea &gt; 1.000 m</th><th>Riu principal</th><th>Vessant</th></tr></thead>
     <tbody></tbody></table></div>
+  <div class="grafics" id="c-franges-g" hidden>
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-franges">On és l'aigua: volum per franja de cota</h3></div>
+      <div class="lloc"><canvas id="g-franges"></canvas></div>
+      <p class="nota-grafic" id="n-franges"></p></div>
+  </div>
   <p class="peu">Toca una fila o una zona del mapa per veure-la a la resta de la pàgina. Assignació a conques aproximada: algunes zones (Prepirineu, Ribagorçana – Vall Fosca) en drenen més d'una.</p>
 </section>
 
@@ -164,6 +170,8 @@
     <p><b>Volum.</b> V (hm³) = SWE (mm) × A (km²) / 1.000, on A és la superfície de la zona per sobre de 1.000 m. 1 mm de SWE sobre 1 km² són 1.000 m³.</p>
     <p><b>Climatologia.</b> Mitjana, percentils 10 i 90, mínim i màxim diaris de les temporades completes 2000–01 a 2025–26. L'anomalia és el volum actual dividit per la mitjana del mateix dia.</p>
     <p><b>Limitacions.</b> Amb cel·les de 9 km el relleu queda molt suavitzat: les carenes i les cotes altes, on hi ha més neu, pesen poc, i ERA5-Land tendeix a subestimar el SWE absolut al Pirineu. Els valors s'han de llegir sobretot com un índex relatiu (comparació entre anys i zones) més que com un volum exacte. La fusió no equival directament a cabal: part s'infiltra, s'evapora o arriba als rius setmanes després.</p>
+    <p id="m-alta-p" hidden><b>Estimació d'alta resolució.</b> Amb cel·les de 9 km, ERA5-Land dona a les estacions de la XEMA un 85 % menys de gruix de neu del que s'hi mesura. Per això també es calcula el volum a 50 m de resolució: la neu es localitza amb la màscara de Sentinel-2 del web (última observació clara de cada píxel dels 7 dies anteriors; els píxels tapats per núvols prenen la fracció nevada de la mateixa zona, franja de cota i orientació) i el gruix surt de les estacions automàtiques de la XEMA: la mitjana de les estacions de més de 2.100 m amb neu, que per sota de 1.900 m es redueix al factor que s'observa a les estacions baixes (≈ 0,35) i entre 1.900 i 2.200 m varia linealment. La densitat segueix el model de neu alpina de Sturm et al. (2010), segons el gruix i la data. Es calcula un cop per setmana des de la temporada 2016–17. La banda d'incertesa (80 %) surt de la validació creuada i inclou un ±15 % per la densitat, que les estacions no mesuren. Les estacions són en llocs plans entre 1.000 i 2.550 m: les carenes escombrades pel vent, les acumulacions i les cotes més altes no hi estan representades. També es va provar de corregir ERA5-Land amb la cota, però en validació no millorava la mitjana de les estacions.</p>
+    <p id="m-alta-v" hidden></p>
     <p><b>Embassaments.</b> Volum diari dels embassaments de les conques internes (<a href="https://analisi.transparenciacatalunya.cat/d/gn9e-3qhr" target="_blank" rel="noopener">ACA, dades obertes</a>). Capacitats dels de la conca de l'Ebre segons la CHE.</p>
     <p>Més detalls de com es calcula tot a <a href="com-funciona.html">Com funciona</a> i la tendència a llarg termini a <a href="clima.html#aigua">Clima i tendències</a>.</p>
   </div>
@@ -178,6 +186,6 @@
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="hidrologia.js?v=1"></script>
+<script src="hidrologia.js?v=2"></script>
 </body>
 </html>

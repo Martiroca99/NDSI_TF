@@ -528,7 +528,8 @@ def resum():
                              'era5': [camp(d, z, 'era5_mm') for d in dates],
                              'neu_km2': [camp(d, z, 'neu_km2') for d in dates],
                              'vist': [camp(d, z, 'vist', None) for d in dates]}
-        ult = next((d for d in reversed(dates) if t['dies'][d].get('franges')), None)
+        ult = (next((d for d in reversed(dates) if t['dies'][d].get('franges') and not t['dies'][d].get('sense_era5')), None)
+               or next((d for d in reversed(dates) if t['dies'][d].get('franges')), None))
         if ult:
             s['franges'] = t['dies'][ult]['franges']
             s['data_franges'] = ult
