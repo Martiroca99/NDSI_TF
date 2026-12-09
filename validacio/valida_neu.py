@@ -105,18 +105,12 @@ def socrata(url, params, intents=4):
 # =====================================================================
 # XEMA: estacions amb gruix de neu i gruix diari a l'hora del satèl·lit
 # =====================================================================
-def estacions_gruix():
-    """Estacions de la XEMA amb sensor de gruix de neu, al Pirineu i a partir de ALT_MIN."""
-    amb_gruix = socrata(XEMA_DADES, {
-        '$select': 'codi_estacio, count(valor_lectura) as n',
-        '$where': "codi_variable='%s' AND data_lectura >= '%d-10-01T00:00:00'" % (V_GRUIX, PRIMERA_TEMPORADA),
-        '$group': 'codi_estacio', '$limit': 5000})
-    codis = {r['codi_estacio'] for r in amb_gruix if int(float(r.get('n') or 0)) > 100}
+def estacions_pirineu():
+    """Estacions de la XEMA del Pirineu i el Prepirineu a partir de ALT_MIN (amb sensor de neu o no:
+    les que no en tenen no surten a la consulta del gruix)."""
     est = {}
     for e in socrata(XEMA_EST, {'$limit': 2000}):
         k = e.get('codi_estacio')
-        if k not in codis:
-            continue
         try:
             alt, lat, lon = float(e['altitud']), float(e['latitud']), float(e['longitud'])
         except (KeyError, TypeError, ValueError):
@@ -125,8 +119,7 @@ def estacions_gruix():
             continue
         est[k] = {'codi': k, 'nom': e.get('nom_estacio', k), 'alt': round(alt), 'lat': lat, 'lon': lon,
                   'comarca': e.get('nom_comarca', '')}
-    print('Estacions XEMA amb gruix de neu (>= %d m):' % ALT_MIN,
-          ', '.join('%s %s (%d m)' % (v['codi'], v['nom'], v['alt']) for v in sorted(est.values(), key=lambda x: -x['alt'])))
+    print('Estacions XEMA del Pirineu >= %d m: %d' % (ALT_MIN, len(est)))
     return est
 
 
@@ -135,7 +128,14 @@ def gruix_diari(est, any_ini):
     ini, fi = limits(any_ini)
     llista = '(' + ','.join("'%s'" % k for k in sorted(est)) + ')'
     sortida = {}
-    for a, b in [(ini, dt.date(any_ini + 1, 2, 1)), (dt.date(any_ini + 1, 2, 1), fi + dt.timedelta(days=1))]:
+    trams, a = [], ini
+    while a <= fi:
+        b = min(dt.date(a.year + (a.month == 12), a.month % 12 + 1, 1), fi + dt.timedelta(days=1))
+        trams.append((a, b)); a = b
+    for a, b in trams:
+        if a >= dt.date.today():
+            break
+        t0 = time.time()
         files = socrata(XEMA_DADES, {
             '$select': 'codi_estacio, date_trunc_ymd(data_lectura) as dia, avg(valor_lectura) as g, '
                        'min(valor_lectura) as gmin, max(valor_lectura) as gmax, count(valor_lectura) as n',
@@ -152,6 +152,7 @@ def gruix_diari(est, any_ini):
             if g < -5 or g > 600 or n < 3 or (gmax - gmin) > 40:
                 continue
             sortida.setdefault(f['codi_estacio'], {})[f['dia'][:10]] = [round(max(g, 0.0), 1), n]
+        print('  XEMA %s: %d files (%.0f s)' % (a.isoformat()[:7], len(files), time.time() - t0))
     print('  XEMA: %d estacions-dia amb gruix' % sum(len(v) for v in sortida.values()))
     return sortida
 
@@ -246,11 +247,19 @@ def cal_calcular(any_ini, forca=False):
     return forca or not vell or vell.get('versio') != VERSIO or not acabada or not vell.get('acabada')
 
 
-def calcula_temporada(any_ini, est, c, punts, dins):
+def calcula_temporada(any_ini, totes, c):
     ini, fi = limits(any_ini)
     fi_excl = min(fi + dt.timedelta(days=1), dt.date.today())
     print('Temporada %d-%d' % (any_ini, any_ini + 1))
-    gruix = gruix_diari(est, any_ini)
+    gruix = gruix_diari(totes, any_ini)
+    est = {k: totes[k] for k, v in gruix.items() if k in totes and len(v) >= 10}
+    print('  Estacions amb gruix de neu:', ', '.join('%s %s (%d m)' % (k, v['nom'], v['alt'])
+                                                    for k, v in sorted(est.items(), key=lambda kv: -kv[1]['alt'])))
+    if not est:
+        print('  Cap estació amb dades: no es desa res.')
+        return
+    punts = punts_ee(est, c)
+    dins = {f['properties']['codi']: f['properties']['dins'] for f in punts.getInfo()['features']}
 
     # Sentinel-2: un registre per estació i dia; si dues granules cobreixen l'estació el mateix dia,
     # es queda la que hi veu clar (i, si n'hi ha més d'una, la primera)
@@ -283,7 +292,7 @@ def calcula_temporada(any_ini, est, c, punts, dins):
         files_modis.append([codi, data, g[0], v])
     print('  Parelles: S2 %d (clares %d) · MODIS %d (clares %d)' % (
         len(files_s2), sum(1 for f in files_s2 if f[3]), len(files_modis), sum(1 for f in files_modis if f[3] <= 100)))
-    t = {'versio': VERSIO, 'temporada': any_ini, 'generat': dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),
+    t = {'versio': VERSIO, 'temporada': any_ini, 'generat': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
          'acabada': dt.date.today() > fi + dt.timedelta(days=10),
          'camps_s2': ['codi', 'data', 'gruix_cm', 'clar', 'neu', 'veinat', 'ndsi', 'b3', 'b4', 'b8', 'b11', 'bosc'],
          'camps_modis': ['codi', 'data', 'gruix_cm', 'ndsi_snow_cover'],
@@ -420,7 +429,7 @@ def fes_metriques():
 
     dates = sorted(p['data'] for p in s2)
     resultat = {
-        'versio': VERSIO, 'generat': dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),
+        'versio': VERSIO, 'generat': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
         'periode': [dates[0], dates[-1]] if dates else None,
         'parametres': {'llindar_cm': LLINDAR_CM, 'finestra_utc': list(FINESTRA_UTC), 'alt_min': ALT_MIN,
                        'ndsi_modis': NDSI_MODIS, 'temporada': ['%02d-%02d' % INICI, '%02d-%02d' % FI]},
@@ -483,12 +492,9 @@ def main():
         from actualitza_neu import inicia_ee, capes
         inicia_ee()
         c = capes()
-        est = estacions_gruix()
-        punts = punts_ee(est, c)
-        dins = {f['properties']['codi']: f['properties']['dins'] for f in punts.getInfo()['features']}
-        print('Dins l\'àrea d\'estudi:', sorted(k for k, v in dins.items() if v))
+        totes = estacions_pirineu()
         for a in pendents:
-            calcula_temporada(a, est, c, punts, dins)
+            calcula_temporada(a, totes, c)
     fes_metriques()
     return 0
 

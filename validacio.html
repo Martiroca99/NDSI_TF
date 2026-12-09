@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ca">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('tema');if(t==='fosc'||t==='clar'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}</script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Validació · La neu en xifres</title>
+  <meta name="description" content="Validació de la neu detectada per satèl·lit (Sentinel-2 i MODIS) amb el gruix de neu mesurat a les estacions de la XEMA: exactitud, kappa, F1, errors i limitacions.">
+  <link rel="canonical" href="https://martiroca99.github.io/nivomarti/validacio.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ca_ES">
+  <meta property="og:site_name" content="La neu en xifres">
+  <meta property="og:title" content="Validació · La neu en xifres">
+  <meta property="og:description" content="Superfície nevada, cota de neu i orientació al Pirineu de Catalunya, actualitzades cada setmana amb imatges Sentinel-2.">
+  <meta property="og:url" content="https://martiroca99.github.io/nivomarti/validacio.html">
+  <meta property="og:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La neu en xifres: muntanyes nevades sota un cel blau de nit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Validació · La neu en xifres">
+  <meta name="twitter:description" content="Superfície nevada, cota de neu i orientació al Pirineu de Catalunya, actualitzades cada setmana amb imatges Sentinel-2.">
+  <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta name="theme-color" content="#12345f">
+  <link rel="stylesheet" href="estil.css?v=12">
+<!-- idiomes:inici (generat per scripts/idiomes.py) -->
+  <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/validacio.html">
+  <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/validacio.html">
+  <link rel="alternate" hreflang="en" href="https://martiroca99.github.io/nivomarti/en/validacio.html">
+  <link rel="alternate" hreflang="x-default" href="https://martiroca99.github.io/nivomarti/validacio.html">
+  <style>.idiomes{position:absolute;top:0;right:0;z-index:3;display:flex;gap:2px;font-size:.82rem;font-weight:600}.idiomes a{color:#fff;text-decoration:none;padding:3px 7px;border-radius:6px;opacity:.75;letter-spacing:.03em}.idiomes a:hover{opacity:1;background:rgba(255,255,255,.15)}.idiomes a[aria-current]{opacity:1;background:rgba(255,255,255,.22)}header .contingut{padding-right:0}@media(max-width:600px){.idiomes{font-size:.75rem}}</style>
+  <!-- idiomes:fi -->
+</head>
+<body>
+
+<header>
+  <canvas id="neu-cau" aria-hidden="true"></canvas>
+  <div class="contingut">
+    <!-- idiomes:selector --><div class="idiomes" role="navigation" aria-label="Idioma · Language"><a href="validacio.html" hreflang="ca" lang="ca" title="Català" aria-current="true">CA</a><a href="es/validacio.html" hreflang="es" lang="es" title="Español">ES</a><a href="en/validacio.html" hreflang="en" lang="en" title="English">EN</a></div><!-- /idiomes:selector -->
+    <h1>Validació</h1>
+    <p class="subtitol">Encerta el satèl·lit? Comparació amb el gruix de neu mesurat a les estacions</p>
+    <p class="tecnic">Sentinel-2 i MODIS · estacions de la XEMA · matriu de confusió · limitacions</p>
+    <nav>
+      <div class="pagines" aria-label="Pàgines del web">
+        <a class="pag" href="./">La neu en xifres</a>
+        <a class="pag" href="clima.html">Clima i tendències</a>
+        <a class="pag destacada" href="muntanya.html">A la muntanya <span class="nou">Nou</span><span class="fl" aria-hidden="true">→</span></a>
+        <a class="pag" href="hidrologia.html">Hidrologia nival</a>
+        <a class="pag" href="com-funciona.html">Com funciona</a>
+        <a class="pag" href="validacio.html" aria-current="page">Validació</a>
+      </div>
+      <div class="seccions"><span class="et-seccions">En aquesta pàgina:</span>
+        <a href="#resum">Resum</a>
+        <a href="#metode">Com s'ha fet</a>
+        <a href="#resultats">Resultats</a>
+        <a href="#estacions">Per estació</a>
+        <a href="#limitacions">Limitacions</a>
+        <a href="#dades">Dades i referències</a>
+      </div>
+    </nav>
+  </div>
+<svg class="muntanyes" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<clipPath id="clip-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath>
+<clipPath id="clip-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath>
+</defs>
+<path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z" fill="#a9c3e3" fill-opacity="0.55"/><clipPath id="ombra-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath><path d="M90 82 L160 104 L98 149Z M260 48 L340 96 L270 141Z M430 70 L520 108 L441 153Z M620 38 L720 94 L632 139Z M820 64 L900 100 L830 145Z M1010 42 L1100 88 L1021 133Z M1190 58 L1290 104 L1202 149Z" fill="#0c2a52" fill-opacity="0.22" clip-path="url(#ombra-far)"/>
+<path d="M1440 0 L0 0 L0 75 L22 71 L44 79 L66 72 L88 77 L110 70 L132 73 L154 69 L176 72 L198 69 L220 73 L242 71 L264 76 L286 67 L308 73 L330 71 L352 78 L374 66 L396 78 L418 70 L440 82 L462 72 L484 81 L506 70 L528 73 L550 71 L572 75 L594 67 L616 74 L638 69 L660 78 L682 70 L704 77 L726 72 L748 73 L770 71 L792 79 L814 69 L836 75 L858 68 L880 77 L902 70 L924 80 L946 68 L968 74 L990 69 L1012 77 L1034 67 L1056 79 L1078 70 L1100 82 L1122 71 L1144 76 L1166 67 L1188 74 L1210 69 L1232 72 L1254 68 L1276 80 L1298 69 L1320 81 L1342 70 L1364 79 L1386 68 L1408 78 L1430 69 L1440 72Z" fill="#ffffff" fill-opacity="0.7" clip-path="url(#clip-far)"/>
+<path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z" fill="#4f78ab" fill-opacity="0.9"/><clipPath id="ombra-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath><path d="M70 128 L150 150 L80 195Z M240 96 L300 126 L247 171Z M380 110 L470 146 L391 191Z M560 92 L640 132 L570 177Z M740 104 L830 146 L751 191Z M930 86 L1020 130 L941 175Z M1120 100 L1210 142 L1131 187Z M1300 98 L1380 132 L1310 177Z" fill="#0a2244" fill-opacity="0.3" clip-path="url(#ombra-mid)"/>
+<path d="M1440 0 L0 0 L0 130 L22 116 L44 127 L66 118 L88 123 L110 118 L132 128 L154 116 L176 130 L198 120 L220 126 L242 118 L264 122 L286 119 L308 124 L330 121 L352 123 L374 117 L396 123 L418 121 L440 126 L462 117 L484 123 L506 119 L528 127 L550 117 L572 130 L594 117 L616 125 L638 120 L660 126 L682 117 L704 132 L726 121 L748 124 L770 121 L792 124 L814 119 L836 128 L858 120 L880 122 L902 119 L924 126 L946 119 L968 132 L990 118 L1012 127 L1034 118 L1056 129 L1078 122 L1100 131 L1122 117 L1144 131 L1166 117 L1188 126 L1210 120 L1232 123 L1254 118 L1276 123 L1298 122 L1320 124 L1342 121 L1364 125 L1386 122 L1408 122 L1430 121 L1440 122Z" fill="#ffffff" fill-opacity="0.85" clip-path="url(#clip-mid)"/>
+<path d="M0 220 L0 176 L110 150 L200 176 L320 140 L420 180 L540 152 L650 184 L780 146 L900 182 L1010 156 L1130 186 L1250 150 L1360 178 L1440 160 L1440 220Z" class="primer-pla" fill="#ecf3fa" fill-opacity="1"/>
+</svg>
+</header>
+
+<main>
+
+  <div class="avis" id="v-avis" hidden></div>
+
+  <h2 id="resum">Resum</h2>
+  <p>Una xifra de neu només és útil si sabem quan s'equivoca. Per comprovar-ho, comparem el que diu el satèl·lit amb el que mesuren les estacions automàtiques del Servei Meteorològic de Catalunya (XEMA) que tenen sensor de gruix de neu: dia a dia i estació a estació, des de la temporada 2016-17. Les estacions no s'han fet servir mai per ajustar l'algorisme, així que són una referència independent.</p>
+  <p class="v-veredicte" id="v-veredicte">Calculant…</p>
+
+  <div class="xifres revela" aria-label="Resultats principals">
+    <div class="xifra"><span class="valor"><span id="x-oa">–</span><span class="unitat">%</span></span><span class="etiqueta">exactitud global (Sentinel-2)</span></div>
+    <div class="xifra"><span class="valor" id="x-kappa">–</span><span class="etiqueta">índex kappa de Cohen</span></div>
+    <div class="xifra"><span class="valor" id="x-f1">–</span><span class="etiqueta">F1 de la classe neu</span></div>
+    <div class="xifra"><span class="valor" id="x-n">–</span><span class="etiqueta">parelles satèl·lit-estació sense núvols</span></div>
+    <div class="xifra"><span class="valor" id="x-est">–</span><span class="etiqueta">estacions de la XEMA</span></div>
+  </div>
+
+  <h2 id="metode">Com s'ha fet</h2>
+  <div class="targetes revela">
+    <div class="targeta">
+      <h3>1 · La referència: el gruix de neu</h3>
+      <p>Estacions de la XEMA del Pirineu i el Prepirineu, a partir de 1.000 m, amb sensor d'ultrasons de gruix de neu (dades obertes de la Generalitat). Per a cada dia es fa la mitjana de les lectures entre les 9 i les 13 h UTC, l'hora en què passen els satèl·lits. Es considera que <b>hi ha neu a terra si el gruix és de 2 cm o més</b>, per sobre del soroll del sensor.</p>
+    </div>
+    <div class="targeta">
+      <h3>2 · El satèl·lit: el mateix càlcul del web</h3>
+      <p><b>Sentinel-2</b>: es mira el píxel de 20 m on hi ha l'estació, amb exactament la mateixa màscara de núvols (Cloud Score+) i la mateixa regla de neu que fan servir les xifres del web. Només compten els dies que el satèl·lit hi veu clar.</p>
+      <p><b>MODIS Terra</b> (500 m, el de la pàgina Clima i tendències): neu si l'NDSI és de 0,4 o més.</p>
+    </div>
+    <div class="targeta">
+      <h3>3 · Les mètriques</h3>
+      <p>Cada parella és un encert o un error. Amb la matriu de confusió es calculen l'<b>exactitud global</b> (% d'encerts, amb interval de confiança del 95 %), el <b>kappa</b> (encerts per sobre dels que es farien per atzar: més de 0,8 és un acord molt bo), l'<b>F1</b>, la <b>probabilitat de detecció</b> (de cada 100 dies amb neu, quants la veu el satèl·lit) i la <b>falsa alarma</b> (de cada 100 dies que el satèl·lit diu neu, quants no n'hi ha).</p>
+    </div>
+  </div>
+
+  <h2 id="resultats">Resultats</h2>
+
+  <h3>Matriu de confusió</h3>
+  <p>Totes les parelles sense núvols de totes les temporades. A la diagonal, els encerts.</p>
+  <div class="v-matrius">
+    <div class="v-matriu" id="m-s2"></div>
+    <div class="v-matriu" id="m-modis"></div>
+  </div>
+
+  <div class="taula-wrap"><table class="taula v-taula" id="t-metriques">
+    <thead><tr><th>Producte</th><th class="n">Parelles</th><th class="n">Exactitud</th><th class="n">Interval 95 %</th><th class="n">Kappa</th><th class="n">F1</th><th class="n">Detecció</th><th class="n">Falsa alarma</th><th class="n">Biaix</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="nota-grafic"><b>Biaix</b>: dies que el satèl·lit diu neu dividit pels dies que n'hi ha. Més d'1 vol dir que en sobreestima; menys d'1, que en subestima. Les files «mateixos dies» comparen Sentinel-2 i MODIS només els dies i estacions que tots dos veuen clar, perquè la comparació sigui justa.</p>
+
+  <div class="grafics">
+    <div class="grafic"><h3>Per altitud de l'estació</h3>
+      <div class="lloc"><canvas id="g-alt"></canvas></div>
+      <p class="nota-grafic">Exactitud i kappa de Sentinel-2 per franja d'altitud.</p></div>
+    <div class="grafic"><h3>Per mes</h3>
+      <div class="lloc"><canvas id="g-mes"></canvas></div>
+      <p class="nota-grafic" id="n-mes">Exactitud de Sentinel-2 i MODIS segons el mes. A la tardor i a la primavera hi ha més neu prima i a clapes, que és la més difícil.</p></div>
+    <div class="grafic"><h3>Segons el gruix de neu</h3>
+      <div class="lloc"><canvas id="g-gruix"></canvas></div>
+      <p class="nota-grafic">% d'encerts de Sentinel-2 segons el gruix mesurat a l'estació. Els errors es concentren en la neu de pocs centímetres.</p></div>
+    <div class="grafic"><h3>Sensibilitat al llindar de gruix</h3>
+      <div class="lloc"><canvas id="g-llindar"></canvas></div>
+      <p class="nota-grafic">Kappa segons quants centímetres calen per dir que hi ha neu a terra. Si el resultat no depèn gaire del llindar triat, la validació és robusta.</p></div>
+    <div class="grafic"><h3>Sensibilitat al llindar d'NDSI</h3>
+      <div class="lloc"><canvas id="g-ndsi"></canvas></div>
+      <p class="nota-grafic">Com canviaria l'acord amb les estacions si la regla de neu fes servir un altre llindar d'NDSI (només la regla general, NDSI i infraroig proper). El web fa servir 0,5.</p></div>
+    <div class="grafic"><h3>Per temporada</h3>
+      <div class="lloc"><canvas id="g-temp"></canvas></div>
+      <p class="nota-grafic">Kappa de Sentinel-2 i MODIS a cada temporada. La temporada en curs té poques parelles.</p></div>
+  </div>
+
+  <h3>Núvols</h3>
+  <p id="v-nuvols">Calculant…</p>
+
+  <h2 id="estacions">Per estació</h2>
+  <p>Cada estació és un punt, i el satèl·lit hi veu un píxel. Si una estació té molts errors pot ser pel satèl·lit, però també perquè el sensor és en un lloc on el vent treu o acumula la neu, diferent del terreny del voltant.</p>
+  <div class="taula-wrap"><table class="taula v-taula" id="t-estacions">
+    <thead><tr><th>Estació</th><th class="n">Altitud</th><th class="n">Parelles S2</th><th class="n">Dies amb neu</th><th class="n">Exactitud S2</th><th class="n">Kappa S2</th><th class="n">Detecció S2</th><th class="n">Falsa alarma S2</th><th class="n">Exactitud MODIS</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="nota-grafic">Les estacions marcades amb * són fora de l'àrea d'estudi del web, però al Pirineu. La kappa no es pot calcular bé amb poques parelles o si gairebé tots els dies són iguals (tot neu o tot sense neu).</p>
+
+  <h2 id="limitacions">Limitacions</h2>
+  <ul class="v-limits">
+    <li><b>Un punt contra un píxel.</b> El sensor mesura la neu en uns pocs metres quadrats; Sentinel-2 veu 400 m² i MODIS, 25 hectàrees. Al voltant d'una estació la neu pot ser molt diferent per culpa del vent, el relleu o el sol. Part dels «errors» són diferències reals entre el punt i el píxel.</li>
+    <li><b>Les estacions no són a qualsevol lloc.</b> Són en llocs plans i oberts, majoritàriament entre 1.900 i 2.500 m. No hi ha estacions dins el bosc, en vessants drets ni a les cotes més altes, que és on la detecció és més difícil. Els resultats no es poden extrapolar directament a aquests terrenys.</li>
+    <li><b>Es valida la presència de neu, no les xifres derivades.</b> La superfície nevada i la cota de neu del web s'obtenen sumant milions de píxels; aquí es comprova la peça bàsica, si cada píxel està ben classificat. Els errors de píxels aïllats tendeixen a compensar-se en les sumes, però un biaix sistemàtic no.</li>
+    <li><b>Només els dies clars.</b> Quan el satèl·lit veu núvols no hi ha comparació possible. Si la màscara de núvols deixa passar algun núvol com si fos neu, o amaga neu com si fos núvol, això només es veu parcialment (vegeu l'apartat de núvols).</li>
+    <li><b>El sensor també s'equivoca.</b> El gruix per ultrasons té un soroll d'1-2 cm i a vegades fa lectures errònies (herba alta, neu que cau, gebre). Es descarten valors impossibles i finestres amb salts de més de 40 cm, però les dades de la XEMA que es fan servir són les publicades en obert, no totes revisades.</li>
+    <li><b>Poques estacions.</b> Amb una desena d'estacions, una sola amb problemes pot moure els resultats. Per això es mostren també estació a estació.</li>
+    <li><b>Sense ajust a posteriori.</b> Els llindars de l'algorisme es van triar abans d'aquesta validació i no s'han tocat per millorar-ne el resultat. Si en el futur es canvien a partir d'aquestes dades, caldrà validar amb dades diferents (per exemple, temporades noves).</li>
+  </ul>
+
+  <h2 id="dades">Dades i referències</h2>
+  <ul>
+    <li><a href="dades/validacio_parelles.csv" download>Totes les parelles satèl·lit-estació (CSV)</a> i <a href="dades/validacio.json">mètriques (JSON)</a>. Es tornen a calcular automàticament el dia 1 de cada mes.</li>
+    <li>Codi: <a href="https://github.com/Martiroca99/nivomarti/blob/main/validacio/valida_neu.py" target="_blank" rel="noopener">validacio/valida_neu.py</a> (tot el procés és reproduïble).</li>
+    <li>Gruix de neu: <a href="https://analisi.transparenciacatalunya.cat/d/nzvn-apee" target="_blank" rel="noopener">XEMA, Servei Meteorològic de Catalunya</a> (dades obertes, variable 38).</li>
+    <li>Gascoin, S. et al. (2019). Theia Snow collection: high-resolution operational snow cover maps from Sentinel-2 and Landsat-8 data. <i>Earth System Science Data</i>, 11, 493–514. <a href="https://doi.org/10.5194/essd-11-493-2019" target="_blank" rel="noopener">doi:10.5194/essd-11-493-2019</a>. Mètode de validació semblant al Pirineu i els Alps: exactitud del 94 % i kappa de 0,83.</li>
+    <li>Gascoin, S. et al. (2015). A snow cover climatology for the Pyrenees from MODIS snow products. <i>Hydrology and Earth System Sciences</i>, 19, 2337–2351. <a href="https://doi.org/10.5194/hess-19-2337-2015" target="_blank" rel="noopener">doi:10.5194/hess-19-2337-2015</a>. Validació de MODIS amb estacions del Pirineu (kappa entre 0,74 i 0,92).</li>
+  </ul>
+
+  <p><a class="tornar" href="com-funciona.html">← Com funciona</a></p>
+
+</main>
+
+<footer>
+  Martí Roca Camps · <span id="any"></span> · <a href="./">La neu en xifres</a> · <a href="com-funciona.html">Com funciona</a>
+  <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
+</footer>
+
+<script src="comu.js?v=5"></script>
+<script src="vendor/chart.umd.js"></script>
+<script src="validacio.js?v=1"></script>
+</body>
+</html>
