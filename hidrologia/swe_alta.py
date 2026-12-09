@@ -14,7 +14,8 @@ s'hi mesura. Aquí el volum d'aigua es calcula a 50 m combinant:
   2. Quant gruix: el gruix mitjà del dia a les estacions automàtiques de la XEMA per sobre de
      2.100 m que tenen neu (G_ref), multiplicat per un factor de cota h(z): 1 per sobre de 2.200 m,
      h_baix per sota de 1.900 m i lineal entremig. h_baix s'ajusta amb les estacions de menys de
-     1.900 m (pes igual per estació). Es descarten les lectures de més de 4 m (sensors encallats).
+     1.900 m (pes igual per estació). Es descarten les lectures de més de 4 m (sensors encallats) i
+     els salts de gruix que la neu caiguda (ERA5-Land al punt de l'estació) no justifica.
   3. Densitat: model de Sturm et al. (2010) per a neu alpina, en funció del gruix i del dia de la
      temporada. SWE (mm) = gruix (cm) × densitat (g/cm³) × 10.
 
@@ -49,7 +50,7 @@ ARREL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ARREL, 'scripts'))
 sys.path.insert(0, os.path.join(ARREL, 'validacio'))
 
-VERSIO = 3                      # puja-la si canvia el càlcul: es recalcularan totes les temporades
+VERSIO = 4                      # puja-la si canvia el càlcul: es recalcularan totes les temporades
 DIR = os.path.join(ARREL, 'dades', 'swe_alta')
 F_CALIB = os.path.join(DIR, 'calibracio.json')
 F_RESUM = os.path.join(ARREL, 'dades', 'swe_alta.json')
@@ -72,6 +73,12 @@ MIN_NEU = 2                     # cm: per sota, l'estació no té neu (com la p�
 MIN_EST = 3                     # estacions de referència mínimes per fer servir un dia
 MAX_GRUIX = 400                 # cm: lectures més altes es descarten (sensors encallats o mal calibrats:
                                 # n'hi ha sèries seguides de 5-6 m a 2.300 m, físicament improbables)
+PUJADA_NEU = 3                  # cm de pujada de gruix admesos per mm de neu caiguda (ERA5-Land; ERA5
+                                # subestima la neu a les cotes altes i la neu nova fa ~1 cm per mm)
+PUJADA_MARGE = 20               # cm de pujada admesos sense nevada (vent, soroll del sensor)
+PUJADA_SENSE_ERA5 = 80          # cm/dia admesos els dies que ERA5-Land encara no té dades
+BAIXADA_MAX = 40                # cm/dia de baixada màxima (fusió + compactació)
+REINICI = 20                    # dies sense lectures acceptades: es torna a començar des de 0 cm
 MIN_VIST = 0.3                  # fracció mínima vista en 7 dies perquè la setmana es mostri al web
 STURM = {'rho_max': 0.5975, 'rho_0': 0.2237, 'k1': 0.0012, 'k2': 0.0038}   # alpina, Sturm et al. 2010
 RHO_MIN = 0.10
@@ -134,6 +141,70 @@ def doy_sturm(data):
     d = dt.date.fromisoformat(data)
     gen = dt.date(d.year + (d.month >= 10), 1, 1)
     return (d - gen).days + 1
+
+
+def filtra_salts(serie, nevada):
+    """serie {data: cm} d'una estació; nevada {data: mm d'aigua} d'ERA5-Land al punt. Retorna les lectures
+    acceptades: una pujada respecte a l'última lectura bona ha d'anar acompanyada de neu caiguda
+    (PUJADA_MARGE + PUJADA_NEU × mm) i una baixada no pot superar BAIXADA_MAX cm/dia."""
+    ok, ultim = {}, None
+    for d in sorted(serie):
+        g, t = serie[d], dt.date.fromisoformat(d)
+        if ultim is None or (t - ultim[0]).days > REINICI:
+            ultim = (t - dt.timedelta(days=REINICI), 0.0)          # es comença des de terra sense neu
+        dies = (t - ultim[0]).days
+        permes = PUJADA_MARGE
+        for k in range(dies):
+            dk = (ultim[0] + dt.timedelta(days=k + 1)).isoformat()
+            permes += PUJADA_NEU * nevada[dk] if dk in nevada else PUJADA_SENSE_ERA5
+        if g - ultim[1] > permes or ultim[1] - g > BAIXADA_MAX * dies:
+            continue
+        ok[d] = g
+        ultim = (t, g)
+    return ok
+
+
+def nevada_era5(est, ini, fi):
+    """{codi: {data: mm d'aigua}} de neu caiguda diària d'ERA5-Land (bilineal) a cada estació."""
+    import ee
+    from actualitza_neu import amb_reintents
+    punts = ee.FeatureCollection([ee.Feature(ee.Geometry.Point([v['lon'], v['lat']]), {'codi': k})
+                                  for k, v in est.items()])
+    sortida = {}
+    a = ini
+    while a <= fi:
+        b = min(a + dt.timedelta(days=90), fi + dt.timedelta(days=1))
+        col = ee.ImageCollection(ERA5).filterDate(a.isoformat(), b.isoformat()).select('snowfall_sum')
+
+        def mostra(img):
+            data = ee.Date(img.get('system:time_start')).format('YYYY-MM-dd')
+            return (img.unmask(0).multiply(1000).rename('n').resample('bilinear')
+                    .sampleRegions(collection=punts, properties=['codi'], scale=100)
+                    .map(lambda f: f.set('data', data)))
+        res = amb_reintents(lambda: col.map(mostra).flatten().getInfo(), 'nevada ERA5 %s' % a.isoformat())
+        for f in res['features']:
+            p = f['properties']
+            sortida.setdefault(p['codi'], {})[p['data']] = p.get('n') or 0.0
+        a = b
+    return sortida
+
+
+def filtra_per_dia(per_dia, nevada):
+    """Aplica filtra_salts a cada estació d'un diccionari {data: {codi: cm}}."""
+    series = {}
+    for d, v in per_dia.items():
+        for k, g in v.items():
+            series.setdefault(k, {})[d] = g
+    sortida, n, fora = {}, 0, {}
+    for k, serie in series.items():
+        ok = filtra_salts(serie, nevada.get(k, {}))
+        n += len(serie)
+        if len(ok) < len(serie):
+            fora[k] = len(serie) - len(ok)
+        for d, g in ok.items():
+            sortida.setdefault(d, {})[k] = g
+    print('  Filtre de salts: %d de %d lectures descartades %s' % (sum(fora.values()), n, fora))
+    return sortida
 
 
 # =====================================================================
@@ -229,8 +300,15 @@ def calibra(forca=False):
     if vell and not forca and vell.get('versio') == VERSIO:
         print('La calibració ja existeix (fes servir --forca per refer-la).')
         return vell
+    from actualitza_neu import inicia_ee
+    inicia_ee()
     est, per_dia, totes = carrega_validacio()
     alt = {k: v['alt'] for k, v in est.items()}
+    dates = sorted(per_dia)
+    nevada = nevada_era5(est, dt.date.fromisoformat(dates[0]) - dt.timedelta(days=REINICI),
+                         dt.date.fromisoformat(dates[-1]))
+    per_dia = filtra_per_dia(per_dia, nevada)
+    totes = [f for f in totes if f['codi'] in per_dia.get(f['data'], {})]
     ent = [f for f in totes if f['neu_s2'] and f['codi'] in alt]          # on s'aplica: S2 hi veu neu
     print('Estació-dies clars: %d · amb neu segons Sentinel-2: %d' % (len(totes), len(ent)))
     h_baix, rat_baixes = ajusta_h_baix(ent, per_dia, alt)
@@ -252,8 +330,6 @@ def calibra(forca=False):
 
     era5 = {}
     try:
-        from actualitza_neu import inicia_ee
-        inicia_ee()
         era5 = mostreja_era5(est, prova)
     except Exception as e:                               # noqa: BLE001
         print('  ERA5 no disponible per comparar: %s' % e)
@@ -322,9 +398,13 @@ def gruix_xema(codis, dates):
     """{data: {codi: gruix cm}} a la finestra de 09-12 UTC (mateix control de qualitat que validacio)."""
     from valida_neu import socrata, XEMA_DADES, V_GRUIX, FINESTRA_UTC
     llista = '(' + ','.join("'%s'" % k for k in sorted(codis)) + ')'
-    volgudes = set(dates)
     sortida = {}
-    for m in sorted({d[:7] for d in dates}):
+    d0 = dt.date.fromisoformat(min(dates)) - dt.timedelta(days=REINICI + 15)
+    mesos, m = [], dt.date(d0.year, d0.month, 1)
+    while m.isoformat()[:7] <= max(dates)[:7]:
+        mesos.append(m.isoformat()[:7])
+        m = dt.date(m.year + (m.month == 12), m.month % 12 + 1, 1)
+    for m in mesos:
         a = dt.date.fromisoformat(m + '-01')
         b = dt.date(a.year + (a.month == 12), a.month % 12 + 1, 1)
         files = socrata(XEMA_DADES, {
@@ -336,8 +416,6 @@ def gruix_xema(codis, dates):
             '$group': 'codi_estacio, dia', '$limit': 50000})
         for f in files:
             d = f['dia'][:10]
-            if d not in volgudes:
-                continue
             try:
                 g, gmin, gmax, n = float(f['g']), float(f['gmin']), float(f['gmax']), int(float(f['n']))
             except (KeyError, TypeError, ValueError):
@@ -468,6 +546,10 @@ def calcula_temporada(any_ini, calib, forca=False):
     alt = {k: v['alt'] for k, v in calib['estacions'].items()}
     refs = [k for k in alt if alt[k] >= ALT_REF]
     xema = gruix_xema(refs, pendents)
+    if xema:
+        nev = nevada_era5({k: calib['estacions'][k] for k in refs}, dt.date.fromisoformat(min(xema)) - dt.timedelta(days=1),
+                          dt.date.fromisoformat(max(xema)))
+        xema = filtra_per_dia(xema, nev)
     calc = None
     nous = 0
     for d in pendents:
