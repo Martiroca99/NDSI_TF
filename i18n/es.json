@@ -1010,5 +1010,12 @@
  "Si fas servir les dades o els gràfics d'aquest web en un treball, un article o una presentació, cita'l així:": "Si usas los datos o los gráficos de esta web en un trabajo, un artículo o una presentación, cítala así:",
  "Roca Camps, M. (2026). <em>La neu en xifres: superfície nevada del Pirineu de Catalunya</em> [web i conjunt de dades]. https://martiroca99.github.io/nivomarti/ (consultat el dd/mm/aaaa).": "Roca Camps, M. (2026). <em>La neu en xifres: superfície nevada del Pirineu de Catalunya</em> [web y conjunto de datos]. https://martiroca99.github.io/nivomarti/ (consultado el dd/mm/aaaa).",
  "I recorda citar també les fonts originals de les dades (Copernicus, NASA, Meteocat, ICGC, ACA) segons les seves llicències.": "Y recuerda citar también las fuentes originales de los datos (Copernicus, NASA, Meteocat, ICGC, ACA) según sus licencias.",
- "<strong>LinkedIn</strong>: <a href=\"https://www.linkedin.com/in/mart%C3%AD-roca-camps-05831314a/\" target=\"_blank\" rel=\"noopener me\">Martí Roca Camps</a>": "<strong>LinkedIn</strong>: <a href=\"https://www.linkedin.com/in/mart%C3%AD-roca-camps-05831314a/\" target=\"_blank\" rel=\"noopener me\">Martí Roca Camps</a>"
+ "<strong>LinkedIn</strong>: <a href=\"https://www.linkedin.com/in/mart%C3%AD-roca-camps-05831314a/\" target=\"_blank\" rel=\"noopener me\">Martí Roca Camps</a>": "<strong>LinkedIn</strong>: <a href=\"https://www.linkedin.com/in/mart%C3%AD-roca-camps-05831314a/\" target=\"_blank\" rel=\"noopener me\">Martí Roca Camps</a>",
+ "La temporada setmana a setmana": "La temporada semana a semana",
+ "Neu detectada la setmana triada": "Nieve detectada en la semana elegida",
+ "Setmana de la temporada": "Semana de la temporada",
+ "sense cap imatge clara": "sin ninguna imagen despejada",
+ "km² amb neu": "km² con nieve",
+ "Cada setmana mostra l'última observació sense núvols de cada punt dels 14 dies anteriors (Sentinel-2).": "Cada semana muestra la última observación sin nubes de cada punto en los 14 días anteriores (Sentinel-2).",
+ "<i class=\"m-neu tl-neu\"></i> neu <span><i class=\"m-dubte\"></i> sense cap imatge clara</span>": "<i class=\"m-neu tl-neu\"></i> nieve <span><i class=\"m-dubte\"></i> sin ninguna imagen despejada</span>"
 }
