@@ -1,0 +1,77 @@
+{
+ "id": "/nivomarti/",
+ "name": "La neu en xifres",
+ "short_name": "Neu en xifres",
+ "description": "Superfície nevada, cota de neu i orientació al Pirineu de Catalunya, cada setmana amb imatges Sentinel-2.",
+ "lang": "ca",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#12345f",
+ "theme_color": "#12345f",
+ "categories": [
+  "weather",
+  "education",
+  "utilities"
+ ],
+ "icons": [
+  {
+   "src": "img/app/icona-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "img/app/icona-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "img/app/icona-mascara-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "img/app/icona-mascara-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "A la muntanya",
+   "url": "muntanya.html",
+   "icons": [
+    {
+     "src": "img/app/icona-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Clima i tendències",
+   "url": "clima.html",
+   "icons": [
+    {
+     "src": "img/app/icona-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Hidrologia",
+   "url": "hidrologia.html",
+   "icons": [
+    {
+     "src": "img/app/icona-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}
