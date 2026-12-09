@@ -141,6 +141,9 @@
     }
     var h = location.hash.match(/temporada=(\d{4})/);
     if (h && resum.temporades.indexOf(Number(h[1])) >= 0) { selT.value = h[1]; }
+    // #zona=… (des de la fitxa d'una zona al mapa de la portada)
+    var hz = location.hash.match(/zona=([^&]+)/);
+    if (hz) { var nz = decodeURIComponent(hz[1]); if (resum.zones.indexOf(nz) >= 0) { selZ.value = nz; } }
     selZ.addEventListener('change', pinta);
     selT.addEventListener('change', pinta);
     document.addEventListener('canvitema', pinta);

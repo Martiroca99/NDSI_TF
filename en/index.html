@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=405be383"></script>
+  <script src="i18n/en.js?v=7ae4ebb4"></script>
   <script src="i18n/idioma.js?v=1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snow in Numbers · Snow in the Catalan Pyrenees every week</title>
@@ -137,11 +137,31 @@
     <p class="nota-grafic" id="tend-text"></p>
   </div>
   <figure class="mapa-neu" id="mapa-neu" hidden>
-    <div class="mapa-int" id="mapa-int" hidden></div>
+    <div class="mapa-caixa">
+      <div class="mapa-int" id="mapa-int" hidden></div>
+      <div class="fitxa-zona" id="fitxa-zona" hidden role="region" aria-label="Zone summary">
+        <button type="button" class="fz-tanca" id="fz-tanca" aria-label="Close summary">×</button>
+        <h3 id="fz-nom"></h3>
+        <p class="fz-data" id="fz-data"></p>
+        <div class="fz-xifres">
+          <div><span class="etiqueta">Snow cover now</span><b id="fz-pct">–</b><span class="detall" id="fz-ha"></span></div>
+          <div><span class="etiqueta" id="fz-cota-et">Snow line</span><b id="fz-cota">–</b><span class="detall" id="fz-cota-d"></span></div>
+          <div><span class="etiqueta">Vs. usual</span><b id="fz-hab">–</b><span class="detall" id="fz-hab-d"></span></div>
+        </div>
+        <div class="fz-orient" id="fz-orient-bloc"><span class="etiqueta" id="fz-orient-et">Snow line by aspect (m)</span><div class="orients" id="fz-orient"></div></div>
+        <div class="fz-graf">
+          <span class="etiqueta" id="fz-graf-t">Snow-covered area this season</span>
+          <svg id="fz-svg" viewBox="0 0 300 80" preserveAspectRatio="none" role="img" aria-label="Superfície nevada d'aquesta temporada comparada amb les anteriors"></svg>
+          <div class="fz-mesos" id="fz-mesos" aria-hidden="true"></div>
+          <div class="fz-llegenda"><span><i class="l-ara"></i>This season</span><span><i class="l-mitj"></i>Mean</span><span><i class="l-rang"></i>Min–max</span></div>
+        </div>
+        <div class="fz-accions"><button type="button" id="fz-grafics">All charts for this zone ↓</button><a id="fz-clima" href="en/clima.html">This zone since 2000 →</a></div>
+      </div>
+    </div>
     <a id="mapa-enllac" target="_blank" rel="noopener"><img id="mapa-img" alt="Map of the snow detected in the latest satellite image" loading="lazy"></a>
     <figcaption><b>Snow map · <span id="mapa-data"></span></b>
       <span class="llegenda-mapa"><i class="m-neu"></i> detected snow <span><i class="m-clapes"></i> snow patches</span> <span><i class="m-dubte"></i> cloud / possible snow</span> <span><i class="m-fora"></i> <span id="mapa-fora">outside the study area</span></span></span>
-      <span class="peu-mapa" id="mapa-ajuda" hidden>Drag to move around and use + / − to zoom. Tap a zone to select it. With the layers button (top right) you can change the basemap, add the satellite image and adjust its transparency.</span>
+      <span class="peu-mapa" id="mapa-ajuda" hidden>Drag to move around and use + / − to zoom. Tap a zone to see its summary. With the layers button (top right) you can change the basemap, add the satellite image and adjust its transparency.</span>
       <span class="peu-mapa" id="mapa-peu-estatic">Sentinel-2 true-colour image. Clouds look white or grey but are not counted as snow.</span></figcaption>
   </figure>
   <div class="comp-bloc" id="comp-bloc" hidden>
@@ -481,6 +501,7 @@
     var colorNeu = fosc() ? '#5aa2ff' : '#1f6feb', colorText = fosc() ? '#dfe7f2' : '#1d2330';
 
     // --- Estat actual
+    if (fitxaOberta) { if (fitxaOberta !== zona) { tancaFitxa(); } else { obreFitxa(zona); } }
     pintaMapa(zona);
     document.getElementById('zona-evol').textContent = '· ' + netejaNom(zona);
     var z = (actual.zones || {})[zona];
@@ -1065,7 +1086,7 @@
           capa.bindTooltip(netejaNom(f.properties.nom), { sticky: true });
           capa.on('click', function () {
             var sel = document.getElementById('sel-zona');
-            if ([].some.call(sel.options, function (o) { return o.value === f.properties.nom; })) { sel.value = f.properties.nom; pinta(); }
+            if ([].some.call(sel.options, function (o) { return o.value === f.properties.nom; })) { fitxaOberta = f.properties.nom; sel.value = f.properties.nom; pinta(); vesAFitxa(); }
           });
         }
       }).addTo(mapaL);
@@ -1083,10 +1104,120 @@
     if (capaZones) { capaZones.setStyle(estilZona); }
     var capa = null;
     if (capaZones && zona !== ZONA_TOTA) { capaZones.eachLayer(function (l) { if (l.feature.properties.nom === zona) { capa = l; } }); }
-    if (capa) { mapaL.flyToBounds(capa.getBounds(), { padding: [12, 12], duration: 0.8 }); }
+    // Amb la fitxa oberta a pantalla ampla, la zona es centra a la part del mapa que queda lliure
+    var ample = fitxaOberta === zona && window.matchMedia('(min-width: 701px)').matches;
+    if (capa) { mapaL.flyToBounds(capa.getBounds(), { paddingTopLeft: [ample ? 380 : 12, 12], paddingBottomRight: [12, 12], duration: 0.8 }); }
     else { mapaL.flyToBounds(actual.mapa.limits, { duration: 0.8 }); }
   }
 
+
+  // --- Fitxa d'una zona: en tocar-la al mapa, l'estat actual i la temporada respecte a l'habitual (Sentinel-2)
+  var fitxaOberta = null;
+  function habitualZona(zona) {
+    var actualT = temporadaDe(actual.data), anys = [];
+    serie.dies.forEach(function (d) { var t = temporadaDe(d.data); if (t !== actualT && anys.indexOf(t) < 0) { anys.push(t); } });
+    anys.sort();
+    var altres = anys.map(function (t) { return serieInterpolada(zona, t); }).filter(function (x) { return x; });
+    var meva = serieInterpolada(zona, actualT) || [], mitjana = [], minim = [], maxim = [];
+    for (var i = 0; i <= N_COMP; i++) {
+      var v = altres.map(function (x) { return x[i]; }).filter(function (x) { return x != null; });
+      var ok = v.length >= 3;
+      mitjana.push(ok ? v.reduce(function (a, b) { return a + b; }, 0) / v.length : null);
+      minim.push(ok ? Math.min.apply(null, v) : null);
+      maxim.push(ok ? Math.max.apply(null, v) : null);
+    }
+    var r = null;
+    for (var k = meva.length - 1; k >= 0; k--) { if (meva[k] != null && mitjana[k]) { r = Math.round(100 * meva[k] / mitjana[k]); break; } }
+    return { meva: meva, mitjana: mitjana, minim: minim, maxim: maxim, r: r, temp: actualT,
+             rang: anys.length ? anys[0].slice(0, 4) + '–' + anys[anys.length - 1].slice(-4) : '' };
+  }
+  function miniGrafic(h) {
+    var W = 300, H = 80, n = N_COMP, top = 0;
+    [h.meva, h.maxim].forEach(function (l) { l.forEach(function (v) { if (v != null && v > top) { top = v; } }); });
+    top = top * 1.08 || 1;
+    var x = function (i) { return (i / n * W).toFixed(1); }, y = function (v) { return (H - 2 - v / top * (H - 6)).toFixed(1); };
+    function trams(l) {     // trossos seguits sense buits
+      var out = [], cur = [];
+      l.forEach(function (v, i) { if (v == null) { if (cur.length) { out.push(cur); } cur = []; } else { cur.push(i); } });
+      if (cur.length) { out.push(cur); }
+      return out;
+    }
+    var linia = function (l) { return trams(l).map(function (t) { return 'M' + t.map(function (i) { return x(i) + ' ' + y(l[i]); }).join('L'); }).join(''); };
+    var banda = trams(h.maxim).map(function (t) {
+      return 'M' + t.map(function (i) { return x(i) + ' ' + y(h.maxim[i]); }).join('L') + 'L' +
+        t.slice().reverse().map(function (i) { return x(i) + ' ' + y(h.minim[i]); }).join('L') + 'Z';
+    }).join('');
+    var ultim = null;
+    h.meva.forEach(function (v, i) { if (v != null) { ultim = i; } });
+    // Línies verticals a l'inici de cada mes (nov.–juny)
+    var a0 = Number(h.temp.slice(0, 4)), ini = Date.UTC(a0, 10, 1), mesos = '', reixa = '';
+    for (var mm = 0; mm <= 7; mm++) {
+      var i = (Date.UTC(a0, 10 + mm, 1) - ini) / 86400000 / PAS_COMP;
+      reixa += '<line class="fz-reixa" x1="' + x(i) + '" x2="' + x(i) + '" y1="0" y2="' + H + '"/>';
+      if (mm < 7) { mesos += '<span style="left:' + (100 * (i + 15 / PAS_COMP) / n).toFixed(1) + '%">' + MESOS[(10 + mm) % 12] + '</span>'; }
+    }
+    document.getElementById('fz-svg').innerHTML = reixa +
+      '<path class="fz-banda" d="' + banda + '"/><path class="fz-mitj" d="' + linia(h.mitjana) + '"/>' +
+      '<path class="fz-ara" d="' + linia(h.meva) + '"/>' +
+      (ultim != null ? '<circle class="fz-punt" cx="' + x(ultim) + '" cy="' + y(h.meva[ultim]) + '" r="3.2"/>' : '');
+    document.getElementById('fz-mesos').innerHTML = mesos;
+  }
+  function obreFitxa(zona) {
+    var fz = document.getElementById('fitxa-zona'), z = (actual.zones || {})[zona];
+    if (!fz || !z) { return; }
+    fitxaOberta = zona;
+    document.getElementById('fz-nom').textContent = netejaNom(zona);
+    document.getElementById('fz-data').textContent = 'Imatge del ' + dataLlarga(actual.data) + ' · Sentinel-2';
+    document.getElementById('fz-pct').textContent = z.pct_nevat == null ? '–' : z.pct_nevat.toLocaleString('ca-ES') + ' %';
+    document.getElementById('fz-ha').textContent = z.neu_est_ha == null ? '' : num(z.neu_est_ha) + ' ha';
+    // Cota: mateix criteri que la targeta de l'estat actual
+    var pf = z.perfil, fr = pf && pf.franges, c50 = cota50(z, z), ci = pf ? iniciNeu(pf.total, fr) : null, perInici = false;
+    var et = document.getElementById('fz-cota-et'), val = document.getElementById('fz-cota'), det = document.getElementById('fz-cota-d');
+    et.textContent = 'Cota de neu';
+    if (z.pct_nevat == null || z.pct_nevat < MIN_PCT_COTA) { val.textContent = '–'; det.textContent = 'gairebé sense neu'; }
+    else if (c50 != null) { val.textContent = c50 > COTA_TOP ? '> ' + m(COTA_TOP) + ' m' : m(c50) + ' m'; det.textContent = 'on el 50 % és nevat'; }
+    else if (ci != null) { perInici = true; val.textContent = '≈ ' + m(ci) + ' m'; det.textContent = 'on comença la neu'; }
+    else { val.textContent = '–'; det.textContent = 'neu dispersa'; }
+    // Orientacions
+    var hiHaOrient = c50 != null || perInici;
+    document.getElementById('fz-orient-bloc').hidden = !hiHaOrient;
+    if (hiHaOrient) {
+      document.getElementById('fz-orient-et').textContent = perInici ? 'On comença la neu, per orientació (m)' : 'Cota per orientació (m)';
+      document.getElementById('fz-orient').innerHTML = ORIENT.map(function (o) {
+        var t, c5 = perInici ? null : cota50(z, (z.orient || {})[o[0]]);
+        if (c5 != null) { t = c5 > COTA_TOP ? '> ' + m(COTA_TOP) : m(c5); }
+        else { var c = pf ? iniciNeu(pf[o[0]], fr) : null; t = c == null ? '–' : (perInici ? '' : '≈') + m(c); }
+        return '<div><b>' + t + '</b>' + o[0] + '</div>';
+      }).join('');
+    }
+    // Temporada respecte a l'habitual
+    var h = habitualZona(zona), hab = document.getElementById('fz-hab'), habD = document.getElementById('fz-hab-d');
+    hab.classList.remove('deficit', 'superavit');
+    if (h.r == null) { hab.textContent = '–'; habD.textContent = 'encara sense prou dades'; }
+    else {
+      hab.textContent = h.r + ' %';
+      habD.textContent = h.r >= 115 ? 'per sobre de l\'habitual' : h.r <= 85 ? 'per sota de l\'habitual' : 'dins del que és habitual';
+      if (h.r >= 115) { hab.classList.add('superavit'); } else if (h.r <= 85) { hab.classList.add('deficit'); }
+    }
+    document.getElementById('fz-graf-t').textContent = 'Superfície nevada vs. temporades ' + h.rang;
+    miniGrafic(h);
+    document.getElementById('fz-clima').href = 'clima.html#zona=' + encodeURIComponent(zona);
+    fz.hidden = false;
+  }
+  function vesAFitxa() {     // al mòbil la fitxa va sota el mapa: s'hi baixa una mica perquè es vegi
+    var fz = document.getElementById('fitxa-zona');
+    if (!fz.hidden && !window.matchMedia('(min-width: 701px)').matches) { fz.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+  }
+  function tancaFitxa() {
+    fitxaOberta = null;
+    var fz = document.getElementById('fitxa-zona');
+    if (fz) { fz.hidden = true; }
+  }
+  document.getElementById('fz-tanca').addEventListener('click', tancaFitxa);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fitxaOberta) { tancaFitxa(); } });
+  document.getElementById('fz-grafics').addEventListener('click', function () {
+    document.getElementById('zona-evol').closest('.barra').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 
   // Perfil d'un dia: de dades/perfils.json o, si no hi és, de l'última imatge (actual.json)
   function perfilDe(d, zona) {
