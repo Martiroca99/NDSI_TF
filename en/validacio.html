@@ -5,16 +5,16 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=433cf60c"></script>
+  <script src="i18n/en.js?v=d4905cff"></script>
   <script src="i18n/idioma.js?v=1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Validació · La neu en xifres</title>
-  <meta name="description" content="Validació de la neu detectada per satèl·lit (Sentinel-2 i MODIS) amb el gruix de neu mesurat a les estacions de la XEMA: exactitud, kappa, F1, errors i limitacions.">
+  <title>Validation · Snow in numbers</title>
+  <meta name="description" content="Validation of satellite-detected snow (Sentinel-2 and MODIS) against snow depth measured at XEMA weather stations: accuracy, kappa, F1, errors and limitations.">
   <link rel="canonical" href="https://martiroca99.github.io/nivomarti/en/validacio.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Snow in Numbers">
-  <meta property="og:title" content="Validació · La neu en xifres">
+  <meta property="og:title" content="Validation · Snow in numbers">
   <meta property="og:description" content="Snow-covered area, snow line and aspect in the Catalan Pyrenees, updated every week with Sentinel-2 images.">
   <meta property="og:url" content="https://martiroca99.github.io/nivomarti/en/validacio.html">
   <meta property="og:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Snow in Numbers: snowy mountains under a blue night sky">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Validació · La neu en xifres">
+  <meta name="twitter:title" content="Validation · Snow in numbers">
   <meta name="twitter:description" content="Snow-covered area, snow line and aspect in the Catalan Pyrenees, updated every week with Sentinel-2 images.">
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
   <meta name="theme-color" content="#12345f">
@@ -41,9 +41,9 @@
   <canvas id="neu-cau" aria-hidden="true"></canvas>
   <div class="contingut">
     <!-- idiomes:selector --><div class="idiomes" role="navigation" aria-label="Idioma · Language"><a href="validacio.html" hreflang="ca" lang="ca" title="Català">CA</a><a href="es/validacio.html" hreflang="es" lang="es" title="Español">ES</a><a href="en/validacio.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a></div><!-- /idiomes:selector -->
-    <h1>Validació</h1>
-    <p class="subtitol">Encerta el satèl·lit? Comparació amb el gruix de neu mesurat a les estacions</p>
-    <p class="tecnic">Sentinel-2 i MODIS · estacions de la XEMA · matriu de confusió · limitacions</p>
+    <h1>Validation</h1>
+    <p class="subtitol">Does the satellite get it right? Comparison with snow depth measured at stations</p>
+    <p class="tecnic">Sentinel-2 and MODIS · XEMA stations · confusion matrix · limitations</p>
     <nav>
       <div class="pagines" aria-label="Site pages">
         <a class="pag" href="en/">Snow in Numbers</a>
@@ -51,15 +51,15 @@
         <a class="pag destacada" href="en/muntanya.html">In the mountains <span class="nou">New</span><span class="fl" aria-hidden="true">→</span></a>
         <a class="pag" href="en/hidrologia.html">Snow hydrology</a>
         <a class="pag" href="en/com-funciona.html">How it works</a>
-        <a class="pag" href="en/validacio.html" aria-current="page">Validació</a>
+        <a class="pag" href="en/validacio.html" aria-current="page">Validation</a>
       </div>
       <div class="seccions"><span class="et-seccions">On this page:</span>
-        <a href="en/validacio.html#resum">Resum</a>
-        <a href="en/validacio.html#metode">Com s'ha fet</a>
-        <a href="en/validacio.html#resultats">Resultats</a>
-        <a href="en/validacio.html#estacions">Per estació</a>
+        <a href="en/validacio.html#resum">Summary</a>
+        <a href="en/validacio.html#metode">How it was done</a>
+        <a href="en/validacio.html#resultats">Results</a>
+        <a href="en/validacio.html#estacions">By station</a>
         <a href="en/validacio.html#limitacions">Limitations</a>
-        <a href="en/validacio.html#dades">Dades i referències</a>
+        <a href="en/validacio.html#dades">Data and references</a>
       </div>
     </nav>
   </div>
@@ -80,108 +80,121 @@
 
   <div class="avis" id="v-avis" hidden></div>
 
-  <h2 id="resum">Resum</h2>
-  <p>Una xifra de neu només és útil si sabem quan s'equivoca. Per comprovar-ho, comparem el que diu el satèl·lit amb el que mesuren les estacions automàtiques del Servei Meteorològic de Catalunya (XEMA) que tenen sensor de gruix de neu: dia a dia i estació a estació, des de la temporada 2016-17. Les estacions no s'han fet servir mai per ajustar l'algorisme, així que són una referència independent.</p>
-  <p class="v-veredicte" id="v-veredicte">Calculant…</p>
+  <h2 id="resum">Summary</h2>
+  <p>A snow figure is only useful if we know when it is wrong. To check, we compare what the satellite says with what the automatic stations of the Catalan Meteorological Service (XEMA) that have a snow depth sensor measure: day by day and station by station, since the 2016-17 season. The stations were never used to tune the algorithm, so they are an independent reference.</p>
+  <p class="v-veredicte" id="v-veredicte">Calculating…</p>
 
-  <div class="xifres revela" aria-label="Resultats principals">
-    <div class="xifra"><span class="valor"><span id="x-oa">–</span><span class="unitat">%</span></span><span class="etiqueta">exactitud global (Sentinel-2)</span></div>
-    <div class="xifra"><span class="valor" id="x-kappa">–</span><span class="etiqueta">índex kappa de Cohen</span></div>
-    <div class="xifra"><span class="valor" id="x-f1">–</span><span class="etiqueta">F1 de la classe neu</span></div>
-    <div class="xifra"><span class="valor" id="x-n">–</span><span class="etiqueta">parelles satèl·lit-estació sense núvols</span></div>
-    <div class="xifra"><span class="valor" id="x-est">–</span><span class="etiqueta">estacions de la XEMA</span></div>
+  <div class="xifres revela" aria-label="Main results">
+    <div class="xifra"><span class="valor"><span id="x-oa">–</span><span class="unitat">%</span></span><span class="etiqueta">overall accuracy (Sentinel-2)</span></div>
+    <div class="xifra"><span class="valor" id="x-kappa">–</span><span class="etiqueta">Cohen's kappa</span></div>
+    <div class="xifra"><span class="valor" id="x-f1">–</span><span class="etiqueta">F1 of the snow class</span></div>
+    <div class="xifra"><span class="valor" id="x-n">–</span><span class="etiqueta">cloud-free satellite-station pairs</span></div>
+    <div class="xifra"><span class="valor" id="x-est">–</span><span class="etiqueta">XEMA stations</span></div>
   </div>
 
-  <h2 id="metode">Com s'ha fet</h2>
+  <h2 id="metode">How it was done</h2>
   <div class="targetes revela">
     <div class="targeta">
-      <h3>1 · La referència: el gruix de neu</h3>
-      <p>Estacions de la XEMA del Pirineu i el Prepirineu, a partir de 1.000 m, amb sensor d'ultrasons de gruix de neu (dades obertes de la Generalitat). Per a cada dia es fa la mitjana de les lectures entre les 9 i les 13 h UTC, l'hora en què passen els satèl·lits. Es considera que <b>hi ha neu a terra si el gruix és de 2 cm o més</b>, per sobre del soroll del sensor.</p>
+      <h3>1 · The reference: snow depth</h3>
+      <p>XEMA stations in the Pyrenees and Pre-Pyrenees, above 1,000 m, with an ultrasonic snow depth sensor (Catalan government open data). For each day, readings between 9 and 13 h UTC, when the satellites pass over, are averaged. <b>There is snow on the ground if the depth is 2 cm or more</b>, above the sensor noise.</p>
     </div>
     <div class="targeta">
-      <h3>2 · El satèl·lit: el mateix càlcul del web</h3>
-      <p><b>Sentinel-2</b>: es mira el píxel de 20 m on hi ha l'estació, amb exactament la mateixa màscara de núvols (Cloud Score+) i la mateixa regla de neu que fan servir les xifres del web. Només compten els dies que el satèl·lit hi veu clar.</p>
-      <p><b>MODIS Terra</b> (500 m, el de la pàgina Clima i tendències): neu si l'NDSI és de 0,4 o més.</p>
+      <h3>2 · The satellite: the same calculation as the website</h3>
+      <p><b>Sentinel-2</b>: we look at the 20 m pixel containing the station, with exactly the same cloud mask (Cloud Score+) and the same snow rule used by the website figures. Only days when the satellite has a clear view count.</p>
+      <p><b>MODIS Terra</b> (500 m, the one used on the Climate and trends page): snow if NDSI is 0.4 or more.</p>
     </div>
     <div class="targeta">
-      <h3>3 · Les mètriques</h3>
-      <p>Cada parella és un encert o un error. Amb la matriu de confusió es calculen l'<b>exactitud global</b> (% d'encerts, amb interval de confiança del 95 %), el <b>kappa</b> (encerts per sobre dels que es farien per atzar: més de 0,8 és un acord molt bo), l'<b>F1</b>, la <b>probabilitat de detecció</b> (de cada 100 dies amb neu, quants la veu el satèl·lit) i la <b>falsa alarma</b> (de cada 100 dies que el satèl·lit diu neu, quants no n'hi ha).</p>
+      <h3>3 · The metrics</h3>
+      <p>Each pair is a hit or a miss. From the confusion matrix we compute <b>overall accuracy</b> (% of hits, with a 95 % confidence interval), <b>kappa</b> (agreement beyond chance: above 0.8 is very good agreement), <b>F1</b>, the <b>probability of detection</b> (out of 100 snow days, how many the satellite sees) and the <b>false alarm ratio</b> (out of 100 days the satellite says snow, how many have none).</p>
     </div>
   </div>
 
-  <h2 id="resultats">Resultats</h2>
+  <h2 id="resultats">Results</h2>
 
-  <h3>Matriu de confusió</h3>
-  <p>Totes les parelles sense núvols de totes les temporades. A la diagonal, els encerts.</p>
+  <h3>Confusion matrix</h3>
+  <p>All cloud-free pairs from all seasons. Hits are on the diagonal.</p>
   <div class="v-matrius">
     <div class="v-matriu" id="m-s2"></div>
     <div class="v-matriu" id="m-modis"></div>
   </div>
 
   <div class="taula-wrap"><table class="taula v-taula" id="t-metriques">
-    <thead><tr><th>Producte</th><th class="n">Parelles</th><th class="n">Exactitud</th><th class="n">Interval 95 %</th><th class="n">Kappa</th><th class="n">F1</th><th class="n">Detecció</th><th class="n">Falsa alarma</th><th class="n">Biaix</th></tr></thead>
+    <thead><tr><th>Product</th><th class="n">Pairs</th><th class="n">Accuracy</th><th class="n">95 % interval</th><th class="n">Kappa</th><th class="n">F1</th><th class="n">Detection</th><th class="n">False alarm</th><th class="n">Bias</th></tr></thead>
     <tbody></tbody>
   </table></div>
-  <p class="nota-grafic"><b>Biaix</b>: dies que el satèl·lit diu neu dividit pels dies que n'hi ha. Més d'1 vol dir que en sobreestima; menys d'1, que en subestima. Les files «mateixos dies» comparen Sentinel-2 i MODIS només els dies i estacions que tots dos veuen clar, perquè la comparació sigui justa.</p>
+  <p class="nota-grafic"><b>Bias</b>: days the satellite says snow divided by days with snow. Above 1 means it overestimates; below 1, that it underestimates. The "same days" rows compare Sentinel-2 and MODIS only on the days and stations both see clearly, so the comparison is fair.</p>
 
   <div class="grafics">
-    <div class="grafic"><h3>Per altitud de l'estació</h3>
+    <div class="grafic"><h3>By station elevation</h3>
       <div class="lloc"><canvas id="g-alt"></canvas></div>
-      <p class="nota-grafic">Exactitud i kappa de Sentinel-2 per franja d'altitud.</p></div>
-    <div class="grafic"><h3>Per mes</h3>
+      <p class="nota-grafic">Sentinel-2 accuracy and kappa by elevation band.</p></div>
+    <div class="grafic"><h3>By month</h3>
       <div class="lloc"><canvas id="g-mes"></canvas></div>
-      <p class="nota-grafic" id="n-mes">Exactitud de Sentinel-2 i MODIS segons el mes. A la tardor i a la primavera hi ha més neu prima i a clapes, que és la més difícil.</p></div>
-    <div class="grafic"><h3>Segons el gruix de neu</h3>
+      <p class="nota-grafic" id="n-mes">Sentinel-2 and MODIS accuracy by month. December and January are the hardest months: the sun is low, north-facing slopes stay in shadow all day and wind redistributes fresh snow.</p></div>
+    <div class="grafic"><h3>By snow depth</h3>
       <div class="lloc"><canvas id="g-gruix"></canvas></div>
-      <p class="nota-grafic">% d'encerts de Sentinel-2 segons el gruix mesurat a l'estació. Els errors es concentren en la neu de pocs centímetres.</p></div>
-    <div class="grafic"><h3>Sensibilitat al llindar de gruix</h3>
+      <p class="nota-grafic">% of Sentinel-2 hits by depth measured at the station. Errors concentrate in snow only a few centimetres deep.</p></div>
+    <div class="grafic"><h3>Sensitivity to the depth threshold</h3>
       <div class="lloc"><canvas id="g-llindar"></canvas></div>
-      <p class="nota-grafic">Kappa segons quants centímetres calen per dir que hi ha neu a terra. Si el resultat no depèn gaire del llindar triat, la validació és robusta.</p></div>
-    <div class="grafic"><h3>Sensibilitat al llindar d'NDSI</h3>
+      <p class="nota-grafic">Kappa depending on how many centimetres are needed to say there is snow on the ground. If the result does not depend much on the chosen threshold, the validation is robust.</p></div>
+    <div class="grafic"><h3>Sensitivity to the NDSI threshold</h3>
       <div class="lloc"><canvas id="g-ndsi"></canvas></div>
-      <p class="nota-grafic">Com canviaria l'acord amb les estacions si la regla de neu fes servir un altre llindar d'NDSI (només la regla general, NDSI i infraroig proper). El web fa servir 0,5.</p></div>
-    <div class="grafic"><h3>Per temporada</h3>
+      <p class="nota-grafic">How agreement with the stations would change if the snow rule used another NDSI threshold (general rule only, NDSI and near infrared). The website uses 0.5.</p>
+      <p class="nota-grafic" id="n-ndsi-extra"></p></div>
+    <div class="grafic"><h3>By season</h3>
       <div class="lloc"><canvas id="g-temp"></canvas></div>
-      <p class="nota-grafic">Kappa de Sentinel-2 i MODIS a cada temporada. La temporada en curs té poques parelles.</p></div>
+      <p class="nota-grafic">Sentinel-2 and MODIS kappa for each season. The current season has few pairs.</p></div>
   </div>
 
-  <h3>Cloudy</h3>
-  <p id="v-nuvols">Calculant…</p>
+  <h3>Where the errors come from</h3>
+  <p id="v-errors">Calculating…</p>
 
-  <h2 id="estacions">Per estació</h2>
-  <p>Cada estació és un punt, i el satèl·lit hi veu un píxel. Si una estació té molts errors pot ser pel satèl·lit, però també perquè el sensor és en un lloc on el vent treu o acumula la neu, diferent del terreny del voltant.</p>
+  <h3>Clouds and visibility</h3>
+  <p id="v-nuvols">Calculating…</p>
+
+  <h2 id="estacions">By station</h2>
+  <p>Each station is a point, while the satellite sees a pixel. A station with many errors may be the satellite's fault, but also because the sensor sits where wind strips or piles up snow, unlike the surrounding terrain.</p>
   <div class="taula-wrap"><table class="taula v-taula" id="t-estacions">
-    <thead><tr><th>Station</th><th class="n">Altitude</th><th class="n">Parelles S2</th><th class="n">Dies amb neu</th><th class="n">Exactitud S2</th><th class="n">Kappa S2</th><th class="n">Detecció S2</th><th class="n">Falsa alarma S2</th><th class="n">Exactitud MODIS</th></tr></thead>
+    <thead><tr><th>Station</th><th class="n">Altitude</th><th class="n">S2 pairs</th><th class="n">Snow days</th><th class="n">S2 accuracy</th><th class="n">S2 kappa</th><th class="n">S2 detection</th><th class="n">S2 false alarm</th><th class="n">MODIS accuracy</th></tr></thead>
     <tbody></tbody>
   </table></div>
-  <p class="nota-grafic">Les estacions marcades amb * són fora de l'àrea d'estudi del web, però al Pirineu. La kappa no es pot calcular bé amb poques parelles o si gairebé tots els dies són iguals (tot neu o tot sense neu).</p>
+  <p class="nota-grafic">Stations marked * are outside the website study area, but in the Pyrenees. Kappa cannot be computed reliably with few pairs or when almost all days are the same (all snow or all snow-free).</p>
+
+  <p>Differences between stations are large, and looking at the pairs one by one shows why:</p>
+  <ul>
+    <li><b>Ulldeter, Núria and Salòria</b> pile up false alarms in midwinter: the sensor reads 0 cm while the satellite sees bright snow in the pixel and all around it. These are sites where wind sweeps the snow away (or the sensor fails), and the error is very likely in the reference, not the satellite.</li>
+    <li><b>Cadí Nord</b> concentrates the omissions: it is in forest on a north-facing slope, and from December to January the snow is so shaded that the pixel is very dark. NDSI is very high (around 0,9), but the current rule discards it. It is the clearest algorithm error found, and it can be improved.</li>
+    <li><b>Malniu</b> measures plenty of snow while the satellite sees vegetation: the pixel includes trees or the station is in a clearing, and tree crowns hide the snow beneath.</li>
+    <li><b>Valley-floor</b> stations (Das, Molló, Vielha) get little snow, often only a few centimetres; some omissions are 3-6 cm sensor readings outside winter (grass or zero drift), not snow.</li>
+    <li>Stations with a representative sensor and surroundings (Bonaigua, Certascan, Sasseuva, Port del Comte, Lac Redon) have kappas between 0.76 and 0.90.</li>
+  </ul>
 
   <h2 id="limitacions">Limitations</h2>
   <ul class="v-limits">
-    <li><b>Un punt contra un píxel.</b> El sensor mesura la neu en uns pocs metres quadrats; Sentinel-2 veu 400 m² i MODIS, 25 hectàrees. Al voltant d'una estació la neu pot ser molt diferent per culpa del vent, el relleu o el sol. Part dels «errors» són diferències reals entre el punt i el píxel.</li>
-    <li><b>Les estacions no són a qualsevol lloc.</b> Són en llocs plans i oberts, majoritàriament entre 1.900 i 2.500 m. No hi ha estacions dins el bosc, en vessants drets ni a les cotes més altes, que és on la detecció és més difícil. Els resultats no es poden extrapolar directament a aquests terrenys.</li>
-    <li><b>Es valida la presència de neu, no les xifres derivades.</b> La superfície nevada i la cota de neu del web s'obtenen sumant milions de píxels; aquí es comprova la peça bàsica, si cada píxel està ben classificat. Els errors de píxels aïllats tendeixen a compensar-se en les sumes, però un biaix sistemàtic no.</li>
-    <li><b>Només els dies clars.</b> Quan el satèl·lit veu núvols no hi ha comparació possible. Si la màscara de núvols deixa passar algun núvol com si fos neu, o amaga neu com si fos núvol, això només es veu parcialment (vegeu l'apartat de núvols).</li>
-    <li><b>El sensor també s'equivoca.</b> El gruix per ultrasons té un soroll d'1-2 cm i a vegades fa lectures errònies (herba alta, neu que cau, gebre). Es descarten valors impossibles i finestres amb salts de més de 40 cm, però les dades de la XEMA que es fan servir són les publicades en obert, no totes revisades.</li>
-    <li><b>Poques estacions.</b> Amb una desena d'estacions, una sola amb problemes pot moure els resultats. Per això es mostren també estació a estació.</li>
-    <li><b>Sense ajust a posteriori.</b> Els llindars de l'algorisme es van triar abans d'aquesta validació i no s'han tocat per millorar-ne el resultat. Si en el futur es canvien a partir d'aquestes dades, caldrà validar amb dades diferents (per exemple, temporades noves).</li>
+    <li><b>A point versus a pixel.</b> The sensor measures snow over a few square metres; Sentinel-2 sees 400 m² and MODIS 25 hectares. Around a station snow can vary a lot because of wind, terrain or sun. Some "errors" are real differences between the point and the pixel.</li>
+    <li><b>Stations are not just anywhere.</b> They sit on flat, open sites, most between 2,100 and 2,550 m. There are almost none in forest, on steep slopes or above 2,600 m, terrain where detection is harder (forest) or where there is more snow (summits). The results cannot be directly extrapolated to that terrain.</li>
+    <li><b>Snow presence is validated, not the derived figures.</b> The website snow-covered area and snow line come from adding up millions of pixels; here we check the basic building block, whether each pixel is correctly classified. Errors in isolated pixels tend to cancel out in the sums, but a systematic bias does not.</li>
+    <li><b>Clear days only.</b> When the satellite sees clouds no comparison is possible. If the cloud mask lets a cloud through as snow, or hides snow as cloud, this is only partly visible (see the clouds section).</li>
+    <li><b>The sensor can be wrong too.</b> Ultrasonic depth has 1-2 cm of noise and sometimes gives wrong readings (tall grass, falling snow, rime). Impossible values and windows with jumps of more than 40 cm are discarded, but the XEMA data used are the open published data, not all reviewed.</li>
+    <li><b>Few stations.</b> With fewer than 20 stations, a single faulty one can shift the results. That is why they are also shown station by station.</li>
+    <li><b>No after-the-fact tuning.</b> The algorithm thresholds were chosen before this validation and have not been changed to improve its result. If they are changed in the future based on these data, validation will need different data (for example, new seasons).</li>
   </ul>
 
-  <h2 id="dades">Dades i referències</h2>
+  <h2 id="dades">Data and references</h2>
   <ul>
-    <li><a href="dades/validacio_parelles.csv" download>Totes les parelles satèl·lit-estació (CSV)</a> i <a href="dades/validacio.json">mètriques (JSON)</a>. Es tornen a calcular automàticament el dia 1 de cada mes.</li>
-    <li>Codi: <a href="https://github.com/Martiroca99/nivomarti/blob/main/validacio/valida_neu.py" target="_blank" rel="noopener">validacio/valida_neu.py</a> (tot el procés és reproduïble).</li>
-    <li>Gruix de neu: <a href="https://analisi.transparenciacatalunya.cat/d/nzvn-apee" target="_blank" rel="noopener">XEMA, Servei Meteorològic de Catalunya</a> (dades obertes, variable 38).</li>
-    <li>Gascoin, S. et al. (2019). Theia Snow collection: high-resolution operational snow cover maps from Sentinel-2 and Landsat-8 data. <i>Earth System Science Data</i>, 11, 493–514. <a href="https://doi.org/10.5194/essd-11-493-2019" target="_blank" rel="noopener">doi:10.5194/essd-11-493-2019</a>. Mètode de validació semblant al Pirineu i els Alps: exactitud del 94 % i kappa de 0,83.</li>
-    <li>Gascoin, S. et al. (2015). A snow cover climatology for the Pyrenees from MODIS snow products. <i>Hydrology and Earth System Sciences</i>, 19, 2337–2351. <a href="https://doi.org/10.5194/hess-19-2337-2015" target="_blank" rel="noopener">doi:10.5194/hess-19-2337-2015</a>. Validació de MODIS amb estacions del Pirineu (kappa entre 0,74 i 0,92).</li>
+    <li><a href="dades/validacio_parelles.csv" download>All satellite-station pairs (CSV)</a> and <a href="dades/validacio.json">metrics (JSON)</a>. Recomputed automatically on the 1st of each month.</li>
+    <li>Code: <a href="https://github.com/Martiroca99/nivomarti/blob/main/validacio/valida_neu.py" target="_blank" rel="noopener">validacio/valida_neu.py</a> (the whole process is reproducible).</li>
+    <li>Snow depth: <a href="https://analisi.transparenciacatalunya.cat/d/nzvn-apee" target="_blank" rel="noopener">XEMA, Catalan Meteorological Service</a> (open data, variable 38).</li>
+    <li>Gascoin, S. et al. (2019). Theia Snow collection: high-resolution operational snow cover maps from Sentinel-2 and Landsat-8 data. <i>Earth System Science Data</i>, 11, 493–514. <a href="https://doi.org/10.5194/essd-11-493-2019" target="_blank" rel="noopener">doi:10.5194/essd-11-493-2019</a>. Similar validation method in the Pyrenees and the Alps: 94 % accuracy and kappa of 0.83.</li>
+    <li>Gascoin, S. et al. (2015). A snow cover climatology for the Pyrenees from MODIS snow products. <i>Hydrology and Earth System Sciences</i>, 19, 2337–2351. <a href="https://doi.org/10.5194/hess-19-2337-2015" target="_blank" rel="noopener">doi:10.5194/hess-19-2337-2015</a>. MODIS validation with Pyrenean stations (kappa between 0.74 and 0.92).</li>
   </ul>
 
-  <p><a class="tornar" href="en/com-funciona.html">← Com funciona</a></p>
+  <p><a class="tornar" href="en/com-funciona.html">← How it works</a></p>
 
 </main>
 
 <footer>
-  Martí Roca Camps · <span id="any"></span> · <a href="en/">La neu en xifres</a> · <a href="en/com-funciona.html">Com funciona</a>
+  Martí Roca Camps · <span id="any"></span> · <a href="en/">Snow in numbers</a> · <a href="en/com-funciona.html">How it works</a>
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 

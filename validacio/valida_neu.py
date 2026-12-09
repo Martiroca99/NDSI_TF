@@ -31,6 +31,7 @@ import datetime as dt
 import glob
 import json
 import math
+import re
 import os
 import sys
 import time
@@ -366,6 +367,8 @@ def fes_metriques():
     est = {}
     for t in temporades:
         est.update(t['estacions'])
+    for e in est.values():                       # "Núria (1.971 m)" -> "Núria"
+        e['nom'] = re.sub(r'\s*\([\d.,]+ m\)', '', e['nom']).strip()
     s2 = [dict(zip(t['camps_s2'], f), temporada=t['temporada']) for t in temporades for f in t['s2']]
     md = [dict(zip(t['camps_modis'], f), temporada=t['temporada']) for t in temporades for f in t['modis']]
 
@@ -418,6 +421,16 @@ def fes_metriques():
         per_gruix[classe_gruix(p['gruix_cm'])][1] += int(sat_s2(p) == obs(p))
     per_gruix = {k: {'n': v[0], 'encerts': v[1], 'fraccio': round(v[1] / v[0], 4)} for k, v in per_gruix.items()}
 
+    # D'on venen els errors
+    fp = [p for p in s2c if sat_s2(p) and not obs(p)]
+    fn = [p for p in s2c if not sat_s2(p) and obs(p)]
+    errors = {'fp': len(fp), 'fp_amb_traces': sum(1 for p in fp if p['gruix_cm'] > 0),
+              'fp_veinat_neu': sum(1 for p in fp if p['veinat'] >= 0.5),
+              'fn': len(fn), 'fn_menys_10cm': sum(1 for p in fn if p['gruix_cm'] < 10),
+              'fn_ndsi_alt': sum(1 for p in fn if p['ndsi'] >= 0.4),
+              'fn_ombra': sum(1 for p in fn if p['ndsi'] >= 0.6 and p['b8'] <= 0.11),
+              'fn_bosc': sum(1 for p in fn if p['bosc'])}
+
     estacions = []
     for k, e in sorted(est.items(), key=lambda kv: -kv[1]['alt']):
         m2 = matriu([(sat_s2(p), obs(p)) for p in s2c if p['codi'] == k])
@@ -442,7 +455,7 @@ def fes_metriques():
                'per_altitud': per(s2c, alt, sat_s2), 'per_mes': per(s2c, mes, sat_s2),
                'per_temporada': per(s2c, tmp, sat_s2),
                'visibilitat': visibilitat(s2, lambda p: p['clar']),
-               'per_gruix': per_gruix,
+               'per_gruix': per_gruix, 'errors': errors,
                'sensibilitat_ndsi': sens_ndsi},
         'modis': {'global': matriu([(sat_md(p), obs(p)) for p in mdc]),
                   'per_altitud': per(mdc, alt, sat_md), 'per_mes': per(mdc, mes, sat_md),

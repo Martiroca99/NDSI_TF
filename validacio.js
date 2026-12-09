@@ -42,12 +42,21 @@
     $('x-f1').textContent = num(g.f1, 2);
     $('x-n').textContent = num(g.n);
     $('x-est').textContent = num(d.n_estacions);
-    var qualif = g.kappa >= 0.8 ? 'un acord molt bo' : g.kappa >= 0.6 ? 'un acord bo' : g.kappa >= 0.4 ? 'un acord moderat' : 'un acord feble';
-    var biaix = g.biaix == null ? '' : g.biaix > 1.05 ? ' Té tendència a veure una mica més de neu de la que hi ha.' :
-      g.biaix < 0.95 ? ' Té tendència a veure una mica menys de neu de la que hi ha, sobretot quan és prima.' : ' No té tendència ni a sobreestimar ni a subestimar la neu.';
-    $('v-veredicte').innerHTML = '<b>Sentinel-2 encerta ' + pct(g.exactitud, 0) + ' dels dies</b> (' + num(g.n) + ' parelles amb ' + num(d.n_estacions) +
-      ' estacions, temporades ' + esc(d.temporades[0]) + ' a ' + esc(d.temporades[d.temporades.length - 1]) + '), amb una kappa de ' + num(g.kappa, 2) +
-      ': ' + qualif + '.' + biaix + ' MODIS, amb píxels de 500 m, encerta ' + pct(m.exactitud, 0) + ' dels dies (kappa ' + num(m.kappa, 2) + ').';
+    var qualif = g.kappa >= 0.8 ? 'Acord molt bo.' : g.kappa >= 0.6 ? 'Acord bo.' : g.kappa >= 0.4 ? 'Acord moderat.' : 'Acord feble.';
+    var biaix = g.biaix == null ? '' : g.biaix > 1.1 ? 'Té tendència a veure més neu de la que mesuren les estacions.' :
+      g.biaix < 0.9 ? 'Té tendència a veure menys neu de la que mesuren les estacions.' : 'No té tendència ni a sobreestimar ni a subestimar la neu.';
+    var peces = [
+      ['b', 'Sentinel-2 encerta ' + pct(g.exactitud, 0) + ' dels dies'],
+      ['span', '(' + num(g.n) + ' parelles amb ' + num(d.n_estacions) + ' estacions, temporades ' + d.temporades[0] + ' a ' + d.temporades[d.temporades.length - 1] + ').'],
+      ['span', 'Kappa ' + num(g.kappa, 2) + ':'], ['span', qualif], ['span', biaix],
+      ['span', 'MODIS, amb píxels de 500 m, encerta ' + pct(m.exactitud, 0) + ' dels dies (kappa ' + num(m.kappa, 2) + ').']
+    ];
+    var v = $('v-veredicte'); v.textContent = '';
+    peces.forEach(function (p, i) {
+      if (!p[1]) { return; }
+      if (i) { v.appendChild(document.createTextNode(' ')); }
+      var el = document.createElement(p[0]); el.textContent = p[1]; v.appendChild(el);
+    });
   }
 
   // ---------- matrius de confusió
@@ -111,6 +120,9 @@
   }
   function grafNdsi(d) {
     var c = colors(), s = d.s2.sensibilitat_ndsi;
+    var maxK = Math.max.apply(null, s.map(function (x) { return x.kappa || 0; }));
+    var n = $('n-ndsi-extra');
+    if (n) { n.textContent = d.s2.global.kappa > maxK ? 'La regla completa del web (que també compta la neu a l\'ombra i la barrejada amb roca) dona més acord que la regla general sola, amb qualsevol llindar.' : ''; }
     dibuixa('g-ndsi', { type: 'line', data: { labels: s.map(function (x) { return num(x.ndsi, 2); }), datasets: [
       { label: 'Kappa', data: s.map(function (x) { return x.kappa; }), borderColor: c.s2, backgroundColor: c.s2,
         pointRadius: s.map(function (x) { return Math.abs(x.ndsi - 0.5) < 1e-6 ? 6 : 2; }) },
@@ -129,15 +141,35 @@
 
   function nuvols(d) {
     var v = d.s2.visibilitat, vm = d.modis.visibilitat;
-    var txt = 'Sentinel-2 hi veu clar el ' + pct(v.amb_neu.fraccio, 0) + ' dels dies amb neu a l\'estació i el ' + pct(v.sense_neu.fraccio, 0) +
-      ' dels dies sense neu. MODIS, el ' + pct(vm.amb_neu.fraccio, 0) + ' i el ' + pct(vm.sense_neu.fraccio, 0) + '.';
-    var dif = v.amb_neu.fraccio - v.sense_neu.fraccio;
-    if (dif < -0.1) {
-      txt += ' Els dies amb neu es veuen menys, en part perquè a l\'hivern hi ha més núvols i en part perquè la màscara de núvols a vegades confon la neu brillant amb núvol: per això el web rescata els píxels amb signatura clara de neu. Aquesta diferència vol dir que la superfície nevada es calcula amb menys dies a ple hivern.';
+    var frases = [
+      'Sentinel-2 hi veu clar el ' + pct(v.amb_neu.fraccio, 0) + ' dels dies amb neu a l\'estació i el ' + pct(v.sense_neu.fraccio, 0) + ' dels dies sense neu.',
+      'MODIS, el ' + pct(vm.amb_neu.fraccio, 0) + ' i el ' + pct(vm.sense_neu.fraccio, 0) + '.'
+    ];
+    if (v.amb_neu.fraccio - v.sense_neu.fraccio < -0.1) {
+      frases.push('Els dies amb neu es veuen menys, en part perquè a l\'hivern hi ha més núvols i en part perquè la màscara de núvols a vegades confon la neu brillant amb núvol (per això el web rescata els píxels amb signatura clara de neu).');
+      frases.push('Vol dir que a ple hivern la superfície nevada es calcula amb menys dies, no que sigui menys exacta.');
     } else {
-      txt += ' La diferència és petita: la màscara de núvols no amaga la neu de manera sistemàtica.';
+      frases.push('La diferència és petita: la màscara de núvols no amaga la neu de manera sistemàtica.');
     }
-    $('v-nuvols').textContent = txt;
+    var p = $('v-nuvols'); p.textContent = '';
+    frases.forEach(function (f, i) { if (i) { p.appendChild(document.createTextNode(' ')); } var sp = document.createElement('span'); sp.textContent = f; p.appendChild(sp); });
+  }
+
+  function errors(d) {
+    var e = d.s2.errors;
+    if (!e) { $('v-errors').textContent = '–'; return; }
+    var frases = [
+      'Sentinel-2 diu que hi ha neu i l\'estació no ho confirma en ' + num(e.fp) + ' parelles (falses alarmes).',
+      'En ' + num(e.fp_veinat_neu) + ' d\'aquestes el satèl·lit veia neu també als píxels del voltant: és més probable que el sensor sigui en un lloc on el vent s\'emporta la neu (o que falli) que no pas que s\'equivoqui el satèl·lit.',
+      'En ' + num(e.fp_amb_traces) + ' el sensor marcava algun centímetre, per sota del llindar de 2 cm: sovint és una capa fina de neu nova, que el satèl·lit sí que veu.',
+      'Al revés, el satèl·lit no veu la neu que mesura l\'estació en ' + num(e.fn) + ' parelles (omissions).',
+      'En ' + num(e.fn_menys_10cm) + ' d\'aquestes el gruix era de menys de 10 cm: neu prima, a clapes o fonent-se, que al píxel de 20 m es barreja amb terra, herba o roca.'
+    ];
+    if (e.fn_ombra) {
+      frases.push('En ' + num(e.fn_ombra) + ' omissions el píxel tenia un NDSI molt alt però era molt fosc: és neu a l\'ombra, en obagues i a ple hivern, que la regla actual descarta per no confondre-la amb aigua o ombra sense neu.');
+    }
+    var p = $('v-errors'); p.textContent = '';
+    frases.forEach(function (f, i) { if (i) { p.appendChild(document.createTextNode(' ')); } var sp = document.createElement('span'); sp.textContent = f; p.appendChild(sp); });
   }
 
   function taulaEstacions(d) {
@@ -156,6 +188,7 @@
     matriu('m-modis', 'MODIS Terra', dades.modis.global);
     taulaMetriques(dades);
     grafAltitud(dades); grafMes(dades); grafGruix(dades); grafLlindar(dades); grafNdsi(dades); grafTemporada(dades);
+    errors(dades);
     nuvols(dades);
     taulaEstacions(dades);
   }
@@ -171,6 +204,7 @@
       a.hidden = false;
       $('v-veredicte').textContent = '–';
       $('v-nuvols').textContent = '–';
+      $('v-errors').textContent = '–';
     });
 
   // Torna a dibuixar els gràfics si canvia el tema clar/fosc

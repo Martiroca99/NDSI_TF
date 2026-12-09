@@ -126,7 +126,7 @@
       <p class="nota-grafic">Exactitud i kappa de Sentinel-2 per franja d'altitud.</p></div>
     <div class="grafic"><h3>Per mes</h3>
       <div class="lloc"><canvas id="g-mes"></canvas></div>
-      <p class="nota-grafic" id="n-mes">Exactitud de Sentinel-2 i MODIS segons el mes. A la tardor i a la primavera hi ha més neu prima i a clapes, que és la més difícil.</p></div>
+      <p class="nota-grafic" id="n-mes">Exactitud de Sentinel-2 i MODIS segons el mes. Desembre i gener són els mesos més difícils: el sol és baix, les obagues queden a l'ombra tot el dia i el vent reparteix la neu nova.</p></div>
     <div class="grafic"><h3>Segons el gruix de neu</h3>
       <div class="lloc"><canvas id="g-gruix"></canvas></div>
       <p class="nota-grafic">% d'encerts de Sentinel-2 segons el gruix mesurat a l'estació. Els errors es concentren en la neu de pocs centímetres.</p></div>
@@ -135,13 +135,17 @@
       <p class="nota-grafic">Kappa segons quants centímetres calen per dir que hi ha neu a terra. Si el resultat no depèn gaire del llindar triat, la validació és robusta.</p></div>
     <div class="grafic"><h3>Sensibilitat al llindar d'NDSI</h3>
       <div class="lloc"><canvas id="g-ndsi"></canvas></div>
-      <p class="nota-grafic">Com canviaria l'acord amb les estacions si la regla de neu fes servir un altre llindar d'NDSI (només la regla general, NDSI i infraroig proper). El web fa servir 0,5.</p></div>
+      <p class="nota-grafic">Com canviaria l'acord amb les estacions si la regla de neu fes servir un altre llindar d'NDSI (només la regla general, NDSI i infraroig proper). El web fa servir 0,5.</p>
+      <p class="nota-grafic" id="n-ndsi-extra"></p></div>
     <div class="grafic"><h3>Per temporada</h3>
       <div class="lloc"><canvas id="g-temp"></canvas></div>
       <p class="nota-grafic">Kappa de Sentinel-2 i MODIS a cada temporada. La temporada en curs té poques parelles.</p></div>
   </div>
 
-  <h3>Núvols</h3>
+  <h3>D'on venen els errors</h3>
+  <p id="v-errors">Calculant…</p>
+
+  <h3>Núvols i visibilitat</h3>
   <p id="v-nuvols">Calculant…</p>
 
   <h2 id="estacions">Per estació</h2>
@@ -152,14 +156,23 @@
   </table></div>
   <p class="nota-grafic">Les estacions marcades amb * són fora de l'àrea d'estudi del web, però al Pirineu. La kappa no es pot calcular bé amb poques parelles o si gairebé tots els dies són iguals (tot neu o tot sense neu).</p>
 
+  <p>Les diferències entre estacions són grans, i mirant les parelles una a una s'entén per què:</p>
+  <ul>
+    <li><b>Ulldeter, Núria i Salòria</b> acumulen falses alarmes a ple hivern: el sensor marca 0 cm mentre el satèl·lit veu neu brillant al píxel i a tot el voltant. Són llocs on el vent escombra la neu (o el sensor falla), i és molt probable que l'error sigui de la referència, no del satèl·lit.</li>
+    <li><b>Cadí Nord</b> concentra les omissions: és dins el bosc i a l'obaga, i de desembre a gener la neu queda tan a l'ombra que el píxel és molt fosc. L'NDSI hi és molt alt (prop de 0,9), però la regla actual el descarta. És l'error de l'algorisme més clar que ha sortit, i es pot millorar.</li>
+    <li><b>Malniu</b> mesura molta neu mentre el satèl·lit veu vegetació: el píxel inclou arbres o l'estació és en una clariana, i les capçades amaguen la neu de sota.</li>
+    <li>Les estacions de <b>fons de vall</b> (Das, Molló, Vielha) tenen poca neu i sovint de pocs centímetres; algunes omissions són lectures del sensor de 3-6 cm fora de l'hivern (herba o desajust del zero), no neu.</li>
+    <li>Les estacions amb sensor i entorn representatius (Bonaigua, Certascan, Sasseuva, Port del Comte, Lac Redon) tenen kappes entre 0,76 i 0,90.</li>
+  </ul>
+
   <h2 id="limitacions">Limitacions</h2>
   <ul class="v-limits">
     <li><b>Un punt contra un píxel.</b> El sensor mesura la neu en uns pocs metres quadrats; Sentinel-2 veu 400 m² i MODIS, 25 hectàrees. Al voltant d'una estació la neu pot ser molt diferent per culpa del vent, el relleu o el sol. Part dels «errors» són diferències reals entre el punt i el píxel.</li>
-    <li><b>Les estacions no són a qualsevol lloc.</b> Són en llocs plans i oberts, majoritàriament entre 1.900 i 2.500 m. No hi ha estacions dins el bosc, en vessants drets ni a les cotes més altes, que és on la detecció és més difícil. Els resultats no es poden extrapolar directament a aquests terrenys.</li>
+    <li><b>Les estacions no són a qualsevol lloc.</b> Són en llocs plans i oberts, la majoria entre 2.100 i 2.550 m. Gairebé no n'hi ha dins el bosc, en vessants drets ni per sobre dels 2.600 m, i són terrenys on la detecció és més difícil (bosc) o on hi ha més neu (cims). Els resultats no es poden extrapolar directament a aquests terrenys.</li>
     <li><b>Es valida la presència de neu, no les xifres derivades.</b> La superfície nevada i la cota de neu del web s'obtenen sumant milions de píxels; aquí es comprova la peça bàsica, si cada píxel està ben classificat. Els errors de píxels aïllats tendeixen a compensar-se en les sumes, però un biaix sistemàtic no.</li>
     <li><b>Només els dies clars.</b> Quan el satèl·lit veu núvols no hi ha comparació possible. Si la màscara de núvols deixa passar algun núvol com si fos neu, o amaga neu com si fos núvol, això només es veu parcialment (vegeu l'apartat de núvols).</li>
     <li><b>El sensor també s'equivoca.</b> El gruix per ultrasons té un soroll d'1-2 cm i a vegades fa lectures errònies (herba alta, neu que cau, gebre). Es descarten valors impossibles i finestres amb salts de més de 40 cm, però les dades de la XEMA que es fan servir són les publicades en obert, no totes revisades.</li>
-    <li><b>Poques estacions.</b> Amb una desena d'estacions, una sola amb problemes pot moure els resultats. Per això es mostren també estació a estació.</li>
+    <li><b>Poques estacions.</b> Amb menys de 20 estacions, una sola amb problemes pot moure els resultats. Per això es mostren també estació a estació.</li>
     <li><b>Sense ajust a posteriori.</b> Els llindars de l'algorisme es van triar abans d'aquesta validació i no s'han tocat per millorar-ne el resultat. Si en el futur es canvien a partir d'aquestes dades, caldrà validar amb dades diferents (per exemple, temporades noves).</li>
   </ul>
 
