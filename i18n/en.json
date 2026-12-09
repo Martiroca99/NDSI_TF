@@ -1010,5 +1010,11 @@
  "Si fas servir les dades o els gràfics d'aquest web en un treball, un article o una presentació, cita'l així:": "If you use the data or charts from this website in a paper, article or presentation, please cite it as:",
  "Roca Camps, M. (2026). <em>La neu en xifres: superfície nevada del Pirineu de Catalunya</em> [web i conjunt de dades]. https://martiroca99.github.io/nivomarti/ (consultat el dd/mm/aaaa).": "Roca Camps, M. (2026). <em>La neu en xifres: superfície nevada del Pirineu de Catalunya</em> [website and dataset]. https://martiroca99.github.io/nivomarti/ (accessed dd/mm/yyyy).",
  "I recorda citar també les fonts originals de les dades (Copernicus, NASA, Meteocat, ICGC, ACA) segons les seves llicències.": "Please also cite the original data sources (Copernicus, NASA, Meteocat, ICGC, ACA) according to their licences.",
- "<strong>LinkedIn</strong>: <a href=\"https://www.linkedin.com/in/mart%C3%AD-roca-camps-05831314a/\" target=\"_blank\" rel=\"noopener me\">Martí Roca Camps</a>": "<strong>LinkedIn</strong>: <a href=\"https://www.linkedin.com/in/mart%C3%AD-roca-camps-05831314a/\" target=\"_blank\" rel=\"noopener me\">Martí Roca Camps</a>"
+ "<strong>LinkedIn</strong>: <a href=\"https://www.linkedin.com/in/mart%C3%AD-roca-camps-05831314a/\" target=\"_blank\" rel=\"noopener me\">Martí Roca Camps</a>": "<strong>LinkedIn</strong>: <a href=\"https://www.linkedin.com/in/mart%C3%AD-roca-camps-05831314a/\" target=\"_blank\" rel=\"noopener me\">Martí Roca Camps</a>",
+ "Compara amb:": "Compare with:",
+ "cap": "none",
+ "Superfície nevada: 2026-2027 vs. 2024-2025": "Snow-covered area: 2026-2027 vs. 2024-2025",
+ "El mateix dia de la temporada 2024-2025 n'hi havia 125.873 ha, un 64 % més que la 2026-2027.": "On the same day of the 2024-2025 season there were 125.873 ha, 64 % more than in 2026-2027.",
+ "El mateix dia de la temporada 2024-2025 n'hi havia 125.873 ha, un 64 % menys que la 2026-2027.": "On the same day of the 2024-2025 season there were 125.873 ha, 64 % less than in 2026-2027.",
+ "El mateix dia de la temporada 2024-2025 n'hi havia 125.873 ha.": "On the same day of the 2024-2025 season there were 125.873 ha."
 }
