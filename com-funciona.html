@@ -22,7 +22,7 @@
   <meta name="twitter:description" content="Superfície nevada, cota de neu i orientació al Pirineu de Catalunya, actualitzades cada setmana amb imatges Sentinel-2.">
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
   <meta name="theme-color" content="#12345f">
-  <link rel="stylesheet" href="estil.css?v=20">
+  <link rel="stylesheet" href="estil.css?v=21">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/com-funciona.html">
@@ -55,6 +55,7 @@
         <a href="#metodologia">El mètode</a>
         <a href="#limitacions">Limitacions</a>
         <a href="#us">Com s'utilitza</a>
+        <a href="#descarrega">Descarrega</a>
         <a href="#dades">Dades i crèdits</a>
       </div>
     </nav>
@@ -162,6 +163,19 @@
   </ol>
   <p>Els llindars de detecció (NDSI en zones obertes i en bosc, i probabilitat de píxel clar) es poden ajustar des del panell.</p>
 
+  <h2 id="descarrega">Descarrega les dades</h2>
+  <p>Totes les sèries que es veuen al web es poden baixar en CSV (separador coma, decimals amb punt, UTF-8). Cada fitxer porta a dalt unes línies que comencen per <code>#</code> amb la font, la data d'actualització, la cita i el significat i les unitats de cada columna.</p>
+  <ul class="llista-csv">
+    <li><button type="button" class="boto-csv" data-csv="serie">Neu i cota per zona (Sentinel-2)</button> <span>Cada imatge des del 2017: % nevat, hectàrees de neu i cota de neu per zona i per orientació.</span></li>
+    <li><button type="button" class="boto-csv" data-csv="indicadors">Indicadors per temporada</button> <span>Des del 2000: dies de neu, superfície màxima, data de fusió, aigua màxima, neu caiguda, temperatura i isoterma d'hivern.</span></li>
+    <li><button type="button" class="boto-csv" data-csv="diari" data-select="csv-temporada">Neu diària</button>
+      <select id="csv-temporada" aria-label="Temporada"><option value="totes">Totes les temporades</option></select>
+      <span>% nevat (MODIS), albedo, aigua a la neu, neu caiguda i fusió (ERA5-Land) i isoterma de 0 °C (XEMA), dia a dia.</span></li>
+    <li><button type="button" class="boto-csv" data-csv="swe">Aigua a la neu per conca</button> <span>Estimació setmanal d'alta resolució des del 2016 (Sentinel-2 + XEMA), amb ERA5-Land per comparar.</span></li>
+    <li><a class="boto-csv" href="dades/validacio_parelles.csv" download>Parelles satèl·lit-estació</a> <span>Totes les comparacions de la <a href="validacio.html">validació</a> amb el gruix de neu de la XEMA.</span></li>
+  </ul>
+  <p class="nota-grafic">Si fas servir aquestes dades, cita el web i les fonts originals de la llista de sota. Els valors de la temporada en curs són provisionals.</p>
+
   <h2 id="dades">Dades i crèdits</h2>
   <ul>
     <li><strong>Sentinel-2</strong> (L1C i L2A harmonitzats): conté dades modificades de Copernicus Sentinel, ESA.</li>
@@ -187,5 +201,14 @@
 </footer>
 
 <script src="comu.js?v=10"></script>
+<script>
+(function () {
+  var s = document.getElementById('csv-temporada'); if (!s) { return; }
+  var d = new Date(), a = d.getMonth() >= 9 ? d.getFullYear() : d.getFullYear() - 1;
+  for (var i = 2000; i <= a; i++) { s.add(new Option(i + '-' + String(i + 1).slice(2), i), s.options[0]); }
+  s.value = String(a);
+})();
+</script>
+<script src="descarrega.js?v=1"></script>
 </body>
 </html>

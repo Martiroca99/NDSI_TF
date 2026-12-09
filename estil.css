@@ -862,3 +862,14 @@ footer a { white-space: nowrap; }
 
 /* Revisió: l'atribut hidden sempre amaga (p. ex. la imatge trencada del gràfic de gruix de l'ICGC) */
 [hidden] { display: none !important; }
+
+/* Descàrrega de dades en CSV (com-funciona.html#descarrega) */
+.llista-csv { list-style: none; padding: 0; }
+.llista-csv li { margin: 0 0 12px; }
+.llista-csv li > span { display: block; font-size: .85rem; color: var(--suau); margin-top: 3px; }
+.boto-csv { font: inherit; font-size: .9rem; padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--neu);
+  background: transparent; color: var(--neu); cursor: pointer; text-decoration: none; display: inline-block; }
+.boto-csv::before { content: "↓ "; }
+.boto-csv:hover { background: color-mix(in srgb, var(--neu) 10%, transparent); }
+.boto-csv[disabled] { opacity: .6; cursor: progress; }
+.llista-csv select { font: inherit; font-size: .88rem; margin-left: 6px; }
