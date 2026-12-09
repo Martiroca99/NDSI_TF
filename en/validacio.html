@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=223d7fb6"></script>
+  <script src="i18n/en.js?v=eea55eea"></script>
   <script src="i18n/idioma.js?v=1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Validation · Snow in numbers</title>
@@ -26,7 +26,7 @@
   <meta name="twitter:description" content="Snow-covered area, snow line and aspect in the Catalan Pyrenees, updated every week with Sentinel-2 images.">
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
   <meta name="theme-color" content="#12345f">
-  <link rel="stylesheet" href="estil.css?v=12">
+  <link rel="stylesheet" href="estil.css?v=13">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/validacio.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/validacio.html">
@@ -130,7 +130,7 @@
       <p class="nota-grafic">Sentinel-2 accuracy and kappa by elevation band.</p></div>
     <div class="grafic"><h3>By month</h3>
       <div class="lloc"><canvas id="g-mes"></canvas></div>
-      <p class="nota-grafic" id="n-mes">Sentinel-2 and MODIS accuracy by month. December and January are the hardest months: the sun is low, north-facing slopes stay in shadow all day and wind redistributes fresh snow.</p></div>
+      <p class="nota-grafic" id="n-mes">Sentinel-2 and MODIS accuracy by month. December to February are the hardest months: the sun is low, north-facing slopes stay in shadow all day and wind redistributes fresh snow.</p></div>
     <div class="grafic"><h3>By snow depth</h3>
       <div class="lloc"><canvas id="g-gruix"></canvas></div>
       <p class="nota-grafic">% of Sentinel-2 hits by depth measured at the station. Errors concentrate in snow only a few centimetres deep.</p></div>
@@ -149,6 +149,15 @@
   <h3>Where the errors come from</h3>
   <p id="v-errors">Calculating…</p>
 
+  <h3 id="millora">Algorithm improvement (December 2026)</h3>
+  <p>This validation revealed a clear algorithm error: snow in deep shade (north-facing slopes and forest, November to January) was being discarded. With the sun so low only diffuse skylight reaches it, and the pixel is so dark that the shade rule did not accept it. Two rules have been added: <b>snow in deep shade</b> (NDSI of 0.88 or more and almost zero shortwave infrared, B11 ≤ 0.006, because snow absorbs it and snow-free ground does not) and an <b>NDSI threshold of 0.4 inside forest</b>, where tree crowns hide part of the snow.</p>
+  <p>To avoid cheating, the new thresholds were chosen using only the 2016-17 to 2020-21 seasons and are checked against the following seasons, which were not used to tune anything:</p>
+  <div class="taula-wrap"><table class="taula v-taula" id="t-millora">
+    <thead><tr><th>Seasons</th><th class="n">Pairs</th><th class="n">Accuracy</th><th class="n">95 % CI</th><th class="n">Kappa</th><th class="n">F1</th><th class="n">Detection</th><th class="n">False alarm</th><th class="n">Bias</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="nota-grafic" id="n-millora"></p>
+
   <h3>Clouds and visibility</h3>
   <p id="v-nuvols">Calculating…</p>
 
@@ -163,7 +172,7 @@
   <p>Differences between stations are large, and looking at the pairs one by one shows why:</p>
   <ul>
     <li><b>Ulldeter, Núria and Salòria</b> pile up false alarms in midwinter: the sensor reads 0 cm while the satellite sees bright snow in the pixel and all around it. These are sites where wind sweeps the snow away (or the sensor fails), and the error is very likely in the reference, not the satellite.</li>
-    <li><b>Cadí Nord</b> concentrates the omissions: it is in forest on a north-facing slope, and from December to January the snow is so shaded that the pixel is very dark. NDSI is very high (around 0,9), but the current rule discards it. It is the clearest algorithm error found, and it can be improved.</li>
+    <li><b>Cadí Nord</b> concentrates the omissions: it is inside the forest on a north-facing slope, and from December to January the snow is so deeply shaded that the pixel is very dark. NDSI is very high there (close to 0.9), but the previous rule discarded it. It was the clearest algorithm error found, and since December 2026 it has been fixed (see <a href="en/validacio.html#millora">Algorithm improvement</a>).</li>
     <li><b>Malniu</b> measures plenty of snow while the satellite sees vegetation: the pixel includes trees or the station is in a clearing, and tree crowns hide the snow beneath.</li>
     <li><b>Valley-floor</b> stations (Das, Molló, Vielha) get little snow, often only a few centimetres; some omissions are 3-6 cm sensor readings outside winter (grass or zero drift), not snow.</li>
     <li>Stations with a representative sensor and surroundings (Bonaigua, Certascan, Sasseuva, Port del Comte, Lac Redon) have kappas between 0.76 and 0.90.</li>
@@ -177,7 +186,7 @@
     <li><b>Clear days only.</b> When the satellite sees clouds no comparison is possible. If the cloud mask lets a cloud through as snow, or hides snow as cloud, this is only partly visible (see the clouds section).</li>
     <li><b>The sensor can be wrong too.</b> Ultrasonic depth has 1-2 cm of noise and sometimes gives wrong readings (tall grass, falling snow, rime). Impossible values and windows with jumps of more than 40 cm are discarded, but the XEMA data used are the open published data, not all reviewed.</li>
     <li><b>Few stations.</b> With fewer than 20 stations, a single faulty one can shift the results. That is why they are also shown station by station.</li>
-    <li><b>No after-the-fact tuning.</b> The algorithm thresholds were chosen before this validation and have not been changed to improve its result. If they are changed in the future based on these data, validation will need different data (for example, new seasons).</li>
+    <li><b>A single adjustment, checked on separate data.</b> The algorithm's general thresholds were chosen before this validation. The two new rules of December 2026 (deep shade and forest) were tuned with the 2016-17 to 2020-21 seasons and are checked against later ones. Almost all the improvement comes from a single station (Cadí Nord), because it is the only one in shade and inside forest: it is a solid result for that kind of place, but proves nothing about other forests.</li>
   </ul>
 
   <h2 id="dades">Data and references</h2>
@@ -198,7 +207,7 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=5"></script>
+<script src="comu.js?v=7"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="validacio.js?v=1"></script>
 </body>

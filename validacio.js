@@ -166,10 +166,27 @@
       'En ' + num(e.fn_menys_10cm) + ' d\'aquestes el gruix era de menys de 10 cm: neu prima, a clapes o fonent-se, que al píxel de 20 m es barreja amb terra, herba o roca.'
     ];
     if (e.fn_ombra) {
-      frases.push('En ' + num(e.fn_ombra) + ' omissions el píxel tenia un NDSI molt alt però era molt fosc: és neu a l\'ombra, en obagues i a ple hivern, que la regla actual descarta per no confondre-la amb aigua o ombra sense neu.');
+      frases.push('En ' + num(e.fn_ombra) + ' omissions el píxel tenia un NDSI molt alt però era molt fosc: és neu a l\'ombra, en obagues i a ple hivern, que la regla encara no reconeix (vegeu Millora de l\'algorisme).');
     }
     var p = $('v-errors'); p.textContent = '';
     frases.forEach(function (f, i) { if (i) { p.appendChild(document.createTextNode(' ')); } var sp = document.createElement('span'); sp.textContent = f; p.appendChild(sp); });
+  }
+
+  function millora(d) {
+    var m = d.millora, t = $('t-millora');
+    if (!m) { t.closest('.taula-wrap').hidden = true; return; }
+    t.querySelector('tbody').innerHTML = [
+      filaMetriques('Ajust · regla anterior', m.ajust.abans),
+      filaMetriques('Ajust · regla nova', m.ajust.despres),
+      filaMetriques('Prova · regla anterior', m.prova.abans),
+      filaMetriques('Prova · regla nova', m.prova.despres)
+    ].join('');
+    var c = m.canvis, est = Object.keys(c.per_estacio || {});
+    var principal = est.length ? est[0] + ' (' + num(c.per_estacio[est[0]]) + ')' : '–';
+    $('n-millora').textContent = 'La regla nova canvia ' + num(c.n) + ' parelles de les ' + num(m.tot.despres.n) + ' i n\'encerta ' + num(c.encerts) +
+      '. Quasi totes són de ' + principal + '. A les estacions fora del bosc el resultat no canvia (kappa ' + num(m.sense_estacions_bosc.abans.kappa, 2) +
+      ' abans i ' + num(m.sense_estacions_bosc.despres.kappa, 2) + ' després)' +
+      (c.encerts === c.n ? ': la millora no ha afegit falses alarmes enlloc.' : '.');
   }
 
   function taulaEstacions(d) {
@@ -189,6 +206,7 @@
     taulaMetriques(dades);
     grafAltitud(dades); grafMes(dades); grafGruix(dades); grafLlindar(dades); grafNdsi(dades); grafTemporada(dades);
     errors(dades);
+    millora(dades);
     nuvols(dades);
     taulaEstacions(dades);
   }

@@ -22,7 +22,7 @@
   <meta name="twitter:description" content="Superfície nevada, cota de neu i orientació al Pirineu de Catalunya, actualitzades cada setmana amb imatges Sentinel-2.">
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
   <meta name="theme-color" content="#12345f">
-  <link rel="stylesheet" href="estil.css?v=12">
+  <link rel="stylesheet" href="estil.css?v=13">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/validacio.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/validacio.html">
@@ -126,7 +126,7 @@
       <p class="nota-grafic">Exactitud i kappa de Sentinel-2 per franja d'altitud.</p></div>
     <div class="grafic"><h3>Per mes</h3>
       <div class="lloc"><canvas id="g-mes"></canvas></div>
-      <p class="nota-grafic" id="n-mes">Exactitud de Sentinel-2 i MODIS segons el mes. Desembre i gener són els mesos més difícils: el sol és baix, les obagues queden a l'ombra tot el dia i el vent reparteix la neu nova.</p></div>
+      <p class="nota-grafic" id="n-mes">Exactitud de Sentinel-2 i MODIS segons el mes. De desembre a febrer són els mesos més difícils: el sol és baix, les obagues queden a l'ombra tot el dia i el vent reparteix la neu nova.</p></div>
     <div class="grafic"><h3>Segons el gruix de neu</h3>
       <div class="lloc"><canvas id="g-gruix"></canvas></div>
       <p class="nota-grafic">% d'encerts de Sentinel-2 segons el gruix mesurat a l'estació. Els errors es concentren en la neu de pocs centímetres.</p></div>
@@ -145,6 +145,15 @@
   <h3>D'on venen els errors</h3>
   <p id="v-errors">Calculant…</p>
 
+  <h3 id="millora">Millora de l'algorisme (desembre de 2026)</h3>
+  <p>Aquesta validació va mostrar un error clar de l'algorisme: la neu a l'ombra profunda (obagues i bosc, de novembre a gener) quedava descartada. Amb el sol tan baix només hi arriba llum difusa del cel, i el píxel és tan fosc que la regla de l'ombra no l'acceptava. S'hi han afegit dues regles: <b>neu a l'ombra profunda</b> (NDSI de 0,88 o més i infraroig d'ona curta gairebé nul, B11 ≤ 0,006, perquè la neu l'absorbeix i el terreny sense neu no) i un <b>llindar d'NDSI de 0,4 dins el bosc</b>, on les capçades amaguen part de la neu.</p>
+  <p>Per no fer trampa, els llindars nous es van triar només amb les temporades 2016-17 a 2020-21 i es comproven amb les temporades següents, que no s'han fet servir per ajustar res:</p>
+  <div class="taula-wrap"><table class="taula v-taula" id="t-millora">
+    <thead><tr><th>Temporades</th><th class="n">Parelles</th><th class="n">Exactitud</th><th class="n">IC 95 %</th><th class="n">Kappa</th><th class="n">F1</th><th class="n">Detecció</th><th class="n">Falsa alarma</th><th class="n">Biaix</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="nota-grafic" id="n-millora"></p>
+
   <h3>Núvols i visibilitat</h3>
   <p id="v-nuvols">Calculant…</p>
 
@@ -159,7 +168,7 @@
   <p>Les diferències entre estacions són grans, i mirant les parelles una a una s'entén per què:</p>
   <ul>
     <li><b>Ulldeter, Núria i Salòria</b> acumulen falses alarmes a ple hivern: el sensor marca 0 cm mentre el satèl·lit veu neu brillant al píxel i a tot el voltant. Són llocs on el vent escombra la neu (o el sensor falla), i és molt probable que l'error sigui de la referència, no del satèl·lit.</li>
-    <li><b>Cadí Nord</b> concentra les omissions: és dins el bosc i a l'obaga, i de desembre a gener la neu queda tan a l'ombra que el píxel és molt fosc. L'NDSI hi és molt alt (prop de 0,9), però la regla actual el descarta. És l'error de l'algorisme més clar que ha sortit, i es pot millorar.</li>
+    <li><b>Cadí Nord</b> concentra les omissions: és dins el bosc i a l'obaga, i de desembre a gener la neu queda tan a l'ombra que el píxel és molt fosc. L'NDSI hi és molt alt (prop de 0,9), però la regla anterior el descartava. Era l'error de l'algorisme més clar que va sortir, i des de desembre de 2026 està corregit (vegeu <a href="#millora">Millora de l'algorisme</a>).</li>
     <li><b>Malniu</b> mesura molta neu mentre el satèl·lit veu vegetació: el píxel inclou arbres o l'estació és en una clariana, i les capçades amaguen la neu de sota.</li>
     <li>Les estacions de <b>fons de vall</b> (Das, Molló, Vielha) tenen poca neu i sovint de pocs centímetres; algunes omissions són lectures del sensor de 3-6 cm fora de l'hivern (herba o desajust del zero), no neu.</li>
     <li>Les estacions amb sensor i entorn representatius (Bonaigua, Certascan, Sasseuva, Port del Comte, Lac Redon) tenen kappes entre 0,76 i 0,90.</li>
@@ -173,7 +182,7 @@
     <li><b>Només els dies clars.</b> Quan el satèl·lit veu núvols no hi ha comparació possible. Si la màscara de núvols deixa passar algun núvol com si fos neu, o amaga neu com si fos núvol, això només es veu parcialment (vegeu l'apartat de núvols).</li>
     <li><b>El sensor també s'equivoca.</b> El gruix per ultrasons té un soroll d'1-2 cm i a vegades fa lectures errònies (herba alta, neu que cau, gebre). Es descarten valors impossibles i finestres amb salts de més de 40 cm, però les dades de la XEMA que es fan servir són les publicades en obert, no totes revisades.</li>
     <li><b>Poques estacions.</b> Amb menys de 20 estacions, una sola amb problemes pot moure els resultats. Per això es mostren també estació a estació.</li>
-    <li><b>Sense ajust a posteriori.</b> Els llindars de l'algorisme es van triar abans d'aquesta validació i no s'han tocat per millorar-ne el resultat. Si en el futur es canvien a partir d'aquestes dades, caldrà validar amb dades diferents (per exemple, temporades noves).</li>
+    <li><b>Un sol ajust, comprovat amb dades a part.</b> Els llindars generals de l'algorisme es van triar abans d'aquesta validació. Les dues regles noves de desembre de 2026 (ombra profunda i bosc) es van ajustar amb les temporades 2016-17 a 2020-21 i es comproven amb les posteriors. La millora ve gairebé tota d'una sola estació (Cadí Nord), perquè és l'única a l'ombra i dins el bosc: és un resultat sòlid per a aquest tipus de lloc, però no prova res sobre altres boscos.</li>
   </ul>
 
   <h2 id="dades">Dades i referències</h2>
@@ -194,7 +203,7 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=5"></script>
+<script src="comu.js?v=7"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="validacio.js?v=1"></script>
 </body>
