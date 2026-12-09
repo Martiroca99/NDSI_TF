@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=ee68fd7c"></script>
+  <script src="i18n/en.js?v=a695e36d"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How it works · Snow in Numbers</title>
@@ -26,7 +26,7 @@
   <meta name="twitter:description" content="Snow-covered area, snow line and aspect in the Catalan Pyrenees, updated every week with Sentinel-2 images.">
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
   <meta name="theme-color" content="#12345f">
-  <link rel="stylesheet" href="estil.css?v=20">
+  <link rel="stylesheet" href="estil.css?v=21">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/com-funciona.html">
@@ -179,16 +179,18 @@
     <li><strong>Interactive map</strong>: <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>; basemaps © OpenStreetMap and OpenTopoMap (CC BY-SA) and orthophoto © Esri.</li>
     <li><strong>Charts</strong>: <a href="https://www.chartjs.org/" target="_blank" rel="noopener">Chart.js</a>.</li>
   </ul>
+  <p>The data, maps and charts produced on this site are published under a <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en" rel="license noopener" target="_blank">CC BY-NC 4.0</a> licence. How to cite them: see <a href="en/sobre.html#citar">About</a>.</p>
 
   <p><a class="tornar" href="en/">← Back to Snow in Numbers</a></p>
 
 </main>
 
-<footer>
+<footer data-dades="dades/actual.json" data-camp="actualitzat">
   <a href="en/sobre.html" rel="author">Martí Roca Camps</a> · <span id="any"></span> · <a href="en/">Snow in Numbers</a> · Viewer built with <a href="https://earthengine.google.com/" target="_blank" rel="noopener">Google Earth Engine</a>
+  <p class="peu-llicencia">Data updated on <time id="dades-act">…</time> · Data and maps licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en" rel="license noopener" target="_blank">CC BY-NC 4.0</a> · Sources: Copernicus Sentinel-2 (ESA), NASA MODIS, ECMWF ERA5-Land, Meteocat (XEMA) and ICGC · <a href="en/sobre.html#citar">How to cite</a></p>
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=10"></script>
+<script src="comu.js?v=11"></script>
 </body>
 </html>
