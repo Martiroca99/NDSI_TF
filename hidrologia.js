@@ -256,13 +256,15 @@
     });
   }
   function pintaFranges() {
-    var t = E.alta && E.alta.temporades[String(E.actual)];
-    if (!t || !t.franges) { return; }
+    // La temporada més recent que tingui el repartiment per cota (la en curs pot no tenir-ne encara)
+    var anys = E.alta ? Object.keys(E.alta.temporades).sort().reverse() : [], t = null;
+    for (var i = 0; i < anys.length && !t; i++) { var x = E.alta.temporades[anys[i]]; if (x.franges) { t = x; } }
+    if (!t) { return; }
     var cl = Object.keys(t.franges).sort(function (a, b) { return a - b; }), s = estil();
     var et = cl.map(function (c) { var c2 = Number(c) + 200; return c2 > 3000 ? '> ' + nf(Number(c)) + ' m' : nf(Number(c)) + '–' + nf(c2) + ' m'; });
     var fb = E.alta.factor_baix, fa = E.alta.factor_alt, dd = new Date(t.data_franges + 'T00:00:00');
     $('c-franges-g').hidden = false;
-    $('t-franges').textContent = 'On és l\'aigua: volum per franja de cota · Tot el Pirineu català · ' + dd.getDate() + ' ' + MESOS[dd.getMonth()];
+    $('t-franges').textContent = 'On és l\'aigua: volum per franja de cota · Tot el Pirineu català · ' + dd.getDate() + ' ' + MESOS[dd.getMonth()] + ' ' + dd.getFullYear();
     graf('g-franges', {
       type: 'bar', data: { labels: et, datasets: [
         { label: 'Alta resolució (Sentinel-2 + estacions)', data: cl.map(function (c) { return t.franges[c].hm3; }), backgroundColor: LILA, borderRadius: 3 },

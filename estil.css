@@ -339,7 +339,7 @@ header .primer-pla { fill: var(--terra); }
 .grafic .lloc canvas { max-width: 100%; }
 .sense-dades { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px;
                color: var(--suau); font-size: .9rem; pointer-events: none; }
-.sense-dades[hidden] { display: none; }
+.sense-dades[hidden], .grafics[hidden] { display: none; }
 .sense-dades span { background: var(--targeta-b); padding: 6px 12px; border-radius: 8px; border: 1px solid var(--targeta-vora); }
 .dades .peu { font-size: .8rem; color: var(--suau); margin-top: 10px; }
 /* Observació en directe (pestanyes) */
