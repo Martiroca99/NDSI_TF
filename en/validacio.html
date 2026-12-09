@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=4479f43e"></script>
+  <script src="i18n/en.js?v=02611ab7"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Validation · Snow in Numbers</title>
@@ -26,7 +26,7 @@
   <meta name="twitter:description" content="Snow-covered area, snow line and aspect in the Catalan Pyrenees, updated every week with Sentinel-2 images.">
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og_en.jpg">
   <meta name="theme-color" content="#12345f">
-  <link rel="stylesheet" href="estil.css?v=23">
+  <link rel="stylesheet" href="estil.css?v=24">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/validacio.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/validacio.html">
@@ -112,7 +112,7 @@
 
   <h2 id="resultats">Results</h2>
 
-  <h3>Confusion matrix</h3>
+  <h3>Confusion matrix</h3><div class="ajuda" id="aj-matriu" hidden><p><b>What it shows.</b> How often the satellite and the station agreed (snow–snow, no snow–no snow) and how often they got it wrong, and in which direction.</p><p><b>How to read it.</b> Hits are on the diagonal. In the table below, kappa measures agreement beyond what chance alone would give: above 0.6 is good, above 0.8 very good.</p><p><b>Caveat.</b> The station measures a point and the satellite a 20 m pixel (Sentinel-2) or a 500 m one (MODIS): some “errors” are real differences between the point and its surroundings.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-kappa">More in the glossary →</a></p></div>
   <p>All cloud-free pairs from all seasons. Hits are on the diagonal.</p>
   <div class="v-matrius">
     <div class="v-matriu" id="m-s2"></div>
@@ -138,7 +138,7 @@
     <div class="grafic"><h3>Sensitivity to the depth threshold</h3>
       <div class="lloc"><canvas id="g-llindar"></canvas></div>
       <p class="nota-grafic">Kappa depending on how many centimetres are needed to say there is snow on the ground. If the result does not depend much on the chosen threshold, the validation is robust.</p></div>
-    <div class="grafic"><h3>Sensitivity to the NDSI threshold</h3>
+    <div class="grafic"><h3>Sensitivity to the NDSI threshold</h3><div class="ajuda" id="aj-ndsi" hidden><p><b>What it shows.</b> How agreement with the stations (kappa, detection and false alarm) would change if the snow rule used a different NDSI threshold.</p><p><b>How to read it.</b> If kappa is high and flat around 0.5 (the value used on the site), the threshold is well chosen and the result hardly depends on it. Lowering it detects more snow but gives more false alarms.</p><p><b>Caveat.</b> Only the general rule changes; the shade and rock-mixed snow rules stay the same.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-ndsi">More in the glossary →</a></p></div>
       <div class="lloc"><canvas id="g-ndsi"></canvas></div>
       <p class="nota-grafic">How agreement with the stations would change if the snow rule used another NDSI threshold (general rule only, NDSI and near infrared). The website uses 0.5.</p>
       <p class="nota-grafic" id="n-ndsi-extra"></p></div>
@@ -209,7 +209,7 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=12"></script>
+<script src="comu.js?v=13"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="validacio.js?v=1"></script>
 </body>

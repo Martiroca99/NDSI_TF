@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=e4bb3960"></script>
+  <script src="i18n/es.js?v=b930471b"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Validación · La nieve en cifras</title>
@@ -26,7 +26,7 @@
   <meta name="twitter:description" content="Superficie nevada, cota de nieve y orientación en el Pirineo de Cataluña, actualizadas cada semana con imágenes Sentinel-2.">
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og_es.jpg">
   <meta name="theme-color" content="#12345f">
-  <link rel="stylesheet" href="estil.css?v=23">
+  <link rel="stylesheet" href="estil.css?v=24">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/validacio.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/validacio.html">
@@ -112,7 +112,7 @@
 
   <h2 id="resultats">Resultados</h2>
 
-  <h3>Matriz de confusión</h3>
+  <h3>Matriz de confusión</h3><div class="ajuda" id="aj-matriu" hidden><p><b>Qué muestra.</b> Cuántas veces el satélite y la estación han coincidido (nieve–nieve, sin nieve–sin nieve) y cuántas se han equivocado, y en qué sentido.</p><p><b>Cómo leerlo.</b> En la diagonal están los aciertos. En la tabla de abajo, la kappa mide el acuerdo descontando lo que se acertaría por azar: por encima de 0,6 es bueno, y por encima de 0,8, muy bueno.</p><p><b>Ojo.</b> La estación mide un punto y el satélite un píxel de 20 m (Sentinel-2) o de 500 m (MODIS): parte de los «errores» son diferencias reales entre el punto y su entorno.</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari-kappa">Más en el glosario →</a></p></div>
   <p>Todas las parejas sin nubes de todas las temporadas. En la diagonal, los aciertos.</p>
   <div class="v-matrius">
     <div class="v-matriu" id="m-s2"></div>
@@ -138,7 +138,7 @@
     <div class="grafic"><h3>Sensibilidad al umbral de espesor</h3>
       <div class="lloc"><canvas id="g-llindar"></canvas></div>
       <p class="nota-grafic">Kappa según cuántos centímetros hacen falta para decir que hay nieve en el suelo. Si el resultado no depende mucho del umbral elegido, la validación es robusta.</p></div>
-    <div class="grafic"><h3>Sensibilidad al umbral de NDSI</h3>
+    <div class="grafic"><h3>Sensibilidad al umbral de NDSI</h3><div class="ajuda" id="aj-ndsi" hidden><p><b>Qué muestra.</b> Cómo cambiaría el acuerdo con las estaciones (kappa, detección y falsa alarma) si la regla de nieve usara otro umbral de NDSI.</p><p><b>Cómo leerlo.</b> Si la kappa es alta y plana cerca de 0,5 (el valor de la web), el umbral está bien elegido y el resultado apenas depende de él. Bajarlo detecta más nieve pero da más falsas alarmas.</p><p><b>Ojo.</b> Solo varía la regla general; las reglas de sombra y de nieve mezclada con roca quedan igual.</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari-ndsi">Más en el glosario →</a></p></div>
       <div class="lloc"><canvas id="g-ndsi"></canvas></div>
       <p class="nota-grafic">Cómo cambiaría el acuerdo con las estaciones si la regla de nieve usara otro umbral de NDSI (solo la regla general, NDSI e infrarrojo cercano). La web usa 0,5.</p>
       <p class="nota-grafic" id="n-ndsi-extra"></p></div>
@@ -209,7 +209,7 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=12"></script>
+<script src="comu.js?v=13"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="validacio.js?v=1"></script>
 </body>

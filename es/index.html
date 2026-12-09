@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=e4bb3960"></script>
+  <script src="i18n/es.js?v=b930471b"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La nieve en cifras · Nieve en el Pirineo de Cataluña cada semana</title>
@@ -30,7 +30,7 @@
   </script>
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=23">
+  <link rel="stylesheet" href="estil.css?v=24">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/">
@@ -131,7 +131,7 @@
     <span class="fl" aria-hidden="true">→</span>
   </a>
   <div class="grafic tendencia-portada" id="tend-bloc" hidden>
-    <div class="cap-grafic"><h3>La nieve desde el 2000 · días de nieve por temporada</h3><a class="tend-enllac" href="es/clima.html#historia">Más indicadores y zonas →</a></div>
+    <div class="cap-grafic"><h3>La nieve desde el 2000 · días de nieve por temporada</h3><div class="ajuda" id="aj-tend" hidden><p><b>Qué muestra.</b> Para cada temporada (del 1 de octubre al 31 de julio), cuántos días, de media, un punto del Pirineo catalán ha estado nevado, según el satélite MODIS.</p><p><b>Cómo leerlo.</b> Cada barra es una temporada. La línea discontinua es la tendencia lineal: si baja, cada año hay menos días de nieve.</p><p><b>Ojo.</b> De un año a otro hay mucha diferencia, y con 25 temporadas la tendencia es orientativa. La temporada en curso aún no está completa y no cuenta para la tendencia.</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari-tendencia">Más en el glosario →</a></p></div><a class="tend-enllac" href="es/clima.html#historia">Más indicadores y zonas →</a></div>
     <p class="tend-xifra"><b id="tend-xifra"></b> <span id="tend-sub"></span></p>
     <div class="lloc"><canvas id="g-tend" role="img" aria-label="Días de nieve por temporada desde el 2000, con la tendencia"></canvas></div>
     <p class="nota-grafic" id="tend-text"></p>
@@ -205,11 +205,11 @@
   </div>
   <div class="grafics">
     <div class="grafic"><h3>Superficie nevada estimada (ha)</h3><div class="lloc"><canvas id="g-sup"></canvas></div></div>
-    <div class="grafic"><div class="cap-grafic"><h3>Cota de nieve (50 %)</h3><div class="xips" data-xips></div></div><div class="lloc"><canvas id="g-cota"></canvas><div class="sense-dades" id="cota-buit" hidden><span>Todavía no hay datos de esta temporada.</span></div></div></div>
-    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-comp">Superficie nevada vs. otras temporadas</h3></div><div class="lloc"><canvas id="g-comp"></canvas></div><p class="nota-grafic" id="comp-text"></p></div>
+    <div class="grafic"><div class="cap-grafic"><h3>Cota de nieve (50 %)</h3><div class="ajuda" id="aj-cota" hidden><p><b>Qué muestra.</b> La altitud a partir de la cual más de la mitad del terreno está nevado, calculada con cada imagen Sentinel-2 de la temporada.</p><p><b>Cómo leerlo.</b> Cuanto más abajo está la línea, más abajo llega la nieve. Los botones N, E, S y O muestran cada orientación: en las umbrías (norte) la cota suele ser más baja que en las solanas (sur).</p><p><b>Ojo.</b> Solo aparece cuando hay suficiente nieve y la curva se ajusta bien (R² ≥ 0,7). Entre dos imágenes sin nubes la línea solo une los puntos: no sabe qué ha pasado entretanto.</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari-cota-de-neu">Más en el glosario →</a></p></div><div class="xips" data-xips></div></div><div class="lloc"><canvas id="g-cota"></canvas><div class="sense-dades" id="cota-buit" hidden><span>Todavía no hay datos de esta temporada.</span></div></div></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-comp">Superficie nevada vs. otras temporadas</h3><div class="ajuda" id="aj-comp" hidden><p><b>Qué muestra.</b> Las hectáreas nevadas de la temporada, día a día, comparadas con las otras temporadas vistas por Sentinel-2.</p><p><b>Cómo leerlo.</b> La línea de color es esta temporada; la discontinua gris, la media; la franja gris va del mínimo al máximo de cada fecha. Si la línea de color está por encima de la media, hay más nieve de lo habitual.</p><p><b>Ojo.</b> Sentinel-2 solo tiene temporadas desde 2017, así que «habitual» quiere decir «habitual en los últimos años». Para el largo plazo, mira Clima y tendencias (MODIS, desde 2000).</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari-habitual">Más en el glosario →</a></p></div></div><div class="lloc"><canvas id="g-comp"></canvas></div><p class="nota-grafic" id="comp-text"></p></div>
     <div class="grafic ample"><div class="cap-grafic"><h3>Ranking de temporadas</h3><div class="xips" id="rank-xips"><button type="button" class="xip" style="--c: var(--neu)" aria-pressed="true" data-rank="mitjana">Media</button><button type="button" class="xip" style="--c: var(--neu)" aria-pressed="false" data-rank="maxim">Máximo</button></div></div><ol class="ranking" id="ranking"></ol><p class="nota-grafic" id="rank-nota"></p></div>
-    <div class="grafic ample"><div class="cap-grafic"><h3>% nevado por franja de altitud</h3><label class="sel-dia">Día: <select id="sel-dia"></select></label><div class="xips" data-xips></div></div><div class="lloc lloc-alt"><canvas id="g-perfil"></canvas><div class="sense-dades" id="perfil-buit" hidden><span>El perfil de esta temporada todavía se está calculando.</span></div></div><p class="nota-grafic">Elige el día en el desplegable o toca un punto de los gráficos de temporada.</p></div>
-    <div class="grafic ample"><div class="cap-grafic"><h3>Satélite vs. espesor en la estación</h3><label class="sel-dia">Estación: <select id="sel-est" style="max-width:15em"></select></label></div><div class="lloc"><canvas id="g-est"></canvas><div class="sense-dades" id="est-buit" hidden><span id="est-buit-t">Cargando…</span></div></div><p class="nota-grafic" id="est-nota"></p></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>% nevado por franja de altitud</h3><div class="ajuda" id="aj-perfil" hidden><p><b>Qué muestra.</b> Para un día concreto, qué porcentaje del terreno está nevado en cada franja de 100 m de altitud.</p><p><b>Cómo leerlo.</b> Las barras crecen con la altitud. Donde la barra pasa del 50 % está la cota de nieve. Los botones N, E, S y O separan las orientaciones.</p><p><b>Ojo.</b> En las franjas bajas hay mucho bosque, que esconde parte de la nieve. En las franjas más altas hay poca superficie, y el % puede saltar mucho de un día a otro.</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari-franja">Más en el glosario →</a></p></div><label class="sel-dia">Día: <select id="sel-dia"></select></label><div class="xips" data-xips></div></div><div class="lloc lloc-alt"><canvas id="g-perfil"></canvas><div class="sense-dades" id="perfil-buit" hidden><span>El perfil de esta temporada todavía se está calculando.</span></div></div><p class="nota-grafic">Elige el día en el desplegable o toca un punto de los gráficos de temporada.</p></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>Satélite vs. espesor en la estación</h3><div class="ajuda" id="aj-estacio" hidden><p><b>Qué muestra.</b> Para una estación meteorológica, el % de terreno nevado que ve el satélite en la franja de altitud de la estación (azul) y el espesor de nieve que mide la estación (gris).</p><p><b>Cómo leerlo.</b> Si las dos curvas suben y bajan a la vez, el satélite y la estación cuentan la misma historia.</p><p><b>Ojo.</b> No miden lo mismo: el satélite mira toda una franja de la zona, y la estación, un solo punto, donde el viento puede barrer o acumular la nieve.</p><p class="ajuda-mes"><a href="es/validacio.html">Más en la validación →</a></p></div><label class="sel-dia">Estación: <select id="sel-est" style="max-width:15em"></select></label></div><div class="lloc"><canvas id="g-est"></canvas><div class="sense-dades" id="est-buit" hidden><span id="est-buit-t">Cargando…</span></div></div><p class="nota-grafic" id="est-nota"></p></div>
   </div>
   <p class="peu" id="e-peu"></p>
 </section>
@@ -342,7 +342,7 @@
 </footer>
 
 
-<script src="comu.js?v=12"></script>
+<script src="comu.js?v=13"></script>
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>

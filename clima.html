@@ -22,7 +22,7 @@
   <meta name="twitter:description" content="Com ha canviat la neu al Pirineu des del 2000: tendència, temporades rècord, aigua a la neu, isoterma de 0 °C i fusió.">
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
   <meta name="theme-color" content="#12345f">
-  <link rel="stylesheet" href="estil.css?v=23">
+  <link rel="stylesheet" href="estil.css?v=24">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/clima.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/clima.html">
@@ -82,7 +82,7 @@
   <h2>Des del 2000: la tendència</h2>
   <p class="intro-clima">Cada barra és una temporada. La línia discontínua és la tendència lineal: si baixa, cada any n'hi ha menys. Les barres blaves són temporades millors que la tendència (més neu o més fred) i les taronges, pitjors.</p>
   <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3 id="h-titol">Dies de neu per temporada</h3>
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="h-titol">Dies de neu per temporada</h3><div class="ajuda" id="aj-hist" hidden><p><b>Què mostra.</b> Un indicador per temporada des del 2000 (dies de neu, superfície màxima, aigua a la neu, temperatura…). Tria'l amb els botons.</p><p><b>Com llegir-lo.</b> Cada barra és una temporada. La línia discontínua és la tendència lineal. Les barres blaves són temporades millors que la tendència (més neu o més fred) i les taronges, pitjors.</p><p><b>Compte.</b> La diferència entre anys és molt gran: la tendència diu cap on va la mitjana, no com serà l'any que ve. La temporada en curs (en gris) no compta per a la tendència.</p><p class="ajuda-mes"><a href="com-funciona.html#glossari-tendencia">Més al glossari →</a></p></div>
       <div class="xips" id="h-xips"></div></div>
       <div class="lloc lloc-alt"><canvas id="g-hist"></canvas></div>
       <div class="franges" id="h-franges" aria-hidden="true"></div>
@@ -103,7 +103,7 @@
     <div class="xifra"><span class="etiqueta">Isoterma de 0 °C</span><span class="valor" id="k-iso">–</span><span class="detall" id="k-iso-d"></span></div>
   </div>
   <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3>% de superfície nevada vs. 2000–ara</h3><div class="xips" data-xips></div></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>% de superfície nevada vs. 2000–ara</h3><div class="ajuda" id="aj-sca" hidden><p><b>Què mostra.</b> El % de la zona cobert de neu, dia a dia, segons els satèl·lits MODIS, comparat amb totes les temporades des del 2000.</p><p><b>Com llegir-lo.</b> La línia de color és la temporada; la discontínua, la mitjana; la franja grisa conté 8 de cada 10 temporades (percentils 10–90). Per sobre de la franja, la temporada va excepcionalment nevada.</p><p><b>Compte.</b> MODIS té píxels de 500 m: veu pitjor les clapes petites i les obagues que Sentinel-2. Per això aquest % no coincideix amb el de la portada.</p><p class="ajuda-mes"><a href="com-funciona.html#glossari-percentil">Més al glossari →</a></p></div><div class="xips" data-xips></div></div>
       <div class="lloc lloc-alt"><canvas id="g-sca"></canvas></div>
       <p class="nota-grafic" id="t-sca"></p></div>
   </div>
@@ -113,7 +113,7 @@
   <h2>Aigua a la neu</h2>
   <p class="intro-clima">L'equivalent en aigua de la neu (SWE) és l'aigua que en sortiria si es fongués tota. És la reserva que alimentarà els rius i els embassaments a la primavera. Ve del reanàlisi ERA5-Land del Copernicus (≈ 9 km).</p>
   <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3>Aigua emmagatzemada a la neu (hm³)</h3></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>Aigua emmagatzemada a la neu (hm³)</h3><div class="ajuda" id="aj-swe" hidden><p><b>Què mostra.</b> L'aigua guardada a la neu (SWE) de tota la zona, en hectòmetres cúbics, segons el reanàlisi ERA5-Land.</p><p><b>Com llegir-lo.</b> Puja quan neva i baixa quan la neu es fon. Comparada amb la mitjana, diu si hi ha més o menys reserva d'aigua que l'habitual. 1 hm³ són mil milions de litres.</p><p><b>Compte.</b> ERA5-Land té cel·les d'uns 9 km i es queda curt a la muntanya: serveix per comparar temporades, no com a xifra exacta. Hidrologia nival té una estimació d'alta resolució.</p><p class="ajuda-mes"><a href="com-funciona.html#glossari-swe">Més al glossari →</a></p></div></div>
       <div class="lloc"><canvas id="g-swe"></canvas></div><p class="nota-grafic" id="t-swe"></p></div>
     <div class="grafic ample"><div class="cap-grafic"><h3>Neu caiguda i fusió (mm d'aigua per dia)</h3></div>
       <div class="lloc"><canvas id="g-bal"></canvas></div>
@@ -125,7 +125,7 @@
   <h2>Temperatura i isoterma de 0 °C</h2>
   <p class="intro-clima">L'isoterma de 0 °C és l'altitud on la temperatura mitjana del dia és de 0 °C. Es calcula cada dia amb les estacions automàtiques del Meteocat del Pirineu per sobre dels 900 m. Es compara amb la cota de neu mesurada amb Sentinel-2 a la pàgina principal.</p>
   <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3>Isoterma de 0 °C i cota de neu (m)</h3></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>Isoterma de 0 °C i cota de neu (m)</h3><div class="ajuda" id="aj-iso" hidden><p><b>Què mostra.</b> L'altitud on la temperatura mitjana del dia és de 0 °C (estacions del Meteocat) i la cota de neu vista per Sentinel-2.</p><p><b>Com llegir-lo.</b> Quan l'isoterma baixa, la neu que cau pot arribar més avall. La cota de neu sol quedar per sota de l'isoterma: la neu caiguda en dies freds triga a fondre's.</p><p><b>Compte.</b> L'isoterma s'estima amb estacions de tot el Pirineu. Les inversions tèrmiques dels dies d'anticicló la poden desajustar.</p><p class="ajuda-mes"><a href="com-funciona.html#glossari-isoterma">Més al glossari →</a></p></div></div>
       <div class="lloc lloc-alt"><canvas id="g-iso"></canvas><div class="sense-dades" id="iso-buit" hidden><span id="iso-buit-t">Encara no hi ha dades de les estacions per a aquesta temporada.</span></div></div>
       <p class="nota-grafic" id="t-iso"></p></div>
     <div class="grafic ample"><div class="cap-grafic"><h3>Temperatura mitjana diària de la zona (°C)</h3></div>
@@ -181,7 +181,7 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=12"></script>
+<script src="comu.js?v=13"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="clima.js?v=6"></script>

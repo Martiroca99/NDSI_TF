@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=4479f43e"></script>
+  <script src="i18n/en.js?v=02611ab7"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Climate and trends · Snow in Numbers</title>
@@ -26,7 +26,7 @@
   <meta name="twitter:description" content="How snow in the Pyrenees has changed since 2000: trend, record seasons, water in the snow, 0 °C isotherm and melt.">
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og_en.jpg">
   <meta name="theme-color" content="#12345f">
-  <link rel="stylesheet" href="estil.css?v=23">
+  <link rel="stylesheet" href="estil.css?v=24">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/clima.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/clima.html">
@@ -86,7 +86,7 @@
   <h2>Since 2000: the trend</h2>
   <p class="intro-clima">Each bar is a season. The dashed line is the linear trend: if it goes down, there is less every year. Blue bars are seasons better than the trend (more snow or colder) and orange ones, worse.</p>
   <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3 id="h-titol">Snow days per season</h3>
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="h-titol">Snow days per season</h3><div class="ajuda" id="aj-hist" hidden><p><b>What it shows.</b> One indicator per season since 2000 (snow days, maximum extent, snow water, temperature…). Pick it with the buttons.</p><p><b>How to read it.</b> Each bar is a season. The dashed line is the linear trend. Blue bars are seasons better than the trend (more snow or colder) and orange ones, worse.</p><p><b>Caveat.</b> Year-to-year differences are large: the trend tells where the average is heading, not what next year will be like. The current season (in grey) doesn't count towards the trend.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-tendencia">More in the glossary →</a></p></div>
       <div class="xips" id="h-xips"></div></div>
       <div class="lloc lloc-alt"><canvas id="g-hist"></canvas></div>
       <div class="franges" id="h-franges" aria-hidden="true"></div>
@@ -107,7 +107,7 @@
     <div class="xifra"><span class="etiqueta">0 °C isotherm</span><span class="valor" id="k-iso">–</span><span class="detall" id="k-iso-d"></span></div>
   </div>
   <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3>% snow-covered area vs. 2000–present</h3><div class="xips" data-xips></div></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>% snow-covered area vs. 2000–present</h3><div class="ajuda" id="aj-sca" hidden><p><b>What it shows.</b> The % of the zone covered by snow, day by day, according to the MODIS satellites, compared with every season since 2000.</p><p><b>How to read it.</b> The coloured line is the season; the dashed one, the average; the grey band holds 8 out of 10 seasons (10th–90th percentiles). Above the band, the season is exceptionally snowy.</p><p><b>Caveat.</b> MODIS has 500 m pixels: it sees small patches and shaded slopes worse than Sentinel-2. That's why this % doesn't match the one on the home page.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-percentil">More in the glossary →</a></p></div><div class="xips" data-xips></div></div>
       <div class="lloc lloc-alt"><canvas id="g-sca"></canvas></div>
       <p class="nota-grafic" id="t-sca"></p></div>
   </div>
@@ -117,7 +117,7 @@
   <h2>Water in the snow</h2>
   <p class="intro-clima">Snow water equivalent (SWE) is the water you would get if all the snow melted. It is the reserve that will feed rivers and reservoirs in spring. It comes from the Copernicus ERA5-Land reanalysis (≈ 9 km).</p>
   <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3>Water stored in the snow (hm³)</h3></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>Water stored in the snow (hm³)</h3><div class="ajuda" id="aj-swe" hidden><p><b>What it shows.</b> The water stored in the snow (SWE) over the whole zone, in cubic hectometres, according to the ERA5-Land reanalysis.</p><p><b>How to read it.</b> It rises when it snows and falls as the snow melts. Compared with the average, it tells whether there is more or less water in reserve than usual. 1 hm³ is a billion litres.</p><p><b>Caveat.</b> ERA5-Land has cells of about 9 km and falls short in the mountains: use it to compare seasons, not as an exact figure. Snow hydrology has a high-resolution estimate.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-swe">More in the glossary →</a></p></div></div>
       <div class="lloc"><canvas id="g-swe"></canvas></div><p class="nota-grafic" id="t-swe"></p></div>
     <div class="grafic ample"><div class="cap-grafic"><h3>Snowfall and melt (mm of water per day)</h3></div>
       <div class="lloc"><canvas id="g-bal"></canvas></div>
@@ -129,7 +129,7 @@
   <h2>Temperature and 0 °C isotherm</h2>
   <p class="intro-clima">The 0 °C isotherm is the altitude where the day's mean temperature is 0 °C. It is calculated every day from Meteocat automatic weather stations in the Pyrenees above 900 m, and compared with the snow line measured with Sentinel-2 on the main page.</p>
   <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3>0 °C isotherm and snow line (m)</h3></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>0 °C isotherm and snow line (m)</h3><div class="ajuda" id="aj-iso" hidden><p><b>What it shows.</b> The altitude where the day's mean temperature is 0 °C (Meteocat stations) and the snow line seen by Sentinel-2.</p><p><b>How to read it.</b> When the freezing level drops, falling snow can reach lower. The snow line usually stays below the freezing level: snow that fell on cold days takes time to melt.</p><p><b>Caveat.</b> The freezing level is estimated from stations across the Pyrenees. Temperature inversions on anticyclonic days can throw it off.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-isoterma">More in the glossary →</a></p></div></div>
       <div class="lloc lloc-alt"><canvas id="g-iso"></canvas><div class="sense-dades" id="iso-buit" hidden><span id="iso-buit-t">There is no station data for this season yet.</span></div></div>
       <p class="nota-grafic" id="t-iso"></p></div>
     <div class="grafic ample"><div class="cap-grafic"><h3>Daily mean temperature of the zone (°C)</h3></div>
@@ -184,7 +184,7 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=12"></script>
+<script src="comu.js?v=13"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="clima.js?v=6"></script>

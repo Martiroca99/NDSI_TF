@@ -23,7 +23,7 @@
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=23">
+  <link rel="stylesheet" href="estil.css?v=24">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/hidrologia.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/hidrologia.html">
@@ -98,7 +98,7 @@
   <h2>Evolució del SWE i climatologia</h2>
   <p class="intro-clima">La temporada actual comparada amb la distribució de totes les temporades 2000–2025 per a cada dia de l'any hidrològic nival (1 d'octubre – 31 de juliol): mínim–màxim, percentils 10–90 i mitjana.</p>
   <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-corba">Equivalent en aigua de la neu</h3></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-corba">Equivalent en aigua de la neu</h3><div class="ajuda" id="aj-corba" hidden><p><b>Què mostra.</b> L'aigua acumulada a la neu aquesta temporada, sobre la distribució de totes les temporades 2000–2025 (ERA5-Land). La línia lila és l'estimació d'alta resolució (Sentinel-2 + estacions).</p><p><b>Com llegir-lo.</b> La franja fosca conté 8 de cada 10 temporades (percentils 10–90) i la clara va del mínim al màxim. Si la línia surt de la franja, la temporada és excepcional.</p><p><b>Compte.</b> ERA5-Land es queda curt en valor absolut (cel·les de 9 km). L'alta resolució és setmanal, des del 2021-22, i la franja lila n'indica la incertesa (interval del 80 %).</p><p class="ajuda-mes"><a href="com-funciona.html#glossari-swe">Més al glossari →</a></p></div></div>
       <div class="lloc lloc-alt"><canvas id="g-corba"></canvas></div>
       <p class="nota-grafic" id="n-corba"></p></div>
   </div>
@@ -114,7 +114,7 @@
     <div class="xifra"><span class="etiqueta">Taxa de fusió (7 dies)</span><span class="valor" id="b-taxa">–</span><span class="detall" id="b-taxa-d"></span></div>
   </div>
   <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-balanc">Acumulació, ablació i emmagatzematge acumulats</h3></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-balanc">Acumulació, ablació i emmagatzematge acumulats</h3><div class="ajuda" id="aj-balanc" hidden><p><b>Què mostra.</b> Des de l'1 d'octubre, quanta neu ha caigut (acumulació), quanta s'ha fos (ablació) i quanta en queda (emmagatzemat), tot en aigua.</p><p><b>Com llegir-lo.</b> L'acumulació i l'ablació només poden pujar. La diferència entre totes dues és, aproximadament, la neu que queda (en verd). Quan la línia taronja s'enfila de pressa, és època de desglaç.</p><p><b>Compte.</b> Són dades del model ERA5-Land. El balanç no quadra del tot: la sublimació i la pluja sobre la neu no hi surten.</p><p class="ajuda-mes"><a href="com-funciona.html#glossari-fusio">Més al glossari →</a></p></div></div>
       <div class="lloc lloc-alt"><canvas id="g-balanc"></canvas></div>
       <p class="nota-grafic">Corbes acumulades des de l'1 d'octubre. L'ablació acumulada és, en primera aproximació, l'aigua de fusió que la neu ja ha cedit a la xarxa fluvial.</p></div>
   </div>
@@ -184,7 +184,7 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=12"></script>
+<script src="comu.js?v=13"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>

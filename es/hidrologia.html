@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=e4bb3960"></script>
+  <script src="i18n/es.js?v=b930471b"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hidrología nival · La nieve en cifras</title>
@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og_es.jpg">
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=23">
+  <link rel="stylesheet" href="estil.css?v=24">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/hidrologia.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/hidrologia.html">
@@ -102,7 +102,7 @@
   <h2>Evolución del SWE y climatología</h2>
   <p class="intro-clima">La temporada actual comparada con la distribución de todas las temporadas 2000–2025 para cada día del año hidrológico nival (1 de octubre – 31 de julio): mínimo–máximo, percentiles 10–90 y media.</p>
   <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-corba">Equivalente en agua de la nieve</h3></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-corba">Equivalente en agua de la nieve</h3><div class="ajuda" id="aj-corba" hidden><p><b>Qué muestra.</b> El agua acumulada en la nieve esta temporada, sobre la distribución de todas las temporadas 2000–2025 (ERA5-Land). La línea lila es la estimación de alta resolución (Sentinel-2 + estaciones).</p><p><b>Cómo leerlo.</b> La franja oscura contiene 8 de cada 10 temporadas (percentiles 10–90) y la clara va del mínimo al máximo. Si la línea sale de la franja, la temporada es excepcional.</p><p><b>Ojo.</b> ERA5-Land se queda corto en valor absoluto (celdas de 9 km). La alta resolución es semanal, desde 2021-22, y la franja lila indica su incertidumbre (intervalo del 80 %).</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari-swe">Más en el glosario →</a></p></div></div>
       <div class="lloc lloc-alt"><canvas id="g-corba"></canvas></div>
       <p class="nota-grafic" id="n-corba"></p></div>
   </div>
@@ -118,7 +118,7 @@
     <div class="xifra"><span class="etiqueta">Tasa de fusión (7 días)</span><span class="valor" id="b-taxa">–</span><span class="detall" id="b-taxa-d"></span></div>
   </div>
   <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-balanc">Acumulación, ablación y almacenamiento acumulados</h3></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-balanc">Acumulación, ablación y almacenamiento acumulados</h3><div class="ajuda" id="aj-balanc" hidden><p><b>Qué muestra.</b> Desde el 1 de octubre, cuánta nieve ha caído (acumulación), cuánta se ha fundido (ablación) y cuánta queda (almacenada), todo en agua.</p><p><b>Cómo leerlo.</b> La acumulación y la ablación solo pueden subir. La diferencia entre ambas es, aproximadamente, la nieve que queda (en verde). Cuando la línea naranja sube deprisa, es época de deshielo.</p><p><b>Ojo.</b> Son datos del modelo ERA5-Land. El balance no cuadra del todo: la sublimación y la lluvia sobre la nieve no aparecen.</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari-fusio">Más en el glosario →</a></p></div></div>
       <div class="lloc lloc-alt"><canvas id="g-balanc"></canvas></div>
       <p class="nota-grafic">Curvas acumuladas desde el 1 de octubre. La ablación acumulada es, en primera aproximación, el agua de fusión que la nieve ya ha cedido a la red fluvial.</p></div>
   </div>
@@ -188,7 +188,7 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=12"></script>
+<script src="comu.js?v=13"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>

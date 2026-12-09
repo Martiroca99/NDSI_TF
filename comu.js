@@ -340,3 +340,63 @@ window.netejaGruix = function (punts, op) {
     peu.insertBefore(d, peu.firstChild);
   }
 })();
+
+// Ajuda «?» als gràfics complexos: el text és a l'HTML (<div class="ajuda" hidden> just després del títol),
+// així es tradueix amb la resta de la pàgina. Aquí només es crea el botó i la finestreta.
+(function () {
+  var lang = (document.documentElement.lang || 'ca').slice(0, 2);
+  var T = {
+    ca: { boto: 'Com es llegeix aquest gràfic', tanca: 'Tanca' },
+    es: { boto: 'Cómo se lee este gráfico', tanca: 'Cerrar' },
+    en: { boto: 'How to read this chart', tanca: 'Close' }
+  }[lang] || { boto: 'Ajuda', tanca: '×' };
+  var obert = null;
+
+  function tanca(tornaFocus) {
+    if (!obert) { return; }
+    var o = obert; obert = null;
+    o.caixa.hidden = true;
+    o.boto.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('click', fora, true);
+    if (tornaFocus) { o.boto.focus(); }
+  }
+  function fora(e) { if (obert && !obert.caixa.contains(e.target) && !obert.boto.contains(e.target)) { tanca(false); } }
+  function situa(o) {
+    var c = o.caixa, r = o.boto.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+    c.style.width = Math.min(340, vw - 16) + 'px';
+    c.style.top = (r.bottom + window.scrollY + 8) + 'px';
+    c.style.left = Math.max(8, Math.min(r.left + window.scrollX - 12, window.scrollX + vw - c.offsetWidth - 8)) + 'px';
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && obert) { tanca(true); } });
+  window.addEventListener('resize', function () { if (obert) { situa(obert); } });
+  // Si la pàgina canvia d'alçada amb la finestreta oberta (imatges o gràfics que acaben de carregar), la torna a enganxar al botó
+  if ('ResizeObserver' in window) { new ResizeObserver(function () { if (obert) { situa(obert); } }).observe(document.body); }
+
+  document.querySelectorAll('.ajuda[id]').forEach(function (caixa) {
+    var h = caixa.previousElementSibling;
+    while (h && !/^H[2-4]$/.test(h.tagName)) { h = h.previousElementSibling; }
+    if (!h) { return; }
+    var titol = (h.textContent || '').trim();
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'boto-ajuda'; b.title = T.boto;
+    b.setAttribute('aria-label', T.boto + ': ' + titol);
+    b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', caixa.id);
+    // Fora del títol si el script el reescriu (té id) o si és a la capçalera d'un gràfic; si no, al final del títol
+    if (h.id || h.parentNode.classList.contains('cap-grafic')) { h.parentNode.insertBefore(b, h.nextSibling); } else { h.appendChild(b); }
+    var x = document.createElement('button');
+    x.type = 'button'; x.className = 'ajuda-tanca'; x.setAttribute('aria-label', T.tanca); x.textContent = '×';
+    caixa.insertBefore(x, caixa.firstChild);
+    caixa.setAttribute('role', 'dialog'); caixa.setAttribute('aria-label', T.boto + ': ' + titol); caixa.tabIndex = -1;
+    document.body.appendChild(caixa);   // a nivell de pàgina: cap targeta la retalla
+    var o = { boto: b, caixa: caixa };
+    x.addEventListener('click', function () { tanca(true); });
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var era = obert === o; tanca(false);
+      if (era) { return; }
+      obert = o; caixa.hidden = false; b.setAttribute('aria-expanded', 'true');
+      situa(o); caixa.focus({ preventScroll: true });
+      setTimeout(function () { document.addEventListener('click', fora, true); }, 0);
+    });
+  });
+})();

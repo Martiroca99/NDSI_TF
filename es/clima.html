@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=e4bb3960"></script>
+  <script src="i18n/es.js?v=b930471b"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clima y tendencias · La nieve en cifras</title>
@@ -26,7 +26,7 @@
   <meta name="twitter:description" content="Cómo ha cambiado la nieve en el Pirineo desde 2000: tendencia, temporadas récord, agua en la nieve, isoterma de 0 °C y fusión.">
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og_es.jpg">
   <meta name="theme-color" content="#12345f">
-  <link rel="stylesheet" href="estil.css?v=23">
+  <link rel="stylesheet" href="estil.css?v=24">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/clima.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/clima.html">
@@ -86,7 +86,7 @@
   <h2>Desde 2000: la tendencia</h2>
   <p class="intro-clima">Cada barra es una temporada. La línea discontinua es la tendencia lineal: si baja, cada año hay menos. Las barras azules son temporadas mejores que la tendencia (más nieve o más frío) y las naranjas, peores.</p>
   <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3 id="h-titol">Días de nieve por temporada</h3>
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="h-titol">Días de nieve por temporada</h3><div class="ajuda" id="aj-hist" hidden><p><b>Qué muestra.</b> Un indicador por temporada desde 2000 (días de nieve, superficie máxima, agua en la nieve, temperatura…). Elígelo con los botones.</p><p><b>Cómo leerlo.</b> Cada barra es una temporada. La línea discontinua es la tendencia lineal. Las barras azules son temporadas mejores que la tendencia (más nieve o más frío) y las naranjas, peores.</p><p><b>Ojo.</b> La diferencia entre años es muy grande: la tendencia dice hacia dónde va la media, no cómo será el año que viene. La temporada en curso (en gris) no cuenta para la tendencia.</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari-tendencia">Más en el glosario →</a></p></div>
       <div class="xips" id="h-xips"></div></div>
       <div class="lloc lloc-alt"><canvas id="g-hist"></canvas></div>
       <div class="franges" id="h-franges" aria-hidden="true"></div>
@@ -107,7 +107,7 @@
     <div class="xifra"><span class="etiqueta">Isoterma de 0 °C</span><span class="valor" id="k-iso">–</span><span class="detall" id="k-iso-d"></span></div>
   </div>
   <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3>% de superficie nevada vs. 2000–actualidad</h3><div class="xips" data-xips></div></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>% de superficie nevada vs. 2000–actualidad</h3><div class="ajuda" id="aj-sca" hidden><p><b>Qué muestra.</b> El % de la zona cubierto de nieve, día a día, según los satélites MODIS, comparado con todas las temporadas desde 2000.</p><p><b>Cómo leerlo.</b> La línea de color es la temporada; la discontinua, la media; la franja gris contiene 8 de cada 10 temporadas (percentiles 10–90). Por encima de la franja, la temporada va excepcionalmente nevada.</p><p><b>Ojo.</b> MODIS tiene píxeles de 500 m: ve peor las manchas pequeñas y las umbrías que Sentinel-2. Por eso este % no coincide con el de la portada.</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari-percentil">Más en el glosario →</a></p></div><div class="xips" data-xips></div></div>
       <div class="lloc lloc-alt"><canvas id="g-sca"></canvas></div>
       <p class="nota-grafic" id="t-sca"></p></div>
   </div>
@@ -117,7 +117,7 @@
   <h2>Agua en la nieve</h2>
   <p class="intro-clima">El equivalente en agua de la nieve (SWE) es el agua que saldría si se fundiera toda. Es la reserva que alimentará los ríos y los embalses en primavera. Viene del reanálisis ERA5-Land de Copernicus (≈ 9 km).</p>
   <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3>Agua almacenada en la nieve (hm³)</h3></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>Agua almacenada en la nieve (hm³)</h3><div class="ajuda" id="aj-swe" hidden><p><b>Qué muestra.</b> El agua guardada en la nieve (SWE) de toda la zona, en hectómetros cúbicos, según el reanálisis ERA5-Land.</p><p><b>Cómo leerlo.</b> Sube cuando nieva y baja cuando la nieve se funde. Comparada con la media, dice si hay más o menos reserva de agua de lo habitual. 1 hm³ son mil millones de litros.</p><p><b>Ojo.</b> ERA5-Land tiene celdas de unos 9 km y se queda corto en la montaña: sirve para comparar temporadas, no como cifra exacta. Hidrología nival tiene una estimación de alta resolución.</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari-swe">Más en el glosario →</a></p></div></div>
       <div class="lloc"><canvas id="g-swe"></canvas></div><p class="nota-grafic" id="t-swe"></p></div>
     <div class="grafic ample"><div class="cap-grafic"><h3>Nieve caída y fusión (mm de agua por día)</h3></div>
       <div class="lloc"><canvas id="g-bal"></canvas></div>
@@ -129,7 +129,7 @@
   <h2>Temperatura e isoterma de 0 °C</h2>
   <p class="intro-clima">La isoterma de 0 °C es la altitud donde la temperatura media del día es de 0 °C. Se calcula cada día con las estaciones automáticas del Meteocat del Pirineo por encima de 900 m. Se compara con la cota de nieve medida con Sentinel-2 en la página principal.</p>
   <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3>Isoterma de 0 °C y cota de nieve (m)</h3></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>Isoterma de 0 °C y cota de nieve (m)</h3><div class="ajuda" id="aj-iso" hidden><p><b>Qué muestra.</b> La altitud donde la temperatura media del día es de 0 °C (estaciones del Meteocat) y la cota de nieve vista por Sentinel-2.</p><p><b>Cómo leerlo.</b> Cuando la isoterma baja, la nieve que cae puede llegar más abajo. La cota de nieve suele quedar por debajo de la isoterma: la nieve caída en días fríos tarda en fundirse.</p><p><b>Ojo.</b> La isoterma se estima con estaciones de todo el Pirineo. Las inversiones térmicas de los días de anticiclón la pueden desajustar.</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari-isoterma">Más en el glosario →</a></p></div></div>
       <div class="lloc lloc-alt"><canvas id="g-iso"></canvas><div class="sense-dades" id="iso-buit" hidden><span id="iso-buit-t">Todavía no hay datos de las estaciones para esta temporada.</span></div></div>
       <p class="nota-grafic" id="t-iso"></p></div>
     <div class="grafic ample"><div class="cap-grafic"><h3>Temperatura media diaria de la zona (°C)</h3></div>
@@ -184,7 +184,7 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=12"></script>
+<script src="comu.js?v=13"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="clima.js?v=6"></script>
