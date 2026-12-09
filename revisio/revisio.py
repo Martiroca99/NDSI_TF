@@ -224,7 +224,18 @@ def revisa_mapa(act):
     if not act:
         return
     mapa = act.get('mapa') or {}
-    fitxers = [mapa.get('fitxer')] + list((mapa.get('zones') or {}).values()) + list((mapa.get('capes') or {}).values())
+    capes = mapa.get('capes') or {}
+
+    def fitxers_de(v):
+        # Un valor pot ser una ruta, una llista de trossos ({fitxer, limits}) o un diccionari
+        if isinstance(v, str):
+            return [v]
+        if isinstance(v, dict):
+            return [v['fitxer']] if 'fitxer' in v else [f for x in v.values() for f in fitxers_de(x)]
+        if isinstance(v, list):
+            return [f for x in v for f in fitxers_de(x)]
+        return []
+    fitxers = [mapa.get('fitxer')] + list((mapa.get('zones') or {}).values()) + fitxers_de(capes)
     for f in filter(None, fitxers):
         p = ARREL / f
         if not p.exists():
@@ -233,26 +244,31 @@ def revisa_mapa(act):
             error('mapa', f'{f} és massa petit ({p.stat().st_size} bytes): segurament és buit o un error')
     if mapa.get('data') and mapa['data'] != act['data']:
         avis('mapa', f'el mapa és del {mapa["data"]} però les dades són del {act["data"]}')
-    capa = ARREL / ((mapa.get('capes') or {}).get('neu') or 'dades/mapa_neu_capa.png')
-    if not capa.exists():
+    # La capa de neu pot venir sencera (neu) o en trossos (neu_parts): s'analitzen tots
+    rutes = fitxers_de(capes.get('neu_parts')) or fitxers_de(capes.get('neu')) or ['dades/mapa_neu_capa.png']
+    rutes = [ARREL / r for r in rutes if (ARREL / r).exists()]
+    if not rutes:
         return
     try:
         from PIL import Image
     except ImportError:
         avis('mapa', 'Pillow no instal·lat: no s\'analitza la capa')
         return
-    im = Image.open(capa).convert('RGBA')
-    im.thumbnail((1000, 1000), Image.NEAREST)
     neu = dubte = altres = 0
-    for r, g, b, a in (im.get_flattened_data() if hasattr(im, 'get_flattened_data') else im.getdata()):
-        if a < 20:
-            continue
-        if b > 150 and r < 90:          # blau: neu
-            neu += 1
-        elif r > 180 and g > 150 and b < 90:   # groc: núvol / possible neu
-            dubte += 1
-        else:
-            altres += 1
+    for capa in rutes:
+      im = Image.open(capa).convert('RGBA')
+      im.thumbnail((1000, 1000), Image.NEAREST)
+      for r, g, b, a in (im.get_flattened_data() if hasattr(im, 'get_flattened_data') else im.getdata()):
+          if a < 20:
+              continue
+          if b > 150 and r < 90:          # blau: neu
+              neu += 1
+          elif b > 200 and 120 < r < 180:  # blau clar: clapes de neu
+              neu += 1
+          elif r > 180 and g > 150 and b < 90:   # groc: núvol / possible neu
+              dubte += 1
+          else:
+              altres += 1
     total = neu + dubte
     frac_dubte = dubte / total if total else 0
     informe['detalls']['mapa'] = {'pixels_neu': neu, 'pixels_dubte': dubte, 'pixels_altres': altres,
@@ -375,7 +391,11 @@ def revisa_pagines():
 
 
 def main():
-    for pas in (revisa_workflows, lambda: revisa_mapa(revisa_dades()), revisa_fonts, revisa_pagines):
+    act = {}
+
+    def dades():
+        act['d'] = revisa_dades()
+    for pas in (revisa_workflows, dades, lambda: revisa_mapa(act.get('d')), revisa_fonts, revisa_pagines):
         try:
             pas()
         except Exception as e:
