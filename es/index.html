@@ -5,8 +5,8 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=dc86a002"></script>
-  <script src="i18n/idioma.js?v=1"></script>
+  <script src="i18n/es.js?v=b68c051b"></script>
+  <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La nieve en cifras · Nieve en el Pirineo de Cataluña cada semana</title>
   <meta name="description" content="La nieve del Pirineo de Cataluña en cifras: superficie nevada, cota de nieve y orientación, calculadas cada semana con imágenes Sentinel-2 y Google Earth Engine.">
@@ -30,7 +30,7 @@
   </script>
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=19">
+  <link rel="stylesheet" href="estil.css?v=20">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/">
@@ -509,7 +509,7 @@
     document.getElementById('e-vis').textContent = actual.visible + ' % de l\'àrea visible';
     if (z) {
       compta(document.getElementById('e-sup'), z.neu_est_ha, ' ha');
-      document.getElementById('e-pct').textContent = (z.pct_nevat == null ? '–' : z.pct_nevat.toLocaleString('ca-ES')) + ' % de la superfície nevada';
+      document.getElementById('e-pct').textContent = (z.pct_nevat == null ? '–' : z.pct_nevat.toLocaleString('ca-ES')) + ' % de l\'àrea d\'estudi';
       pintaCotes(z);
     }
 

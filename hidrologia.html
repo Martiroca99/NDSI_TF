@@ -23,7 +23,7 @@
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=19">
+  <link rel="stylesheet" href="estil.css?v=20">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/hidrologia.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/hidrologia.html">
@@ -88,7 +88,7 @@
   <div class="estat">
     <div class="xifra"><span class="etiqueta">Volum d'aigua a la neu (SWE)</span><span class="valor" id="k-vol">–</span><span class="detall" id="k-vol-d"></span></div>
     <div class="xifra"><span class="etiqueta">Làmina d'aigua mitjana</span><span class="valor" id="k-mm">–</span><span class="detall" id="k-mm-d"></span></div>
-    <div class="xifra"><span class="etiqueta">Anomalia respecte a 2000–2025</span><span class="valor" id="k-anom">–</span><span class="detall" id="k-anom-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Respecte a la mitjana 2000–2025</span><span class="valor" id="k-anom">–</span><span class="detall" id="k-anom-d"></span></div>
     <div class="xifra" id="k-alta-c" hidden><span class="etiqueta">Estimació d'alta resolució (Sentinel-2 + estacions)</span><span class="valor" id="k-alta">–</span><span class="detall" id="k-alta-d"></span></div>
     <div class="xifra"><span class="etiqueta">Embassaments de capçalera (Ter i Llobregat)</span><span class="valor" id="k-emb">–</span><span class="detall" id="k-emb-d"></span></div>
   </div>
@@ -158,7 +158,7 @@
   <p class="intro-clima">La neu actua com un embassament natural que regula el règim dels rius: reté la precipitació hivernal i l'allibera a la primavera. Aquí es compara la reserva nival de tot el Pirineu català amb els embassaments.</p>
   <div class="grafics">
     <div class="grafic ample"><h3>Aigua a la neu (hm³) i embassaments de capçalera (% ple), últims 15 mesos</h3><div class="lloc"><canvas id="w-graf"></canvas></div>
-      <p class="peu">Embassaments de la Baells, la Llosa del Cavallé, Sant Ponç, Sau i Susqueda (Agència Catalana de l'Aigua, dades obertes diàries). Aigua a la neu: ERA5-Land per sobre de 1.000 m.</p></div>
+      <p class="peu">Embassaments de la Baells, la Llosa del Cavall, Sant Ponç, Sau i Susqueda (Agència Catalana de l'Aigua, dades obertes diàries). Aigua a la neu: ERA5-Land per sobre de 1.000 m.</p></div>
     <div class="grafic ample"><h3>Quants embassaments «hi caben» a la neu d'ara?</h3><div id="w-comp" class="m-comp"><p class="carregant">Carregant…</p></div>
       <p class="peu">Capacitat total de cada embassament. Els del Segre i les Nogueres (conca de l'Ebre) no publiquen dades obertes accessibles des del navegador, per això en mostrem la capacitat.</p></div>
   </div>
@@ -187,6 +187,6 @@
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="hidrologia.js?v=3"></script>
+<script src="hidrologia.js?v=4"></script>
 </body>
 </html>

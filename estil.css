@@ -865,3 +865,6 @@ footer a { white-space: nowrap; }
   .enllac-pagina, .xip, .boto-play, .grafic, .mapa-neu, .ranking .barra-r i { transition: none; }
   .enllac-pagina:hover, .xip:hover, .boto-play:hover { transform: none; }
 }
+
+/* Revisió: l'atribut hidden sempre amaga (p. ex. la imatge trencada del gràfic de gruix de l'ICGC) */
+[hidden] { display: none !important; }

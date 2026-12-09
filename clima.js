@@ -185,7 +185,7 @@
     if (enCurs && iu >= 0) {
       var d = dataIdx(t, iu), v = mz.total[iu], m = climaDia(cl && cl.mitjana, d);
       document.getElementById('k-sup').innerHTML = num(v * area / 100) + '<span class="unitat">km²</span>';
-      document.getElementById('k-sup-d').textContent = num(v) + ' % de la zona el ' + dataCurta(d) + (m ? ' · ' + num(100 * v / m) + ' % del normal' : '');
+      document.getElementById('k-sup-d').textContent = num(v) + ' % de la zona el ' + dataCurta(d) + (m ? ' · ' + num(100 * v / m) + ' % del normal (MODIS)' : '');
     } else {
       document.getElementById('k-sup').innerHTML = num(ind.sup_max_km2) + '<span class="unitat">km²</span>';
       document.getElementById('k-sup-d').textContent = ind.data_max ? 'màxim de la temporada, el ' + dataLlarga(ind.data_max) : '';
@@ -211,7 +211,7 @@
       document.getElementById('k-dies').innerHTML = num(acum) + '<span class="unitat">dies</span>';
       var dif = Math.round(acum - acumM);
       document.getElementById('k-dies-d').textContent = !ok ? 'des de l\'1 d\'octubre' :
-        (dif === 0 ? 'com la mitjana' : (Math.abs(dif) + (dif > 0 ? ' dies més' : ' dies menys') + ' que la mitjana')) + (enCurs ? ' a aquesta data' : '');
+        (dif === 0 ? 'com la mitjana' : (Math.abs(dif) + (Math.abs(dif) === 1 ? ' dia' : ' dies') + (dif > 0 ? ' més' : ' menys') + ' que la mitjana')) + (enCurs ? ' a aquesta data' : '');
     }
     // Xifra: isoterma
     var xs = t.xema && t.xema.isoterma, ii = ultimIdx(xs);
@@ -240,7 +240,7 @@
       var mm2 = climaDia(cl.mitjana, dd), p10 = climaDia(cl.p10, dd), p90 = climaDia(cl.p90, dd);
       if (mm2) {
         txt = 'El ' + dataLlarga(dd) + ' la neu cobria el ' + num(vv) + ' % de la zona (' + num(vv * area / 100) + ' km²), un ' + num(100 * vv / mm2) +
-              ' % del que és normal aquell dia' + (vv > p90 ? ': de les temporades més nevades.' : vv < p10 ? ': de les temporades amb menys neu.' : '.');
+              ' % del que és normal aquell dia segons MODIS' + (vv > p90 ? ': de les temporades més nevades.' : vv < p10 ? ': de les temporades amb menys neu.' : '.');
       }
     }
     document.getElementById('t-sca').textContent = cl ? txt + ' La banda grisa és on cauen 8 de cada 10 temporades.' : 'La mitjana i el rang habitual sortiran quan s\'hagin calculat les temporades anteriors.';
@@ -456,7 +456,7 @@
       var alts = hivern.filter(function (p) { return p.y >= 2500; }).length;
       var mI = mitjana(pIso.map(function (p) { return p.y; }));
       txt.push('Isoterma mitjana d\'aquesta temporada: ' + num(mI) + ' m.');
-      if (hivern.length) { txt.push('De desembre a febrer, ' + alts + ' dies amb l\'isoterma per sobre dels 2.500 m (pluja o fusió fins i tot als cims).'); }
+      if (hivern.length) { txt.push('De desembre a febrer, ' + alts + ' dies amb l\'isoterma per sobre dels ' + num(2500) + ' m (pluja o fusió fins i tot als cims).'); }
       if (cota.length) {
         var mC = mitjana(cota.map(function (p) { return p.y; }));
         txt.push('La cota de neu ha estat de mitjana ' + num(mC) + ' m.');

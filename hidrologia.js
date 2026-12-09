@@ -19,7 +19,7 @@
   // Escala d'anomalia (% de la mitjana del dia)
   var ESCALA = [[25, '#b45309', '< 25 %'], [50, '#f59e0b', '25–50 %'], [75, '#fcd34d', '50–75 %'], [125, '#e5e7eb', '75–125 %'], [175, '#60a5fa', '125–175 %'], [Infinity, '#1d4ed8', '> 175 %']];
   var EMB_ACA = ['Embassament de la Baells (Cercs)', 'Embassament de la Llosa del Cavall (Navès)', 'Embassament de Sant Ponç (Clariana de Cardener)', 'Embassament de Sau (Vilanova de Sau)', 'Embassament de Susqueda (Osor)'];
-  var CAPACITATS = [['Canelles (Noguera Ribagorçana)', 679], ['Rialb (Segre)', 404], ['Santa Anna (Noguera Ribagorçana)', 237], ['Susqueda (Ter)', 233], ['Talarn (Noguera Pallaresa)', 205], ['Sau (Ter)', 165], ['Camarasa (Segre)', 163], ['Escales (Noguera Ribagorçana)', 152], ['La Baells (Llobregat)', 109], ['Oliana (Segre)', 101], ['La Llosa del Cavallé (Cardener)', 80]];
+  var CAPACITATS = [['Canelles (Noguera Ribagorçana)', 679], ['Rialb (Segre)', 404], ['Santa Anna (Noguera Ribagorçana)', 237], ['Susqueda (Ter)', 233], ['Talarn (Noguera Pallaresa)', 205], ['Sau (Ter)', 165], ['Camarasa (Segre)', 163], ['Escales (Noguera Ribagorçana)', 152], ['La Baells (Llobregat)', 109], ['Oliana (Segre)', 101], ['La Llosa del Cavall (Cardener)', 80]];
 
   function $(id) { return document.getElementById(id); }
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -136,7 +136,7 @@
       $('k-vol').innerHTML = nf(vol) + '<span class="unitat">hm³</span>';
       $('k-vol-d').textContent = nomZona(E.zona) + ' · ' + s.data.getDate() + ' ' + MESOS[s.data.getMonth()] + ' ' + s.data.getFullYear();
       $('k-mm').innerHTML = nf(s.swe, s.swe < 10 ? 1 : 0) + '<span class="unitat">mm</span>';
-      $('k-mm-d').textContent = 'Sobre ' + nf(area()) + ' km² per sobre de 1.000 m · 1 mm = 1 l/m²';
+      $('k-mm-d').textContent = 'Sobre ' + nf(area()) + ' km² per sobre de ' + nf(1000) + ' m · 1 mm = 1 l/m²';
       if (s.mitjana > 0.05) {
         var pc = Math.round(100 * s.swe / s.mitjana);
         $('k-anom').textContent = pc + ' %';
@@ -278,7 +278,7 @@
     var tot = cl.reduce(function (a, c) { return a + (t.franges[c].hm3 || 0); }, 0), e5 = cl.reduce(function (a, c) { return a + (t.franges[c].era5_hm3 || 0); }, 0);
     var alts = cl.filter(function (c) { return Number(c) >= 2200; }).reduce(function (a, c) { return a + (t.franges[c].hm3 || 0); }, 0);
     $('n-franges').textContent = 'Total: ' + nf(tot) + ' hm³ (interval del 80 %: ' + nf(tot * fb) + '–' + nf(tot * fa) + ' hm³), davant de ' + nf(e5) + ' hm³ d\'ERA5-Land a la mateixa àrea. ' +
-      (tot > 0 ? Math.round(100 * alts / tot) + ' % de l\'aigua és per sobre de 2.200 m.' : '');
+      (tot > 0 ? Math.round(100 * alts / tot) + ' % de l\'aigua és per sobre de ' + nf(2200) + ' m.' : '');
   }
   function estilZona(f) {
     var r = (E.files || []).filter(function (x) { return x.z === f.properties.nom; })[0];
