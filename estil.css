@@ -870,3 +870,14 @@ footer .peu-llicencia time { color: #fff; font-weight: 600; }
 .cita { position: relative; padding-right: 92px; overflow-wrap: anywhere; }
 .cita .boto-play { position: absolute; top: 8px; right: 8px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 @media (max-width: 600px) { .cita { padding-right: 14px; } .cita .boto-play { position: static; display: block; margin-top: 8px; } }
+
+/* Descàrrega de dades en CSV (com-funciona.html#descarrega) */
+.llista-csv { list-style: none; padding: 0; }
+.llista-csv li { margin: 0 0 12px; }
+.llista-csv li > span { display: block; font-size: .85rem; color: var(--suau); margin-top: 3px; }
+.boto-csv { font: inherit; font-size: .9rem; padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--neu);
+  background: transparent; color: var(--neu); cursor: pointer; text-decoration: none; display: inline-block; }
+.boto-csv::before { content: "↓ "; }
+.boto-csv:hover { background: color-mix(in srgb, var(--neu) 10%, transparent); }
+.boto-csv[disabled] { opacity: .6; cursor: progress; }
+.llista-csv select { font: inherit; font-size: .88rem; margin-left: 6px; }

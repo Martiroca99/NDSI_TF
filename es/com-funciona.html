@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=3d5468a4"></script>
+  <script src="i18n/es.js?v=fd5b307c"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cómo funciona · La nieve en cifras</title>
@@ -26,7 +26,7 @@
   <meta name="twitter:description" content="Superficie nevada, cota de nieve y orientación en el Pirineo de Cataluña, actualizadas cada semana con imágenes Sentinel-2.">
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
   <meta name="theme-color" content="#12345f">
-  <link rel="stylesheet" href="estil.css?v=21">
+  <link rel="stylesheet" href="estil.css?v=22">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/com-funciona.html">
@@ -59,6 +59,7 @@
         <a href="es/com-funciona.html#metodologia">El método</a>
         <a href="es/com-funciona.html#limitacions">Limitaciones</a>
         <a href="es/com-funciona.html#us">Cómo se usa</a>
+        <a href="es/com-funciona.html#descarrega">Descarga</a>
         <a href="es/com-funciona.html#dades">Datos y créditos</a>
       </div>
     </nav>
@@ -166,6 +167,19 @@
   </ol>
   <p>Los umbrales de detección (NDSI en zonas abiertas y en bosque, y probabilidad de píxel despejado) se pueden ajustar desde el panel.</p>
 
+  <h2 id="descarrega">Descarga los datos</h2>
+  <p>Todas las series que se ven en la web se pueden descargar en CSV (separador coma, decimales con punto, UTF-8). Cada archivo lleva arriba unas líneas que empiezan por <code>#</code> con la fuente, la fecha de actualización, la cita y el significado y las unidades de cada columna.</p>
+  <ul class="llista-csv">
+    <li><button type="button" class="boto-csv" data-csv="serie">Nieve y cota por zona (Sentinel-2)</button> <span>Cada imagen desde 2017: % nevado, hectáreas de nieve y cota de nieve por zona y por orientación.</span></li>
+    <li><button type="button" class="boto-csv" data-csv="indicadors">Indicadores por temporada</button> <span>Desde 2000: días de nieve, superficie máxima, fecha de fusión, agua máxima, nieve caída, temperatura e isoterma de invierno.</span></li>
+    <li><button type="button" class="boto-csv" data-csv="diari" data-select="csv-temporada">Nieve diaria</button>
+      <select id="csv-temporada" aria-label="Temporada"><option value="totes">Todas las temporadas</option></select>
+      <span>% nevado (MODIS), albedo, agua en la nieve, nieve caída y fusión (ERA5-Land) e isoterma de 0 °C (XEMA), día a día.</span></li>
+    <li><button type="button" class="boto-csv" data-csv="swe">Agua en la nieve por cuenca</button> <span>Estimación semanal de alta resolución desde 2016 (Sentinel-2 + XEMA), con ERA5-Land para comparar.</span></li>
+    <li><a class="boto-csv" href="dades/validacio_parelles.csv" download>Parejas satélite-estación</a> <span>Todas las comparaciones de la <a href="es/validacio.html">validación</a> con el espesor de nieve de la XEMA.</span></li>
+  </ul>
+  <p class="nota-grafic">Si usas estos datos, cita la web y las fuentes originales de la lista de abajo. Los valores de la temporada en curso son provisionales.</p>
+
   <h2 id="dades">Datos y créditos</h2>
   <ul>
     <li><strong>Sentinel-2</strong> (L1C y L2A armonizados): contiene datos modificados de Copernicus Sentinel, ESA.</li>
@@ -192,5 +206,14 @@
 </footer>
 
 <script src="comu.js?v=11"></script>
+<script>
+(function () {
+  var s = document.getElementById('csv-temporada'); if (!s) { return; }
+  var d = new Date(), a = d.getMonth() >= 9 ? d.getFullYear() : d.getFullYear() - 1;
+  for (var i = 2000; i <= a; i++) { s.add(new Option(i + '-' + String(i + 1).slice(2), i), s.options[0]); }
+  s.value = String(a);
+})();
+</script>
+<script src="descarrega.js?v=2"></script>
 </body>
 </html>
