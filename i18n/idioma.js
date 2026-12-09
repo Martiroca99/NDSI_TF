@@ -41,16 +41,27 @@
     return s.replace(RE_TOK, function (x) { if (vals) { vals.push(x); } return '{' + (vals ? vals.length - 1 : 0) + '}'; });
   }
   var TP = {};
+  // Els números de la traducció es busquen també amb els mesos de l'idioma (7 Dec 2026 = 7 des. 2026)
+  var RE_TOK_V = new RegExp('(\\d{1,2} (?:' + MESOS_CA.concat(MESOS).map(function (m) { return m.replace('.', '\\.'); }).join('|') +
+    ')(?: \\d{4})?(?![A-Za-zÀ-ÿ])|(?:^|(?<=[^A-Za-zÀ-ÿ0-9]))[-−+]?\\d[\\d.,:]*(?<![.,:]))', 'g');
+  function normNum(x) {
+    var d = x.match(/^(\d{1,2}) (\S+)(?: (\d{4}))?$/);
+    if (d) { var i = MESOS_CA.indexOf(d[2]); if (i < 0) { i = MESOS.indexOf(d[2]); } if (i >= 0) { return d[1] + '/' + i + '/' + (d[3] || ''); } }
+    return x.replace(/[.,\s]/g, '').replace('−', '-');
+  }
   Object.keys(T).forEach(function (k) {
     if (!/\d/.test(k)) { return; }
     var vk = [], pk = plantilla(k, vk);
     if (!vk.length) { return; }
     // A la traducció, els mateixos números (en qualsevol ordre) passen a ser els mateixos {i}
+    // (comparats sense separadors: el català escriu 2.500 i 20,4; l'anglès, 2,500 i 20.4)
     var v = T[k], usat = {};
-    var pv = v.replace(RE_TOK, function (x) {
-      for (var i = 0; i < vk.length; i++) { if (!usat[i] && vk[i] === x) { usat[i] = 1; return '{' + i + '}'; } }
+    var pv = v.replace(RE_TOK_V, function (x) {
+      for (var i = 0; i < vk.length; i++) { if (!usat[i] && normNum(vk[i]) === normNum(x)) { usat[i] = 1; return '{' + i + '}'; } }
       return x;
     });
+    // Si algun número de la traducció no s'ha pogut lligar, la plantilla no serveix per a altres valors
+    if (/\d/.test(pv.replace(/\{\d+\}/g, '')) && Object.keys(usat).length < vk.length) { return; }
     TP[pk] = pv;
   });
   var RE_DATA = new RegExp('\\b\\d{1,2} (?:' + RE_MES + ')(?: \\d{4})?(?![A-Za-zÀ-ÿ])', 'g');
