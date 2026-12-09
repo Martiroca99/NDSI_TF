@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=ad3b3e49"></script>
+  <script src="i18n/es.js?v=0a4a5f23"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La nieve en cifras · Nieve en el Pirineo de Cataluña cada semana</title>
@@ -17,20 +17,20 @@
   <meta property="og:title" content="La nieve en cifras · Superficie, cota y orientación">
   <meta property="og:description" content="Superficie nevada, cota de nieve y orientación en el Pirineo de Cataluña, actualizadas cada semana con imágenes Sentinel-2.">
   <meta property="og:url" content="https://martiroca99.github.io/nivomarti/es/">
-  <meta property="og:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta property="og:image" content="https://martiroca99.github.io/nivomarti/img/og_es.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="La nieve en cifras: montañas nevadas bajo un cielo azul de noche">
+  <meta property="og:image:alt" content="La nieve en cifras: superficie nevada, comparación con lo habitual y cota de nieve de la última imagen Sentinel-2 en el Pirineo de Cataluña">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="La nieve en cifras · Superficie, cota y orientación">
   <meta name="twitter:description" content="Superficie nevada, cota de nieve y orientación en el Pirineo de Cataluña, actualizadas cada semana con imágenes Sentinel-2.">
-  <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og_es.jpg">
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://martiroca99.github.io/nivomarti/#web", "name": "La nieve en cifras", "alternateName": "Nieve en cifras", "url": "https://martiroca99.github.io/nivomarti/", "inLanguage": "es", "description": "La nieve del Pirineo de Cataluña en cifras: superficie nevada, cota de nieve y orientación cada semana con imágenes Sentinel-2."}, {"@type": "Dataset", "name": "La nieve en cifras: superficie nevada del Pirineo de Cataluña", "description": "Superficie nevada, cota de nieve y orientación en el Pirineo de Cataluña, calculadas cada semana con imágenes Sentinel-2 (índice NDSI) y Google Earth Engine, con serie histórica MODIS desde 2000.", "url": "https://martiroca99.github.io/nivomarti/", "inLanguage": "es", "isAccessibleForFree": true, "keywords": ["nieve", "Pirineo", "Cataluña", "cota de nieve", "Sentinel-2", "NDSI", "MODIS"], "spatialCoverage": {"@type": "Place", "name": "Pirineo de Cataluña"}, "temporalCoverage": "2000/..", "creator": {"@type": "Person", "@id": "https://martiroca99.github.io/nivomarti/sobre.html#autor", "name": "Martí Roca Camps", "url": "https://martiroca99.github.io/nivomarti/sobre.html"}}]}
   </script>
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=20">
+  <link rel="stylesheet" href="estil.css?v=21">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/">
@@ -155,7 +155,7 @@
           <div class="fz-mesos" id="fz-mesos" aria-hidden="true"></div>
           <div class="fz-llegenda"><span><i class="l-ara"></i>Esta temporada</span><span><i class="l-mitj"></i>Media</span><span><i class="l-rang"></i>Mínimo–máximo</span></div>
         </div>
-        <div class="fz-accions"><button type="button" id="fz-grafics">Todos los gráficos de la zona ↓</button><a id="fz-clima" href="es/clima.html">La zona desde el 2000 →</a></div>
+        <div class="fz-accions"><button type="button" id="fz-grafics">Todos los gráficos de la zona ↓</button><a id="fz-clima" href="es/clima.html">La zona desde el 2000 →</a><button type="button" id="fz-comparteix">Comparte la zona</button></div>
       </div>
     </div>
     <a id="mapa-enllac" target="_blank" rel="noopener"><img id="mapa-img" alt="Mapa de la nieve detectada en la última imagen de satélite" loading="lazy"></a>
@@ -341,7 +341,7 @@
 </footer>
 
 
-<script src="comu.js?v=10"></script>
+<script src="comu.js?v=11"></script>
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
@@ -463,6 +463,12 @@
       ((serie.parametres || {}).escala_m || 30) + ' m, dies amb almenys un ' + Math.round(((serie.parametres || {}).min_visible || 0.5) * 100) +
       ' % de l\'àrea visible). La cota de neu només es mostra quan hi ha almenys un 2 % de superfície nevada i l\'ajust té R² ≥ 0,7. Darrera actualització: ' + (serie.actualitzat || '–').replace('T', ' ').replace('Z', ' UTC') + '.';
     document.getElementById('sel-dia').addEventListener('change', function (e) { diaTriat = e.target.value; pintaPerfil(); });
+    // Enllaç compartit a una zona (#zona=...): obre'n la fitxa al mapa
+    var hz = location.hash.match(/zona=([^&]+)/), zh = hz && decodeURIComponent(hz[1]);
+    if (zh && actual.zones && actual.zones[zh] && [].some.call(document.getElementById('sel-zona').options, function (o) { return o.value === zh; })) {
+      document.getElementById('sel-zona').value = zh; fitxaOberta = zh;
+      setTimeout(function () { var mn = document.getElementById('mapa-neu'); if (mn && !mn.hidden) { mn.scrollIntoView({ block: 'center' }); } }, 400);
+    }
     pinta();
     carrega('dades/perfils.json').then(function (p) { perfils = p; clauPerfil = ''; pinta(); }).catch(function () {});
   }).catch(function () { /* sense dades: la secció queda amagada */ });
@@ -1255,6 +1261,12 @@
     if (fz) { fz.hidden = true; }
   }
   document.getElementById('fz-tanca').addEventListener('click', tancaFitxa);
+  // Compartir la fitxa: enllaç index.html#zona=... que l'obre directament (comu.js)
+  document.getElementById('fz-comparteix').addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (!fitxaOberta || !window.comparteix) { return; }
+    window.comparteix(this, location.href.split('#')[0] + '#zona=' + encodeURIComponent(fitxaOberta), netejaNom(fitxaOberta));
+  });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fitxaOberta) { tancaFitxa(); } });
   document.getElementById('fz-grafics').addEventListener('click', function () {
     document.getElementById('zona-evol').closest('.barra').scrollIntoView({ behavior: 'smooth', block: 'start' });

@@ -255,6 +255,7 @@ def genera(idioma, dic, falten):
         nou = nou.replace('"inLanguage": "ca"', '"inLanguage": "%s"' % idioma)
         for prop in ('canonical', ):
             nou = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + url_pagina(pag, idioma), nou)
+        nou = nou.replace('/img/og.jpg"', '/img/og_%s.jpg"' % idioma)   # targeta per a xarxes en l'idioma (xarxes/targeta.py)
         nou = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + url_pagina(pag, idioma), nou)
         nou = re.sub(r'(<meta charset="utf-8">)', '\\1\n  <base href="../">\n  <script src="i18n/%s.js?v=%s"></script>\n  <script src="i18n/idioma.js?v=2"></script>' % (idioma, VERSIO_DIC[idioma]), nou, count=1)
         nou = posa_blocs(nou, pag, idioma)

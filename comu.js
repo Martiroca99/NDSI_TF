@@ -188,3 +188,121 @@ window.netejaGruix = function (punts, op) {
   if (!act || fila.scrollWidth <= fila.clientWidth) return;
   fila.scrollLeft = Math.max(0, act.offsetLeft - fila.offsetLeft - 16);
 })();
+
+// Compartir: la pàgina (peu), cada gràfic (icona al costat del títol) i la fitxa d'una zona (window.comparteix).
+// Al mòbil fa servir el menú de compartir del sistema; a l'ordinador, un menú petit amb WhatsApp, Telegram, X i copiar l'enllaç.
+// Els gràfics es poden compartir o baixar com a imatge PNG amb el títol i l'adreça del web.
+(function () {
+  var lang = (document.documentElement.lang || 'ca').slice(0, 2);
+  var T = {
+    ca: { comp: 'Comparteix', pag: 'Comparteix aquesta pàgina', graf: 'Comparteix aquest gràfic', copia: "Copia l'enllaç", copiat: 'Enllaç copiat', baixa: 'Baixa la imatge (PNG)', web: 'La neu en xifres' },
+    es: { comp: 'Comparte', pag: 'Comparte esta página', graf: 'Comparte este gráfico', copia: 'Copia el enlace', copiat: 'Enlace copiado', baixa: 'Descarga la imagen (PNG)', web: 'La nieve en cifras' },
+    en: { comp: 'Share', pag: 'Share this page', graf: 'Share this chart', copia: 'Copy link', copiat: 'Link copied', baixa: 'Download image (PNG)', web: 'Snow in Numbers' }
+  }[lang] || null;
+  if (!T) { return; }
+  var ICONA = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+  var tactil = window.matchMedia('(pointer: coarse)').matches;
+  var menu = null;
+
+  function urlNeta(ancora) {
+    var u = location.href.split('#')[0].split('?')[0];
+    return ancora ? u + '#' + ancora : u;
+  }
+  function tanca() { if (menu) { menu.remove(); menu = null; document.removeEventListener('click', foraMenu, true); } }
+  function foraMenu(e) { if (menu && !menu.contains(e.target)) { tanca(); } }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { tanca(); } });
+
+  // Imatge del gràfic: fons del tema, títol a dalt i adreça del web a baix
+  function imatge(canvas, titol, cb) {
+    var esc = Math.max(1, canvas.width / (canvas.clientWidth || canvas.width)), w = canvas.width, h = canvas.height, m = 18 * esc, cap = 44 * esc, peu = 30 * esc;
+    var c = document.createElement('canvas'); c.width = w + 2 * m; c.height = h + cap + peu;
+    var x = c.getContext('2d'), st = getComputedStyle(document.body);
+    x.fillStyle = st.backgroundColor && st.backgroundColor !== 'rgba(0, 0, 0, 0)' ? st.backgroundColor : '#ffffff';
+    x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = st.color || '#1f2937';
+    x.font = '700 ' + (17 * esc) + 'px Inter, system-ui, sans-serif';
+    x.fillText(titol, m, 30 * esc);
+    x.drawImage(canvas, m, cap);
+    x.font = '500 ' + (12 * esc) + 'px Inter, system-ui, sans-serif';
+    x.globalAlpha = 0.7;
+    x.fillText(T.web + ' · martiroca99.github.io/nivomarti', m, c.height - 11 * esc);
+    c.toBlob(cb, 'image/png');
+  }
+  function nomFitxer(titol) {
+    return (titol || 'grafic').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) + '.png';
+  }
+
+  function comparteix(boto, o) {
+    var text = o.titol ? o.titol + ' · ' + T.web : document.title;
+    if (tactil && navigator.share) {
+      var basic = function () { navigator.share({ title: text, text: text, url: o.url }).catch(function () {}); };
+      if (o.canvas && navigator.canShare && window.File) {
+        imatge(o.canvas, o.titol, function (b) {
+          var f = b && new File([b], nomFitxer(o.titol), { type: 'image/png' });
+          if (f && navigator.canShare({ files: [f] })) {
+            navigator.share({ files: [f], title: text, text: text + '\n' + o.url }).catch(function () {});
+          } else { basic(); }
+        });
+      } else { basic(); }
+      return;
+    }
+    if (menu) { var era = menu.boto === boto; tanca(); if (era) { return; } }
+    menu = document.createElement('div');
+    menu.className = 'menu-comparteix'; menu.boto = boto; menu.setAttribute('role', 'menu');
+    var tu = encodeURIComponent(text), uu = encodeURIComponent(o.url);
+    var opcions = [
+      ['WhatsApp', 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + o.url)],
+      ['Telegram', 'https://t.me/share/url?url=' + uu + '&text=' + tu],
+      ['X', 'https://x.com/intent/post?url=' + uu + '&text=' + tu]
+    ];
+    menu.innerHTML = opcions.map(function (p) { return '<a role="menuitem" target="_blank" rel="noopener" href="' + p[1] + '">' + p[0] + '</a>'; }).join('') +
+      '<button type="button" role="menuitem" data-acc="copia">' + T.copia + '</button>' +
+      (o.canvas ? '<button type="button" role="menuitem" data-acc="baixa">' + T.baixa + '</button>' : '');
+    menu.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-acc]');
+      if (!b) { if (e.target.closest('a')) { setTimeout(tanca, 0); } return; }
+      if (b.getAttribute('data-acc') === 'copia') {
+        var fet = function () { b.textContent = T.copiat + ' ✓'; setTimeout(tanca, 1100); };
+        if (navigator.clipboard) { navigator.clipboard.writeText(o.url).then(fet, function () { prompt(T.copia, o.url); }); } else { prompt(T.copia, o.url); }
+      } else {
+        imatge(o.canvas, o.titol, function (bl) {
+          var a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = nomFitxer(o.titol);
+          document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000); tanca();
+        });
+      }
+    });
+    document.body.appendChild(menu);
+    var r = boto.getBoundingClientRect(), mw = menu.offsetWidth;
+    menu.style.top = (r.bottom + window.scrollY + 6) + 'px';
+    menu.style.left = Math.max(8, Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - mw - 8)) + 'px';
+    setTimeout(function () { document.addEventListener('click', foraMenu, true); }, 0);
+  }
+  window.comparteix = function (boto, url, titol) { comparteix(boto, { url: url, titol: titol }); };
+
+  function botoIcona(etiqueta) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'boto-comparteix'; b.innerHTML = ICONA;
+    b.title = etiqueta; b.setAttribute('aria-label', etiqueta);
+    return b;
+  }
+  // Gràfics
+  document.querySelectorAll('.grafic .cap-grafic h3').forEach(function (h3) {
+    var g = h3.closest('.grafic'), sec = h3.closest('section[id]');
+    var b = botoIcona(T.graf);
+    h3.parentNode.insertBefore(b, h3.nextSibling);   // fora del h3: alguns títols els reescriu el script
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var titol = (h3.textContent || '').trim();
+      comparteix(b, { url: urlNeta(sec ? sec.id : ''), titol: titol, canvas: g.querySelector('canvas') });
+    });
+  });
+  // Peu de pàgina
+  var peu = document.querySelector('footer');
+  if (peu) {
+    var bp = document.createElement('button');
+    bp.type = 'button'; bp.className = 'comparteix-peu'; bp.innerHTML = ICONA + ' ' + T.pag;
+    bp.addEventListener('click', function (e) { e.stopPropagation(); comparteix(bp, { url: urlNeta(''), titol: '' }); });
+    var d = document.createElement('div'); d.appendChild(bp);
+    peu.insertBefore(d, peu.firstChild);
+  }
+})();
