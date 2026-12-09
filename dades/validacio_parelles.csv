@@ -2208,7 +2208,7 @@ Sentinel-2,CU,Vielha,1002,2020-12-06,76.2,1,0,,0.338
 Sentinel-2,CU,Vielha,1002,2020-12-11,0.0,0,0,,0.209
 Sentinel-2,CU,Vielha,1002,2020-12-16,0.0,0,1,0,0.507
 Sentinel-2,CU,Vielha,1002,2020-12-21,0.0,0,0,,0.285
-Sentinel-2,CU,Vielha,1002,2020-12-26,53.8,1,1,0,0.893
+Sentinel-2,CU,Vielha,1002,2020-12-26,53.8,1,1,1,0.893
 Sentinel-2,CU,Vielha,1002,2020-12-31,120.0,1,1,1,0.881
 Sentinel-2,CU,Vielha,1002,2021-01-05,77.5,1,0,,0.251
 Sentinel-2,CU,Vielha,1002,2021-01-10,256.2,1,0,,0.484
@@ -2725,15 +2725,15 @@ Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2020-12-16,180.0,1,1,1,0.455
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2020-12-18,170.0,1,1,1,0.91
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2020-12-21,170.0,1,1,1,0.67
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2020-12-23,180.0,1,0,,0.192
-Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2020-12-26,180.0,1,1,0,0.933
-Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2020-12-28,180.0,1,1,0,0.494
+Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2020-12-26,180.0,1,1,1,0.933
+Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2020-12-28,180.0,1,1,1,0.494
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2020-12-31,180.0,1,1,1,0.844
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2021-01-02,180.0,1,0,,0.352
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2021-01-05,180.0,1,0,,0.309
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2021-01-07,180.0,1,0,,0.353
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2021-01-10,588.8,1,1,1,0.607
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2021-01-12,520.0,1,1,1,0.446
-Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2021-01-15,470.0,1,1,0,0.917
+Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2021-01-15,470.0,1,1,1,0.917
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2021-01-17,450.0,1,1,1,0.844
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2021-01-20,430.0,1,0,,0.298
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2021-01-22,488.8,1,0,,0.212
