@@ -863,6 +863,14 @@ footer a { white-space: nowrap; }
 /* Revisió: l'atribut hidden sempre amaga (p. ex. la imatge trencada del gràfic de gruix de l'ICGC) */
 [hidden] { display: none !important; }
 
+/* Peu: data de les dades, llicència i fonts */
+footer .peu-llicencia { margin: 8px auto 0; max-width: 900px; font-size: .8rem; line-height: 1.7; opacity: .85; }
+footer .peu-llicencia time { color: #fff; font-weight: 600; }
+/* Com citar-lo (Sobre el projecte) */
+.cita { position: relative; padding-right: 92px; overflow-wrap: anywhere; }
+.cita .boto-play { position: absolute; top: 8px; right: 8px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+@media (max-width: 600px) { .cita { padding-right: 14px; } .cita .boto-play { position: static; display: block; margin-top: 8px; } }
+
 /* Descàrrega de dades en CSV (com-funciona.html#descarrega) */
 .llista-csv { list-style: none; padding: 0; }
 .llista-csv li { margin: 0 0 12px; }

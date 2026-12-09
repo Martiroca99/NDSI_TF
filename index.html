@@ -24,12 +24,12 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
     {"@type":"WebSite","@id":"https://martiroca99.github.io/nivomarti/#web","name":"La neu en xifres","alternateName":"Neu en xifres","url":"https://martiroca99.github.io/nivomarti/","inLanguage":"ca","description":"La neu del Pirineu de Catalunya en xifres: superfície nevada, cota de neu i orientació cada setmana amb imatges Sentinel-2."},
-    {"@type":"Dataset","name":"La neu en xifres: superfície nevada del Pirineu de Catalunya","description":"Superfície nevada, cota de neu i orientació al Pirineu de Catalunya, calculades cada setmana amb imatges Sentinel-2 (índex NDSI) i Google Earth Engine, amb sèrie històrica MODIS des del 2000.","url":"https://martiroca99.github.io/nivomarti/","inLanguage":"ca","isAccessibleForFree":true,"keywords":["neu","Pirineu","Catalunya","cota de neu","Sentinel-2","NDSI","MODIS"],"spatialCoverage":{"@type":"Place","name":"Pirineu de Catalunya"},"temporalCoverage":"2000/..","creator":{"@type":"Person","@id":"https://martiroca99.github.io/nivomarti/sobre.html#autor","name":"Martí Roca Camps","url":"https://martiroca99.github.io/nivomarti/sobre.html"}}
+    {"@type":"Dataset","name":"La neu en xifres: superfície nevada del Pirineu de Catalunya","description":"Superfície nevada, cota de neu i orientació al Pirineu de Catalunya, calculades cada setmana amb imatges Sentinel-2 (índex NDSI) i Google Earth Engine, amb sèrie històrica MODIS des del 2000.","url":"https://martiroca99.github.io/nivomarti/","inLanguage":"ca","isAccessibleForFree":true,"keywords":["neu","Pirineu","Catalunya","cota de neu","Sentinel-2","NDSI","MODIS"],"spatialCoverage":{"@type":"Place","name":"Pirineu de Catalunya"},"temporalCoverage":"2000/..","creator":{"@type":"Person","@id":"https://martiroca99.github.io/nivomarti/sobre.html#autor","name":"Martí Roca Camps","url":"https://martiroca99.github.io/nivomarti/sobre.html"},"license":"https://creativecommons.org/licenses/by-nc/4.0/","version":"1.2","creditText":"Roca Camps, M. (2026). La neu en xifres: superfície nevada del Pirineu de Catalunya (mètode v1.2). https://martiroca99.github.io/nivomarti/","copyrightHolder":{"@id":"https://martiroca99.github.io/nivomarti/sobre.html#autor"},"isBasedOn":[{"@type":"Dataset","name":"Copernicus Sentinel-2","url":"https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-2"},{"@type":"Dataset","name":"MODIS MOD10A1/MYD10A1 Snow Cover (NASA)","url":"https://nsidc.org/data/mod10a1"},{"@type":"Dataset","name":"ERA5-Land (ECMWF / Copernicus Climate Change Service)","url":"https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land"},{"@type":"Dataset","name":"XEMA, Servei Meteorològic de Catalunya","url":"https://analisi.transparenciacatalunya.cat/"},{"@type":"Dataset","name":"InfoGruixNEU i Butlletí de Perill d'Allaus (ICGC)","url":"https://www.icgc.cat/"}]}
   ]}
   </script>
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=21">
+  <link rel="stylesheet" href="estil.css?v=22">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/">
@@ -335,14 +335,15 @@
 
 </main>
 
-<footer>
-  <a href="sobre.html" rel="author">Martí Roca Camps</a> · <span id="any"></span> · <a href="clima.html">Clima i tendències</a> · <a href="muntanya.html">A la muntanya</a> · <a href="hidrologia.html">Hidrologia nival</a> · <a href="com-funciona.html">Com funciona</a> · <a href="com-funciona.html#dades">Dades i crèdits</a> · <a href="com-funciona.html#descarrega">Descarrega les dades (CSV)</a> · <a href="sobre.html">Sobre el projecte</a> ·
+<footer data-dades="dades/actual.json" data-camp="actualitzat">
+  <a href="sobre.html" rel="author">Martí Roca Camps</a> · <span id="any"></span> · <a href="clima.html">Clima i tendències</a> · <a href="muntanya.html">A la muntanya</a> · <a href="hidrologia.html">Hidrologia nival</a> · <a href="com-funciona.html">Com funciona</a> · <a href="com-funciona.html#dades">Dades i crèdits</a> · <a href="sobre.html">Sobre el projecte</a> · <a href="com-funciona.html#descarrega">Descarrega les dades (CSV)</a> ·
   Visor fet amb <a href="https://earthengine.google.com/" target="_blank" rel="noopener">Google Earth Engine</a>
+  <p class="peu-llicencia">Dades actualitzades el <time id="dades-act">…</time> · Dades i mapes sota llicència <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ca" rel="license noopener" target="_blank">CC BY-NC 4.0</a> · Fonts: Copernicus Sentinel-2 (ESA), NASA MODIS, ECMWF ERA5-Land, Meteocat (XEMA) i ICGC · <a href="sobre.html#citar">Com citar-lo</a></p>
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
 
-<script src="comu.js?v=10"></script>
+<script src="comu.js?v=11"></script>
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
