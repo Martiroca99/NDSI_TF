@@ -327,11 +327,13 @@
     var completes = files.filter(function (f) { return f.complet && f.v != null; });
     var mitj = mitjana(completes.map(function (f) { return f.v; }));
     var tr = tendencia(completes.map(function (f) { return f.a; }), completes.map(function (f) { return f.v; }));
-    // Més neu = blau; menys neu = taronja. Per a temperatura i isoterma, al revés.
+    // Cada barra es compara amb la línia de tendència d'aquell any (si no n'hi ha, amb la mitjana):
+    // per sobre = blau, per sota = taronja. Per a temperatura i isoterma, al revés.
     var color = function (f) {
       if (f.v == null) { return 'transparent'; }
       if (!f.complet) { return c.gris + '88'; }
-      var alt = f.v >= mitj, bo = m.calor ? !alt : alt;
+      var ref = tr ? tr.a + tr.b * f.a : mitj;
+      var alt = f.v >= ref, bo = m.calor ? !alt : alt;
       return (bo ? c.fred : c.calid) + (f.a === triat ? '' : 'b0');
     };
     var minY = null;
@@ -367,15 +369,20 @@
       return '<i title="' + nomTemp(f.a) + ': ' + textMetrica(m, f.v, f.a) + '" style="background:' + col + (f.complet ? '' : ';opacity:.45') + '"></i>';
     }).join('') + '<span>' + nomTemp(resum.temporades[0]) + '</span><span>' + nomTemp(resum.temporades[resum.temporades.length - 1]) + '</span>';
 
-    var txt = m.desc;
+    // Cada frase en un <span> propi perquè el traductor (es/en) les trobi senceres al diccionari
+    var frases = [m.desc];
     if (tr) {
       var perDecada = tr.b * 10, clar = Math.abs(tr.z) >= 1.96;
       var tx = m.data ? (Math.abs(Math.round(perDecada)) + ' dies ' + (perDecada < 0 ? 'abans' : 'més tard'))
                       : (num(Math.abs(perDecada), m.dec || (Math.abs(perDecada) < 10 ? 1 : 0)) + ' ' + m.unitat + (perDecada < 0 ? ' menys' : ' més'));
-      txt += ' Tendència: ' + tx + ' per dècada (' + completes[0].a + '–' + (completes[completes.length - 1].a + 1) + '). ' +
-             (clar ? 'És una tendència clara (estadísticament significativa).' : 'Les diferències entre anys són més grans que la tendència: encara no és estadísticament clara.');
+      frases.push('Tendència: ' + tx + ' per dècada (' + completes[0].a + '–' + (completes[completes.length - 1].a + 1) + ').',
+                  clar ? 'És una tendència clara (estadísticament significativa).' : 'Les diferències entre anys són més grans que la tendència: encara no és estadísticament clara.',
+                  m.calor ? 'Barres: en blau, per sota de la línia de tendència (més fred); en taronja, per sobre.' : 'Barres: en blau, per sobre de la línia de tendència; en taronja, per sota.',
+                  'La franja de colors de sota compara cada temporada amb la mitjana.');
     }
-    document.getElementById('t-hist').textContent = txt;
+    var th = document.getElementById('t-hist');
+    th.textContent = '';
+    frases.forEach(function (f, i) { if (i) { th.appendChild(document.createTextNode(' ')); } var sp = document.createElement('span'); sp.textContent = f; th.appendChild(sp); });
     var ord = completes.slice().sort(function (p, q) { return q.v - p.v; });
     var rec = document.getElementById('h-records');
     if (!ord.length) { rec.innerHTML = ''; return; }
