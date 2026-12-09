@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=aaf624fa"></script>
+  <script src="i18n/en.js?v=ba27439d"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>In the mountains · Snow in Numbers</title>
@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og_en.jpg">
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=23">
+  <link rel="stylesheet" href="estil.css?v=24">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/muntanya.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/muntanya.html">
@@ -163,7 +163,7 @@
   </div>
   <div class="m-dies m-cp-dies" id="cp-dies"><p class="carregant">Loading the forecast…</p></div>
   <div class="grafics">
-    <div class="grafic ample"><h3 id="cp-t">Forecast snow line, hour by hour</h3><div class="lloc m-cp-lloc"><canvas id="cp-graf"></canvas></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="cp-t">Forecast snow line, hour by hour</h3><div class="ajuda" id="aj-cp" hidden><p><b>What it shows.</b> The forecast snow line for every hour of the next 7 days in the chosen zone, and the new snow that may fall at the chosen altitude (bars).</p><p><b>How to read it.</b> Solid line: hours with precipitation. Dotted line: dry hours. If the solid line drops below your mountain, it will snow there.</p><p><b>Caveat.</b> It's a model forecast, and the snow line is estimated about 300 m below the 0 °C level: with heavy precipitation it can drop further. Always check the official forecast.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-cota-de-neu">More in the glossary →</a></p></div></div><div class="lloc m-cp-lloc"><canvas id="cp-graf"></canvas></div>
       <p class="peu">Solid line: hours with precipitation (the level the falling snow would reach). Dotted line: dry hours. The orange line is the snow line the satellite last saw (<span id="cp-data-sat">–</span>). The bars are the new snow each hour at the chosen altitude.</p></div>
   </div>
   <h3 class="m-h3">All zones at a glance</h3>
@@ -172,7 +172,7 @@
 </section>
 
 <section class="dades revela" id="atles">
-  <h2>Snow atlas</h2>
+  <h2>Snow atlas</h2><div class="ajuda" id="aj-atles" hidden><p><b>What it shows.</b> Every season since 2000 at a glance: each row is a season and each column a day, from 1 October to 31 July.</p><p><b>How to read it.</b> The bluer, the more snow cover. Read down a column to see whether a date usually has snow; along a row, to see how a season went.</p><p><b>Caveat.</b> These are MODIS data (500 m pixels) above 1,000 m: small or heavily forested zones show less snow than there really is.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-modis">More in the glossary →</a></p></div>
   <p class="intro-clima">Each row is a season and each column a day, from 1 October to 31 July: the bluer, the larger the snow-covered area (MODIS satellites, since 2000). Below, the typical calendar: the probability that, in each week of the year, more than a quarter of the zone is snow-covered.</p>
   <div class="barra m-tria-atles">
     <label>Zone: <select id="a-zona"></select></label>
@@ -215,7 +215,7 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=12"></script>
+<script src="comu.js?v=13"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>

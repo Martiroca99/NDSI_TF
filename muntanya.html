@@ -23,7 +23,7 @@
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=23">
+  <link rel="stylesheet" href="estil.css?v=24">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/muntanya.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/muntanya.html">
@@ -159,7 +159,7 @@
   </div>
   <div class="m-dies m-cp-dies" id="cp-dies"><p class="carregant">Carregant la previsió…</p></div>
   <div class="grafics">
-    <div class="grafic ample"><h3 id="cp-t">Cota de neu prevista hora a hora</h3><div class="lloc m-cp-lloc"><canvas id="cp-graf"></canvas></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="cp-t">Cota de neu prevista hora a hora</h3><div class="ajuda" id="aj-cp" hidden><p><b>Què mostra.</b> La cota de neu prevista per a cada hora dels pròxims 7 dies a la zona triada, i la neu nova que pot caure a l'altitud triada (barres).</p><p><b>Com llegir-lo.</b> Línia contínua: hores amb precipitació. Línia de punts: hores seques. Si la línia contínua queda per sota de la teva muntanya, hi nevarà.</p><p><b>Compte.</b> És una previsió de model, i la cota s'estima uns 300 m per sota de la isoterma de 0 °C: amb precipitació intensa pot baixar més. Consulta sempre la predicció oficial.</p><p class="ajuda-mes"><a href="com-funciona.html#glossari-cota-de-neu">Més al glossari →</a></p></div></div><div class="lloc m-cp-lloc"><canvas id="cp-graf"></canvas></div>
       <p class="peu">Línia contínua: hores amb precipitació (la cota que tindria la neu que cau). Línia de punts: hores seques. La línia taronja és la cota de neu que va veure el satèl·lit l'última vegada (<span id="cp-data-sat">–</span>). Les barres són la neu nova de cada hora a l'altitud triada.</p></div>
   </div>
   <h3 class="m-h3">Totes les zones d'un cop d'ull</h3>
@@ -168,7 +168,7 @@
 </section>
 
 <section class="dades revela" id="atles">
-  <h2>Atles de la neu</h2>
+  <h2>Atles de la neu</h2><div class="ajuda" id="aj-atles" hidden><p><b>Què mostra.</b> Totes les temporades des del 2000 d'un cop d'ull: cada fila és una temporada i cada columna un dia, de l'1 d'octubre al 31 de juliol.</p><p><b>Com llegir-lo.</b> Com més blau, més superfície nevada. En vertical, veus si una data sol tenir neu; en horitzontal, com va anar una temporada.</p><p><b>Compte.</b> Són dades MODIS (píxels de 500 m) per sobre de 1.000 m: les zones petites o molt boscoses surten amb menys neu de la que hi ha.</p><p class="ajuda-mes"><a href="com-funciona.html#glossari-modis">Més al glossari →</a></p></div>
   <p class="intro-clima">Cada fila és una temporada i cada columna un dia, de l'1 d'octubre al 31 de juliol: com més blau, més superfície nevada (satèl·lits MODIS, des del 2000). A sota, el calendari típic: la probabilitat que, en cada setmana de l'any, la zona tingui més d'un quart del terreny nevat.</p>
   <div class="barra m-tria-atles">
     <label>Zona: <select id="a-zona"></select></label>
@@ -211,7 +211,7 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=12"></script>
+<script src="comu.js?v=13"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>

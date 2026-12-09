@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=aaf624fa"></script>
+  <script src="i18n/en.js?v=ba27439d"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snow hydrology · Snow in Numbers</title>
@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og_en.jpg">
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=23">
+  <link rel="stylesheet" href="estil.css?v=24">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/hidrologia.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/hidrologia.html">
@@ -102,7 +102,7 @@
   <h2>SWE evolution and climatology</h2>
   <p class="intro-clima">The current season compared with the distribution of all 2000–2025 seasons for each day of the snow hydrological year (1 October – 31 July): minimum–maximum, 10th–90th percentiles and mean.</p>
   <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-corba">Snow water equivalent</h3></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-corba">Snow water equivalent</h3><div class="ajuda" id="aj-corba" hidden><p><b>What it shows.</b> The water stored in the snow this season, over the spread of all seasons 2000–2025 (ERA5-Land). The purple line is the high-resolution estimate (Sentinel-2 + stations).</p><p><b>How to read it.</b> The dark band holds 8 out of 10 seasons (10th–90th percentiles) and the light one goes from the minimum to the maximum. If the line leaves the band, the season is exceptional.</p><p><b>Caveat.</b> ERA5-Land falls short in absolute terms (9 km cells). The high-resolution estimate is weekly, since 2021-22, and the purple band shows its uncertainty (80 % interval).</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-swe">More in the glossary →</a></p></div></div>
       <div class="lloc lloc-alt"><canvas id="g-corba"></canvas></div>
       <p class="nota-grafic" id="n-corba"></p></div>
   </div>
@@ -118,7 +118,7 @@
     <div class="xifra"><span class="etiqueta">Melt rate (7 days)</span><span class="valor" id="b-taxa">–</span><span class="detall" id="b-taxa-d"></span></div>
   </div>
   <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-balanc">Cumulative accumulation, ablation and storage</h3></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-balanc">Cumulative accumulation, ablation and storage</h3><div class="ajuda" id="aj-balanc" hidden><p><b>What it shows.</b> Since 1 October, how much snow has fallen (accumulation), how much has melted (ablation) and how much is left (stored), all as water.</p><p><b>How to read it.</b> Accumulation and ablation can only go up. The difference between them is roughly the snow that remains (in green). When the orange line climbs fast, the thaw is on.</p><p><b>Caveat.</b> These are ERA5-Land model data. The balance doesn't close exactly: sublimation and rain on snow are not included.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-fusio">More in the glossary →</a></p></div></div>
       <div class="lloc lloc-alt"><canvas id="g-balanc"></canvas></div>
       <p class="nota-grafic">Cumulative curves since 1 October. Cumulative ablation is, as a first approximation, the meltwater the snow has already released to the river network.</p></div>
   </div>
@@ -188,7 +188,7 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=12"></script>
+<script src="comu.js?v=13"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>

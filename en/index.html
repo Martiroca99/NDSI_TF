@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=aaf624fa"></script>
+  <script src="i18n/en.js?v=ba27439d"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snow in Numbers · Snow in the Catalan Pyrenees every week</title>
@@ -30,7 +30,7 @@
   </script>
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=23">
+  <link rel="stylesheet" href="estil.css?v=24">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/">
@@ -131,7 +131,7 @@
     <span class="fl" aria-hidden="true">→</span>
   </a>
   <div class="grafic tendencia-portada" id="tend-bloc" hidden>
-    <div class="cap-grafic"><h3>Snow since 2000 · snow days per season</h3><a class="tend-enllac" href="en/clima.html#historia">More indicators and zones →</a></div>
+    <div class="cap-grafic"><h3>Snow since 2000 · snow days per season</h3><div class="ajuda" id="aj-tend" hidden><p><b>What it shows.</b> For each season (1 October to 31 July), how many days, on average, a point in the Catalan Pyrenees was snow-covered, according to the MODIS satellite.</p><p><b>How to read it.</b> Each bar is a season. The dashed line is the linear trend: if it goes down, there are fewer snow days every year.</p><p><b>Caveat.</b> Years differ a lot, and with 25 seasons the trend is only indicative. The current season is not complete yet and doesn't count towards the trend.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-tendencia">More in the glossary →</a></p></div><a class="tend-enllac" href="en/clima.html#historia">More indicators and zones →</a></div>
     <p class="tend-xifra"><b id="tend-xifra"></b> <span id="tend-sub"></span></p>
     <div class="lloc"><canvas id="g-tend" role="img" aria-label="Snow days per season since 2000, with the trend"></canvas></div>
     <p class="nota-grafic" id="tend-text"></p>
@@ -205,11 +205,11 @@
   </div>
   <div class="grafics">
     <div class="grafic"><h3>Estimated snow-covered area (ha)</h3><div class="lloc"><canvas id="g-sup"></canvas></div></div>
-    <div class="grafic"><div class="cap-grafic"><h3>Snow line (50 %)</h3><div class="xips" data-xips></div></div><div class="lloc"><canvas id="g-cota"></canvas><div class="sense-dades" id="cota-buit" hidden><span>There is no data for this season yet.</span></div></div></div>
-    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-comp">Snow-covered area vs. other seasons</h3></div><div class="lloc"><canvas id="g-comp"></canvas></div><p class="nota-grafic" id="comp-text"></p></div>
+    <div class="grafic"><div class="cap-grafic"><h3>Snow line (50 %)</h3><div class="ajuda" id="aj-cota" hidden><p><b>What it shows.</b> The altitude above which more than half of the ground is snow-covered, computed from each Sentinel-2 image of the season.</p><p><b>How to read it.</b> The lower the line, the lower the snow reaches. The N, E, S and W buttons show each aspect: on north-facing slopes the snow line is usually lower than on south-facing ones.</p><p><b>Caveat.</b> It only appears when there is enough snow and the curve fits well (R² ≥ 0.7). Between two cloud-free images the line just joins the dots: it doesn't know what happened in between.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-cota-de-neu">More in the glossary →</a></p></div><div class="xips" data-xips></div></div><div class="lloc"><canvas id="g-cota"></canvas><div class="sense-dades" id="cota-buit" hidden><span>There is no data for this season yet.</span></div></div></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-comp">Snow-covered area vs. other seasons</h3><div class="ajuda" id="aj-comp" hidden><p><b>What it shows.</b> Snow-covered hectares this season, day by day, compared with the other seasons seen by Sentinel-2.</p><p><b>How to read it.</b> The coloured line is this season; the dashed grey one, the average; the grey band goes from the minimum to the maximum on each date. If the coloured line is above the average, there is more snow than usual.</p><p><b>Caveat.</b> Sentinel-2 only has seasons since 2017, so “usual” means “usual in recent years”. For the long term, see Climate and trends (MODIS, since 2000).</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-habitual">More in the glossary →</a></p></div></div><div class="lloc"><canvas id="g-comp"></canvas></div><p class="nota-grafic" id="comp-text"></p></div>
     <div class="grafic ample"><div class="cap-grafic"><h3>Season ranking</h3><div class="xips" id="rank-xips"><button type="button" class="xip" style="--c: var(--neu)" aria-pressed="true" data-rank="mitjana">Mean</button><button type="button" class="xip" style="--c: var(--neu)" aria-pressed="false" data-rank="maxim">Maximum</button></div></div><ol class="ranking" id="ranking"></ol><p class="nota-grafic" id="rank-nota"></p></div>
-    <div class="grafic ample"><div class="cap-grafic"><h3>% snow cover by altitude band</h3><label class="sel-dia">Day: <select id="sel-dia"></select></label><div class="xips" data-xips></div></div><div class="lloc lloc-alt"><canvas id="g-perfil"></canvas><div class="sense-dades" id="perfil-buit" hidden><span>This season's profile is still being calculated.</span></div></div><p class="nota-grafic">Pick the day from the drop-down or tap a point on the season charts.</p></div>
-    <div class="grafic ample"><div class="cap-grafic"><h3>Satellite vs. depth at the station</h3><label class="sel-dia">Station: <select id="sel-est" style="max-width:15em"></select></label></div><div class="lloc"><canvas id="g-est"></canvas><div class="sense-dades" id="est-buit" hidden><span id="est-buit-t">Loading…</span></div></div><p class="nota-grafic" id="est-nota"></p></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>% snow cover by altitude band</h3><div class="ajuda" id="aj-perfil" hidden><p><b>What it shows.</b> For a given day, what percentage of the ground is snow-covered in each 100 m elevation band.</p><p><b>How to read it.</b> Bars grow with altitude. Where a bar passes 50 % is the snow line. The N, E, S and W buttons split the aspects.</p><p><b>Caveat.</b> Low bands have a lot of forest, which hides part of the snow. The highest bands have little area, so the % can jump a lot from one day to the next.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-franja">More in the glossary →</a></p></div><label class="sel-dia">Day: <select id="sel-dia"></select></label><div class="xips" data-xips></div></div><div class="lloc lloc-alt"><canvas id="g-perfil"></canvas><div class="sense-dades" id="perfil-buit" hidden><span>This season's profile is still being calculated.</span></div></div><p class="nota-grafic">Pick the day from the drop-down or tap a point on the season charts.</p></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>Satellite vs. depth at the station</h3><div class="ajuda" id="aj-estacio" hidden><p><b>What it shows.</b> For a weather station, the % of snow-covered ground the satellite sees in the station's elevation band (blue) and the snow depth measured at the station (grey).</p><p><b>How to read it.</b> If both curves rise and fall together, the satellite and the station tell the same story.</p><p><b>Caveat.</b> They don't measure the same thing: the satellite looks at a whole band of the zone, the station at a single point, where wind can strip or pile up snow.</p><p class="ajuda-mes"><a href="en/validacio.html">More on the validation page →</a></p></div><label class="sel-dia">Station: <select id="sel-est" style="max-width:15em"></select></label></div><div class="lloc"><canvas id="g-est"></canvas><div class="sense-dades" id="est-buit" hidden><span id="est-buit-t">Loading…</span></div></div><p class="nota-grafic" id="est-nota"></p></div>
   </div>
   <p class="peu" id="e-peu"></p>
 </section>
@@ -342,7 +342,7 @@
 </footer>
 
 
-<script src="comu.js?v=12"></script>
+<script src="comu.js?v=13"></script>
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
