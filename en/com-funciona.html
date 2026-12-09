@@ -1,0 +1,193 @@
+<!-- Pàgina generada automàticament per scripts/idiomes.py a partir de ../com-funciona.html. No l'editis a mà. -->
+<!DOCTYPE html>
+<html lang="en">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('tema');if(t==='fosc'||t==='clar'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}</script>
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <script src="i18n/en.js?v=18ca31ab"></script>
+  <script src="i18n/idioma.js?v=1"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How it works · Snow in Numbers</title>
+  <meta name="description" content="How Snow in Numbers is calculated: NDSI index from Sentinel-2 images and Google Earth Engine, snow line by aspect, clouds, data sources and limitations.">
+  <link rel="canonical" href="https://martiroca99.github.io/nivomarti/en/com-funciona.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Snow in Numbers">
+  <meta property="og:title" content="How it works · Snow in Numbers">
+  <meta property="og:description" content="Snow-covered area, snow line and aspect in the Catalan Pyrenees, updated every week with Sentinel-2 images.">
+  <meta property="og:url" content="https://martiroca99.github.io/nivomarti/en/com-funciona.html">
+  <meta property="og:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Snow in Numbers: snowy mountains under a blue night sky">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How it works · Snow in Numbers">
+  <meta name="twitter:description" content="Snow-covered area, snow line and aspect in the Catalan Pyrenees, updated every week with Sentinel-2 images.">
+  <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta name="theme-color" content="#12345f">
+  <link rel="stylesheet" href="estil.css?v=13">
+<!-- idiomes:inici (generat per scripts/idiomes.py) -->
+  <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
+  <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/com-funciona.html">
+  <link rel="alternate" hreflang="en" href="https://martiroca99.github.io/nivomarti/en/com-funciona.html">
+  <link rel="alternate" hreflang="x-default" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
+  <style>.idiomes{position:absolute;top:0;right:0;z-index:3;display:flex;gap:2px;font-size:.82rem;font-weight:600}.idiomes a{color:#fff;text-decoration:none;padding:3px 7px;border-radius:6px;opacity:.75;letter-spacing:.03em}.idiomes a:hover{opacity:1;background:rgba(255,255,255,.15)}.idiomes a[aria-current]{opacity:1;background:rgba(255,255,255,.22)}header .contingut{padding-right:0}@media(max-width:600px){.idiomes{font-size:.75rem}}</style>
+  <!-- idiomes:fi -->
+</head>
+<body>
+
+<header>
+  <canvas id="neu-cau" aria-hidden="true"></canvas>
+  <div class="contingut">
+    <!-- idiomes:selector --><div class="idiomes" role="navigation" aria-label="Idioma · Language"><a href="com-funciona.html" hreflang="ca" lang="ca" title="Català">CA</a><a href="es/com-funciona.html" hreflang="es" lang="es" title="Español">ES</a><a href="en/com-funciona.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a></div><!-- /idiomes:selector -->
+    <h1>How it works</h1>
+    <p class="subtitol">From satellite to snow numbers</p>
+    <p class="tecnic">The method · how to use the viewer · limitations · data and credits</p>
+    <nav>
+      <div class="pagines" aria-label="Site pages">
+        <a class="pag" href="en/">Snow in Numbers</a>
+        <a class="pag" href="en/clima.html">Climate and trends</a>
+        <a class="pag destacada" href="en/muntanya.html">In the mountains <span class="nou">New</span><span class="fl" aria-hidden="true">→</span></a>
+        <a class="pag" href="en/hidrologia.html">Snow hydrology</a>
+        <a class="pag" href="en/com-funciona.html" aria-current="page">How it works</a>
+        <a class="pag" href="en/validacio.html">Validation</a>
+        <a class="pag" href="en/sobre.html">About</a>
+      </div>
+      <div class="seccions"><span class="et-seccions">On this page:</span>
+        <a href="en/com-funciona.html#resum">In 5 steps</a>
+        <a href="en/com-funciona.html#metodologia">The method</a>
+        <a href="en/com-funciona.html#limitacions">Limitations</a>
+        <a href="en/com-funciona.html#us">How to use it</a>
+        <a href="en/com-funciona.html#dades">Data and credits</a>
+      </div>
+    </nav>
+  </div>
+<svg class="muntanyes" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<clipPath id="clip-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath>
+<clipPath id="clip-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath>
+</defs>
+<path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z" fill="#a9c3e3" fill-opacity="0.55"/><clipPath id="ombra-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath><path d="M90 82 L160 104 L98 149Z M260 48 L340 96 L270 141Z M430 70 L520 108 L441 153Z M620 38 L720 94 L632 139Z M820 64 L900 100 L830 145Z M1010 42 L1100 88 L1021 133Z M1190 58 L1290 104 L1202 149Z" fill="#0c2a52" fill-opacity="0.22" clip-path="url(#ombra-far)"/>
+<path d="M1440 0 L0 0 L0 75 L22 71 L44 79 L66 72 L88 77 L110 70 L132 73 L154 69 L176 72 L198 69 L220 73 L242 71 L264 76 L286 67 L308 73 L330 71 L352 78 L374 66 L396 78 L418 70 L440 82 L462 72 L484 81 L506 70 L528 73 L550 71 L572 75 L594 67 L616 74 L638 69 L660 78 L682 70 L704 77 L726 72 L748 73 L770 71 L792 79 L814 69 L836 75 L858 68 L880 77 L902 70 L924 80 L946 68 L968 74 L990 69 L1012 77 L1034 67 L1056 79 L1078 70 L1100 82 L1122 71 L1144 76 L1166 67 L1188 74 L1210 69 L1232 72 L1254 68 L1276 80 L1298 69 L1320 81 L1342 70 L1364 79 L1386 68 L1408 78 L1430 69 L1440 72Z" fill="#ffffff" fill-opacity="0.7" clip-path="url(#clip-far)"/>
+<path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z" fill="#4f78ab" fill-opacity="0.9"/><clipPath id="ombra-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath><path d="M70 128 L150 150 L80 195Z M240 96 L300 126 L247 171Z M380 110 L470 146 L391 191Z M560 92 L640 132 L570 177Z M740 104 L830 146 L751 191Z M930 86 L1020 130 L941 175Z M1120 100 L1210 142 L1131 187Z M1300 98 L1380 132 L1310 177Z" fill="#0a2244" fill-opacity="0.3" clip-path="url(#ombra-mid)"/>
+<path d="M1440 0 L0 0 L0 130 L22 116 L44 127 L66 118 L88 123 L110 118 L132 128 L154 116 L176 130 L198 120 L220 126 L242 118 L264 122 L286 119 L308 124 L330 121 L352 123 L374 117 L396 123 L418 121 L440 126 L462 117 L484 123 L506 119 L528 127 L550 117 L572 130 L594 117 L616 125 L638 120 L660 126 L682 117 L704 132 L726 121 L748 124 L770 121 L792 124 L814 119 L836 128 L858 120 L880 122 L902 119 L924 126 L946 119 L968 132 L990 118 L1012 127 L1034 118 L1056 129 L1078 122 L1100 131 L1122 117 L1144 131 L1166 117 L1188 126 L1210 120 L1232 123 L1254 118 L1276 123 L1298 122 L1320 124 L1342 121 L1364 125 L1386 122 L1408 122 L1430 121 L1440 122Z" fill="#ffffff" fill-opacity="0.85" clip-path="url(#clip-mid)"/>
+<path d="M0 220 L0 176 L110 150 L200 176 L320 140 L420 180 L540 152 L650 184 L780 146 L900 182 L1010 156 L1130 186 L1250 150 L1360 178 L1440 160 L1440 220Z" class="primer-pla" fill="#ecf3fa" fill-opacity="1"/>
+</svg>
+</header>
+
+<main>
+
+  <h2 id="resum">In 5 steps</h2>
+  <p>Every week an automatic program downloads the satellite images from the last few days, looks for snow and works out the numbers you see on the main page. This is how it does it:</p>
+  <ol class="passos-simples revela">
+    <li><strong>The satellite takes the picture</strong><span>The European Sentinel-2 satellites photograph the Pyrenees every 5 days, with 10 to 20 metre detail. They see visible light and also infrared, which the human eye cannot see.</span></li>
+    <li><strong>Clouds are removed</strong><span>Clouds and their shadows look a lot like snow. A Google model (Cloud Score+) marks which pixels are clear and which are not, and covered ones are not counted. Only days with at least half of the area visible are used.</span></li>
+    <li><strong>Finding the snow</strong><span>Snow is very bright in visible light but very dark in shortwave infrared. Comparing the two bands (the NDSI index) tells you, pixel by pixel, whether there is snow.</span></li>
+    <li><strong>Splitting by altitude</strong><span>Using a 5 m terrain model, the area is split into 100 m altitude bands, by snow-climate zone, by aspect (N, E, S, W) and into forest or open terrain. For each band the % covered by snow is calculated.</span></li>
+    <li><strong>Calculating the snow line</strong><span>As you go up, the snow-covered % increases. A curve is fitted to these points and the snow line is the altitude where the curve reaches 50 %: above it, more than half of the terrain is white.</span></li>
+  </ol>
+
+  <div class="xifres revela" aria-label="The project in numbers">
+    <div class="xifra"><span class="valor" data-compta="2015">2015</span><span class="etiqueta">first year with images</span></div>
+    <div class="xifra"><span class="valor"><span data-compta="5">5</span><span class="unitat">days</span></span><span class="etiqueta">Sentinel-2 revisit</span></div>
+    <div class="xifra"><span class="valor"><span data-compta="10">10</span><span class="unitat">m</span></span><span class="etiqueta">analysis resolution in the viewer (automatic series: 30 m)</span></div>
+    <div class="xifra"><span class="valor" data-compta="22">22</span><span class="etiqueta">100 m bands (1,000–3,200 m)</span></div>
+    <div class="xifra"><span class="valor"><span data-compta="5">5</span><span class="unitat">m</span></span><span class="etiqueta">elevation model resolution</span></div>
+  </div>
+
+  <h2 id="metodologia">The method, step by step</h2>
+
+  <div class="proces revela" aria-label="Process diagram">
+    <div class="pas"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="18" width="12" height="12" rx="2"/><path d="M18 24H6M30 24h12M8 18v12M40 18v12"/><path d="M24 30v6M20 40l4-4 4 4"/></svg><strong>Image</strong><span>Sentinel-2 of the day</span></div>
+    <div class="fletxa" aria-hidden="true">→</div>
+    <div class="pas"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 34h20a8 8 0 0 0 0-16 11 11 0 0 0-21 3 6.5 6.5 0 0 0 1 13z"/><path d="M8 8l32 32"/></svg><strong>Cloud mask</strong><span>Cloud Score+</span></div>
+    <div class="fletxa" aria-hidden="true">→</div>
+    <div class="pas"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38h36M10 38V26M18 38V16M26 38V22M34 38V10"/></svg><strong>NDSI</strong><span>(B3 − B11) / (B3 + B11)</span></div>
+    <div class="fletxa" aria-hidden="true">→</div>
+    <div class="pas"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v36M8.4 15l31.2 18M8.4 33l31.2-18"/><path d="M19 9l5 4 5-4M19 39l5-4 5 4M7 21l6 1-1 6M41 27l-6-1 1-6M7 27l6-1-1-6M41 21l-6 1 1 6"/></svg><strong>Snow</strong><span>NDSI ≥ threshold and B8 > 0.11</span></div>
+    <div class="fletxa" aria-hidden="true">→</div>
+    <div class="pas"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 40l14-24 8 12 6-8 12 20z"/><path d="M4 26h40" stroke-dasharray="3 3"/></svg><strong>Snow line</strong><span>logistic fit, 50 %</span></div>
+  </div>
+
+  <div class="targetes revela">
+    <div class="targeta">
+      <h3>1 · Images and clouds</h3>
+      <p>Harmonised Sentinel-2 L1C images (10–20 m). Clouds and shadows are masked with <em>Cloud Score+</em> (band <code>cs_cdf</code>): a pixel is considered clear if it exceeds the chosen threshold (0.6 by default).</p>
+    </div>
+    <div class="targeta">
+      <h3>2 · Snow detection</h3>
+      <p>Normalised Difference Snow Index:</p>
+      <div class="formula">NDSI = (B3 − B11) / (B3 + B11)</div>
+      <p>A pixel is snow if NDSI exceeds the threshold (0.5 in open areas and 0.4 in forest) and near-infrared reflectance (B8) is above 0.11, to rule out water.</p>
+      <p>Snow mixed with rock (NDSI ≥ 0.4 and red B4 &gt; 0.2) and snow on shaded north-facing slopes (NDSI ≥ 0.6, even if dark; and in deep shade, NDSI ≥ 0.88 with almost zero B11) also count as snow, outside lakes. Pixels that the cloud filter flags as cloud but have a clear snow signature are treated as seen. On the map, snow patches (NDSI 0.2–0.4 and a bright pixel) are shown in light blue, but they do not count in the numbers.</p>
+    </div>
+    <div class="targeta">
+      <h3>3 · Bands and strata</h3>
+      <p>The terrain (5 m DEM) is divided into 100 m bands between 1,000 and 3,200 m. Each band is subdivided by snow-climate zone, aspect (N, E, S, W, or flat if the slope is under 5°) and land cover (forest according to ESA WorldCover 2021, or open).</p>
+    </div>
+    <div class="targeta">
+      <h3>4 · Snow-covered area</h3>
+      <p>For each band the snow % is calculated over the observed part. The estimated snow-covered area extrapolates this % to the part of the band hidden by cloud.</p>
+    </div>
+  </div>
+
+  <h3>5 · Snow line</h3>
+  <p>The snow-covered percentage of each band is fitted to a logistic curve weighted by the observed area (only bands with at least 5 ha observed):</p>
+  <div class="formula">%snow(z) = A / (1 + e<sup>−(z − z₀) / s</sup>)</div>
+  <p>The <strong>snow line</strong> is the altitude where the curve reaches 50 %. It is calculated for the whole area and for each aspect, with the coefficient of determination (R²) as an indicator of fit quality.</p>
+
+  <h3>6 · Validation</h3>
+  <p>For each day the detected snow is compared with the "snow" class of the scene classification (SCL) in ESA's Sentinel-2 L2A product, on the pixels both sources consider valid. The viewer shows the % agreement and the hectares of disagreement in each direction.</p>
+
+  <p class="nota-tecnica"><strong>Technical note.</strong> The full method, data sources, uncertainties and the comparison between sensors (Sentinel-2 and MODIS) and with the literature are described in the <a href="docs/nota-tecnica-metode.pdf" target="_blank" rel="noopener">technical note on the method (PDF in Catalan)</a>.</p>
+
+  <h2 id="limitacions">Limitations</h2>
+  <p>How accurate is the snow detection compared with the snow depth measured at weather stations? We explain it on the <a href="en/validacio.html">validation</a> page.</p>
+  <ul>
+    <li>Under the forest canopy snow is partly hidden; that is why the forest NDSI threshold can be adjusted.</li>
+    <li>Strong terrain shadows (north-facing slopes in winter) can reduce detection.</li>
+    <li>The area estimated under cloud assumes the hidden part behaves like the visible part of the same band.</li>
+    <li>Sentinel-2 passes every 5 days, but many days are cloudy: only days with at least half of the area visible are used, and between two images the charts join the points.</li>
+    <li>The satellite sees whether there is snow, not how much: snow depth can only be measured at stations.</li>
+    <li>The 50 % snow line is only given when there is enough snow (≥ 2 % of the area) and the fit is good (R² ≥ 0.7). If no band reaches 50 %, the altitude where snow starts is shown instead (first band with 20 % snow cover).</li>
+  </ul>
+
+  <h2 id="us">How to use the viewer</h2>
+  <p>The interactive viewer on the main page (built with Google Earth Engine) lets you explore any day with an image since 2015:</p>
+  <ol class="revela">
+    <li><strong>Pick a month</strong> on the calendar. Each day with a Sentinel-2 image shows the percentage of the study area that is visible (covered by the image and cloud-free).</li>
+    <li><strong>Click a day</strong>. The map shows the natural-colour image and the detected snow; the panel shows the summary, the snow line and the charts by band.</li>
+    <li><strong>Filter by snow-climate zone</strong> with the selector in the panel.</li>
+    <li><strong>Compute a time series</strong> between two dates to see how the snow-covered area and the snow line evolve over the season.</li>
+    <li><strong>Query a point</strong> by clicking on the map: elevation, aspect, forest/open, NDSI and whether there is snow.</li>
+    <li><strong>Download the data</strong> of any chart or table as CSV with the ⤢ button.</li>
+  </ol>
+  <p>The detection thresholds (NDSI in open areas and in forest, and clear-pixel probability) can be adjusted from the panel.</p>
+
+  <h2 id="dades">Data and credits</h2>
+  <ul>
+    <li><strong>Sentinel-2</strong> (harmonised L1C and L2A): contains modified Copernicus Sentinel data, ESA.</li>
+    <li><strong>Cloud Score+</strong> for Sentinel-2: Google.</li>
+    <li><strong>ESA WorldCover 2021</strong> (v200): © ESA WorldCover project, CC BY 4.0.</li>
+    <li><strong>5 m digital elevation model</strong>, study area and snow-climate zones: the author's own data.</li>
+    <li>Processing and viewer: <a href="https://earthengine.google.com/" target="_blank" rel="noopener">Google Earth Engine</a>.</li>
+    <li><strong>Snow depth (InfoGruixNEU) and Avalanche Danger Bulletin</strong>: Institut Cartogràfic i Geològic de Catalunya (ICGC).</li>
+    <li><strong>Automatic weather stations (XEMA)</strong>: Catalan Meteorological Service, via the Generalitat de Catalunya Open Data Portal.</li>
+    <li><strong>Webcams</strong>: Projecte 4 Estacions, CC BY-NC-SA 4.0. 360° panoramas (Roundshot) from each ski resort and TV3 cameras (3Cat): linked only, their images are not copied.</li>
+    <li><strong>Interactive map</strong>: <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>; basemaps © OpenStreetMap and OpenTopoMap (CC BY-SA) and orthophoto © Esri.</li>
+    <li><strong>Charts</strong>: <a href="https://www.chartjs.org/" target="_blank" rel="noopener">Chart.js</a>.</li>
+  </ul>
+
+  <p><a class="tornar" href="en/">← Back to Snow in Numbers</a></p>
+
+</main>
+
+<footer>
+  <a href="en/sobre.html" rel="author">Martí Roca Camps</a> · <span id="any"></span> · <a href="en/">Snow in Numbers</a> · Viewer built with <a href="https://earthengine.google.com/" target="_blank" rel="noopener">Google Earth Engine</a>
+  <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
+</footer>
+
+<script src="comu.js?v=7"></script>
+</body>
+</html>

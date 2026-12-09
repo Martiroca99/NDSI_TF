@@ -22,13 +22,21 @@
   <meta name="twitter:description" content="Com ha canviat la neu al Pirineu des del 2000: tendència, temporades rècord, aigua a la neu, isoterma de 0 °C i fusió.">
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
   <meta name="theme-color" content="#12345f">
-  <link rel="stylesheet" href="estil.css?v=11">
+  <link rel="stylesheet" href="estil.css?v=13">
+<!-- idiomes:inici (generat per scripts/idiomes.py) -->
+  <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/clima.html">
+  <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/clima.html">
+  <link rel="alternate" hreflang="en" href="https://martiroca99.github.io/nivomarti/en/clima.html">
+  <link rel="alternate" hreflang="x-default" href="https://martiroca99.github.io/nivomarti/clima.html">
+  <style>.idiomes{position:absolute;top:0;right:0;z-index:3;display:flex;gap:2px;font-size:.82rem;font-weight:600}.idiomes a{color:#fff;text-decoration:none;padding:3px 7px;border-radius:6px;opacity:.75;letter-spacing:.03em}.idiomes a:hover{opacity:1;background:rgba(255,255,255,.15)}.idiomes a[aria-current]{opacity:1;background:rgba(255,255,255,.22)}header .contingut{padding-right:0}@media(max-width:600px){.idiomes{font-size:.75rem}}</style>
+  <!-- idiomes:fi -->
 </head>
 <body>
 
 <header>
   <canvas id="neu-cau" aria-hidden="true"></canvas>
   <div class="contingut">
+    <!-- idiomes:selector --><div class="idiomes" role="navigation" aria-label="Idioma · Language"><a href="clima.html" hreflang="ca" lang="ca" title="Català" aria-current="true">CA</a><a href="es/clima.html" hreflang="es" lang="es" title="Español">ES</a><a href="en/clima.html" hreflang="en" lang="en" title="English">EN</a></div><!-- /idiomes:selector -->
     <h1>Clima i tendències</h1>
     <p class="subtitol">Un quart de segle de neu al Pirineu</p>
     <p class="tecnic">MODIS des del 2000 · ERA5-Land · estacions XEMA — superfície nevada, aigua a la neu, isoterma, fusió i rànquing</p>
@@ -39,12 +47,13 @@
         <a class="pag destacada" href="muntanya.html">A la muntanya <span class="nou">Nou</span><span class="fl" aria-hidden="true">→</span></a>
         <a class="pag" href="hidrologia.html">Hidrologia nival</a>
         <a class="pag" href="com-funciona.html">Com funciona</a>
+        <a class="pag" href="validacio.html">Validació</a>
         <a class="pag" href="sobre.html">Sobre el projecte</a>
       </div>
       <div class="seccions"><span class="et-seccions">En aquesta pàgina:</span>
+        <a href="#historia">Des del 2000</a>
         <a href="#context">La temporada</a>
         <a href="#aigua">Aigua a la neu</a>
-        <a href="#historia">Des del 2000</a>
         <a href="#isoterma">Isoterma 0 °C</a>
         <a href="#fusio">Fusió i albedo</a>
         <a href="#ranquing">Rànquing</a>
@@ -68,6 +77,19 @@
   <label>Zona: <select id="c-zona"></select></label>
   <label>Temporada: <select id="c-temp"></select></label>
 </div>
+
+<section class="dades revela" id="historia">
+  <h2>Des del 2000: la tendència</h2>
+  <p class="intro-clima">Cada barra és una temporada. La línia discontínua és la tendència lineal: si baixa, cada any n'hi ha menys. Les barres blaves són temporades millors que la tendència (més neu o més fred) i les taronges, pitjors.</p>
+  <div class="grafics">
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="h-titol">Dies de neu per temporada</h3>
+      <div class="xips" id="h-xips"></div></div>
+      <div class="lloc lloc-alt"><canvas id="g-hist"></canvas></div>
+      <div class="franges" id="h-franges" aria-hidden="true"></div>
+      <p class="nota-grafic" id="t-hist"></p></div>
+  </div>
+  <div class="records" id="h-records"></div>
+</section>
 
 <section class="dades revela" id="context">
   <h2>La temporada en context</h2>
@@ -96,19 +118,6 @@
       <div class="lloc"><canvas id="g-bal"></canvas></div>
       <p class="nota-grafic">Barres cap amunt: neu nova. Barres cap avall: neu fosa. 1 mm = 1 litre per metre quadrat.</p></div>
   </div>
-</section>
-
-<section class="dades revela" id="historia">
-  <h2>Des del 2000: la tendència</h2>
-  <p class="intro-clima">Cada barra és una temporada. La línia discontínua és la tendència lineal: si baixa, cada any n'hi ha menys.</p>
-  <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3 id="h-titol">Dies de neu per temporada</h3>
-      <div class="xips" id="h-xips"></div></div>
-      <div class="lloc lloc-alt"><canvas id="g-hist"></canvas></div>
-      <div class="franges" id="h-franges" aria-hidden="true"></div>
-      <p class="nota-grafic" id="t-hist"></p></div>
-  </div>
-  <div class="records" id="h-records"></div>
 </section>
 
 <section class="dades revela" id="isoterma">
@@ -170,9 +179,9 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=5"></script>
+<script src="comu.js?v=7"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="clima.js?v=3"></script>
+<script src="clima.js?v=4"></script>
 </body>
 </html>

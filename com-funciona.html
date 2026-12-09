@@ -22,13 +22,21 @@
   <meta name="twitter:description" content="Superfície nevada, cota de neu i orientació al Pirineu de Catalunya, actualitzades cada setmana amb imatges Sentinel-2.">
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
   <meta name="theme-color" content="#12345f">
-  <link rel="stylesheet" href="estil.css?v=11">
+  <link rel="stylesheet" href="estil.css?v=13">
+<!-- idiomes:inici (generat per scripts/idiomes.py) -->
+  <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
+  <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/com-funciona.html">
+  <link rel="alternate" hreflang="en" href="https://martiroca99.github.io/nivomarti/en/com-funciona.html">
+  <link rel="alternate" hreflang="x-default" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
+  <style>.idiomes{position:absolute;top:0;right:0;z-index:3;display:flex;gap:2px;font-size:.82rem;font-weight:600}.idiomes a{color:#fff;text-decoration:none;padding:3px 7px;border-radius:6px;opacity:.75;letter-spacing:.03em}.idiomes a:hover{opacity:1;background:rgba(255,255,255,.15)}.idiomes a[aria-current]{opacity:1;background:rgba(255,255,255,.22)}header .contingut{padding-right:0}@media(max-width:600px){.idiomes{font-size:.75rem}}</style>
+  <!-- idiomes:fi -->
 </head>
 <body>
 
 <header>
   <canvas id="neu-cau" aria-hidden="true"></canvas>
   <div class="contingut">
+    <!-- idiomes:selector --><div class="idiomes" role="navigation" aria-label="Idioma · Language"><a href="com-funciona.html" hreflang="ca" lang="ca" title="Català" aria-current="true">CA</a><a href="es/com-funciona.html" hreflang="es" lang="es" title="Español">ES</a><a href="en/com-funciona.html" hreflang="en" lang="en" title="English">EN</a></div><!-- /idiomes:selector -->
     <h1>Com funciona</h1>
     <p class="subtitol">Del satèl·lit a les xifres de neu</p>
     <p class="tecnic">El mètode · com s'utilitza el visor · limitacions · dades i crèdits</p>
@@ -39,6 +47,7 @@
         <a class="pag destacada" href="muntanya.html">A la muntanya <span class="nou">Nou</span><span class="fl" aria-hidden="true">→</span></a>
         <a class="pag" href="hidrologia.html">Hidrologia nival</a>
         <a class="pag" href="com-funciona.html" aria-current="page">Com funciona</a>
+        <a class="pag" href="validacio.html">Validació</a>
         <a class="pag" href="sobre.html">Sobre el projecte</a>
       </div>
       <div class="seccions"><span class="et-seccions">En aquesta pàgina:</span>
@@ -78,7 +87,7 @@
   <div class="xifres revela" aria-label="El projecte en xifres">
     <div class="xifra"><span class="valor" data-compta="2015">2015</span><span class="etiqueta">primer any amb imatges</span></div>
     <div class="xifra"><span class="valor"><span data-compta="5">5</span><span class="unitat">dies</span></span><span class="etiqueta">revisita de Sentinel-2</span></div>
-    <div class="xifra"><span class="valor"><span data-compta="10">10</span><span class="unitat">m</span></span><span class="etiqueta">resolució de l'anàlisi</span></div>
+    <div class="xifra"><span class="valor"><span data-compta="10">10</span><span class="unitat">m</span></span><span class="etiqueta">resolució de l'anàlisi al visor (sèrie automàtica: 30 m)</span></div>
     <div class="xifra"><span class="valor" data-compta="22">22</span><span class="etiqueta">franges de 100 m (1.000–3.200 m)</span></div>
     <div class="xifra"><span class="valor"><span data-compta="5">5</span><span class="unitat">m</span></span><span class="etiqueta">resolució del model d'elevacions</span></div>
   </div>
@@ -106,8 +115,8 @@
       <h3>2 · Detecció de neu</h3>
       <p>Índex de neu de diferència normalitzada:</p>
       <div class="formula">NDSI = (B3 − B11) / (B3 + B11)</div>
-      <p>Un píxel és neu si l'NDSI supera el llindar (diferent en bosc i en zones obertes) i la reflectància a l'infraroig proper (B8) és superior a 0,11, per descartar l'aigua.</p>
-      <p>A més, es compta com a neu la neu barrejada amb roca (NDSI ≥ 0,4 i vermell B4 &gt; 0,2) i la neu de les obagues ombrejades (NDSI ≥ 0,6, encara que sigui fosca), fora dels llacs. Els píxels que el filtre de núvols marca com a núvol però tenen una signatura clara de neu es consideren vistos. Al mapa, les clapes de neu (NDSI 0,2–0,4 i píxel brillant) surten en blau clar, però no compten a les xifres.</p>
+      <p>Un píxel és neu si l'NDSI supera el llindar (0,5 en zones obertes i 0,4 en bosc) i la reflectància a l'infraroig proper (B8) és superior a 0,11, per descartar l'aigua.</p>
+      <p>A més, es compta com a neu la neu barrejada amb roca (NDSI ≥ 0,4 i vermell B4 &gt; 0,2) i la neu de les obagues ombrejades (NDSI ≥ 0,6, encara que sigui fosca; i a l'ombra profunda, NDSI ≥ 0,88 amb B11 gairebé nul), fora dels llacs. Els píxels que el filtre de núvols marca com a núvol però tenen una signatura clara de neu es consideren vistos. Al mapa, les clapes de neu (NDSI 0,2–0,4 i píxel brillant) surten en blau clar, però no compten a les xifres.</p>
     </div>
     <div class="targeta">
       <h3>3 · Franges i estrats</h3>
@@ -127,7 +136,10 @@
   <h3>6 · Validació</h3>
   <p>Per a cada dia es compara la neu detectada amb la classe «neu» de la classificació d'escena (SCL) del producte Sentinel-2 L2A d'ESA, en els píxels que totes dues fonts consideren vàlids. El visor mostra el % de concordança i les hectàrees de discrepància en cada sentit.</p>
 
+  <p class="nota-tecnica"><strong>Nota tècnica.</strong> El mètode complet, les fonts, les incerteses i la comparació entre sensors (Sentinel-2 i MODIS) i amb la literatura estan descrits a la <a href="docs/nota-tecnica-metode.pdf" target="_blank" rel="noopener">nota tècnica del mètode (PDF)</a>.</p>
+
   <h2 id="limitacions">Limitacions</h2>
+  <p>Com d'encertada és la detecció de neu comparada amb el gruix mesurat a les estacions meteorològiques? Ho expliquem a la pàgina de <a href="validacio.html">validació</a>.</p>
   <ul>
     <li>Sota la capçada del bosc la neu queda parcialment amagada; per això el llindar NDSI del bosc es pot ajustar.</li>
     <li>Les ombres topogràfiques fortes (vessants obagues a l'hivern) poden reduir la detecció.</li>
@@ -158,7 +170,7 @@
     <li>Processament i visor: <a href="https://earthengine.google.com/" target="_blank" rel="noopener">Google Earth Engine</a>.</li>
     <li><strong>Gruix de neu (InfoGruixNEU) i Butlletí de Perill d'Allaus</strong>: Institut Cartogràfic i Geològic de Catalunya (ICGC).</li>
     <li><strong>Estacions automàtiques (XEMA)</strong>: Servei Meteorològic de Catalunya, via el Portal de Dades Obertes de la Generalitat de Catalunya.</li>
-    <li><strong>Webcams</strong>: Projecte 4 Estacions, CC BY-NC-SA 4.0.</li>
+    <li><strong>Webcams</strong>: Projecte 4 Estacions, CC BY-NC-SA 4.0. Panoràmiques 360° (Roundshot) de cada estació d'esquí i càmeres de TV3 (3Cat): només enllaçades, sense copiar-ne la imatge.</li>
     <li><strong>Mapa interactiu</strong>: <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>; fons © OpenStreetMap i OpenTopoMap (CC BY-SA) i ortofoto © Esri.</li>
     <li><strong>Gràfics</strong>: <a href="https://www.chartjs.org/" target="_blank" rel="noopener">Chart.js</a>.</li>
   </ul>
@@ -173,6 +185,6 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=5"></script>
+<script src="comu.js?v=7"></script>
 </body>
 </html>

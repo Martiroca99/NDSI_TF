@@ -1,0 +1,193 @@
+<!-- Pàgina generada automàticament per scripts/idiomes.py a partir de ../com-funciona.html. No l'editis a mà. -->
+<!DOCTYPE html>
+<html lang="es">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('tema');if(t==='fosc'||t==='clar'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}</script>
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <script src="i18n/es.js?v=31300eb1"></script>
+  <script src="i18n/idioma.js?v=1"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cómo funciona · La nieve en cifras</title>
+  <meta name="description" content="Cómo se calcula La nieve en cifras: índice NDSI con imágenes Sentinel-2 y Google Earth Engine, cota de nieve por orientación, nubes, fuentes de datos y limitaciones.">
+  <link rel="canonical" href="https://martiroca99.github.io/nivomarti/es/com-funciona.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="La nieve en cifras">
+  <meta property="og:title" content="Cómo funciona · La nieve en cifras">
+  <meta property="og:description" content="Superficie nevada, cota de nieve y orientación en el Pirineo de Cataluña, actualizadas cada semana con imágenes Sentinel-2.">
+  <meta property="og:url" content="https://martiroca99.github.io/nivomarti/es/com-funciona.html">
+  <meta property="og:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La nieve en cifras: montañas nevadas bajo un cielo azul de noche">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cómo funciona · La nieve en cifras">
+  <meta name="twitter:description" content="Superficie nevada, cota de nieve y orientación en el Pirineo de Cataluña, actualizadas cada semana con imágenes Sentinel-2.">
+  <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta name="theme-color" content="#12345f">
+  <link rel="stylesheet" href="estil.css?v=13">
+<!-- idiomes:inici (generat per scripts/idiomes.py) -->
+  <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
+  <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/com-funciona.html">
+  <link rel="alternate" hreflang="en" href="https://martiroca99.github.io/nivomarti/en/com-funciona.html">
+  <link rel="alternate" hreflang="x-default" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
+  <style>.idiomes{position:absolute;top:0;right:0;z-index:3;display:flex;gap:2px;font-size:.82rem;font-weight:600}.idiomes a{color:#fff;text-decoration:none;padding:3px 7px;border-radius:6px;opacity:.75;letter-spacing:.03em}.idiomes a:hover{opacity:1;background:rgba(255,255,255,.15)}.idiomes a[aria-current]{opacity:1;background:rgba(255,255,255,.22)}header .contingut{padding-right:0}@media(max-width:600px){.idiomes{font-size:.75rem}}</style>
+  <!-- idiomes:fi -->
+</head>
+<body>
+
+<header>
+  <canvas id="neu-cau" aria-hidden="true"></canvas>
+  <div class="contingut">
+    <!-- idiomes:selector --><div class="idiomes" role="navigation" aria-label="Idioma · Language"><a href="com-funciona.html" hreflang="ca" lang="ca" title="Català">CA</a><a href="es/com-funciona.html" hreflang="es" lang="es" title="Español" aria-current="true">ES</a><a href="en/com-funciona.html" hreflang="en" lang="en" title="English">EN</a></div><!-- /idiomes:selector -->
+    <h1>Cómo funciona</h1>
+    <p class="subtitol">Del satélite a las cifras de nieve</p>
+    <p class="tecnic">El método · cómo se usa el visor · limitaciones · datos y créditos</p>
+    <nav>
+      <div class="pagines" aria-label="Páginas de la web">
+        <a class="pag" href="es/">La nieve en cifras</a>
+        <a class="pag" href="es/clima.html">Clima y tendencias</a>
+        <a class="pag destacada" href="es/muntanya.html">En la montaña <span class="nou">Nuevo</span><span class="fl" aria-hidden="true">→</span></a>
+        <a class="pag" href="es/hidrologia.html">Hidrología nival</a>
+        <a class="pag" href="es/com-funciona.html" aria-current="page">Cómo funciona</a>
+        <a class="pag" href="es/validacio.html">Validación</a>
+        <a class="pag" href="es/sobre.html">Sobre el proyecto</a>
+      </div>
+      <div class="seccions"><span class="et-seccions">En esta página:</span>
+        <a href="es/com-funciona.html#resum">En 5 pasos</a>
+        <a href="es/com-funciona.html#metodologia">El método</a>
+        <a href="es/com-funciona.html#limitacions">Limitaciones</a>
+        <a href="es/com-funciona.html#us">Cómo se usa</a>
+        <a href="es/com-funciona.html#dades">Datos y créditos</a>
+      </div>
+    </nav>
+  </div>
+<svg class="muntanyes" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<clipPath id="clip-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath>
+<clipPath id="clip-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath>
+</defs>
+<path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z" fill="#a9c3e3" fill-opacity="0.55"/><clipPath id="ombra-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath><path d="M90 82 L160 104 L98 149Z M260 48 L340 96 L270 141Z M430 70 L520 108 L441 153Z M620 38 L720 94 L632 139Z M820 64 L900 100 L830 145Z M1010 42 L1100 88 L1021 133Z M1190 58 L1290 104 L1202 149Z" fill="#0c2a52" fill-opacity="0.22" clip-path="url(#ombra-far)"/>
+<path d="M1440 0 L0 0 L0 75 L22 71 L44 79 L66 72 L88 77 L110 70 L132 73 L154 69 L176 72 L198 69 L220 73 L242 71 L264 76 L286 67 L308 73 L330 71 L352 78 L374 66 L396 78 L418 70 L440 82 L462 72 L484 81 L506 70 L528 73 L550 71 L572 75 L594 67 L616 74 L638 69 L660 78 L682 70 L704 77 L726 72 L748 73 L770 71 L792 79 L814 69 L836 75 L858 68 L880 77 L902 70 L924 80 L946 68 L968 74 L990 69 L1012 77 L1034 67 L1056 79 L1078 70 L1100 82 L1122 71 L1144 76 L1166 67 L1188 74 L1210 69 L1232 72 L1254 68 L1276 80 L1298 69 L1320 81 L1342 70 L1364 79 L1386 68 L1408 78 L1430 69 L1440 72Z" fill="#ffffff" fill-opacity="0.7" clip-path="url(#clip-far)"/>
+<path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z" fill="#4f78ab" fill-opacity="0.9"/><clipPath id="ombra-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath><path d="M70 128 L150 150 L80 195Z M240 96 L300 126 L247 171Z M380 110 L470 146 L391 191Z M560 92 L640 132 L570 177Z M740 104 L830 146 L751 191Z M930 86 L1020 130 L941 175Z M1120 100 L1210 142 L1131 187Z M1300 98 L1380 132 L1310 177Z" fill="#0a2244" fill-opacity="0.3" clip-path="url(#ombra-mid)"/>
+<path d="M1440 0 L0 0 L0 130 L22 116 L44 127 L66 118 L88 123 L110 118 L132 128 L154 116 L176 130 L198 120 L220 126 L242 118 L264 122 L286 119 L308 124 L330 121 L352 123 L374 117 L396 123 L418 121 L440 126 L462 117 L484 123 L506 119 L528 127 L550 117 L572 130 L594 117 L616 125 L638 120 L660 126 L682 117 L704 132 L726 121 L748 124 L770 121 L792 124 L814 119 L836 128 L858 120 L880 122 L902 119 L924 126 L946 119 L968 132 L990 118 L1012 127 L1034 118 L1056 129 L1078 122 L1100 131 L1122 117 L1144 131 L1166 117 L1188 126 L1210 120 L1232 123 L1254 118 L1276 123 L1298 122 L1320 124 L1342 121 L1364 125 L1386 122 L1408 122 L1430 121 L1440 122Z" fill="#ffffff" fill-opacity="0.85" clip-path="url(#clip-mid)"/>
+<path d="M0 220 L0 176 L110 150 L200 176 L320 140 L420 180 L540 152 L650 184 L780 146 L900 182 L1010 156 L1130 186 L1250 150 L1360 178 L1440 160 L1440 220Z" class="primer-pla" fill="#ecf3fa" fill-opacity="1"/>
+</svg>
+</header>
+
+<main>
+
+  <h2 id="resum">En 5 pasos</h2>
+  <p>Cada semana, un programa automático descarga las imágenes de satélite de los últimos días, busca la nieve y saca las cifras que ves en la página principal. Así es como lo hace:</p>
+  <ol class="passos-simples revela">
+    <li><strong>El satélite hace la foto</strong><span>Los satélites europeos Sentinel-2 fotografían el Pirineo cada 5 días, con un detalle de 10 a 20 metros. Ven la luz visible y también el infrarrojo, que el ojo humano no ve.</span></li>
+    <li><strong>Se quitan las nubes</strong><span>Las nubes y sus sombras se parecen mucho a la nieve. Un modelo de Google (Cloud Score+) marca qué píxeles están despejados y cuáles no, y los tapados no se cuentan. Solo se usan los días con al menos la mitad del área visible.</span></li>
+    <li><strong>Se busca la nieve</strong><span>La nieve es muy brillante en luz visible pero muy oscura en el infrarrojo de onda corta. Comparando las dos bandas (el índice NDSI) se puede saber, píxel a píxel, si hay nieve.</span></li>
+    <li><strong>Se reparte por altitudes</strong><span>Con un modelo del terreno de 5 m, el territorio se divide en franjas de 100 m de altitud, por zona nivoclimática, por orientación (N, E, S, O) y en bosque o terreno abierto. Para cada franja se calcula qué % está nevado.</span></li>
+    <li><strong>Se calcula la cota de nieve</strong><span>A medida que se sube, el % nevado aumenta. Se dibuja una curva que se ajusta a estos puntos y la cota de nieve es la altitud donde la curva llega al 50 %: por encima, más de la mitad del terreno es blanco.</span></li>
+  </ol>
+
+  <div class="xifres revela" aria-label="El proyecto en cifras">
+    <div class="xifra"><span class="valor" data-compta="2015">2015</span><span class="etiqueta">primer año con imágenes</span></div>
+    <div class="xifra"><span class="valor"><span data-compta="5">5</span><span class="unitat">días</span></span><span class="etiqueta">revisita de Sentinel-2</span></div>
+    <div class="xifra"><span class="valor"><span data-compta="10">10</span><span class="unitat">m</span></span><span class="etiqueta">resolución del análisis en el visor (serie automática: 30 m)</span></div>
+    <div class="xifra"><span class="valor" data-compta="22">22</span><span class="etiqueta">franjas de 100 m (1.000–3.200 m)</span></div>
+    <div class="xifra"><span class="valor"><span data-compta="5">5</span><span class="unitat">m</span></span><span class="etiqueta">resolución del modelo de elevaciones</span></div>
+  </div>
+
+  <h2 id="metodologia">El método, paso a paso</h2>
+
+  <div class="proces revela" aria-label="Esquema del proceso">
+    <div class="pas"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="18" width="12" height="12" rx="2"/><path d="M18 24H6M30 24h12M8 18v12M40 18v12"/><path d="M24 30v6M20 40l4-4 4 4"/></svg><strong>Imagen</strong><span>Sentinel-2 del día</span></div>
+    <div class="fletxa" aria-hidden="true">→</div>
+    <div class="pas"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 34h20a8 8 0 0 0 0-16 11 11 0 0 0-21 3 6.5 6.5 0 0 0 1 13z"/><path d="M8 8l32 32"/></svg><strong>Máscara de nubes</strong><span>Cloud Score+</span></div>
+    <div class="fletxa" aria-hidden="true">→</div>
+    <div class="pas"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38h36M10 38V26M18 38V16M26 38V22M34 38V10"/></svg><strong>NDSI</strong><span>(B3 − B11) / (B3 + B11)</span></div>
+    <div class="fletxa" aria-hidden="true">→</div>
+    <div class="pas"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v36M8.4 15l31.2 18M8.4 33l31.2-18"/><path d="M19 9l5 4 5-4M19 39l5-4 5 4M7 21l6 1-1 6M41 27l-6-1 1-6M7 27l6-1-1-6M41 21l-6 1 1 6"/></svg><strong>Nieve</strong><span>NDSI ≥ umbral y B8 > 0,11</span></div>
+    <div class="fletxa" aria-hidden="true">→</div>
+    <div class="pas"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 40l14-24 8 12 6-8 12 20z"/><path d="M4 26h40" stroke-dasharray="3 3"/></svg><strong>Cota de nieve</strong><span>ajuste logístico, 50 %</span></div>
+  </div>
+
+  <div class="targetes revela">
+    <div class="targeta">
+      <h3>1 · Imágenes y nubes</h3>
+      <p>Imágenes Sentinel-2 L1C armonizadas (10–20 m). Las nubes y las sombras se enmascaran con <em>Cloud Score+</em> (banda <code>cs_cdf</code>): un píxel se considera despejado si supera el umbral elegido (0,6 por defecto).</p>
+    </div>
+    <div class="targeta">
+      <h3>2 · Detección de nieve</h3>
+      <p>Índice de nieve de diferencia normalizada:</p>
+      <div class="formula">NDSI = (B3 − B11) / (B3 + B11)</div>
+      <p>Un píxel es nieve si el NDSI supera el umbral (0,5 en zonas abiertas y 0,4 en bosque) y la reflectancia en el infrarrojo cercano (B8) es superior a 0,11, para descartar el agua.</p>
+      <p>Además, se cuenta como nieve la nieve mezclada con roca (NDSI ≥ 0,4 y rojo B4 &gt; 0,2) y la nieve de las umbrías sombreadas (NDSI ≥ 0,6, aunque sea oscura; y en sombra profunda, NDSI ≥ 0,88 con B11 casi nulo), fuera de los lagos. Los píxeles que el filtro de nubes marca como nube pero tienen una firma clara de nieve se consideran vistos. En el mapa, las manchas de nieve (NDSI 0,2–0,4 y píxel brillante) salen en azul claro, pero no cuentan en las cifras.</p>
+    </div>
+    <div class="targeta">
+      <h3>3 · Franjas y estratos</h3>
+      <p>El terreno (MDE de 5 m) se divide en franjas de 100 m entre 1.000 y 3.200 m. Cada franja se subdivide por zona nivoclimática, orientación (N, E, S, O o llano, si la pendiente es inferior a 5°) y cubierta (bosque según ESA WorldCover 2021, o abierto).</p>
+    </div>
+    <div class="targeta">
+      <h3>4 · Superficie nevada</h3>
+      <p>Para cada franja se calcula el % de nieve sobre la parte observada. La superficie nevada estimada extrapola este % a la parte de la franja tapada por nubes.</p>
+    </div>
+  </div>
+
+  <h3>5 · Cota de nieve</h3>
+  <p>El porcentaje nevado de cada franja se ajusta a una curva logística ponderada por la superficie observada (solo franjas con al menos 5 ha observadas):</p>
+  <div class="formula">%nieve(z) = A / (1 + e<sup>−(z − z₀) / s</sup>)</div>
+  <p>La <strong>cota de nieve</strong> es la altitud donde la curva vale el 50 %. Se calcula para el conjunto del área y para cada orientación, con el coeficiente de determinación (R²) como indicador de calidad del ajuste.</p>
+
+  <h3>6 · Validación</h3>
+  <p>Para cada día se compara la nieve detectada con la clase «nieve» de la clasificación de escena (SCL) del producto Sentinel-2 L2A de la ESA, en los píxeles que ambas fuentes consideran válidos. El visor muestra el % de concordancia y las hectáreas de discrepancia en cada sentido.</p>
+
+  <p class="nota-tecnica"><strong>Nota técnica.</strong> El método completo, las fuentes, las incertidumbres y la comparación entre sensores (Sentinel-2 y MODIS) y con la literatura se describen en la <a href="docs/nota-tecnica-metode.pdf" target="_blank" rel="noopener">nota técnica del método (PDF en catalán)</a>.</p>
+
+  <h2 id="limitacions">Limitaciones</h2>
+  <p>¿Qué tan acertada es la detección de nieve comparada con el espesor medido en las estaciones meteorológicas? Lo explicamos en la página de <a href="es/validacio.html">validación</a>.</p>
+  <ul>
+    <li>Bajo la copa del bosque la nieve queda parcialmente oculta; por eso el umbral NDSI del bosque se puede ajustar.</li>
+    <li>Las sombras topográficas fuertes (vertientes umbrías en invierno) pueden reducir la detección.</li>
+    <li>La superficie estimada bajo nubes supone que la parte tapada se comporta como la parte visible de la misma franja.</li>
+    <li>Sentinel-2 pasa cada 5 días, pero muchos días están cubiertos de nubes: solo se usan los días con al menos la mitad del área visible, y entre dos imágenes los gráficos unen los puntos.</li>
+    <li>El satélite ve si hay nieve, no cuánta: el espesor de nieve solo se puede medir en las estaciones.</li>
+    <li>La cota del 50 % solo se da cuando hay suficiente nieve (≥ 2 % de la superficie) y el ajuste es bueno (R² ≥ 0,7). Si ninguna franja llega al 50 %, se muestra la cota donde empieza la nieve (primera franja con un 20 % nevado).</li>
+  </ul>
+
+  <h2 id="us">Cómo se usa el visor</h2>
+  <p>El visor interactivo de la página principal (hecho con Google Earth Engine) permite explorar cualquier día con imagen desde 2015:</p>
+  <ol class="revela">
+    <li><strong>Elige un mes</strong> en el calendario. Cada día con imagen Sentinel-2 muestra el porcentaje del área de estudio visible (cubierta por la imagen y sin nubes).</li>
+    <li><strong>Haz clic en un día</strong>. En el mapa aparecen la imagen en color natural y la nieve detectada; en el panel, el resumen, la cota de nieve y los gráficos por franja.</li>
+    <li><strong>Filtra por zona nivoclimática</strong> con el selector del panel.</li>
+    <li><strong>Calcula una serie temporal</strong> entre dos fechas para ver la evolución de la superficie nevada y de la cota de nieve durante la temporada.</li>
+    <li><strong>Consulta un punto</strong> haciendo clic en el mapa: cota, orientación, bosque/abierto, NDSI y si hay nieve.</li>
+    <li><strong>Descarga los datos</strong> de cualquier gráfico o tabla en CSV con el botón ⤢.</li>
+  </ol>
+  <p>Los umbrales de detección (NDSI en zonas abiertas y en bosque, y probabilidad de píxel despejado) se pueden ajustar desde el panel.</p>
+
+  <h2 id="dades">Datos y créditos</h2>
+  <ul>
+    <li><strong>Sentinel-2</strong> (L1C y L2A armonizados): contiene datos modificados de Copernicus Sentinel, ESA.</li>
+    <li><strong>Cloud Score+</strong> para Sentinel-2: Google.</li>
+    <li><strong>ESA WorldCover 2021</strong> (v200): © ESA WorldCover project, CC BY 4.0.</li>
+    <li><strong>Modelo digital de elevaciones de 5 m</strong>, área de estudio y zonas nivoclimáticas: datos propios del autor.</li>
+    <li>Procesamiento y visor: <a href="https://earthengine.google.com/" target="_blank" rel="noopener">Google Earth Engine</a>.</li>
+    <li><strong>Espesor de nieve (InfoGruixNEU) y Boletín de Peligro de Aludes</strong>: Institut Cartogràfic i Geològic de Catalunya (ICGC).</li>
+    <li><strong>Estaciones automáticas (XEMA)</strong>: Servei Meteorològic de Catalunya, a través del Portal de Datos Abiertos de la Generalitat de Catalunya.</li>
+    <li><strong>Webcams</strong>: Projecte 4 Estacions, CC BY-NC-SA 4.0. Panorámicas 360° (Roundshot) de cada estación de esquí y cámaras de TV3 (3Cat): solo enlazadas, sin copiar su imagen.</li>
+    <li><strong>Mapa interactivo</strong>: <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>; fondos © OpenStreetMap y OpenTopoMap (CC BY-SA) y ortofoto © Esri.</li>
+    <li><strong>Gráficos</strong>: <a href="https://www.chartjs.org/" target="_blank" rel="noopener">Chart.js</a>.</li>
+  </ul>
+
+  <p><a class="tornar" href="es/">← Volver a La nieve en cifras</a></p>
+
+</main>
+
+<footer>
+  <a href="es/sobre.html" rel="author">Martí Roca Camps</a> · <span id="any"></span> · <a href="es/">La nieve en cifras</a> · Visor hecho con <a href="https://earthengine.google.com/" target="_blank" rel="noopener">Google Earth Engine</a>
+  <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
+</footer>
+
+<script src="comu.js?v=7"></script>
+</body>
+</html>
