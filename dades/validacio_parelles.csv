@@ -1,4 +1,526 @@
 sensor,codi_estacio,estacio,altitud_m,data,gruix_cm,neu_terreny,satel_lit_clar,satel_lit_neu,ndsi
+Sentinel-2,CU,Vielha,1002,2017-11-02,0.0,0,0,,0.188
+Sentinel-2,CU,Vielha,1002,2017-11-07,0.0,0,1,0,0.093
+Sentinel-2,CU,Vielha,1002,2017-11-12,0.0,0,1,0,0.253
+Sentinel-2,CU,Vielha,1002,2017-11-17,0.0,0,1,0,0.408
+Sentinel-2,CU,Vielha,1002,2017-11-22,0.0,0,1,0,0.72
+Sentinel-2,CU,Vielha,1002,2017-11-27,0.0,0,1,0,0.258
+Sentinel-2,CU,Vielha,1002,2017-12-02,153.2,1,0,,0.052
+Sentinel-2,CU,Vielha,1002,2017-12-07,50.1,1,0,,0.481
+Sentinel-2,CU,Vielha,1002,2017-12-12,0.0,0,0,,0.135
+Sentinel-2,CU,Vielha,1002,2017-12-17,14.4,1,0,,0.236
+Sentinel-2,CU,Vielha,1002,2017-12-22,0.0,0,0,,0.393
+Sentinel-2,CU,Vielha,1002,2017-12-27,11.8,1,0,,0.493
+Sentinel-2,CU,Vielha,1002,2018-01-01,68.2,1,1,1,0.559
+Sentinel-2,CU,Vielha,1002,2018-01-06,0.0,0,0,,0.399
+Sentinel-2,CU,Vielha,1002,2018-01-11,0.0,0,1,1,0.718
+Sentinel-2,CU,Vielha,1002,2018-01-16,0.0,0,0,,0.084
+Sentinel-2,CU,Vielha,1002,2018-01-21,0.0,0,0,,0.398
+Sentinel-2,CU,Vielha,1002,2018-01-26,114.1,1,0,,0.409
+Sentinel-2,CU,Vielha,1002,2018-01-31,16.6,1,1,1,0.676
+Sentinel-2,CU,Vielha,1002,2018-02-05,313.0,1,0,,0.393
+Sentinel-2,CU,Vielha,1002,2018-02-10,373.4,1,0,,0.427
+Sentinel-2,CU,Vielha,1002,2018-02-15,162.6,1,1,1,0.817
+Sentinel-2,CU,Vielha,1002,2018-02-20,85.0,1,0,,0.561
+Sentinel-2,CU,Vielha,1002,2018-02-25,88.8,1,1,0,0.408
+Sentinel-2,CU,Vielha,1002,2018-03-02,0.0,0,1,0,0.327
+Sentinel-2,CU,Vielha,1002,2018-03-07,2.6,1,0,,0.049
+Sentinel-2,CU,Vielha,1002,2018-03-12,0.0,0,0,,0.112
+Sentinel-2,CU,Vielha,1002,2018-03-17,0.0,0,0,,0.32
+Sentinel-2,CU,Vielha,1002,2018-03-22,0.0,0,1,0,0.296
+Sentinel-2,CU,Vielha,1002,2018-03-27,0.0,0,0,,0.137
+Sentinel-2,CU,Vielha,1002,2018-04-01,0.0,0,1,0,0.036
+Sentinel-2,CU,Vielha,1002,2018-04-06,0.0,0,0,,0.344
+Sentinel-2,CU,Vielha,1002,2018-04-11,17.5,1,0,,0.673
+Sentinel-2,CU,Vielha,1002,2018-04-16,0.0,0,0,,0.224
+Sentinel-2,CU,Vielha,1002,2018-04-21,0.0,0,1,0,-0.013
+Sentinel-2,CU,Vielha,1002,2018-04-26,0.0,0,0,,-0.028
+Sentinel-2,CU,Vielha,1002,2018-05-01,0.0,0,0,,0.03
+Sentinel-2,CU,Vielha,1002,2018-05-06,0.0,0,0,,-0.063
+Sentinel-2,CU,Vielha,1002,2018-05-11,0.0,0,1,0,-0.041
+Sentinel-2,CU,Vielha,1002,2018-05-16,0.0,0,0,,0.127
+Sentinel-2,CU,Vielha,1002,2018-05-21,0.0,0,0,,0.349
+Sentinel-2,CU,Vielha,1002,2018-05-26,0.0,0,1,0,0.05
+Sentinel-2,CU,Vielha,1002,2018-05-31,0.0,0,0,,0.117
+Sentinel-2,DG,Núria (1.971 m),1971,2017-11-02,0.0,0,0,,0.24
+Sentinel-2,DG,Núria (1.971 m),1971,2017-11-04,0.0,0,0,,0.155
+Sentinel-2,DG,Núria (1.971 m),1971,2017-11-07,0.0,0,1,1,0.594
+Sentinel-2,DG,Núria (1.971 m),1971,2017-11-09,7.5,1,0,,0.228
+Sentinel-2,DG,Núria (1.971 m),1971,2017-11-12,0.0,0,1,0,0.164
+Sentinel-2,DG,Núria (1.971 m),1971,2017-11-14,0.0,0,1,0,0.044
+Sentinel-2,DG,Núria (1.971 m),1971,2017-11-17,0.0,0,1,0,0.163
+Sentinel-2,DG,Núria (1.971 m),1971,2017-11-19,0.0,0,1,0,-0.223
+Sentinel-2,DG,Núria (1.971 m),1971,2017-11-22,0.0,0,1,0,-0.224
+Sentinel-2,DG,Núria (1.971 m),1971,2017-11-24,0.0,0,1,0,-0.311
+Sentinel-2,DG,Núria (1.971 m),1971,2017-11-27,0.0,0,1,1,0.522
+Sentinel-2,DG,Núria (1.971 m),1971,2017-11-29,0.0,0,0,,-0.016
+Sentinel-2,DG,Núria (1.971 m),1971,2017-12-02,114.5,1,0,,0.431
+Sentinel-2,DG,Núria (1.971 m),1971,2017-12-07,95.9,1,1,1,0.54
+Sentinel-2,DG,Núria (1.971 m),1971,2017-12-09,91.9,1,1,1,0.781
+Sentinel-2,DG,Núria (1.971 m),1971,2017-12-12,99.4,1,0,,0.253
+Sentinel-2,DG,Núria (1.971 m),1971,2017-12-14,96.9,1,0,,0.367
+Sentinel-2,DG,Núria (1.971 m),1971,2017-12-17,84.4,1,1,1,0.629
+Sentinel-2,DG,Núria (1.971 m),1971,2017-12-19,152.0,1,1,1,0.72
+Sentinel-2,DG,Núria (1.971 m),1971,2017-12-22,99.5,1,0,,0.284
+Sentinel-2,DG,Núria (1.971 m),1971,2017-12-24,87.0,1,1,1,0.855
+Sentinel-2,DG,Núria (1.971 m),1971,2017-12-29,111.2,1,0,,0.447
+Sentinel-2,DG,Núria (1.971 m),1971,2018-01-01,92.2,1,1,1,0.739
+Sentinel-2,DG,Núria (1.971 m),1971,2018-01-03,56.2,1,1,1,0.83
+Sentinel-2,DG,Núria (1.971 m),1971,2018-01-06,33.0,1,0,,0.178
+Sentinel-2,DG,Núria (1.971 m),1971,2018-01-08,419.9,1,0,,0.378
+Sentinel-2,DG,Núria (1.971 m),1971,2018-01-11,403.0,1,1,1,0.67
+Sentinel-2,DG,Núria (1.971 m),1971,2018-01-13,329.0,1,0,,0.261
+Sentinel-2,DG,Núria (1.971 m),1971,2018-01-16,323.5,1,1,1,0.906
+Sentinel-2,DG,Núria (1.971 m),1971,2018-01-18,261.8,1,1,1,0.885
+Sentinel-2,DG,Núria (1.971 m),1971,2018-01-21,169.4,1,0,,0.408
+Sentinel-2,DG,Núria (1.971 m),1971,2018-01-23,120.6,1,1,1,0.897
+Sentinel-2,DG,Núria (1.971 m),1971,2018-01-28,396.8,1,1,1,0.794
+Sentinel-2,DG,Núria (1.971 m),1971,2018-01-31,323.5,1,1,1,0.853
+Sentinel-2,DG,Núria (1.971 m),1971,2018-02-02,337.0,1,1,1,0.693
+Sentinel-2,DG,Núria (1.971 m),1971,2018-02-20,561.2,1,0,,0.191
+Sentinel-2,DG,Núria (1.971 m),1971,2018-02-22,563.6,1,1,1,0.766
+Sentinel-2,DG,Núria (1.971 m),1971,2018-02-25,554.6,1,0,,0.273
+Sentinel-2,DG,Núria (1.971 m),1971,2018-02-27,545.9,1,1,1,0.868
+Sentinel-2,DG,Núria (1.971 m),1971,2018-04-03,570.5,1,0,,0.376
+Sentinel-2,DG,Núria (1.971 m),1971,2018-04-06,480.8,1,1,1,0.906
+Sentinel-2,DG,Núria (1.971 m),1971,2018-04-08,407.9,1,0,,0.49
+Sentinel-2,DG,Núria (1.971 m),1971,2018-04-21,461.0,1,1,1,0.873
+Sentinel-2,DG,Núria (1.971 m),1971,2018-04-23,310.9,1,1,1,0.692
+Sentinel-2,DG,Núria (1.971 m),1971,2018-04-26,48.0,1,1,1,0.625
+Sentinel-2,DG,Núria (1.971 m),1971,2018-04-28,0.0,0,0,,0.21
+Sentinel-2,DG,Núria (1.971 m),1971,2018-05-01,0.0,0,1,1,0.593
+Sentinel-2,DG,Núria (1.971 m),1971,2018-05-03,0.0,0,0,,0.323
+Sentinel-2,DG,Núria (1.971 m),1971,2018-05-06,0.0,0,0,,0.205
+Sentinel-2,DG,Núria (1.971 m),1971,2018-05-08,0.0,0,0,,0.374
+Sentinel-2,DG,Núria (1.971 m),1971,2018-05-11,0.0,0,1,0,-0.062
+Sentinel-2,DG,Núria (1.971 m),1971,2018-05-13,48.2,1,1,1,0.714
+Sentinel-2,DG,Núria (1.971 m),1971,2018-05-16,0.0,0,0,,0.177
+Sentinel-2,DG,Núria (1.971 m),1971,2018-05-18,0.0,0,0,,0.034
+Sentinel-2,DG,Núria (1.971 m),1971,2018-05-21,0.0,0,0,,0.202
+Sentinel-2,DG,Núria (1.971 m),1971,2018-05-23,0.0,0,1,0,0.214
+Sentinel-2,DG,Núria (1.971 m),1971,2018-05-26,0.0,0,0,,0.432
+Sentinel-2,DG,Núria (1.971 m),1971,2018-05-28,0.0,0,0,,0.26
+Sentinel-2,DG,Núria (1.971 m),1971,2018-05-31,0.0,0,0,,0.07
+Sentinel-2,DP,Das - Aeròdrom,1096,2017-11-02,0.0,0,0,,0.168
+Sentinel-2,DP,Das - Aeròdrom,1096,2017-11-04,0.0,0,0,,-0.036
+Sentinel-2,DP,Das - Aeròdrom,1096,2017-11-07,0.0,0,1,0,-0.453
+Sentinel-2,DP,Das - Aeròdrom,1096,2017-11-09,0.0,0,1,0,-0.086
+Sentinel-2,DP,Das - Aeròdrom,1096,2017-11-12,0.0,0,1,0,-0.469
+Sentinel-2,DP,Das - Aeròdrom,1096,2017-11-14,0.0,0,1,0,-0.452
+Sentinel-2,DP,Das - Aeròdrom,1096,2017-11-17,0.0,0,1,0,-0.478
+Sentinel-2,DP,Das - Aeròdrom,1096,2017-11-19,0.0,0,1,0,-0.46
+Sentinel-2,DP,Das - Aeròdrom,1096,2017-11-22,0.0,0,1,0,-0.476
+Sentinel-2,DP,Das - Aeròdrom,1096,2017-11-24,0.0,0,1,0,-0.426
+Sentinel-2,DP,Das - Aeròdrom,1096,2017-11-27,0.0,0,1,0,-0.422
+Sentinel-2,DP,Das - Aeròdrom,1096,2017-11-29,0.0,0,1,0,-0.446
+Sentinel-2,DP,Das - Aeròdrom,1096,2017-12-02,0.0,0,1,0,0.099
+Sentinel-2,DP,Das - Aeròdrom,1096,2017-12-07,0.0,0,0,,-0.093
+Sentinel-2,DP,Das - Aeròdrom,1096,2017-12-09,0.0,0,1,0,-0.404
+Sentinel-2,DP,Das - Aeròdrom,1096,2017-12-12,0.0,0,1,0,-0.381
+Sentinel-2,DP,Das - Aeròdrom,1096,2017-12-14,0.0,0,0,,-0.06
+Sentinel-2,DP,Das - Aeròdrom,1096,2017-12-17,0.0,0,1,0,-0.5
+Sentinel-2,DP,Das - Aeròdrom,1096,2017-12-19,0.0,0,1,0,0.276
+Sentinel-2,DP,Das - Aeròdrom,1096,2017-12-22,0.0,0,0,,0.135
+Sentinel-2,DP,Das - Aeròdrom,1096,2017-12-24,0.0,0,1,0,-0.438
+Sentinel-2,DP,Das - Aeròdrom,1096,2017-12-27,0.0,0,0,,0.436
+Sentinel-2,DP,Das - Aeròdrom,1096,2017-12-29,2.9,1,0,,0.492
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-01-01,0.0,0,1,0,-0.358
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-01-03,0.0,0,1,0,-0.335
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-01-06,0.0,0,0,,0.051
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-01-08,29.5,1,0,,0.497
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-01-11,23.5,1,1,1,0.74
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-01-13,18.0,1,1,1,0.662
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-01-16,17.5,1,1,1,0.514
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-01-18,7.9,1,1,0,-0.306
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-01-21,0.0,0,0,,0.295
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-01-23,0.0,0,0,,-0.129
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-01-26,91.6,1,0,,0.426
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-01-28,79.2,1,1,1,0.832
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-01-31,68.0,1,1,1,0.837
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-02-02,65.5,1,1,0,0.305
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-02-07,383.4,1,1,1,0.9
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-02-10,365.2,1,1,1,0.764
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-02-12,334.0,1,1,1,0.932
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-02-15,278.1,1,1,1,0.754
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-02-17,196.1,1,0,,0.285
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-02-22,0.0,0,1,0,-0.434
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-02-25,0.0,0,1,0,-0.464
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-02-27,0.0,0,1,0,-0.465
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-03-02,0.0,0,1,0,-0.44
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-03-04,0.0,0,0,,-0.153
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-03-07,0.0,0,1,0,-0.413
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-03-09,0.0,0,1,0,-0.446
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-03-12,0.0,0,0,,0.208
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-03-14,0.0,0,1,0,-0.265
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-03-17,0.0,0,1,0,-0.113
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-03-19,0.0,0,1,0,-0.476
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-03-22,0.0,0,1,0,-0.32
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-03-24,0.0,0,0,,0.545
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-03-27,0.0,0,0,,-0.077
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-03-29,0.0,0,1,0,-0.442
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-04-01,0.0,0,1,0,-0.425
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-04-03,0.0,0,1,0,-0.246
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-04-06,0.0,0,1,0,-0.409
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-04-08,0.0,0,0,,0.573
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-04-11,8.1,1,0,,0.312
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-04-13,0.0,0,0,,0.186
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-04-16,0.0,0,0,,0.162
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-04-18,0.0,0,1,0,-0.421
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-04-21,0.0,0,1,0,-0.426
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-04-23,0.0,0,0,,0.427
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-04-26,0.0,0,1,0,-0.414
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-04-28,0.0,0,1,0,-0.324
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-05-01,0.0,0,0,,0.288
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-05-03,0.0,0,0,,-0.039
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-05-06,0.0,0,0,,0.164
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-05-08,0.0,0,1,0,-0.062
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-05-11,0.0,0,1,0,-0.402
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-05-13,0.0,0,1,0,-0.359
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-05-16,0.0,0,0,,0.134
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-05-18,0.0,0,0,,-0.003
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-05-21,0.0,0,0,,-0.14
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-05-23,0.0,0,1,0,-0.35
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-05-26,0.0,0,0,,0.013
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-05-28,0.0,0,1,0,-0.296
+Sentinel-2,DP,Das - Aeròdrom,1096,2018-05-31,0.0,0,0,,0.017
+Sentinel-2,VS,Lac Redon (2.245 m),2245,2017-11-02,0.0,0,0,,0.172
+Sentinel-2,VS,Lac Redon (2.245 m),2245,2017-11-07,28.1,1,1,1,0.762
+Sentinel-2,VS,Lac Redon (2.245 m),2245,2017-11-12,37.8,1,1,1,0.825
+Sentinel-2,VS,Lac Redon (2.245 m),2245,2017-11-17,0.0,0,1,1,0.818
+Sentinel-2,VS,Lac Redon (2.245 m),2245,2017-11-22,0.0,0,1,1,0.683
+Sentinel-2,VS,Lac Redon (2.245 m),2245,2017-11-27,35.0,1,1,1,0.611
+Sentinel-2,VS,Lac Redon (2.245 m),2245,2017-12-07,256.6,1,1,1,0.546
+Sentinel-2,VS,Lac Redon (2.245 m),2245,2018-05-26,235.9,1,0,,0.261
+Sentinel-2,VS,Lac Redon (2.245 m),2245,2018-05-31,0.0,0,1,0,0.091
+Sentinel-2,Z1,Bonaigua (2.262 m),2262,2017-11-02,0.0,0,0,,0.01
+Sentinel-2,Z1,Bonaigua (2.262 m),2262,2017-11-07,174.6,1,1,1,0.734
+Sentinel-2,Z1,Bonaigua (2.262 m),2262,2017-11-12,263.4,1,1,1,0.929
+Sentinel-2,Z1,Bonaigua (2.262 m),2262,2017-11-17,236.0,1,1,1,0.926
+Sentinel-2,Z1,Bonaigua (2.262 m),2262,2017-11-22,231.0,1,1,1,0.939
+Sentinel-2,Z1,Bonaigua (2.262 m),2262,2017-11-27,268.0,1,1,1,0.754
+Sentinel-2,Z1,Bonaigua (2.262 m),2262,2017-12-07,441.0,1,1,1,0.61
+Sentinel-2,Z1,Bonaigua (2.262 m),2262,2017-12-12,515.4,1,0,,0.274
+Sentinel-2,Z2,Boí (2.537 m),2537,2017-11-02,0.0,0,0,,0.063
+Sentinel-2,Z2,Boí (2.537 m),2537,2017-11-07,45.0,1,1,1,0.83
+Sentinel-2,Z2,Boí (2.537 m),2537,2017-11-12,40.6,1,1,1,0.838
+Sentinel-2,Z2,Boí (2.537 m),2537,2017-11-17,34.0,1,1,0,-0.147
+Sentinel-2,Z2,Boí (2.537 m),2537,2017-11-22,14.0,1,1,0,-0.308
+Sentinel-2,Z2,Boí (2.537 m),2537,2017-11-27,51.0,1,1,0,0.309
+Sentinel-2,Z2,Boí (2.537 m),2537,2017-12-02,50.0,1,0,,0.417
+Sentinel-2,Z2,Boí (2.537 m),2537,2017-12-07,40.0,1,0,,0.302
+Sentinel-2,Z2,Boí (2.537 m),2537,2017-12-12,531.0,1,1,1,0.814
+Sentinel-2,Z2,Boí (2.537 m),2537,2017-12-17,206.9,1,1,1,0.797
+Sentinel-2,Z2,Boí (2.537 m),2537,2017-12-22,160.6,1,1,1,0.649
+Sentinel-2,Z2,Boí (2.537 m),2537,2017-12-27,163.1,1,0,,0.57
+Sentinel-2,Z2,Boí (2.537 m),2537,2018-01-01,318.1,1,1,1,0.643
+Sentinel-2,Z2,Boí (2.537 m),2537,2018-01-06,394.8,1,0,,0.438
+Sentinel-2,Z2,Boí (2.537 m),2537,2018-01-16,592.0,1,1,1,0.832
+Sentinel-2,Z2,Boí (2.537 m),2537,2018-01-21,545.0,1,0,,0.221
+Sentinel-2,Z2,Boí (2.537 m),2537,2018-01-31,530.0,1,1,1,0.83
+Sentinel-2,Z3,Malniu (2.229 m),2229,2017-11-02,0.0,0,0,,0.105
+Sentinel-2,Z3,Malniu (2.229 m),2229,2017-11-04,0.0,0,0,,0.088
+Sentinel-2,Z3,Malniu (2.229 m),2229,2017-11-07,190.5,1,1,0,0.371
+Sentinel-2,Z3,Malniu (2.229 m),2229,2017-11-09,137.4,1,0,,0.476
+Sentinel-2,Z3,Malniu (2.229 m),2229,2017-11-12,101.6,1,1,1,0.535
+Sentinel-2,Z3,Malniu (2.229 m),2229,2017-11-14,96.4,1,1,1,0.458
+Sentinel-2,Z3,Malniu (2.229 m),2229,2017-11-17,73.2,1,1,0,0.553
+Sentinel-2,Z3,Malniu (2.229 m),2229,2017-11-19,53.0,1,1,0,-0.336
+Sentinel-2,Z3,Malniu (2.229 m),2229,2017-11-22,25.4,1,1,0,-0.388
+Sentinel-2,Z3,Malniu (2.229 m),2229,2017-11-24,0.0,0,1,0,-0.33
+Sentinel-2,Z3,Malniu (2.229 m),2229,2017-11-27,0.0,0,1,0,-0.312
+Sentinel-2,Z3,Malniu (2.229 m),2229,2017-11-29,0.0,0,0,,-0.013
+Sentinel-2,Z3,Malniu (2.229 m),2229,2017-12-02,242.1,1,1,1,0.461
+Sentinel-2,Z3,Malniu (2.229 m),2229,2017-12-07,125.0,1,1,1,0.482
+Sentinel-2,Z3,Malniu (2.229 m),2229,2017-12-09,121.0,1,1,0,0.364
+Sentinel-2,Z3,Malniu (2.229 m),2229,2017-12-12,204.9,1,0,,0.554
+Sentinel-2,Z3,Malniu (2.229 m),2229,2017-12-14,188.0,1,1,1,0.671
+Sentinel-2,Z3,Malniu (2.229 m),2229,2017-12-17,203.5,1,1,1,0.504
+Sentinel-2,Z3,Malniu (2.229 m),2229,2017-12-19,355.4,1,1,1,0.69
+Sentinel-2,Z3,Malniu (2.229 m),2229,2017-12-22,284.1,1,0,,0.324
+Sentinel-2,Z3,Malniu (2.229 m),2229,2017-12-24,264.8,1,1,1,0.559
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-01-01,490.5,1,1,1,0.62
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-01-06,394.5,1,0,,0.264
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-01-18,589.8,1,1,1,0.897
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-01-21,554.9,1,0,,0.403
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-01-23,508.5,1,0,,0.134
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-01-26,577.9,1,0,,0.419
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-01-28,466.0,1,1,1,0.759
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-01-31,448.1,1,1,1,0.663
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-02-02,446.0,1,1,1,0.58
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-04-06,535.1,1,1,1,0.889
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-04-21,395.0,1,1,1,0.824
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-04-23,260.4,1,0,,0.519
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-04-26,0.0,0,0,,0.048
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-04-28,0.0,0,0,,0.154
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-05-01,0.0,0,0,,0.265
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-05-03,1.2,0,1,0,0.209
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-05-06,0.0,0,0,,0.256
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-05-08,0.0,0,0,,0.12
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-05-11,0.0,0,1,0,-0.445
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-05-13,103.0,1,1,1,0.732
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-05-16,0.0,0,0,,0.253
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-05-18,0.0,0,0,,0.038
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-05-21,0.0,0,0,,0.333
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-05-23,0.0,0,0,,-0.218
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-05-26,0.0,0,1,0,-0.262
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-05-28,0.0,0,0,,0.067
+Sentinel-2,Z3,Malniu (2.229 m),2229,2018-05-31,0.0,0,0,,0.261
+Sentinel-2,Z5,Certascan (2.398 m),2398,2017-11-02,0.0,0,0,,0.1
+Sentinel-2,Z5,Certascan (2.398 m),2398,2017-11-07,209.6,1,1,1,0.731
+Sentinel-2,Z5,Certascan (2.398 m),2398,2017-11-12,336.4,1,1,1,0.961
+Sentinel-2,Z5,Certascan (2.398 m),2398,2017-11-17,292.9,1,1,1,0.917
+Sentinel-2,Z5,Certascan (2.398 m),2398,2017-11-22,270.0,1,1,1,0.926
+Sentinel-2,Z5,Certascan (2.398 m),2398,2017-11-27,263.0,1,1,1,0.749
+Sentinel-2,Z5,Certascan (2.398 m),2398,2017-12-07,257.0,1,1,1,0.639
+Sentinel-2,Z5,Certascan (2.398 m),2398,2017-12-12,416.2,1,0,,0.513
+Sentinel-2,Z5,Certascan (2.398 m),2398,2017-12-17,371.9,1,0,,0.392
+Sentinel-2,Z5,Certascan (2.398 m),2398,2017-12-22,519.0,1,0,,0.405
+Sentinel-2,Z6,Sasseuva (2.226 m),2226,2017-11-02,0.0,0,0,,0.165
+Sentinel-2,Z6,Sasseuva (2.226 m),2226,2017-11-07,120.9,1,1,1,0.798
+Sentinel-2,Z6,Sasseuva (2.226 m),2226,2017-11-12,315.0,1,1,1,0.893
+Sentinel-2,Z6,Sasseuva (2.226 m),2226,2017-11-17,350.0,1,1,1,0.886
+Sentinel-2,Z6,Sasseuva (2.226 m),2226,2017-11-22,341.8,1,1,1,0.905
+Sentinel-2,Z6,Sasseuva (2.226 m),2226,2017-11-27,364.0,1,1,1,0.542
+Sentinel-2,Z6,Sasseuva (2.226 m),2226,2017-12-07,545.6,1,1,1,0.662
+Sentinel-2,Z6,Sasseuva (2.226 m),2226,2018-05-26,529.1,1,1,1,0.626
+Sentinel-2,Z6,Sasseuva (2.226 m),2226,2018-05-31,139.1,1,0,,0.038
+Sentinel-2,Z7,Espot (2.519 m),2519,2017-11-02,0.0,0,0,,0.066
+Sentinel-2,Z7,Espot (2.519 m),2519,2017-11-07,36.0,1,1,1,0.809
+Sentinel-2,Z7,Espot (2.519 m),2519,2017-11-12,34.0,1,1,1,0.9
+Sentinel-2,Z7,Espot (2.519 m),2519,2017-11-17,10.0,1,1,0,0.747
+Sentinel-2,Z7,Espot (2.519 m),2519,2017-11-22,0.0,0,1,0,0.682
+Sentinel-2,Z7,Espot (2.519 m),2519,2017-11-27,10.0,1,1,0,0.443
+Sentinel-2,Z7,Espot (2.519 m),2519,2017-12-02,0.0,0,1,1,0.533
+Sentinel-2,Z7,Espot (2.519 m),2519,2017-12-07,0.0,0,0,,0.398
+Sentinel-2,Z7,Espot (2.519 m),2519,2017-12-12,201.6,1,1,1,0.77
+Sentinel-2,Z7,Espot (2.519 m),2519,2017-12-17,10.0,1,0,,0.595
+Sentinel-2,Z7,Espot (2.519 m),2519,2017-12-22,10.0,1,0,,0.166
+Sentinel-2,Z7,Espot (2.519 m),2519,2018-01-01,0.0,0,1,1,0.868
+Sentinel-2,Z7,Espot (2.519 m),2519,2018-01-06,0.0,0,0,,0.403
+Sentinel-2,Z7,Espot (2.519 m),2519,2018-01-11,208.0,1,1,1,0.775
+Sentinel-2,Z7,Espot (2.519 m),2519,2018-01-16,0.0,0,1,1,0.867
+Sentinel-2,Z7,Espot (2.519 m),2519,2018-01-21,0.0,0,0,,0.521
+Sentinel-2,Z7,Espot (2.519 m),2519,2018-01-31,0.0,0,1,1,0.933
+Sentinel-2,Z7,Espot (2.519 m),2519,2018-02-15,83.4,1,1,1,0.747
+Sentinel-2,Z7,Espot (2.519 m),2519,2018-02-20,76.0,1,0,,0.598
+Sentinel-2,Z7,Espot (2.519 m),2519,2018-02-25,68.0,1,1,1,0.838
+Sentinel-2,Z7,Espot (2.519 m),2519,2018-03-07,563.0,1,1,1,0.633
+Sentinel-2,Z7,Espot (2.519 m),2519,2018-05-11,454.9,1,1,1,0.873
+Sentinel-2,Z7,Espot (2.519 m),2519,2018-05-16,381.5,1,0,,0.163
+Sentinel-2,Z7,Espot (2.519 m),2519,2018-05-21,154.5,1,0,,0.542
+Sentinel-2,Z7,Espot (2.519 m),2519,2018-05-26,0.0,0,0,,0.303
+Sentinel-2,Z7,Espot (2.519 m),2519,2018-05-31,0.0,0,1,1,0.505
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2017-11-02,0.0,0,0,,-0.031
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2017-11-04,0.0,0,0,,0.024
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2017-11-07,14.0,1,1,0,-0.24
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2017-11-09,16.2,1,0,,-0.06
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2017-11-12,2.5,1,1,0,-0.331
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2017-11-14,0.0,0,1,0,-0.331
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2017-11-17,0.0,0,1,0,-0.305
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2017-11-19,0.0,0,1,0,-0.342
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2017-11-22,0.0,0,1,0,-0.341
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2017-11-24,0.0,0,1,0,-0.237
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2017-11-27,0.0,0,1,0,-0.318
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2017-11-29,0.0,0,0,,-0.213
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2017-12-02,14.1,1,1,0,0.044
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2017-12-07,0.0,0,0,,-0.098
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2017-12-09,0.0,0,1,0,-0.329
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2017-12-12,51.1,1,1,1,0.776
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2017-12-14,141.0,1,0,,0.441
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2017-12-17,162.0,1,1,1,0.866
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2017-12-19,157.5,1,1,1,0.757
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2017-12-22,129.5,1,1,1,0.558
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2017-12-24,114.4,1,1,1,0.9
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2017-12-27,126.8,1,0,,0.41
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2017-12-29,114.2,1,0,,0.343
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-01-01,86.4,1,1,1,0.879
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-01-03,46.4,1,1,1,0.939
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-01-06,35.2,1,0,,0.23
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-01-08,272.6,1,0,,0.303
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-01-11,282.0,1,1,1,0.737
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-01-13,257.8,1,0,,0.399
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-01-16,233.0,1,1,1,0.873
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-01-18,225.8,1,1,1,0.892
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-01-21,195.1,1,0,,0.223
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-01-23,183.9,1,1,1,0.915
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-01-28,378.8,1,1,1,0.802
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-01-31,346.0,1,1,1,0.888
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-02-02,308.4,1,1,1,0.818
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-02-20,590.4,1,0,,0.234
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-02-22,579.0,1,1,1,0.888
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-02-25,578.0,1,1,1,0.9
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-02-27,575.6,1,1,1,0.699
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-05-08,468.4,1,1,1,0.933
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-05-11,294.0,1,1,1,0.921
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-05-13,305.1,1,0,,0.21
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-05-16,160.8,1,0,,0.033
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-05-18,78.5,1,0,,0.124
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-05-21,0.0,0,0,,0.528
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-05-23,0.0,0,1,0,0.31
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-05-26,0.0,0,0,,0.088
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-05-28,0.0,0,0,,0.3
+Sentinel-2,Z8,el Port del Comte (2.316 m),2316,2018-05-31,0.0,0,0,,-0.102
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-02,0.0,0,0,,0.193
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-04,0.0,0,0,,0.07
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-07,0.0,0,1,1,0.58
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-09,0.0,0,0,,0.116
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-12,0.0,0,1,0,0.451
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-14,0.0,0,1,0,0.374
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-17,0.0,0,1,0,0.381
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-19,0.0,0,1,0,0.782
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-22,0.0,0,1,0,0.784
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-24,0.0,0,0,,0.004
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-27,0.0,0,1,0,0.347
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-29,0.0,0,1,0,0.591
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-02,6.4,1,1,1,0.703
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-07,0.0,0,0,,0.256
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-09,0.0,0,1,0,0.779
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-12,51.0,1,1,1,0.924
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-14,45.0,1,0,,0.293
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-17,54.0,1,1,1,0.833
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-19,128.0,1,1,0,0.957
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-22,103.4,1,0,,0.257
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-24,99.5,1,1,0,0.925
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-27,128.6,1,1,1,0.651
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-29,156.6,1,0,,0.452
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-01,151.0,1,1,0,0.934
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-03,218.5,1,1,1,0.868
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-06,198.1,1,0,,0.241
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-08,550.1,1,0,,0.472
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-11,527.6,1,0,,0.4
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-13,498.0,1,0,,0.186
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-16,521.0,1,1,0,0.949
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-18,511.9,1,1,0,0.954
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-21,499.9,1,0,,0.348
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-23,467.6,1,1,1,0.734
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-05-26,481.6,1,0,,0.018
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-05-28,284.6,1,0,,0.149
+Sentinel-2,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-05-31,116.5,1,0,,0.263
+Sentinel-2,ZB,Salòria (2.451 m),2451,2017-11-02,0.0,0,0,,0.087
+Sentinel-2,ZB,Salòria (2.451 m),2451,2017-11-04,0.0,0,0,,0.399
+Sentinel-2,ZB,Salòria (2.451 m),2451,2017-11-07,49.2,1,1,1,0.726
+Sentinel-2,ZB,Salòria (2.451 m),2451,2017-11-09,73.2,1,0,,0.172
+Sentinel-2,ZB,Salòria (2.451 m),2451,2017-11-12,68.2,1,1,1,0.808
+Sentinel-2,ZB,Salòria (2.451 m),2451,2017-11-14,58.8,1,1,1,0.756
+Sentinel-2,ZB,Salòria (2.451 m),2451,2017-11-17,42.1,1,1,0,0.316
+Sentinel-2,ZB,Salòria (2.451 m),2451,2017-11-19,31.0,1,1,1,0.403
+Sentinel-2,ZB,Salòria (2.451 m),2451,2017-11-22,1.2,0,1,0,0.292
+Sentinel-2,ZB,Salòria (2.451 m),2451,2017-11-24,0.0,0,1,0,0.001
+Sentinel-2,ZB,Salòria (2.451 m),2451,2017-11-27,0.0,0,1,0,-0.097
+Sentinel-2,ZB,Salòria (2.451 m),2451,2017-11-29,0.0,0,0,,0.072
+Sentinel-2,ZB,Salòria (2.451 m),2451,2017-12-02,63.5,1,0,,0.376
+Sentinel-2,ZB,Salòria (2.451 m),2451,2017-12-07,39.0,1,1,0,0.274
+Sentinel-2,ZB,Salòria (2.451 m),2451,2017-12-09,26.8,1,1,1,0.506
+Sentinel-2,ZB,Salòria (2.451 m),2451,2017-12-12,105.0,1,1,1,0.55
+Sentinel-2,ZB,Salòria (2.451 m),2451,2017-12-14,95.6,1,0,,0.498
+Sentinel-2,ZB,Salòria (2.451 m),2451,2017-12-17,130.0,1,1,1,0.737
+Sentinel-2,ZB,Salòria (2.451 m),2451,2017-12-19,129.9,1,1,1,0.816
+Sentinel-2,ZB,Salòria (2.451 m),2451,2017-12-22,129.0,1,0,,0.37
+Sentinel-2,ZB,Salòria (2.451 m),2451,2017-12-24,128.0,1,1,1,0.909
+Sentinel-2,ZB,Salòria (2.451 m),2451,2017-12-27,126.9,1,1,1,0.614
+Sentinel-2,ZB,Salòria (2.451 m),2451,2017-12-29,128.2,1,0,,0.536
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-01-01,120.1,1,1,1,0.761
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-01-03,118.2,1,1,1,0.881
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-01-06,113.0,1,0,,0.21
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-01-08,257.2,1,1,1,0.582
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-01-11,220.4,1,1,1,0.665
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-01-13,122.8,1,1,1,0.801
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-01-16,128.9,1,0,,0.367
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-01-18,111.0,1,1,1,0.869
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-01-21,92.8,1,0,,0.267
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-01-23,92.0,1,1,1,0.868
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-01-28,88.0,1,1,1,0.825
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-01-31,88.0,1,1,1,0.878
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-02-02,88.0,1,1,1,0.706
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-02-07,431.6,1,1,1,0.84
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-02-10,92.6,1,1,1,0.789
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-02-12,95.0,1,1,1,0.798
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-02-15,98.9,1,1,1,0.641
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-02-17,97.4,1,0,,0.173
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-02-20,231.1,1,0,,0.56
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-02-22,227.0,1,1,1,0.807
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-02-25,222.0,1,1,1,0.888
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-02-27,206.0,1,1,1,0.882
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-03-22,551.5,1,1,1,0.717
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-04-03,598.5,1,0,,0.275
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-04-06,594.6,1,0,,0.408
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-04-26,566.9,1,1,1,0.926
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-04-28,400.8,1,0,,0.182
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-05-01,442.0,1,0,,0.183
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-05-03,513.1,1,0,,0.371
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-05-06,447.4,1,0,,0.105
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-05-08,346.2,1,0,,0.081
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-05-11,161.4,1,1,1,0.879
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-05-13,171.6,1,0,,0.347
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-05-16,158.9,1,0,,0.06
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-05-18,108.6,1,0,,0.026
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-05-21,32.2,1,1,1,0.643
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-05-23,0.0,0,0,,0.013
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-05-26,0.0,0,0,,0.363
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-05-28,0.0,0,0,,0.229
+Sentinel-2,ZB,Salòria (2.451 m),2451,2018-05-31,0.0,0,0,,0.224
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2017-11-02,0.0,0,0,,0.359
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2017-11-04,0.0,0,0,,0.037
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2017-11-07,12.2,1,1,0,0.318
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2017-11-09,19.8,1,0,,0.251
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2017-11-12,0.0,0,1,0,0.208
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2017-11-14,15.0,1,1,0,0.284
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2017-11-17,0.0,0,1,0,-0.079
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2017-11-19,0.0,0,1,0,-0.253
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2017-11-22,0.0,0,1,0,-0.279
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2017-11-24,0.0,0,1,0,-0.198
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2017-11-27,0.0,0,1,0,-0.237
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2017-11-29,0.0,0,0,,-0.139
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2017-12-02,11.0,1,1,0,0.389
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2017-12-07,0.0,0,1,0,0.345
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2017-12-09,0.0,0,1,1,0.629
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2017-12-12,19.0,1,0,,0.234
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2017-12-14,13.8,1,0,,0.372
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2017-12-17,11.6,1,0,,0.368
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2017-12-19,39.1,1,1,1,0.86
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2017-12-22,40.8,1,0,,0.292
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2017-12-24,23.1,1,1,1,0.905
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2017-12-29,20.5,1,0,,0.462
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-01-01,0.0,0,1,1,0.861
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-01-03,10.0,1,1,1,0.839
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-01-06,0.0,0,1,0,0.313
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-01-08,482.5,1,1,1,0.623
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-01-11,316.0,1,1,1,0.512
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-01-13,307.1,1,0,,0.307
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-01-16,300.1,1,1,1,0.855
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-01-18,281.0,1,1,1,0.854
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-01-21,275.5,1,0,,0.425
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-01-23,244.0,1,1,1,0.895
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-01-28,229.4,1,1,1,0.786
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-01-31,221.9,1,1,1,0.811
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-02-02,222.0,1,0,,0.449
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-02-12,567.6,1,0,,0.288
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-02-15,518.4,1,1,1,0.61
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-02-17,491.2,1,0,,0.278
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-02-20,477.1,1,0,,0.275
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-02-22,473.6,1,1,1,0.777
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-02-25,470.6,1,1,1,0.743
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-02-27,465.5,1,1,1,0.873
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-03-09,581.1,1,1,1,0.902
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-03-12,545.8,1,0,,0.462
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-03-14,540.1,1,1,1,0.828
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-03-22,586.6,1,1,1,0.837
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-04-06,550.1,1,1,1,0.918
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-04-26,567.6,1,1,1,0.889
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-04-28,478.0,1,0,,0.254
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-05-01,472.2,1,0,,0.592
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-05-03,446.9,1,1,1,0.729
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-05-06,396.6,1,0,,0.11
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-05-08,254.1,1,0,,0.21
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-05-11,35.2,1,1,1,0.421
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-05-13,188.9,1,1,1,0.761
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-05-16,118.2,1,0,,0.183
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-05-18,42.6,1,0,,0.135
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-05-21,0.0,0,0,,0.121
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-05-23,0.0,0,0,,0.055
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-05-26,0.0,0,0,,0.095
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-05-28,0.0,0,0,,0.267
+Sentinel-2,ZC,Ulldeter (2.413 m),2413,2018-05-31,0.0,0,0,,0.233
 Sentinel-2,CU,Vielha,1002,2018-11-02,0.0,0,0,,0.148
 Sentinel-2,CU,Vielha,1002,2018-11-07,0.0,0,0,,0.125
 Sentinel-2,CU,Vielha,1002,2018-11-12,0.0,0,1,0,0.047
@@ -7237,6 +7759,1665 @@ Sentinel-2,ZE,el Port del Comte (2.288 m),2288,2026-12-02,0.9,0,1,0,-0.386
 Sentinel-2,ZE,el Port del Comte (2.288 m),2288,2026-12-04,0.2,0,1,0,-0.313
 Sentinel-2,ZE,el Port del Comte (2.288 m),2288,2026-12-05,1.0,0,1,0,-0.256
 Sentinel-2,ZE,el Port del Comte (2.288 m),2288,2026-12-07,13.0,1,1,1,0.84
+MODIS Terra,CU,Vielha,1002,2017-11-01,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2017-11-02,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2017-11-03,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2017-11-04,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2017-11-05,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2017-11-06,0.0,0,1,1,0.54
+MODIS Terra,CU,Vielha,1002,2017-11-07,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2017-11-08,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2017-11-09,59.8,1,0,,
+MODIS Terra,CU,Vielha,1002,2017-11-10,30.2,1,0,,
+MODIS Terra,CU,Vielha,1002,2017-11-11,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2017-11-12,0.0,0,1,0,0.31
+MODIS Terra,CU,Vielha,1002,2017-11-13,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2017-11-14,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2017-11-15,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2017-11-16,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2017-11-17,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2017-11-18,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2017-11-19,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2017-11-20,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2017-11-21,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2017-11-22,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2017-11-23,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2017-11-24,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2017-11-25,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2017-11-26,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2017-11-27,0.0,0,1,0,0.16
+MODIS Terra,CU,Vielha,1002,2017-11-28,0.0,0,1,0,0.27
+MODIS Terra,CU,Vielha,1002,2017-11-29,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2017-11-30,10.0,1,1,1,0.43
+MODIS Terra,CU,Vielha,1002,2017-12-01,75.8,1,0,,
+MODIS Terra,CU,Vielha,1002,2017-12-02,153.2,1,0,,
+MODIS Terra,CU,Vielha,1002,2017-12-03,83.9,1,1,1,0.52
+MODIS Terra,CU,Vielha,1002,2017-12-04,60.2,1,1,1,0.68
+MODIS Terra,CU,Vielha,1002,2017-12-05,56.0,1,1,1,0.64
+MODIS Terra,CU,Vielha,1002,2017-12-06,55.0,1,1,1,0.67
+MODIS Terra,CU,Vielha,1002,2017-12-07,50.1,1,0,,
+MODIS Terra,CU,Vielha,1002,2017-12-08,25.1,1,0,,
+MODIS Terra,CU,Vielha,1002,2017-12-09,7.5,1,0,,
+MODIS Terra,CU,Vielha,1002,2017-12-10,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2017-12-11,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2017-12-12,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2017-12-13,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2017-12-14,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2017-12-15,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2017-12-16,47.9,1,1,1,0.54
+MODIS Terra,CU,Vielha,1002,2017-12-17,14.4,1,0,,
+MODIS Terra,CU,Vielha,1002,2017-12-18,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2017-12-19,0.0,0,1,1,0.55
+MODIS Terra,CU,Vielha,1002,2017-12-20,10.6,1,0,,
+MODIS Terra,CU,Vielha,1002,2017-12-21,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2017-12-22,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2017-12-23,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2017-12-24,0.0,0,1,0,0.32
+MODIS Terra,CU,Vielha,1002,2017-12-25,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2017-12-26,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2017-12-27,11.8,1,1,1,0.79
+MODIS Terra,CU,Vielha,1002,2017-12-28,218.5,1,0,,
+MODIS Terra,CU,Vielha,1002,2017-12-29,188.5,1,0,,
+MODIS Terra,CU,Vielha,1002,2017-12-30,121.5,1,1,1,0.53
+MODIS Terra,CU,Vielha,1002,2017-12-31,92.1,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-01-01,68.2,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-01-02,37.5,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-01-03,0.0,0,1,1,0.41
+MODIS Terra,CU,Vielha,1002,2018-01-04,0.0,0,1,0,0.26
+MODIS Terra,CU,Vielha,1002,2018-01-05,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-01-06,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-01-07,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-01-08,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-01-09,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-01-10,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-01-11,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-01-12,0.0,0,1,0,0.32
+MODIS Terra,CU,Vielha,1002,2018-01-13,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-01-14,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-01-15,0.0,0,1,0,0.39
+MODIS Terra,CU,Vielha,1002,2018-01-16,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-01-17,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-01-18,0.0,0,1,0,0.2
+MODIS Terra,CU,Vielha,1002,2018-01-19,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-01-20,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-01-21,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-01-22,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-01-23,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-01-24,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-01-25,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-01-26,114.1,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-01-27,85.0,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-01-28,45.8,1,1,1,0.66
+MODIS Terra,CU,Vielha,1002,2018-01-29,37.0,1,1,1,0.51
+MODIS Terra,CU,Vielha,1002,2018-01-30,28.1,1,1,1,0.65
+MODIS Terra,CU,Vielha,1002,2018-01-31,16.6,1,1,0,0.26
+MODIS Terra,CU,Vielha,1002,2018-02-01,12.8,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-02-02,57.0,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-02-03,103.9,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-02-04,107.0,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-02-05,313.0,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-02-06,380.0,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-02-07,317.1,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-02-08,334.2,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-02-09,326.9,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-02-10,373.4,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-02-12,261.6,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-02-13,238.1,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-02-14,255.1,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-02-15,162.6,1,1,1,0.69
+MODIS Terra,CU,Vielha,1002,2018-02-16,107.9,1,1,1,0.57
+MODIS Terra,CU,Vielha,1002,2018-02-17,67.4,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-02-18,41.5,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-02-19,90.4,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-02-20,85.0,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-02-21,111.4,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-02-22,105.6,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-02-23,102.4,1,1,1,0.43
+MODIS Terra,CU,Vielha,1002,2018-02-24,94.0,1,1,1,0.48
+MODIS Terra,CU,Vielha,1002,2018-02-25,88.8,1,1,1,0.49
+MODIS Terra,CU,Vielha,1002,2018-02-26,76.9,1,1,0,0.38
+MODIS Terra,CU,Vielha,1002,2018-02-27,71.2,1,1,0,0.32
+MODIS Terra,CU,Vielha,1002,2018-02-28,65.9,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-03-01,35.1,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-03-02,0.0,0,1,0,0.16
+MODIS Terra,CU,Vielha,1002,2018-03-03,0.0,0,1,0,0.14
+MODIS Terra,CU,Vielha,1002,2018-03-04,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-03-05,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-03-06,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-03-07,2.6,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-03-08,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-03-09,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-03-10,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-03-11,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-03-12,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-03-13,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-03-14,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-03-15,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-03-16,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-03-17,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-03-18,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-03-19,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-03-20,55.4,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-03-21,3.1,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-03-22,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-03-23,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-03-24,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-03-25,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-03-26,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-03-27,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-03-28,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-03-29,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-03-30,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-03-31,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-04-01,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-04-02,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-04-03,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-04-04,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-04-05,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-04-06,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-04-07,0.0,0,1,0,0.38
+MODIS Terra,CU,Vielha,1002,2018-04-08,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-04-09,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-04-10,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-04-11,17.5,1,0,,
+MODIS Terra,CU,Vielha,1002,2018-04-12,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-04-13,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-04-14,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-04-15,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-04-16,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-04-17,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-04-18,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-04-19,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-04-20,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-04-21,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-04-22,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-04-23,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-04-24,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-04-25,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-04-26,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-04-27,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-04-28,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-04-29,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-04-30,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-01,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-02,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-03,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-04,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-05,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-06,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-07,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-08,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-09,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-10,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-11,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-05-12,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-13,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-14,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-15,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-16,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-17,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-05-18,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-19,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-05-20,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-21,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-22,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-23,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-05-24,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-05-25,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-26,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-27,0.0,0,1,0,0.0
+MODIS Terra,CU,Vielha,1002,2018-05-28,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-29,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-30,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-05-31,0.0,0,0,,
+MODIS Terra,CU,Vielha,1002,2018-06-01,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-01,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-02,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-03,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-04,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-05,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-06,72.2,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-07,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-08,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-09,7.5,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-10,11.0,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-11,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-12,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-13,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-14,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-15,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-16,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-17,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-18,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-19,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-20,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-21,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-22,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-23,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-24,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-25,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-26,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-27,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-28,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2017-11-29,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-01,199.0,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-02,114.5,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-03,111.9,1,1,0,0.38
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-04,110.0,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-05,108.2,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-06,100.2,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-07,95.9,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-08,93.4,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-09,91.9,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-10,91.0,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-11,87.1,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-12,99.4,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-13,101.4,1,1,1,0.68
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-14,96.9,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-15,90.4,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-16,86.4,1,1,1,0.47
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-17,84.4,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-18,81.5,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-19,152.0,1,1,1,0.59
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-20,124.5,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-21,117.1,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-22,99.5,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-23,91.2,1,1,1,0.54
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-24,87.0,1,1,0,0.36
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-25,84.6,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-26,84.0,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-28,84.6,1,1,1,0.5
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-29,111.2,1,1,1,0.51
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-30,114.6,1,1,1,0.59
+MODIS Terra,DG,Núria (1.971 m),1971,2017-12-31,96.4,1,1,1,0.65
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-01,92.2,1,1,1,0.48
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-03,56.2,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-04,38.5,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-05,34.0,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-06,33.0,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-08,419.9,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-09,385.8,1,1,1,0.73
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-10,371.0,1,1,1,0.74
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-11,403.0,1,1,1,0.66
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-12,338.5,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-13,329.0,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-14,352.5,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-15,350.5,1,1,1,0.6
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-16,323.5,1,1,1,0.87
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-17,272.9,1,1,1,0.77
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-18,261.8,1,1,1,0.79
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-19,250.4,1,1,1,0.76
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-20,238.5,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-21,169.4,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-22,129.8,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-23,120.6,1,1,1,0.73
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-24,107.4,1,1,1,0.43
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-25,103.5,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-27,439.4,1,1,1,0.49
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-28,396.8,1,1,1,0.67
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-29,362.9,1,1,1,0.66
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-30,338.5,1,1,1,0.76
+MODIS Terra,DG,Núria (1.971 m),1971,2018-01-31,323.5,1,1,1,0.63
+MODIS Terra,DG,Núria (1.971 m),1971,2018-02-01,316.1,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-02-02,337.0,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-02-03,328.9,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-02-04,320.5,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-02-18,580.1,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-02-19,570.9,1,1,1,0.71
+MODIS Terra,DG,Núria (1.971 m),1971,2018-02-20,561.2,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-02-22,563.6,1,1,1,0.73
+MODIS Terra,DG,Núria (1.971 m),1971,2018-02-23,558.0,1,1,1,0.7
+MODIS Terra,DG,Núria (1.971 m),1971,2018-02-24,557.0,1,1,1,0.75
+MODIS Terra,DG,Núria (1.971 m),1971,2018-02-25,554.6,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-02-26,548.4,1,1,1,0.77
+MODIS Terra,DG,Núria (1.971 m),1971,2018-02-27,545.9,1,1,1,0.79
+MODIS Terra,DG,Núria (1.971 m),1971,2018-04-02,589.5,1,1,1,0.78
+MODIS Terra,DG,Núria (1.971 m),1971,2018-04-03,570.5,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-04-04,538.5,1,1,1,0.72
+MODIS Terra,DG,Núria (1.971 m),1971,2018-04-05,515.1,1,1,1,0.71
+MODIS Terra,DG,Núria (1.971 m),1971,2018-04-06,480.8,1,1,1,0.61
+MODIS Terra,DG,Núria (1.971 m),1971,2018-04-07,438.4,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-04-08,407.9,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-04-09,456.6,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-04-10,445.5,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-04-20,520.8,1,1,1,0.84
+MODIS Terra,DG,Núria (1.971 m),1971,2018-04-21,461.0,1,1,1,0.82
+MODIS Terra,DG,Núria (1.971 m),1971,2018-04-22,406.2,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-04-23,310.9,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-04-24,241.0,1,1,1,0.61
+MODIS Terra,DG,Núria (1.971 m),1971,2018-04-25,144.0,1,1,1,0.57
+MODIS Terra,DG,Núria (1.971 m),1971,2018-04-26,48.0,1,1,1,0.44
+MODIS Terra,DG,Núria (1.971 m),1971,2018-04-27,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-04-28,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-04-29,11.4,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-04-30,10.4,1,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-01,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-02,0.0,0,1,1,0.56
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-03,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-04,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-05,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-06,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-07,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-08,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-09,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-10,0.0,0,1,0,0.0
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-11,0.0,0,1,0,0.29
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-12,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-13,48.2,1,1,1,0.68
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-14,20.4,1,1,1,0.51
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-15,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-16,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-17,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-18,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-19,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-20,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-21,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-22,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-23,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-24,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-25,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-26,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-27,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-28,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-29,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-30,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-05-31,0.0,0,0,,
+MODIS Terra,DG,Núria (1.971 m),1971,2018-06-01,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-01,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-02,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-03,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-04,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-05,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-06,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-07,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-08,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-09,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-10,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-11,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-12,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-13,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-14,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-15,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-16,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-17,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-18,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-19,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-20,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-21,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-22,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-23,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-24,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-25,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-26,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-27,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-28,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-29,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-11-30,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-01,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-02,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-03,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-04,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-05,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-06,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-07,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-08,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-09,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-10,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-11,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-12,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-13,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-14,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-15,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-16,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-17,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-18,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-19,0.0,0,1,1,0.64
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-20,0.0,0,1,0,0.36
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-21,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-22,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-23,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-24,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-25,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-26,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-27,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-28,12.5,1,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-29,2.9,1,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-30,0.0,0,1,1,0.6
+MODIS Terra,DP,Das - Aeròdrom,1096,2017-12-31,0.0,0,1,1,0.57
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-01,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-02,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-03,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-04,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-05,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-06,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-07,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-08,29.5,1,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-09,22.9,1,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-10,21.0,1,1,1,0.87
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-11,23.5,1,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-12,20.0,1,1,1,0.72
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-13,18.0,1,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-14,24.4,1,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-15,19.8,1,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-16,17.5,1,1,1,0.71
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-17,14.6,1,1,1,0.57
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-18,7.9,1,1,1,0.52
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-19,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-20,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-21,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-22,0.0,0,1,0,0.13
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-23,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-24,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-25,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-26,91.6,1,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-27,90.0,1,1,1,0.58
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-28,79.2,1,1,1,0.78
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-29,75.6,1,1,1,0.73
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-30,72.0,1,1,1,0.82
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-01-31,68.0,1,1,1,0.58
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-01,67.0,1,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-02,65.5,1,1,1,0.55
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-03,61.8,1,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-04,43.0,1,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-06,416.2,1,1,1,0.68
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-07,383.4,1,1,1,0.8
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-08,375.9,1,1,1,0.86
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-09,367.6,1,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-10,365.2,1,1,1,0.67
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-11,336.9,1,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-12,334.0,1,1,1,0.89
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-13,329.4,1,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-14,324.0,1,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-15,278.1,1,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-16,236.5,1,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-17,196.1,1,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-18,154.8,1,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-19,119.2,1,1,1,0.81
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-21,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-22,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-23,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-24,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-25,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-26,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-02-27,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-01,15.4,1,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-02,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-03,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-04,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-05,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-06,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-07,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-08,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-09,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-10,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-11,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-12,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-13,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-14,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-15,0.0,0,1,1,0.43
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-16,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-17,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-18,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-19,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-20,2.6,1,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-21,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-22,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-23,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-24,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-25,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-26,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-27,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-28,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-29,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-30,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-03-31,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-01,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-02,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-03,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-04,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-05,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-06,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-07,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-08,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-09,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-10,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-11,8.1,1,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-12,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-13,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-14,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-15,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-16,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-17,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-18,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-19,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-20,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-21,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-22,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-23,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-24,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-25,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-26,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-27,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-28,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-29,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-04-30,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-01,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-02,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-03,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-04,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-05,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-06,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-07,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-08,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-09,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-10,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-11,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-12,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-13,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-14,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-15,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-16,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-17,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-18,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-19,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-20,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-21,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-22,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-23,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-24,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-25,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-26,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-27,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-28,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-29,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-30,0.0,0,0,,
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-05-31,0.0,0,1,0,0.0
+MODIS Terra,DP,Das - Aeròdrom,1096,2018-06-01,0.0,0,1,0,0.0
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-01,0.0,0,1,0,0.0
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-02,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-03,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-04,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-05,41.4,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-06,32.2,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-07,28.1,1,1,1,0.64
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-08,12.0,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-09,20.0,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-10,18.2,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-11,29.1,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-12,37.8,1,1,1,0.77
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-13,31.8,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-14,25.0,1,1,1,0.59
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-15,22.4,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-16,19.4,1,1,1,0.68
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-17,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-18,0.0,0,1,1,0.57
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-19,0.0,0,1,1,0.73
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-20,0.0,0,1,1,0.54
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-21,0.0,0,1,1,0.72
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-22,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-23,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-24,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-25,19.4,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-26,40.8,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-27,35.0,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-28,33.0,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-29,31.2,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-11-30,26.6,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-12-01,24.9,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-12-03,446.0,1,1,1,0.61
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-12-04,332.2,1,1,1,0.64
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-12-05,295.9,1,1,1,0.64
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-12-06,274.4,1,1,1,0.66
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-12-07,256.6,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-12-08,257.4,1,1,1,0.45
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-12-09,247.8,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2017-12-10,257.9,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2018-05-24,529.1,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2018-05-26,235.9,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2018-05-27,122.5,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2018-05-28,57.8,1,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2018-05-29,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2018-05-30,0.0,0,0,,
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2018-05-31,0.0,0,1,0,0.0
+MODIS Terra,VS,Lac Redon (2.245 m),2245,2018-06-01,0.0,0,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-01,0.0,0,1,0,0.0
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-02,0.0,0,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-03,0.0,0,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-04,12.9,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-05,41.4,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-07,174.6,1,1,1,0.64
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-08,164.0,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-09,270.9,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-10,293.2,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-11,293.8,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-12,263.4,1,1,1,0.91
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-13,246.4,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-14,244.0,1,1,1,0.71
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-15,241.8,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-16,238.1,1,1,1,0.86
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-17,236.0,1,1,1,0.8
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-18,235.0,1,1,1,0.88
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-19,234.0,1,1,1,0.77
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-20,232.0,1,1,1,0.84
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-21,231.0,1,1,1,0.82
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-22,231.0,1,1,1,0.84
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-23,230.0,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-24,228.5,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-25,259.2,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-26,265.0,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-27,268.0,1,1,1,0.7
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-28,264.0,1,1,1,0.66
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-29,250.0,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-11-30,279.2,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-12-01,387.6,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-12-03,523.8,1,1,1,0.66
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-12-04,476.8,1,1,1,0.79
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-12-05,462.1,1,1,1,0.68
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-12-06,447.5,1,1,1,0.77
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-12-07,441.0,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-12-08,438.9,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-12-09,437.0,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-12-10,464.8,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-12-11,532.8,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-12-12,515.4,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-12-13,526.2,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-12-14,537.9,1,0,,
+MODIS Terra,Z1,Bonaigua (2.262 m),2262,2017-12-15,551.2,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-01,0.0,0,1,0,0.0
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-02,0.0,0,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-03,0.0,0,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-04,59.5,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-05,42.2,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-06,42.0,1,1,1,0.52
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-07,45.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-08,45.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-09,44.5,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-10,43.0,1,1,1,0.4
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-11,42.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-12,40.6,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-13,38.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-14,37.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-15,36.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-16,36.0,1,1,0,0.0
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-17,34.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-18,27.5,1,1,0,0.0
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-19,22.2,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-20,19.0,1,1,0,0.0
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-21,14.0,1,1,0,0.0
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-22,14.0,1,1,0,0.0
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-23,14.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-24,13.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-25,56.6,1,1,0,0.0
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-26,54.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-27,51.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-28,51.0,1,1,0,0.0
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-29,51.0,1,1,0,0.1
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-11-30,50.8,1,1,0,0.0
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-01,50.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-02,50.0,1,1,0,0.39
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-03,47.9,1,1,0,0.33
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-04,45.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-05,43.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-06,41.2,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-07,40.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-08,40.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-09,39.0,1,1,0,0.0
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-10,46.8,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-12,531.0,1,1,1,0.71
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-13,520.2,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-14,502.8,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-15,480.6,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-16,467.4,1,1,1,0.52
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-17,206.9,1,1,1,0.71
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-18,196.2,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-19,172.5,1,1,1,0.79
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-20,164.8,1,1,1,0.59
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-21,162.8,1,1,1,0.61
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-22,160.6,1,1,1,0.73
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-23,160.0,1,1,1,0.81
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-24,160.0,1,1,1,0.85
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-25,160.0,1,1,1,0.82
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-26,162.4,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-27,163.1,1,1,1,0.61
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-28,151.9,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-29,166.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-30,326.0,1,1,1,0.68
+MODIS Terra,Z2,Boí (2.537 m),2537,2017-12-31,321.9,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-01-01,318.1,1,1,1,0.67
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-01-02,441.9,1,1,1,0.64
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-01-03,425.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-01-04,417.0,1,1,1,0.85
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-01-05,405.5,1,1,1,0.86
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-01-06,394.8,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-01-13,599.6,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-01-16,592.0,1,1,1,0.85
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-01-17,563.2,1,1,1,0.79
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-01-18,551.9,1,1,1,0.86
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-01-19,550.0,1,1,1,0.83
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-01-20,548.1,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-01-21,545.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-01-22,536.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-01-23,532.8,1,1,1,0.78
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-01-24,527.0,1,1,1,0.86
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-01-25,527.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-01-27,534.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-01-28,533.0,1,1,1,0.79
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-01-29,532.0,1,1,1,0.77
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-01-30,530.0,1,1,1,0.84
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-01-31,530.0,1,1,1,0.77
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-02-01,529.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-02-02,528.0,1,1,1,0.68
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-02-03,528.0,1,0,,
+MODIS Terra,Z2,Boí (2.537 m),2537,2018-02-04,547.4,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-01,0.0,0,1,0,0.0
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-02,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-03,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-04,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-05,0.0,0,1,0,0.21
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-06,109.2,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-07,190.5,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-08,151.2,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-09,137.4,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-10,140.6,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-11,118.1,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-12,101.6,1,1,0,0.21
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-13,97.4,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-14,96.4,1,1,0,0.0
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-15,90.8,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-16,81.1,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-17,73.2,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-18,62.2,1,1,0,0.0
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-19,53.0,1,1,0,0.0
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-20,49.1,1,1,0,0.0
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-21,40.0,1,1,0,0.0
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-22,25.4,1,1,0,0.0
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-23,17.8,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-24,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-25,0.0,0,1,0,0.0
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-26,0.0,0,1,0,0.0
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-27,0.0,0,1,0,0.0
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-28,0.0,0,1,0,0.0
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-29,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-11-30,0.0,0,1,0,0.0
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-01,38.0,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-02,242.1,1,1,0,0.35
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-03,179.0,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-04,154.1,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-05,141.6,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-06,132.5,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-07,125.0,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-08,123.0,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-09,121.0,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-10,122.0,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-11,197.4,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-12,204.9,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-13,196.6,1,1,1,0.55
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-14,188.0,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-15,171.4,1,1,1,0.59
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-16,174.1,1,1,0,0.32
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-17,203.5,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-18,190.6,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-19,355.4,1,1,1,0.58
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-20,309.2,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-21,294.0,1,1,1,0.61
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-22,284.1,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-23,272.9,1,1,0,0.36
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-24,264.8,1,1,0,0.27
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-25,261.9,1,1,0,0.25
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-26,259.0,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-28,473.4,1,1,1,0.44
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-30,574.0,1,1,1,0.51
+MODIS Terra,Z3,Malniu (2.229 m),2229,2017-12-31,519.9,1,1,1,0.68
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-01-01,490.5,1,1,1,0.42
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-01-02,577.4,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-01-04,412.6,1,1,1,0.59
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-01-05,395.0,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-01-06,394.5,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-01-18,589.8,1,1,1,0.73
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-01-19,577.8,1,1,1,0.6
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-01-20,571.6,1,1,1,0.43
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-01-21,554.9,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-01-22,523.1,1,1,1,0.52
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-01-23,508.5,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-01-24,490.4,1,1,1,0.5
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-01-25,477.8,1,1,1,0.53
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-01-26,577.9,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-01-27,468.4,1,1,1,0.59
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-01-28,466.0,1,1,1,0.61
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-01-29,463.5,1,1,1,0.49
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-01-30,456.1,1,1,1,0.56
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-01-31,448.1,1,1,1,0.44
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-02-01,440.6,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-02-02,446.0,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-02-03,446.1,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-02-04,476.2,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-04-05,583.5,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-04-06,535.1,1,1,1,0.69
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-04-07,489.9,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-04-10,563.4,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-04-19,542.8,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-04-20,477.1,1,1,1,0.73
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-04-21,395.0,1,1,1,0.55
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-04-22,331.2,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-04-23,260.4,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-04-25,1.2,0,1,0,0.11
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-04-26,0.0,0,1,0,0.0
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-04-27,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-04-28,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-04-29,16.6,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-04-30,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-01,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-02,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-03,1.2,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-04,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-05,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-06,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-07,0.0,0,1,0,0.26
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-08,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-09,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-10,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-11,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-12,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-13,103.0,1,1,1,0.68
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-14,51.8,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-15,10.8,1,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-16,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-17,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-18,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-19,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-20,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-21,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-22,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-23,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-24,0.0,0,1,0,0.0
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-25,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-26,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-27,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-28,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-29,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-30,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-05-31,0.0,0,0,,
+MODIS Terra,Z3,Malniu (2.229 m),2229,2018-06-01,0.0,0,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-01,0.0,0,1,0,0.0
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-02,0.0,0,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-03,0.0,0,1,0,0.0
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-05,97.4,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-06,271.2,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-07,209.6,1,1,1,0.63
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-08,205.8,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-10,389.4,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-11,373.6,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-12,336.4,1,1,1,0.89
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-13,321.8,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-14,312.2,1,1,1,0.66
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-15,305.6,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-16,300.9,1,1,1,0.76
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-17,292.9,1,1,1,0.73
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-18,278.6,1,1,1,0.85
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-19,276.8,1,1,1,0.66
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-20,274.9,1,1,1,0.84
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-21,272.0,1,1,1,0.77
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-22,270.0,1,1,1,0.79
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-23,268.0,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-24,268.0,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-25,275.2,1,1,1,0.59
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-26,263.0,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-27,263.0,1,1,1,0.58
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-28,263.0,1,1,1,0.67
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-29,264.0,1,1,1,0.72
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-11-30,261.2,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-12-03,265.2,1,1,1,0.6
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-12-04,258.5,1,1,1,0.69
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-12-05,258.0,1,1,1,0.6
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-12-06,257.5,1,1,1,0.73
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-12-07,257.0,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-12-08,266.1,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-12-09,259.2,1,1,1,0.61
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-12-10,306.4,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-12-11,351.4,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-12-12,416.2,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-12-13,391.0,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-12-14,397.8,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-12-15,411.5,1,1,1,0.6
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-12-16,522.8,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-12-17,371.9,1,1,1,0.46
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-12-18,378.2,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-12-19,457.6,1,1,1,0.76
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-12-20,458.8,1,1,1,0.45
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-12-21,524.6,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-12-22,519.0,1,0,,
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-12-23,512.4,1,1,1,0.85
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-12-24,509.0,1,1,1,0.9
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-12-25,509.0,1,1,1,0.87
+MODIS Terra,Z5,Certascan (2.398 m),2398,2017-12-26,508.5,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-01,0.0,0,1,0,0.0
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-02,0.0,0,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-03,0.0,0,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-04,0.0,0,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-05,25.5,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-06,128.1,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-07,120.9,1,1,1,0.7
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-08,154.8,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-09,345.4,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-10,437.9,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-11,360.2,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-12,315.0,1,1,1,0.73
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-13,352.0,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-14,354.0,1,1,1,0.69
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-15,353.0,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-16,351.0,1,1,1,0.77
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-17,350.0,1,1,1,0.83
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-18,348.8,1,1,1,0.85
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-19,348.0,1,1,1,0.54
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-20,346.0,1,1,1,0.82
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-21,345.1,1,1,1,0.43
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-22,341.8,1,1,1,0.76
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-23,340.0,1,1,1,0.7
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-24,338.1,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-25,355.0,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-26,364.0,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-27,364.0,1,1,1,0.53
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-28,362.6,1,1,0,0.34
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-29,361.0,1,1,1,0.56
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-11-30,417.8,1,1,1,0.56
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-12-01,515.1,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-12-05,567.6,1,1,1,0.68
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-12-06,555.6,1,1,1,0.79
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-12-07,545.6,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-12-08,564.4,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-12-09,562.1,1,1,1,0.64
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2017-12-10,593.5,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2018-05-26,529.1,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2018-05-27,414.5,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2018-05-28,352.8,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2018-05-29,293.5,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2018-05-30,220.6,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2018-05-31,139.1,1,0,,
+MODIS Terra,Z6,Sasseuva (2.226 m),2226,2018-06-01,59.0,1,1,0,0.0
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-01,0.0,0,1,0,0.0
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-02,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-03,0.0,0,1,0,0.0
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-04,42.0,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-05,36.6,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-07,36.0,1,1,1,0.56
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-08,36.0,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-09,37.8,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-10,39.0,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-11,37.2,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-12,34.0,1,1,1,0.6
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-13,20.6,1,1,1,0.48
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-14,14.1,1,1,1,0.4
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-15,12.0,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-16,11.0,1,1,0,0.26
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-17,10.0,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-18,6.2,1,1,0,0.0
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-19,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-20,0.0,0,1,0,0.0
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-21,0.0,0,1,0,0.0
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-22,0.0,0,1,0,0.0
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-23,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-24,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-25,12.0,1,1,0,0.38
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-26,11.0,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-27,10.0,1,1,0,0.16
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-28,0.0,0,1,0,0.1
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-29,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-11-30,0.0,0,1,0,0.13
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-01,90.4,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-02,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-03,0.0,0,1,1,0.47
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-04,0.0,0,1,1,0.42
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-05,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-06,0.0,0,1,0,0.18
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-07,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-08,12.1,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-09,11.5,1,1,0,0.32
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-10,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-11,291.8,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-12,201.6,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-14,102.8,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-15,84.4,1,1,1,0.64
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-16,76.6,1,1,1,0.63
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-17,10.0,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-18,11.1,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-19,10.0,1,1,1,0.64
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-20,11.4,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-21,10.4,1,1,1,0.64
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-22,10.0,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-23,10.0,1,1,1,0.82
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-24,0.0,0,1,1,0.75
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-25,0.0,0,1,1,0.73
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-26,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-28,11.1,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-29,12.0,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-30,0.0,0,1,1,0.71
+MODIS Terra,Z7,Espot (2.519 m),2519,2017-12-31,0.0,0,1,1,0.71
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-01,0.0,0,1,1,0.62
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-02,0.0,0,1,1,0.58
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-03,10.4,1,1,1,0.7
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-04,0.0,0,1,1,0.76
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-05,0.0,0,1,1,0.75
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-06,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-08,278.6,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-09,275.2,1,1,1,0.69
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-10,222.0,1,1,1,0.71
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-11,208.0,1,1,1,0.49
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-12,99.9,1,1,1,0.73
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-13,89.1,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-14,88.4,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-15,78.6,1,1,1,0.73
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-16,0.0,0,1,1,0.76
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-17,0.0,0,1,1,0.73
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-18,0.0,0,1,1,0.81
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-19,0.0,0,1,1,0.77
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-20,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-21,0.0,0,1,1,0.52
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-22,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-23,0.0,0,1,1,0.67
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-24,0.0,0,1,1,0.78
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-25,0.0,0,1,1,0.71
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-27,5.2,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-28,0.0,0,1,1,0.73
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-29,0.0,0,1,1,0.68
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-30,0.0,0,1,1,0.74
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-01-31,0.0,0,1,1,0.69
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-02-01,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-02-02,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-02-03,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-02-07,590.4,1,1,1,0.65
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-02-08,414.9,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-02-09,344.0,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-02-11,43.1,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-02-12,69.9,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-02-13,28.0,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-02-14,10.5,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-02-15,83.4,1,1,1,0.72
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-02-16,82.0,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-02-17,79.0,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-02-18,80.0,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-02-19,114.2,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-02-20,76.0,1,1,1,0.49
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-02-21,72.5,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-02-22,71.2,1,1,1,0.7
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-02-23,69.0,1,1,1,0.65
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-02-24,68.0,1,1,1,0.75
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-02-25,68.0,1,1,1,0.72
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-02-26,67.0,1,1,1,0.75
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-02-27,67.0,1,1,1,0.75
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-03-03,594.5,1,1,1,0.73
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-03-04,545.8,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-03-05,578.5,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-03-06,571.8,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-03-07,563.0,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-03-08,554.8,1,1,1,0.8
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-03-09,544.0,1,1,1,0.81
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-04-03,598.1,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-05-09,591.0,1,1,1,0.8
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-05-10,522.8,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-05-11,454.9,1,1,1,0.77
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-05-12,376.6,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-05-13,491.5,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-05-14,424.6,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-05-15,393.6,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-05-16,381.5,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-05-17,309.9,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-05-18,258.6,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-05-19,223.2,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-05-20,183.6,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-05-21,154.5,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-05-22,127.9,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-05-23,46.5,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-05-24,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-05-25,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-05-26,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-05-27,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-05-28,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-05-29,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-05-30,12.8,1,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-05-31,0.0,0,0,,
+MODIS Terra,Z7,Espot (2.519 m),2519,2018-06-01,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-01,0.0,0,1,0,0.0
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-02,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-03,0.0,0,1,0,0.0
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-04,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-05,0.0,0,1,0,0.0
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-06,10.5,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-07,14.0,1,1,0,0.0
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-08,15.4,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-09,16.2,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-10,12.1,1,1,0,0.0
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-11,10.6,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-12,2.5,1,1,0,0.0
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-13,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-14,0.0,0,1,0,0.0
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-15,0.0,0,1,0,0.0
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-16,0.0,0,1,0,0.0
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-17,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-18,0.0,0,1,0,0.0
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-19,0.0,0,1,0,0.0
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-20,0.0,0,1,0,0.0
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-21,0.0,0,1,0,0.0
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-22,0.0,0,1,0,0.0
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-23,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-24,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-25,0.0,0,1,0,0.0
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-26,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-27,0.0,0,1,0,0.0
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-28,0.0,0,1,0,0.0
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-29,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-11-30,0.0,0,1,0,0.0
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-01,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-02,14.1,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-03,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-04,0.0,0,1,0,0.0
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-05,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-06,0.0,0,1,0,0.0
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-07,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-08,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-09,0.0,0,1,0,0.0
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-10,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-11,46.2,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-12,51.1,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-13,48.0,1,1,1,0.8
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-14,141.0,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-15,153.6,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-16,158.1,1,1,1,0.67
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-17,162.0,1,1,1,0.77
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-18,159.1,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-19,157.5,1,1,1,0.63
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-20,151.6,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-21,140.0,1,1,1,0.66
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-22,129.5,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-23,125.0,1,1,1,0.78
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-24,114.4,1,1,1,0.8
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-25,104.8,1,1,1,0.72
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-26,103.0,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-27,126.8,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-28,117.1,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-29,114.2,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-30,127.1,1,1,1,0.59
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2017-12-31,117.1,1,1,1,0.79
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-01,86.4,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-02,91.0,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-03,46.4,1,1,1,0.66
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-04,40.2,1,1,1,0.56
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-05,31.0,1,1,1,0.64
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-06,35.2,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-08,272.6,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-09,264.0,1,1,1,0.72
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-10,263.0,1,1,1,0.68
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-11,282.0,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-12,275.8,1,1,1,0.68
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-13,257.8,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-14,278.2,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-15,270.8,1,1,1,0.69
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-16,233.0,1,1,1,0.84
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-17,228.9,1,1,1,0.75
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-18,225.8,1,1,1,0.75
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-19,222.9,1,1,1,0.8
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-20,217.2,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-21,195.1,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-22,189.0,1,1,1,0.66
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-23,183.9,1,1,1,0.77
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-24,172.0,1,1,1,0.62
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-25,172.0,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-27,394.2,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-28,378.8,1,1,1,0.76
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-29,371.2,1,1,1,0.74
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-30,359.8,1,1,1,0.78
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-01-31,346.0,1,1,1,0.72
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-02-01,305.1,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-02-02,308.4,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-02-03,292.5,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-02-04,277.1,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-02-18,596.4,1,1,1,0.64
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-02-19,596.0,1,1,1,0.72
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-02-20,590.4,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-02-21,583.1,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-02-22,579.0,1,1,1,0.69
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-02-23,578.0,1,1,1,0.67
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-02-24,578.0,1,1,1,0.79
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-02-25,578.0,1,1,1,0.76
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-02-26,575.4,1,1,1,0.77
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-02-27,575.6,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-07,533.5,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-08,468.4,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-09,405.5,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-10,361.4,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-11,294.0,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-12,211.2,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-13,305.1,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-14,229.8,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-15,195.8,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-16,160.8,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-17,119.8,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-18,78.5,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-19,25.5,1,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-20,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-21,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-22,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-23,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-24,0.0,0,1,0,0.1
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-25,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-26,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-27,0.0,0,1,0,0.0
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-28,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-29,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-30,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-05-31,0.0,0,0,,
+MODIS Terra,Z8,el Port del Comte (2.316 m),2316,2018-06-01,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-01,0.0,0,1,0,0.0
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-02,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-03,0.0,0,1,0,0.1
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-04,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-05,0.0,0,1,1,0.55
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-06,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-07,0.0,0,1,1,0.48
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-08,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-09,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-10,0.0,0,1,0,0.15
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-11,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-12,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-13,0.0,0,1,0,0.0
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-14,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-15,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-16,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-17,0.0,0,1,0,0.0
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-18,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-19,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-20,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-21,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-22,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-23,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-24,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-25,0.0,0,1,0,0.0
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-26,0.0,0,1,0,0.0
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-27,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-28,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-29,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-11-30,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-01,22.0,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-02,6.4,1,1,1,0.46
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-03,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-04,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-05,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-06,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-07,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-08,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-09,0.0,0,1,0,0.2
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-10,0.0,0,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-11,32.4,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-12,51.0,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-13,46.0,1,1,1,0.58
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-14,45.0,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-15,54.0,1,1,1,0.69
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-16,54.0,1,1,1,0.61
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-17,54.0,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-18,50.0,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-19,128.0,1,1,1,0.73
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-20,115.4,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-21,106.1,1,1,0,0.36
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-22,103.4,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-23,100.0,1,1,1,0.63
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-24,99.5,1,1,1,0.73
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-25,98.6,1,1,1,0.4
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-26,96.6,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-27,128.6,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-28,152.9,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-29,156.6,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-30,158.0,1,1,1,0.74
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2017-12-31,151.0,1,1,1,0.71
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-01,151.0,1,1,0,0.25
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-02,226.6,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-03,218.5,1,1,1,0.6
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-04,207.4,1,1,1,0.74
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-05,205.8,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-06,198.1,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-08,550.1,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-09,525.0,1,1,1,0.78
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-10,520.0,1,1,1,0.82
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-11,527.6,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-12,508.2,1,1,1,0.78
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-13,498.0,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-14,551.2,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-15,525.4,1,1,1,0.62
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-16,521.0,1,1,1,0.87
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-17,516.2,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-18,511.9,1,1,1,0.79
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-19,508.8,1,1,1,0.83
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-20,501.0,1,1,1,0.58
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-21,499.9,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-22,472.5,1,1,1,0.66
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-23,467.6,1,1,1,0.65
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-24,460.0,1,1,1,0.78
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-01-25,459.0,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-05-25,559.1,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-05-26,481.6,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-05-27,369.9,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-05-28,284.6,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-05-29,213.5,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-05-30,166.0,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-05-31,116.5,1,0,,
+MODIS Terra,Z9,Cadí Nord (2.145 m) - Prat d'Aguiló,2145,2018-06-01,62.6,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-01,0.0,0,1,0,0.0
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-02,0.0,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-03,0.0,0,1,0,0.0
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-04,0.0,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-05,36.0,1,1,1,0.46
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-06,45.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-07,49.2,1,1,1,0.64
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-08,49.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-09,73.2,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-10,79.4,1,1,1,0.67
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-11,70.0,1,1,0,0.38
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-12,68.2,1,1,1,0.74
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-13,60.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-14,58.8,1,1,1,0.58
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-15,53.2,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-16,47.0,1,1,0,0.14
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-17,42.1,1,1,1,0.52
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-18,32.0,1,1,0,0.2
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-19,31.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-20,26.9,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-21,16.1,1,1,0,0.21
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-22,1.2,0,1,0,0.36
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-23,0.0,0,1,1,0.43
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-24,0.0,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-25,28.4,1,1,0,0.16
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-26,10.2,1,1,0,0.0
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-27,0.0,0,1,0,0.0
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-28,0.0,0,1,0,0.0
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-29,0.0,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-11-30,0.0,0,1,0,0.0
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-01,82.6,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-02,63.5,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-03,55.4,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-04,46.9,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-05,42.0,1,1,0,0.35
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-06,39.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-07,39.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-08,34.6,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-09,26.8,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-10,86.2,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-11,129.4,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-12,105.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-13,102.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-14,95.6,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-15,99.6,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-16,98.6,1,1,1,0.71
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-17,130.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-18,130.6,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-19,129.9,1,1,1,0.8
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-20,131.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-21,129.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-22,129.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-23,128.0,1,1,1,0.81
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-24,128.0,1,1,1,0.82
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-25,128.0,1,1,1,0.81
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-26,127.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-27,126.9,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-28,119.9,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-29,128.2,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-30,124.0,1,1,1,0.75
+MODIS Terra,ZB,Salòria (2.451 m),2451,2017-12-31,121.0,1,1,1,0.84
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-01,120.1,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-02,120.8,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-03,118.2,1,1,1,0.81
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-04,114.0,1,1,1,0.84
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-05,110.0,1,1,1,0.82
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-06,113.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-07,96.2,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-08,257.2,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-09,241.9,1,1,1,0.83
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-10,222.0,1,1,1,0.82
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-11,220.4,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-12,141.2,1,1,1,0.74
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-13,122.8,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-14,135.2,1,1,1,0.76
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-15,133.1,1,1,1,0.73
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-16,128.9,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-17,116.9,1,1,1,0.78
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-18,111.0,1,1,1,0.86
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-19,111.0,1,1,1,0.82
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-20,106.2,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-21,92.8,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-22,92.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-23,92.0,1,1,1,0.82
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-24,91.0,1,1,1,0.84
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-25,90.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-27,92.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-28,88.0,1,1,1,0.8
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-29,88.0,1,1,1,0.77
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-30,88.0,1,1,1,0.83
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-01-31,88.0,1,1,1,0.74
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-01,88.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-02,88.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-03,89.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-04,120.4,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-06,410.1,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-07,431.6,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-08,425.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-09,408.4,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-10,92.6,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-11,96.6,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-12,95.0,1,1,1,0.74
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-13,93.8,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-14,94.8,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-15,98.9,1,1,1,0.73
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-16,106.2,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-17,97.4,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-18,175.5,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-19,250.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-20,231.1,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-21,228.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-22,227.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-23,226.0,1,1,1,0.66
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-24,225.0,1,1,1,0.82
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-25,222.0,1,1,1,0.78
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-26,215.2,1,1,1,0.83
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-02-27,206.0,1,1,1,0.79
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-03-22,551.5,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-03-23,549.0,1,1,1,0.78
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-04-03,598.5,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-04-06,594.6,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-04-07,581.4,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-04-26,566.9,1,1,1,0.74
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-04-27,483.1,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-04-28,400.8,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-04-29,446.9,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-04-30,458.8,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-01,442.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-02,435.2,1,1,1,0.72
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-03,513.1,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-04,505.5,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-05,472.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-06,447.4,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-07,405.4,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-08,346.2,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-09,290.4,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-10,220.5,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-11,161.4,1,1,0,0.27
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-12,65.9,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-13,171.6,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-14,174.6,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-15,162.4,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-16,158.9,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-17,130.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-18,108.6,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-19,84.6,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-20,61.0,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-21,32.2,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-22,9.1,1,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-23,0.0,0,1,1,0.57
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-24,0.0,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-25,0.0,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-26,0.0,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-27,0.0,0,1,0,0.39
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-28,0.0,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-29,0.0,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-30,0.0,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-05-31,0.0,0,0,,
+MODIS Terra,ZB,Salòria (2.451 m),2451,2018-06-01,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-01,0.0,0,1,0,0.0
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-02,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-03,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-04,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-05,13.2,1,1,1,0.46
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-06,14.5,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-07,12.2,1,1,0,0.26
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-08,10.5,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-09,19.8,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-10,15.8,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-11,12.6,1,1,0,0.36
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-12,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-13,19.4,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-14,15.0,1,1,0,0.17
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-15,6.6,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-16,0.0,0,1,0,0.0
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-17,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-18,0.0,0,1,0,0.0
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-19,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-20,0.0,0,1,0,0.0
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-21,0.0,0,1,0,0.0
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-22,0.0,0,1,0,0.0
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-23,0.0,0,1,0,0.0
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-24,0.0,0,1,0,0.0
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-25,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-26,0.0,0,1,0,0.0
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-27,0.0,0,1,0,0.0
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-28,0.0,0,1,0,0.0
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-29,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-11-30,10.0,1,1,0,0.19
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-01,17.9,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-02,11.0,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-03,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-04,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-05,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-06,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-07,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-08,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-09,0.0,0,1,0,0.0
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-10,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-11,13.9,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-12,19.0,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-13,17.5,1,1,1,0.72
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-14,13.8,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-15,11.0,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-16,11.0,1,1,1,0.53
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-17,11.6,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-18,11.6,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-19,39.1,1,1,1,0.61
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-20,19.5,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-21,38.6,1,1,1,0.65
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-22,40.8,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-23,27.6,1,1,1,0.77
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-24,23.1,1,1,1,0.7
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-25,22.0,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-26,11.0,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-28,10.0,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-29,20.5,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-30,0.0,0,1,1,0.5
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2017-12-31,0.0,0,1,1,0.62
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-01,0.0,0,1,1,0.51
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-02,14.8,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-03,10.0,1,1,1,0.67
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-04,10.0,1,1,1,0.43
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-05,7.5,1,1,1,0.54
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-06,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-08,482.5,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-09,445.6,1,1,1,0.77
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-10,317.0,1,1,1,0.76
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-11,316.0,1,1,1,0.64
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-12,314.5,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-13,307.1,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-14,303.0,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-15,308.9,1,1,1,0.63
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-16,300.1,1,1,1,0.84
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-17,285.4,1,1,1,0.76
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-18,281.0,1,1,1,0.76
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-19,280.0,1,1,1,0.77
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-20,278.9,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-21,275.5,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-22,254.1,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-23,244.0,1,1,1,0.89
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-24,232.0,1,1,1,0.74
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-25,227.1,1,1,1,0.65
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-27,235.4,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-28,229.4,1,1,1,0.71
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-29,227.6,1,1,1,0.72
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-30,222.8,1,1,1,0.74
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-01-31,221.9,1,1,1,0.67
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-02-01,218.8,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-02-02,222.0,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-02-03,221.0,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-02-04,221.8,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-02-11,589.1,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-02-12,567.6,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-02-13,541.6,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-02-14,549.5,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-02-15,518.4,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-02-16,514.4,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-02-17,491.2,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-02-18,484.2,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-02-19,483.1,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-02-20,477.1,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-02-22,473.6,1,1,1,0.73
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-02-23,471.0,1,1,1,0.76
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-02-24,471.0,1,1,1,0.76
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-02-25,470.6,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-02-26,469.0,1,1,1,0.77
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-02-27,465.5,1,1,1,0.74
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-03-08,587.0,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-03-09,581.1,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-03-10,561.2,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-03-11,553.0,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-03-12,545.8,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-03-14,540.1,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-03-15,594.5,1,1,1,0.7
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-03-16,592.4,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-03-21,591.9,1,1,1,0.8
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-03-22,586.6,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-03-23,582.1,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-04-04,592.4,1,1,1,0.76
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-04-05,584.1,1,1,1,0.63
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-04-06,550.1,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-04-07,520.1,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-04-26,567.6,1,1,1,0.71
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-04-27,517.1,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-04-28,478.0,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-04-30,447.0,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-01,472.2,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-02,463.5,1,1,1,0.71
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-03,446.9,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-04,448.4,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-05,432.4,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-06,396.6,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-07,308.0,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-08,254.1,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-09,166.4,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-10,114.9,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-11,35.2,1,1,1,0.48
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-12,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-13,188.9,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-14,186.6,1,1,1,0.68
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-15,155.2,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-16,118.2,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-17,81.6,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-18,42.6,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-19,6.1,1,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-20,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-21,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-22,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-23,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-24,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-25,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-26,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-27,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-28,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-29,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-30,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-05-31,0.0,0,0,,
+MODIS Terra,ZC,Ulldeter (2.413 m),2413,2018-06-01,0.0,0,0,,
 MODIS Terra,CU,Vielha,1002,2018-11-01,0.0,0,1,0,0.0
 MODIS Terra,CU,Vielha,1002,2018-11-02,0.0,0,0,,
 MODIS Terra,CU,Vielha,1002,2018-11-03,0.0,0,1,0,0.0
