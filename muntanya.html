@@ -156,8 +156,9 @@
     <label>Zona: <select id="a-zona"></select></label>
     <label>Orientació: <select id="a-or"><option value="total">Totes</option><option value="N">Nord</option><option value="E">Est</option><option value="S">Sud</option><option value="O">Oest</option></select></label>
   </div>
-  <div class="m-atles-cont"><canvas id="a-mapa" class="m-atles" height="300"></canvas><div class="m-atles-info" id="a-info">Passa per sobre del gràfic per veure'n el valor.</div></div>
-  <div class="m-atles-eix"><span>oct.</span><span>nov.</span><span>des.</span><span>gen.</span><span>febr.</span><span>març</span><span>abr.</span><span>maig</span><span>juny</span><span>jul.</span></div>
+  <div class="m-atles-cont"><canvas id="a-mapa" class="m-atles" height="300" role="img" aria-label="Superfície nevada per dia i temporada des del 2000"></canvas><div class="m-atles-tip" id="a-tip" hidden></div></div>
+  <div class="m-atles-llegenda"><span>Superfície nevada:</span><span>0 %</span><i class="m-atles-grad" id="a-grad"></i><span>80 % o més</span><span class="m-atles-nd"><i></i>Sense dades</span></div>
+  <p class="m-atles-info">Passa per sobre del gràfic (o toca'l) per veure el valor de cada dia. La marca taronja indica fins on arriben les dades de la temporada en curs.</p>
   <h3 class="m-h3">Calendari típic: probabilitat de trobar-hi neu (2000–2025)</h3>
   <div class="m-setmanes" id="a-setmanes"><p class="carregant">Carregant…</p></div>
   <p class="peu">Probabilitat = % de temporades en què, aquella setmana, més d'un quart de la zona estava nevat. Dades: MODIS MOD10A1/MYD10A1 (500 m), per sobre de 1.000 m.</p>
@@ -196,6 +197,6 @@
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="muntanya.js?v=3"></script>
-<script src="muntanya-seccions.js?v=2"></script>
+<script src="muntanya-seccions.js?v=3"></script>
 </body>
 </html>

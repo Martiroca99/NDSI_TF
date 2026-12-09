@@ -1010,5 +1010,10 @@
  "Si fas servir les dades o els gràfics d'aquest web en un treball, un article o una presentació, cita'l així:": "Si usas los datos o los gráficos de esta web en un trabajo, un artículo o una presentación, cítala así:",
  "Roca Camps, M. (2026). <em>La neu en xifres: superfície nevada del Pirineu de Catalunya</em> [web i conjunt de dades]. https://martiroca99.github.io/nivomarti/ (consultat el dd/mm/aaaa).": "Roca Camps, M. (2026). <em>La neu en xifres: superfície nevada del Pirineu de Catalunya</em> [web y conjunto de datos]. https://martiroca99.github.io/nivomarti/ (consultado el dd/mm/aaaa).",
  "I recorda citar també les fonts originals de les dades (Copernicus, NASA, Meteocat, ICGC, ACA) segons les seves llicències.": "Y recuerda citar también las fuentes originales de los datos (Copernicus, NASA, Meteocat, ICGC, ACA) según sus licencias.",
- "<strong>LinkedIn</strong>: <a href=\"https://www.linkedin.com/in/mart%C3%AD-roca-camps-05831314a/\" target=\"_blank\" rel=\"noopener me\">Martí Roca Camps</a>": "<strong>LinkedIn</strong>: <a href=\"https://www.linkedin.com/in/mart%C3%AD-roca-camps-05831314a/\" target=\"_blank\" rel=\"noopener me\">Martí Roca Camps</a>"
+ "<strong>LinkedIn</strong>: <a href=\"https://www.linkedin.com/in/mart%C3%AD-roca-camps-05831314a/\" target=\"_blank\" rel=\"noopener me\">Martí Roca Camps</a>": "<strong>LinkedIn</strong>: <a href=\"https://www.linkedin.com/in/mart%C3%AD-roca-camps-05831314a/\" target=\"_blank\" rel=\"noopener me\">Martí Roca Camps</a>",
+ "Superfície nevada per dia i temporada des del 2000": "Superficie nevada por día y temporada desde 2000",
+ "Superfície nevada:": "Superficie nevada:",
+ "80 % o més": "80 % o más",
+ "<i></i>Sense dades": "<i></i>Sin datos",
+ "Passa per sobre del gràfic (o toca'l) per veure el valor de cada dia. La marca taronja indica fins on arriben les dades de la temporada en curs.": "Pasa por encima del gráfico (o tócalo) para ver el valor de cada día. La marca naranja indica hasta dónde llegan los datos de la temporada en curso."
 }

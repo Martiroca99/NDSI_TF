@@ -602,8 +602,14 @@ section[hidden] { display: none !important; }
 .m-tria-atles { justify-content: flex-start; margin: 6px 0 10px; }
 .m-atles-cont { position: relative; }
 .m-atles { display: block; width: 100%; cursor: crosshair; }
-.m-atles-info { font-size: .85rem; color: var(--suau); margin-top: 4px; min-height: 1.3em; }
-.m-atles-eix { display: grid; grid-template-columns: repeat(10, 1fr); margin-left: 58px; font-size: .72rem; color: var(--suau); }
+.m-atles-info { font-size: .8rem; color: var(--suau); margin: 2px 0 0; }
+.m-atles-tip { position: absolute; pointer-events: none; z-index: 5; background: var(--fons); color: var(--text, inherit); border: 1px solid var(--targeta-vora); border-radius: 8px; padding: 6px 9px; font-size: .82rem; line-height: 1.35; white-space: nowrap; box-shadow: 0 4px 14px rgba(15,23,42,.18); }
+.m-atles-tip i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.m-atles-llegenda { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 8px 0 0 60px; font-size: .78rem; color: var(--suau); }
+.m-atles-grad { display: inline-block; width: 160px; height: 10px; border-radius: 3px; }
+.m-atles-nd { margin-left: 10px; display: inline-flex; align-items: center; gap: 5px; }
+.m-atles-nd i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; background: rgba(91,100,117,.07); border: 1px solid var(--targeta-vora); }
+@media (max-width: 560px) { .m-atles-llegenda { margin-left: 0; } .m-atles-grad { width: 110px; } }
 .m-h3 { margin: 22px 0 6px; font-size: 1rem; }
 .m-setmanes { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; height: 120px; align-items: end; padding-bottom: 18px; position: relative; }
 .m-setm { position: relative; height: 100%; display: flex; align-items: flex-end; }
