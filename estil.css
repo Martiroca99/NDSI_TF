@@ -671,7 +671,6 @@ section[hidden] { display: none !important; }
 .m-comp-neu2 .m-barra i { background: rgba(31,111,235,.45); }
 .m-comp-neu, .m-comp-neu2 { font-weight: 700; }
 @media (max-width: 560px) { .m-comp-fila { grid-template-columns: 1fr 5.5em; grid-template-areas: "n v" "b b" "s s"; } }
-.nota-tecnica { margin: 18px 0 6px; padding: 12px 16px; border-left: 3px solid var(--neu); background: rgba(31,111,235,.07); border-radius: 0 8px 8px 0; }
 
 /* ---------- Validació (validacio.html) */
 .v-veredicte { font-size: 1.05rem; padding: 12px 16px; border-left: 4px solid var(--neu); background: var(--targeta-a); border-radius: 0 10px 10px 0; }
