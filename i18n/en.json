@@ -755,6 +755,6 @@
  "❄ Pic de la temporada passada": "❄ Last season's peak",
  "💧 Obre la pàgina d'Hidrologia nival →": "💧 Open the Snow hydrology page →",
  "📍 Punt triat al mapa": "📍 Point picked on the map",
- "<strong>Nota tècnica.</strong> El mètode complet, les fonts, les incerteses i la comparació entre sensors (Sentinel-2 i MODIS) i amb la literatura estan descrits a la <a href=\"docs/nota-tecnica-metode.pdf\" target=\"_blank\" rel=\"noopener\">nota tècnica del mètode (PDF, 8 pàgines)</a>.": "<strong>Technical note.</strong> The full method, data sources, uncertainties and the comparison between sensors (Sentinel-2 and MODIS) and with the literature are described in the <a href=\"docs/nota-tecnica-metode.pdf\" target=\"_blank\" rel=\"noopener\">technical note on the method (PDF in Catalan, 8 pages)</a>.",
+ "<strong>Nota tècnica.</strong> El mètode complet, les fonts, les incerteses i la comparació entre sensors (Sentinel-2 i MODIS) i amb la literatura estan descrits a la <a href=\"docs/nota-tecnica-metode.pdf\" target=\"_blank\" rel=\"noopener\">nota tècnica del mètode (PDF)</a>.": "<strong>Technical note.</strong> The full method, data sources, uncertainties and the comparison between sensors (Sentinel-2 and MODIS) and with the literature are described in the <a href=\"docs/nota-tecnica-metode.pdf\" target=\"_blank\" rel=\"noopener\">technical note on the method (PDF in Catalan)</a>.",
  "resolució de l'anàlisi al visor (sèrie automàtica: 30 m)": "analysis resolution in the viewer (automatic series: 30 m)"
 }
