@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=9331c53b"></script>
+  <script src="i18n/en.js?v=eea55eea"></script>
   <script src="i18n/idioma.js?v=1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snow in Numbers · Snow in the Catalan Pyrenees every week</title>
@@ -1117,11 +1117,11 @@
     document.getElementById('tend-sub').textContent = 'De ' + Math.round(v0) + ' dies a ' + Math.round(v1) + ' dies de mitjana segons la tendència (' +
       (canvi < 0 ? '' : '+') + canvi + ' % en ' + (a1 - a0) + ' anys)';
     document.getElementById('tend-text').textContent = 'Cada barra és una temporada (de l\'1 d\'octubre al 31 de juliol): els dies que, de mitjana, un punt del Pirineu català ha estat nevat, segons el satèl·lit MODIS. ' +
-      'En blau, per sobre de la mitjana; en taronja, per sota. La línia discontínua és la tendència' +
-      (Math.abs(tr.z) >= 1.96 ? ', i és estadísticament significativa.' : '; els anys varien molt i encara no és estadísticament clara.');
+      'La línia discontínua és la tendència: en blau, les temporades que queden per sobre de la línia; en taronja, les que queden per sota. ' +
+      (Math.abs(tr.z) >= 1.96 ? 'La tendència és estadísticament significativa.' : 'Els anys varien molt i la tendència encara no és estadísticament clara.');
     var sets = [
       { type: 'bar', label: 'Dies de neu', data: files.map(function (x) { return x.v; }), borderRadius: 3, order: 2,
-        backgroundColor: files.map(function (x) { return !x.complet ? gris + '88' : (x.v >= tr.mitjana ? fred : calid) + 'c0'; }) },
+        backgroundColor: files.map(function (x) { return !x.complet ? gris + '88' : (x.v >= tr.a + tr.b * x.a ? fred : calid) + 'c0'; }) },
       { type: 'line', label: 'Tendència', data: files.map(function (x) { return x.complet ? tr.a + tr.b * x.a : null; }),
         borderColor: text, borderDash: [6, 4], borderWidth: 1.8, pointRadius: 0, order: 1 }
     ];
