@@ -27,6 +27,11 @@ import urllib.request
 
 import ee
 
+try:                    # per aprimar les imatges (opcional: sense Pillow es desen tal com arriben)
+    from PIL import Image
+except ImportError:     # pragma: no cover
+    Image = None
+
 # =====================================================================
 # 0. PARÀMETRES (els mateixos que el visor)
 # =====================================================================
@@ -328,6 +333,7 @@ def mapa_neu(c, data, fitxer, zona=None):
     with open(os.path.join(ARREL, fitxer), 'wb') as f:
         f.write(contingut)
     print('Mapa de neu desat: %s (%s, %d kB).' % (fitxer, data, len(contingut) // 1024))
+    aprima_imatge(fitxer)
 
 
 def baixa_miniatura(imatge, params, fitxer):
@@ -339,6 +345,55 @@ def baixa_miniatura(imatge, params, fitxer):
     with open(os.path.join(ARREL, fitxer), 'wb') as f:
         f.write(contingut)
     print('Desat %s (%d kB).' % (fitxer, len(contingut) // 1024))
+    aprima_imatge(fitxer)
+
+
+def aprima_imatge(fitxer):
+    """Fa més lleugeres les imatges que es publiquen al web (sobretot pel mòbil), sense canviar-ne l'aspecte:
+    PNG amb pocs colors -> PNG de paleta; JPG -> qualitat 82 progressiu (EE el dona a ~95)."""
+    if Image is None:
+        return
+    ruta = os.path.join(ARREL, fitxer)
+    try:
+        abans = os.path.getsize(ruta)
+        im = Image.open(ruta)
+        im.load()
+        tmp = ruta + '.tmp'
+        if im.format == 'PNG':
+            rgba = im.convert('RGBA')
+            colors = rgba.getcolors(256)
+            if not colors or len(colors) < 2:     # una peça buida es deixa igual (la revisió diària vol >3 kB)
+                return
+            colors = [c for _, c in colors]
+            idx = {c: i for i, c in enumerate(colors)}
+            pal = Image.new('P', rgba.size)
+            px = rgba.get_flattened_data() if hasattr(rgba, 'get_flattened_data') else rgba.getdata()
+            pal.putdata([idx[p] for p in px])
+            pal.putpalette([v for c in colors for v in c[:3]])
+            pal.save(tmp, format='PNG', optimize=True, transparency=bytes(c[3] for c in colors))
+        elif im.format == 'JPEG':
+            im.convert('RGB').save(tmp, format='JPEG', quality=82, optimize=True, progressive=True)
+        else:
+            return
+        if os.path.getsize(tmp) < abans:
+            os.replace(tmp, ruta)
+            print('  aprimada %s: %d -> %d kB' % (fitxer, abans // 1024, os.path.getsize(ruta) // 1024))
+        else:
+            os.remove(tmp)
+    except Exception as e:      # aprimar és opcional
+        print('  no s\'ha pogut aprimar %s: %s' % (fitxer, e))
+
+
+def versio_petita(fitxer, desti, ample=900):
+    """Còpia petita d'una imatge (per a la portada al mòbil)."""
+    if Image is None:
+        return
+    try:
+        im = Image.open(os.path.join(ARREL, fitxer)).convert('RGB')
+        im.thumbnail((ample, ample))
+        im.save(os.path.join(ARREL, desti), format='JPEG', quality=78, optimize=True, progressive=True)
+    except Exception as e:
+        print('  no s\'ha pogut fer %s: %s' % (desti, e))
 
 
 def capes_mapa(c, data):
@@ -438,6 +493,7 @@ def mapes_neu(c, data, mapa_vell):
         mapa['anterior'] = mapa_vell['anterior']
     try:
         amb_reintents(lambda: mapa_neu(c, data, mapa['fitxer']), 'mapa de neu', intents=3)
+        versio_petita(mapa['fitxer'], 'dades/mapa_neu_petit.jpg')
     except Exception as e:      # el mapa és opcional
         print('No s\'ha pogut fer el mapa de neu: %s' % e)
         return mapa_vell

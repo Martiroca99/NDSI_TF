@@ -199,10 +199,8 @@
 
   // ---------- Mapa per triar ----------
   function capaNeu(m) {
-    var v = '?v=' + encodeURIComponent(m.data), op = { opacity: 0.85, className: 'capa-neu', attribution: 'Neu: Sentinel-2 © Copernicus' };
-    return (m.capes.neu_parts && m.capes.neu_parts.length)
-      ? L.featureGroup(m.capes.neu_parts.map(function (p, i) { return L.imageOverlay(p.fitxer + v, p.limits, i ? { opacity: 0.85 } : op); }))
-      : L.imageOverlay(m.capes.neu + v, m.limits, op);
+    // A vista general una sola imatge; les peces de 20 m només en apropar-s'hi (comu.js)
+    return window.capaNeu(m, { opacity: 0.85, className: 'capa-neu', attribution: 'Neu: Sentinel-2 © Copernicus' });
   }
   function creaMapaTria() {
     mapaTria = L.map('m-mapa', { scrollWheelZoom: false, zoomSnap: 0.25, maxZoom: 15 });
