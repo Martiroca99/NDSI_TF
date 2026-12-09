@@ -22,7 +22,7 @@ WEB = os.environ.get('WEB_URL', 'https://martiroca99.github.io/nivomarti/').rstr
 REPO = os.environ.get('GITHUB_REPOSITORY', 'Martiroca99/nivomarti')
 TOKEN = os.environ.get('GITHUB_TOKEN', '')
 # Gràfics que depenen de fonts externes (XEMA...): si són buits és un avís, no un error nostre
-CANVAS_EXTERNS = {'g-est'}
+CANVAS_EXTERNS = {'g-est', 'cp-graf'}   # gruix XEMA; previsió de cota a 7 dies (Open-Meteo)
 AVUI = dt.datetime.now(dt.timezone.utc)
 
 informe = {'data': AVUI.strftime('%Y-%m-%dT%H:%MZ'), 'errors': [], 'avisos': [], 'ok': [], 'detalls': {}}
@@ -328,7 +328,8 @@ def revisa_pagines():
     except ImportError:
         avis('web', 'Playwright no instal·lat: no es revisen les pàgines')
         return
-    pagines = ['', 'clima.html', 'com-funciona.html']
+    # Totes les pàgines en català i la portada en castellà i anglès (traductor al navegador)
+    pagines = ['', 'clima.html', 'muntanya.html', 'hidrologia.html', 'com-funciona.html', 'validacio.html', 'sobre.html', 'es/', 'en/']
     detalls = {}
     with sync_playwright() as p:
         nav = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None)

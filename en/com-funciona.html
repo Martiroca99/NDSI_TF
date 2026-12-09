@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=c6f5c65a"></script>
+  <script src="i18n/en.js?v=ee68fd7c"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How it works · Snow in Numbers</title>
@@ -149,6 +149,7 @@
     <li>Strong terrain shadows (north-facing slopes in winter) can reduce detection.</li>
     <li>The area estimated under cloud assumes the hidden part behaves like the visible part of the same band.</li>
     <li>Sentinel-2 passes every 5 days, but many days are cloudy: only days with at least half of the area visible are used, and between two images the charts join the points.</li>
+    <li>The “% vs. usual” on the home page is calculated with Sentinel-2 and the seasons since 2017; the one on Climate and trends, with MODIS and the seasons since 2000. Because resolution and reference period differ, the two figures may not match.</li>
     <li>The satellite sees whether there is snow, not how much: snow depth can only be measured at stations.</li>
     <li>The 50 % snow line is only given when there is enough snow (≥ 2 % of the area) and the fit is good (R² ≥ 0.7). If no band reaches 50 %, the altitude where snow starts is shown instead (first band with 20 % snow cover).</li>
   </ul>
