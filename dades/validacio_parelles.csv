@@ -7491,7 +7491,7 @@ Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2025-12-05,3.0,1,1,0,0.461
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2025-12-07,2.5,1,1,0,0.206
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2025-12-09,2.0,1,1,0,0.857
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2025-12-10,2.0,1,1,0,0.176
-Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2025-12-12,2.0,1,1,0,0.882
+Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2025-12-12,2.0,1,1,1,0.882
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2025-12-15,9.0,1,0,,0.466
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2025-12-17,18.0,1,1,1,0.892
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2025-12-19,17.0,1,1,1,0.898
@@ -7500,14 +7500,14 @@ Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2025-12-22,46.2,1,0,,0.491
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2025-12-25,51.5,1,0,,0.279
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2025-12-27,70.8,1,0,,0.367
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2025-12-29,76.0,1,1,1,0.937
-Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2025-12-30,73.0,1,1,0,0.91
+Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2025-12-30,73.0,1,1,1,0.91
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-01-01,71.0,1,1,1,0.835
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-01-04,69.0,1,0,,0.227
-Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-01-06,70.0,1,1,0,0.905
+Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-01-06,70.0,1,1,1,0.905
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-01-08,70.0,1,1,1,0.885
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-01-09,70.0,1,0,,0.354
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-01-11,72.0,1,1,1,0.719
-Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-01-14,70.0,1,1,0,0.921
+Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-01-14,70.0,1,1,1,0.921
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-01-16,68.5,1,0,,0.334
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-01-19,132.1,1,0,,0.576
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-01-21,160.8,1,1,1,0.619
