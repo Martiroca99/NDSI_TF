@@ -1055,5 +1055,12 @@
  "per sota de l'habitual": "por debajo de lo habitual",
  "<i class=\"l-ara\"></i>Aquesta temporada": "<i class=\"l-ara\"></i>Esta temporada",
  "<i class=\"l-mitj\"></i>Mitjana": "<i class=\"l-mitj\"></i>Media",
- "<i class=\"l-rang\"></i>Mínim–màxim": "<i class=\"l-rang\"></i>Mínimo–máximo"
+ "<i class=\"l-rang\"></i>Mínim–màxim": "<i class=\"l-rang\"></i>Mínimo–máximo",
+ "La temporada setmana a setmana": "La temporada semana a semana",
+ "Neu detectada la setmana triada": "Nieve detectada en la semana elegida",
+ "Setmana de la temporada": "Semana de la temporada",
+ "sense cap imatge clara": "sin ninguna imagen despejada",
+ "km² amb neu": "km² con nieve",
+ "Cada setmana mostra l'última observació sense núvols de cada punt dels 14 dies anteriors (Sentinel-2).": "Cada semana muestra la última observación sin nubes de cada punto en los 14 días anteriores (Sentinel-2).",
+ "<i class=\"m-neu tl-neu\"></i> neu <span><i class=\"m-dubte\"></i> sense cap imatge clara</span>": "<i class=\"m-neu tl-neu\"></i> nieve <span><i class=\"m-dubte\"></i> sin ninguna imagen despejada</span>"
 }

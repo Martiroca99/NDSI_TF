@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=b6669bf7"></script>
+  <script src="i18n/en.js?v=7ae4ebb4"></script>
   <script src="i18n/idioma.js?v=1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snow in Numbers · Snow in the Catalan Pyrenees every week</title>
@@ -175,6 +175,26 @@
       <div class="linia"></div>
       <input type="range" min="0" max="100" value="50" aria-label="Comparison slider position">
     </div>
+  </div>
+
+  <div class="tl-bloc" id="tl-bloc" hidden>
+    <div class="barra">
+      <h3>The season week by week</h3>
+      <div class="accions"><button type="button" class="boto-play" id="tl-play" aria-pressed="false">▶ Play</button>
+      <label>Season: <select id="tl-temporada"></select></label></div>
+    </div>
+    <div class="tl-marc" id="tl-marc">
+      <img class="tl-fons" id="tl-fons" alt="" decoding="async">
+      <img class="tl-capa" id="tl-capa" alt="Snow detected in the selected week" decoding="async">
+      <span class="tl-rotul" id="tl-rotul"><b id="tl-data">–</b> <span id="tl-xifra"></span></span>
+      <span class="tl-carrega" id="tl-carrega" hidden>Loading…</span>
+    </div>
+    <div class="tl-control">
+      <input type="range" id="tl-lliscador" min="0" max="0" value="0" step="1" aria-label="Week of the season">
+      <div class="tl-eix"><span id="tl-ini"></span><span id="tl-fi"></span></div>
+    </div>
+    <p class="nota-grafic tl-nota"><span class="llegenda-mapa"><i class="m-neu tl-neu"></i> snow <span><i class="m-dubte"></i> no clear image</span></span>
+      <span>Each week shows the latest cloud-free observation of every point over the previous 14 days (Sentinel-2).</span></p>
   </div>
 
   <div class="barra" style="margin-top:18px">
@@ -1325,5 +1345,6 @@
 })();
 </script>
 <script src="observacio.js?v=3"></script>
+<script src="timelapse.js?v=1" defer></script>
 </body>
 </html>
