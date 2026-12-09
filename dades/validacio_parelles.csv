@@ -8026,12 +8026,12 @@ Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-11-20,0.0,0,1,0,0.346
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-11-22,0.0,0,1,0,0.722
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-11-24,0.0,0,0,,-0.049
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-11-25,1.8,0,0,,0.422
-Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-11-27,2.0,1,1,0,0.929
-Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-11-30,2.0,1,1,0,0.924
+Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-11-27,2.0,1,1,1,0.929
+Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-11-30,2.0,1,1,1,0.924
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-12-02,1.2,0,1,0,0.856
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-12-04,1.0,0,0,,-0.037
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-12-05,1.1,0,1,0,0.714
-Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-12-07,12.8,1,1,0,0.933
+Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-12-07,12.8,1,1,1,0.933
 Sentinel-2,ZB,Salòria,2451,2026-11-02,0.0,0,1,0,-0.387
 Sentinel-2,ZB,Salòria,2451,2026-11-04,7.9,1,0,,0.186
 Sentinel-2,ZB,Salòria,2451,2026-11-05,7.0,1,0,,0.112
