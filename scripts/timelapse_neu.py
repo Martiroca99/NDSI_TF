@@ -108,7 +108,7 @@ def fotograma(c, diumenge, lim, mida, fitxer):
         vist.unmask(0).multiply(c['area_ha']).rename('vist_ha'),
         c['area_ha'].rename('total_ha'),
     ]).updateMask(c['dins_rang'])
-    res = pila.reduceRegion(reducer=ee.Reducer.sum(), geometry=c['geom'], scale=100, crs=an.CRS,
+    res = pila.reduceRegion(reducer=ee.Reducer.sum(), geometry=c['geom'], scale=200, crs=an.CRS,
                             maxPixels=1e12, tileScale=8).getInfo()
     total = res.get('total_ha') or 0
     return {'neu_ha': round(res.get('neu_ha') or 0),
@@ -142,6 +142,7 @@ def main():
     if not dies:
         return 0
 
+    os.makedirs(os.path.join(DIR, str(any_)), exist_ok=True)
     an.inicia_ee()
     c = an.capes()
     lim, mida = limits_i_mida(c)
@@ -156,7 +157,6 @@ def main():
     desa_index(idx)
 
     vells = {f['d']: f for f in idx['temporades'].get(str(any_), [])}
-    os.makedirs(os.path.join(DIR, str(any_)), exist_ok=True)
     fotos, errors = [], 0
     for d in dies:
         data = d.isoformat()

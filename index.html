@@ -156,6 +156,26 @@
     </div>
   </div>
 
+  <div class="tl-bloc" id="tl-bloc" hidden>
+    <div class="barra">
+      <h3>La temporada setmana a setmana</h3>
+      <div class="accions"><button type="button" class="boto-play" id="tl-play" aria-pressed="false">▶ Reprodueix</button>
+      <label>Temporada: <select id="tl-temporada"></select></label></div>
+    </div>
+    <div class="tl-marc" id="tl-marc">
+      <img class="tl-fons" id="tl-fons" alt="" decoding="async">
+      <img class="tl-capa" id="tl-capa" alt="Neu detectada la setmana triada" decoding="async">
+      <span class="tl-rotul" id="tl-rotul"><b id="tl-data">–</b> <span id="tl-xifra"></span></span>
+      <span class="tl-carrega" id="tl-carrega" hidden>Carregant…</span>
+    </div>
+    <div class="tl-control">
+      <input type="range" id="tl-lliscador" min="0" max="0" value="0" step="1" aria-label="Setmana de la temporada">
+      <div class="tl-eix"><span id="tl-ini"></span><span id="tl-fi"></span></div>
+    </div>
+    <p class="nota-grafic tl-nota"><span class="llegenda-mapa"><i class="m-neu tl-neu"></i> neu <span><i class="m-dubte"></i> sense cap imatge clara</span></span>
+      <span>Cada setmana mostra l'última observació sense núvols de cada punt dels 14 dies anteriors (Sentinel-2).</span></p>
+  </div>
+
   <div class="barra" style="margin-top:18px">
     <h2 style="margin-top:.4em">Evolució de la temporada <span class="zona-evol" id="zona-evol"></span></h2>
     <div class="accions"><button type="button" class="boto-play" id="play-temp" aria-pressed="false">▶ Reprodueix</button>
@@ -1148,5 +1168,6 @@
 })();
 </script>
 <script src="observacio.js?v=3"></script>
+<script src="timelapse.js?v=1" defer></script>
 </body>
 </html>
