@@ -181,3 +181,10 @@ window.netejaGruix = function (punts, op) {
     peu.appendChild(el);
   }).catch(function () {});
 })();
+
+// Mòbil: el menú de pàgines llisca en una fila; posa la pàgina actual a la vista
+(function () {
+  var fila = document.querySelector('nav .pagines'), act = fila && fila.querySelector('[aria-current="page"]');
+  if (!act || fila.scrollWidth <= fila.clientWidth) return;
+  fila.scrollLeft = Math.max(0, act.offsetLeft - fila.offsetLeft - 16);
+})();
