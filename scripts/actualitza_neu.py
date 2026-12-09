@@ -58,11 +58,13 @@ NEU_OMBRA = {'ndsi': 0.6, 'nir': 0.04, 'verd': 0.03}
 NEU_OMBRA_PROFUNDA = {'ndsi': 0.88, 'swir_max': 0.006, 'verd': 0.04}
 # Neu barrejada amb roca (diagnosi 7 des. 2026: píxels blancs i clars amb NDSI 0,2-0,5 i SWIR 0,2-0,3).
 NEU_BARREJA = {'ndsi': 0.4, 'vermell': 0.2}
-# Clapes de neu (només al mapa, no compten a les xifres)
-CLAPES = {'ndsi': 0.2, 'verd': 0.3, 'vermell': 0.2}
+# Clapes de neu (només al mapa, no compten a les xifres): píxels brillants amb NDSI >= 0,1 que no arriben a neu.
+# Són neu barrejada amb roca o amb arbres esparsos (p. ex. Malniu) i, en conjunt, a 4 de cada 10 hi ha neu a terra
+# segons les estacions XEMA (validació des. 2026), davant d'1 de cada 10 a la resta de píxels sense neu.
+CLAPES = {'ndsi': 0.1, 'verd': 0.2, 'vermell': 0.2}
 COLOR_CLAPES = '93c5fd'
 VERSIO_MASCARA = 5          # 5: neu a l'ombra profunda i llindar de bosc 0,4 (des. 2026)
-VERSIO_MAPA = 6
+VERSIO_MAPA = 7             # 7: clapes més àmplies i el mapa es refà quan canvia VERSIO_MASCARA
 MIDA_PIXEL_NEU = 20         # m per píxel de la capa de neu del mapa interactiu (la banda B11 és de 20 m)
 MAX_PECA = 3000             # píxels màxims per costat de cada peça          # augmenta-la força a refer el mapa (p. ex. si canvia el dibuix)
 COTA_MIN, COTA_MAX, PAS = 1000, 3200, 100
@@ -271,9 +273,9 @@ def es_neu(image, c):
 
 
 def clapes_neu(image, c):
-    """Només per al mapa: píxels blancs i brillants amb NDSI 0,2-0,4 (neu en clapes, part del píxel és roca)."""
+    """Només per al mapa: píxels brillants amb NDSI >= 0,1 que no arriben a neu (neu en clapes, part del píxel és roca o arbres)."""
     ndsi = image.normalizedDifference(['B3', 'B11'])
-    return (ndsi.gte(CLAPES['ndsi']).And(image.select('B3').gt(CLAPES['verd']))
+    return (ndsi.gte(CLAPES['ndsi']).And(image.select('B3').gte(CLAPES['verd']))
             .And(image.select('B4').gt(CLAPES['vermell'])).And(es_neu(image, c).Not()))
 
 
@@ -483,7 +485,7 @@ def zones_geojson(c):
 def mapes_neu(c, data, mapa_vell):
     """Mapa de tota l'àrea i un d'ampliat per a cada zona. Si un falla, es conserva l'anterior."""
     vell = mapa_vell if mapa_vell and mapa_vell.get('data') == data else {}
-    mapa = {'fitxer': 'dades/mapa_neu.jpg', 'data': data, 'm': VERSIO_MAPA,
+    mapa = {'fitxer': 'dades/mapa_neu.jpg', 'data': data, 'm': VERSIO_MAPA, 'mm': VERSIO_MASCARA,
             'zones': dict(vell.get('zones') or {})}
     # La imatge anterior es guarda per al comparador "abans / ara"
     if mapa_vell and mapa_vell.get('data') and mapa_vell['data'] != data:
@@ -798,6 +800,7 @@ def main():
         actual['mapa'] = mapa_vell
         if (not mapa_vell or mapa_vell.get('data') != actual['data'] or not mapa_vell.get('zones')
                 or not mapa_vell.get('capes') or mapa_vell.get('m') != VERSIO_MAPA
+                or mapa_vell.get('mm') != VERSIO_MASCARA            # la regla de neu ha canviat: el mapa també
                 or not os.path.exists(F_MAPA)):
             actual['mapa'] = mapes_neu(c, actual['data'], mapa_vell)
         if not actual.get('mapa'):
