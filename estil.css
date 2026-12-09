@@ -899,3 +899,9 @@ footer .peu-llicencia time { color: #fff; font-weight: 600; }
 [data-tema="fosc"] .menu-comparteix a:hover, [data-tema="fosc"] .menu-comparteix button:hover { background: #1d3358; }
 @media (prefers-color-scheme: dark) { :root:not([data-tema="clar"]) .menu-comparteix { background: #13243f; color: #e5edf8; }
   :root:not([data-tema="clar"]) .menu-comparteix a:hover, :root:not([data-tema="clar"]) .menu-comparteix button:hover { background: #1d3358; } }
+/* Descàrrega dels mapes del timelapse (timelapse.js) */
+.tl-baixa { margin: 4px 0 0; font-size: .82rem; color: var(--suau); }
+.tl-baixa button { font: inherit; color: var(--neu); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.tl-baixa button:hover { text-decoration-thickness: 2px; }
+.tl-baixa button:disabled { color: var(--suau); cursor: progress; text-decoration: none; }
+.tl-baixa-estat:not(:empty)::before { content: '· '; }

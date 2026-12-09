@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=01b2eda8"></script>
+  <script src="i18n/es.js?v=c148cbd9"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La nieve en cifras · Nieve en el Pirineo de Cataluña cada semana</title>
@@ -30,7 +30,7 @@
   </script>
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=23">
+  <link rel="stylesheet" href="estil.css?v=24">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/">
@@ -195,6 +195,7 @@
     </div>
     <p class="nota-grafic tl-nota"><span class="llegenda-mapa"><i class="m-neu tl-neu"></i> nieve <span><i class="m-dubte"></i> sin ninguna imagen despejada</span></span>
       <span>Cada semana muestra la última observación sin nubes de cada punto en los 14 días anteriores (Sentinel-2).</span></p>
+    <p class="tl-baixa" id="tl-baixa">⬇ Descarga: <button type="button" id="tl-baixa-png">esta semana (PNG)</button> · <button type="button" id="tl-baixa-zip">toda la temporada (ZIP)</button> <span class="tl-baixa-estat" id="tl-baixa-estat" aria-live="polite"></span></p>
   </div>
 
   <div class="barra" style="margin-top:18px">
@@ -1399,6 +1400,6 @@
 })();
 </script>
 <script src="observacio.js?v=4"></script>
-<script src="timelapse.js?v=1" defer></script>
+<script src="timelapse.js?v=2" defer></script>
 </body>
 </html>
