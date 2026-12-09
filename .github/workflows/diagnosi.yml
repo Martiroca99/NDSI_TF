@@ -13,6 +13,10 @@ on:
         description: "Dia a diagnosticar (AAAA-MM-DD)"
         required: false
         default: '2026-12-07'
+      regio:
+        description: "Opcional: caixa oest,sud,est,nord (graus) per a la diagnosi d'una regió"
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -32,4 +36,9 @@ jobs:
         env:
           EE_SERVICE_ACCOUNT_KEY: ${{ secrets.EE_SERVICE_ACCOUNT_KEY }}
           EE_PROJECT: ${{ secrets.EE_PROJECT }}
-        run: python scripts/diagnosi_neu.py "${{ github.event.inputs.data || '2026-12-07' }}"
+        run: |
+          if [ -n "${{ github.event.inputs.regio }}" ]; then
+            python scripts/diagnosi_regio.py "${{ github.event.inputs.data }}" "${{ github.event.inputs.regio }}"
+          else
+            python scripts/diagnosi_neu.py "${{ github.event.inputs.data || '2026-12-07' }}"
+          fi
