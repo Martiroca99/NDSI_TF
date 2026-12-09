@@ -881,3 +881,21 @@ footer .peu-llicencia time { color: #fff; font-weight: 600; }
 .boto-csv:hover { background: color-mix(in srgb, var(--neu) 10%, transparent); }
 .boto-csv[disabled] { opacity: .6; cursor: progress; }
 .llista-csv select { font: inherit; font-size: .88rem; margin-left: 6px; }
+
+/* Compartir (comu.js) */
+.boto-comparteix { display: inline-flex; vertical-align: middle; margin-left: 6px; padding: 3px; border: 0; border-radius: 6px;
+  background: none; color: inherit; opacity: .45; cursor: pointer; transition: opacity .15s, background .15s; }
+.cap-grafic h3 + .boto-comparteix { margin: 0 auto 0 -8px; }
+.boto-comparteix:hover, .boto-comparteix:focus-visible { opacity: 1; background: rgba(127, 127, 127, .14); }
+.comparteix-peu { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 4px; padding: 4px 12px; border: 1px solid rgba(143, 193, 255, .35);
+  border-radius: 999px; background: none; color: #d6e6ff; font: inherit; font-size: .85rem; cursor: pointer; line-height: 1.6; }
+.comparteix-peu:hover { color: #fff; border-color: #fff; }
+.menu-comparteix { position: absolute; z-index: 2000; display: flex; flex-direction: column; min-width: 190px; padding: 6px;
+  background: #fff; color: #1f2937; border-radius: 10px; box-shadow: 0 10px 30px rgba(8, 24, 49, .25); font-size: .88rem; }
+.menu-comparteix a, .menu-comparteix button { display: block; padding: 7px 10px; border: 0; border-radius: 6px; background: none;
+  color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.menu-comparteix a:hover, .menu-comparteix button:hover { background: #eef4fc; }
+[data-tema="fosc"] .menu-comparteix { background: #13243f; color: #e5edf8; }
+[data-tema="fosc"] .menu-comparteix a:hover, [data-tema="fosc"] .menu-comparteix button:hover { background: #1d3358; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="clar"]) .menu-comparteix { background: #13243f; color: #e5edf8; }
+  :root:not([data-tema="clar"]) .menu-comparteix a:hover, :root:not([data-tema="clar"]) .menu-comparteix button:hover { background: #1d3358; } }

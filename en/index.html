@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=7a5d2cf5"></script>
+  <script src="i18n/en.js?v=aaf624fa"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snow in Numbers · Snow in the Catalan Pyrenees every week</title>
@@ -17,20 +17,20 @@
   <meta property="og:title" content="Snow in Numbers · Area, snow line and aspect">
   <meta property="og:description" content="Snow-covered area, snow line and aspect in the Catalan Pyrenees, updated every week with Sentinel-2 images.">
   <meta property="og:url" content="https://martiroca99.github.io/nivomarti/en/">
-  <meta property="og:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta property="og:image" content="https://martiroca99.github.io/nivomarti/img/og_en.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Snow in Numbers: snowy mountains under a blue night sky">
+  <meta property="og:image:alt" content="Snow in Numbers: snow-covered area, comparison with usual and snow line from the latest Sentinel-2 image in the Catalan Pyrenees">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Snow in Numbers · Area, snow line and aspect">
   <meta name="twitter:description" content="Snow-covered area, snow line and aspect in the Catalan Pyrenees, updated every week with Sentinel-2 images.">
-  <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og_en.jpg">
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://martiroca99.github.io/nivomarti/#web", "name": "Snow in Numbers", "alternateName": "Snow in Numbers", "url": "https://martiroca99.github.io/nivomarti/", "inLanguage": "en", "description": "Snow in the Catalan Pyrenees in numbers: snow-covered area, snow line and aspect every week from Sentinel-2 images."}, {"@type": "Dataset", "name": "Snow in Numbers: snow-covered area of the Catalan Pyrenees", "description": "Snow-covered area, snow line and aspect in the Catalan Pyrenees, calculated every week from Sentinel-2 images (NDSI index) and Google Earth Engine, with a MODIS historical series since 2000.", "url": "https://martiroca99.github.io/nivomarti/", "inLanguage": "en", "isAccessibleForFree": true, "keywords": ["snow", "Pyrenees", "Catalonia", "snow line", "Sentinel-2", "NDSI", "MODIS"], "spatialCoverage": {"@type": "Place", "name": "Catalan Pyrenees"}, "temporalCoverage": "2000/..", "creator": {"@type": "Person", "@id": "https://martiroca99.github.io/nivomarti/sobre.html#autor", "name": "Martí Roca Camps", "url": "https://martiroca99.github.io/nivomarti/sobre.html"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/", "version": "1.2", "creditText": "Roca Camps, M. (2026). La neu en xifres: superfície nevada del Pirineu de Catalunya (mètode v1.2). https://martiroca99.github.io/nivomarti/", "copyrightHolder": {"@id": "https://martiroca99.github.io/nivomarti/sobre.html#autor"}, "isBasedOn": [{"@type": "Dataset", "name": "Copernicus Sentinel-2", "url": "https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-2"}, {"@type": "Dataset", "name": "MODIS MOD10A1/MYD10A1 Snow Cover (NASA)", "url": "https://nsidc.org/data/mod10a1"}, {"@type": "Dataset", "name": "ERA5-Land (ECMWF / Copernicus Climate Change Service)", "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land"}, {"@type": "Dataset", "name": "XEMA, Servei Meteorològic de Catalunya", "url": "https://analisi.transparenciacatalunya.cat/"}, {"@type": "Dataset", "name": "InfoGruixNEU and Avalanche Danger Bulletin (ICGC)", "url": "https://www.icgc.cat/"}]}]}
   </script>
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=22">
+  <link rel="stylesheet" href="estil.css?v=23">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/">
@@ -155,7 +155,7 @@
           <div class="fz-mesos" id="fz-mesos" aria-hidden="true"></div>
           <div class="fz-llegenda"><span><i class="l-ara"></i>This season</span><span><i class="l-mitj"></i>Mean</span><span><i class="l-rang"></i>Min–max</span></div>
         </div>
-        <div class="fz-accions"><button type="button" id="fz-grafics">All charts for this zone ↓</button><a id="fz-clima" href="en/clima.html">This zone since 2000 →</a></div>
+        <div class="fz-accions"><button type="button" id="fz-grafics">All charts for this zone ↓</button><a id="fz-clima" href="en/clima.html">This zone since 2000 →</a><button type="button" id="fz-comparteix">Share this area</button></div>
       </div>
     </div>
     <a id="mapa-enllac" target="_blank" rel="noopener"><img id="mapa-img" alt="Map of the snow detected in the latest satellite image" loading="lazy"></a>
@@ -342,7 +342,7 @@
 </footer>
 
 
-<script src="comu.js?v=11"></script>
+<script src="comu.js?v=12"></script>
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
@@ -464,6 +464,12 @@
       ((serie.parametres || {}).escala_m || 30) + ' m, dies amb almenys un ' + Math.round(((serie.parametres || {}).min_visible || 0.5) * 100) +
       ' % de l\'àrea visible). La cota de neu només es mostra quan hi ha almenys un 2 % de superfície nevada i l\'ajust té R² ≥ 0,7. Darrera actualització: ' + (serie.actualitzat || '–').replace('T', ' ').replace('Z', ' UTC') + '.';
     document.getElementById('sel-dia').addEventListener('change', function (e) { diaTriat = e.target.value; pintaPerfil(); });
+    // Enllaç compartit a una zona (#zona=...): obre'n la fitxa al mapa
+    var hz = location.hash.match(/zona=([^&]+)/), zh = hz && decodeURIComponent(hz[1]);
+    if (zh && actual.zones && actual.zones[zh] && [].some.call(document.getElementById('sel-zona').options, function (o) { return o.value === zh; })) {
+      document.getElementById('sel-zona').value = zh; fitxaOberta = zh;
+      setTimeout(function () { var mn = document.getElementById('mapa-neu'); if (mn && !mn.hidden) { mn.scrollIntoView({ block: 'center' }); } }, 400);
+    }
     pinta();
     carrega('dades/perfils.json').then(function (p) { perfils = p; clauPerfil = ''; pinta(); }).catch(function () {});
   }).catch(function () { /* sense dades: la secció queda amagada */ });
@@ -1256,6 +1262,12 @@
     if (fz) { fz.hidden = true; }
   }
   document.getElementById('fz-tanca').addEventListener('click', tancaFitxa);
+  // Compartir la fitxa: enllaç index.html#zona=... que l'obre directament (comu.js)
+  document.getElementById('fz-comparteix').addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (!fitxaOberta || !window.comparteix) { return; }
+    window.comparteix(this, location.href.split('#')[0] + '#zona=' + encodeURIComponent(fitxaOberta), netejaNom(fitxaOberta));
+  });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fitxaOberta) { tancaFitxa(); } });
   document.getElementById('fz-grafics').addEventListener('click', function () {
     document.getElementById('zona-evol').closest('.barra').scrollIntoView({ behavior: 'smooth', block: 'start' });
