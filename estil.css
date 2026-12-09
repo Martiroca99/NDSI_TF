@@ -652,6 +652,31 @@ section[hidden] { display: none !important; }
 .cam-obre { flex: none; color: var(--suau); }
 .cam-enllac:hover .cam-obre { color: var(--neu); }
 
+/* A la muntanya · cota de neu prevista (7 dies) */
+.m-cp-dies { grid-template-columns: repeat(auto-fit, minmax(min(118px, 100%), 1fr)); margin-bottom: 14px; }
+.m-cp-dies .m-linia b { color: var(--text); font-weight: 700; }
+.m-cp-lloc { height: 300px !important; }
+.m-cp-taula-cont { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--targeta-vora); border-radius: 10px; background: var(--targeta-b); }
+.m-cp-taula { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.m-cp-taula th, .m-cp-taula td { padding: 7px 8px; text-align: center; border-bottom: 1px solid var(--targeta-vora); white-space: nowrap; }
+.m-cp-taula thead th { font-weight: 700; color: var(--suau); font-size: .78rem; }
+.m-cp-taula tbody th { text-align: left; font-weight: 600; white-space: normal; min-width: 9em; }
+.m-cp-taula tbody tr { cursor: pointer; }
+.m-cp-taula tbody tr:hover th, .m-cp-taula tbody tr.actiu th { color: var(--neu); }
+.m-cp-taula tbody tr.actiu th { box-shadow: inset 3px 0 0 var(--neu); }
+.m-cp-taula td b { display: block; }
+.m-cp-taula td small { display: block; opacity: .75; font-size: .74rem; }
+.m-cp-taula td.tot { font-weight: 800; }
+.m-cp-taula tbody tr:last-child th, .m-cp-taula tbody tr:last-child td { border-bottom: 0; }
+@media (max-width: 700px) { .m-cp-lloc { height: 250px !important; } }
+@media (max-width: 700px) {
+  .m-cp-dies { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 6px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+  .m-cp-dies .m-dia { flex: 0 0 132px; padding: 10px 8px; scroll-snap-align: start; }
+  .m-cp-dies .m-neu-nova { font-size: 1.25rem; }
+  .m-cp-taula tbody th { position: sticky; left: 0; z-index: 1; background: var(--targeta-b); min-width: 7.5em; font-size: .8rem; }
+  .m-cp-taula thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--targeta-b); }
+}
+
 /* La temporada setmana a setmana (timelapse.js) */
 .tl-bloc { margin: 18px 0 0; }
 .tl-bloc .barra h3 { margin: 0; }

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=3557ac89"></script>
+  <script src="i18n/en.js?v=405be383"></script>
   <script src="i18n/idioma.js?v=1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>In the mountains · Snow in Numbers</title>
@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
   <meta name="theme-color" content="#12345f">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=13">
+  <link rel="stylesheet" href="estil.css?v=15">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/muntanya.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/muntanya.html">
@@ -44,7 +44,7 @@
     <!-- idiomes:selector --><div class="idiomes" role="navigation" aria-label="Idioma · Language"><a href="muntanya.html" hreflang="ca" lang="ca" title="Català">CA</a><a href="es/muntanya.html" hreflang="es" lang="es" title="Español">ES</a><a href="en/muntanya.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a></div><!-- /idiomes:selector -->
     <h1>In the mountains</h1>
     <p class="subtitol">Will there be snow where you're going?</p>
-    <p class="tecnic">Summits, ski resorts and huts · snow from satellite · snow line by aspect · depth · avalanches · webcam · forecast</p>
+    <p class="tecnic">Peaks, ski resorts and huts · satellite snow · snow line by aspect · depth · avalanches · webcam · forecast · 7-day snow line</p>
     <nav>
       <div class="pagines" aria-label="Site pages">
         <a class="pag" href="en/">Snow in Numbers</a>
@@ -60,6 +60,7 @@
         <a href="en/muntanya.html#fitxa">The card</a>
         <a href="en/muntanya.html#previsio">Forecast</a>
         <a href="en/muntanya.html#avui">Where there is snow today</a>
+        <a href="en/muntanya.html#cota-prev">Snow line forecast</a>
         <a href="en/muntanya.html#atles">Atlas</a>
         <a href="en/muntanya.html#allaus">Avalanches</a>
         <a href="en/hidrologia.html">Snow and water →</a>
@@ -153,6 +154,23 @@
   <div class="m-ranquing" id="r-llista"><p class="carregant">Loading…</p></div>
 </section>
 
+<section class="dades revela" id="cota-prev">
+  <h2>The snow line over the next 7 days</h2>
+  <p class="intro-clima">How the snow line will rise or fall and how much new snow may fall in each zone of the Catalan Pyrenees over the week, according to the weather model. The snow line is estimated about 300 m below the 0 °C isotherm, and it only matters when there is precipitation.</p>
+  <div class="barra m-tria-atles">
+    <label>Zone: <select id="cp-zona"></select></label>
+    <label>New snow at: <select id="cp-alt"><option value="1500">1.500 m</option><option value="2000" selected>2.000 m</option><option value="2500">2.500 m</option></select></label>
+  </div>
+  <div class="m-dies m-cp-dies" id="cp-dies"><p class="carregant">Loading the forecast…</p></div>
+  <div class="grafics">
+    <div class="grafic ample"><h3 id="cp-t">Forecast snow line, hour by hour</h3><div class="lloc m-cp-lloc"><canvas id="cp-graf"></canvas></div>
+      <p class="peu">Solid line: hours with precipitation (the level the falling snow would reach). Dotted line: dry hours. The orange line is the snow line the satellite last saw (<span id="cp-data-sat">–</span>). The bars are the new snow each hour at the chosen altitude.</p></div>
+  </div>
+  <h3 class="m-h3">All zones at a glance</h3>
+  <div class="m-cp-taula-cont"><table class="m-cp-taula" id="cp-taula"><tbody><tr><td class="carregant">Loading…</td></tr></tbody></table></div>
+  <p class="peu">In each cell: forecast new snow at the chosen altitude and, below it, the lowest snow line of the day while it rains or snows. Tap a zone to see it on the chart. Forecast from Open-Meteo (best-match model: ECMWF, ICON, AROME…), one representative mountain point per zone; it updates every time you open the page. New snow = precipitation × share falling as snow, with 1 cm of snow per litre.</p>
+</section>
+
 <section class="dades revela" id="atles">
   <h2>Snow atlas</h2>
   <p class="intro-clima">Each row is a season and each column a day, from 1 October to 31 July: the bluer, the larger the snow-covered area (MODIS satellites, since 2000). Below, the typical calendar: the probability that, in each week of the year, more than a quarter of the zone is snow-covered.</p>
@@ -200,6 +218,6 @@
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="muntanya.js?v=3"></script>
-<script src="muntanya-seccions.js?v=2"></script>
+<script src="muntanya-seccions.js?v=3"></script>
 </body>
 </html>
