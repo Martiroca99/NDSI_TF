@@ -1076,5 +1076,9 @@
  "2.100 m · Ripollès": "2,100 m · Ripollès",
  "2.500 m · Val d'Aran": "2,500 m · Val d'Aran",
  "2.000 m · Ripollès": "2,000 m · Ripollès",
- "1.800 m · Solsonès": "1,800 m · Solsonès"
+ "1.800 m · Solsonès": "1,800 m · Solsonès",
+ "<b>Per què aquest percentatge no coincideix amb el de la portada?</b> La portada compara la superfície nevada amb la de les temporades des del 2017 vistes per Sentinel-2 (píxels de 20 m, una imatge cada pocs dies). Aquí es fa servir MODIS (píxels de 500 m, cada dia des del 2000): veu pitjor les clapes petites i les obagues, però té 25 temporades de referència. Totes dues xifres són correctes dins del seu marc: Sentinel-2 per a l'estat d'ara, MODIS per al llarg termini.": "<b>Why doesn't this percentage match the one on the home page?</b> The home page compares snow cover with the seasons since 2017 as seen by Sentinel-2 (20 m pixels, an image every few days). Here we use MODIS (500 m pixels, every day since 2000): it sees small patches and shaded slopes less well, but has 25 reference seasons. Both figures are correct within their own frame: Sentinel-2 for the current state, MODIS for the long term.",
+ "El «% respecte a l'habitual» de la portada es calcula amb Sentinel-2 i les temporades des del 2017; el de Clima i tendències, amb MODIS i les temporades des del 2000. Com que la resolució i el període de referència són diferents, les dues xifres poden no coincidir.": "The “% vs. usual” on the home page is calculated with Sentinel-2 and the seasons since 2017; the one on Climate and trends, with MODIS and the seasons since 2000. Because resolution and reference period differ, the two figures may not match.",
+ "Aquesta temporada encara no hi ha cap estimació d'alta resolució: el gràfic mostra l'última disponible, de la temporada 2025–26.": "There is no high-resolution estimate for this season yet: the chart shows the latest available one, from the 2025–26 season.",
+ "(temporada 2025–26)": "(2025–26 season)"
 }
