@@ -6,13 +6,13 @@
   var TT = {
     ca: { font: 'Font', cita: 'Cita', citaTxt: 'Roca Camps, M. La neu en xifres: mantell nival del Pirineu de Catalunya. ' + WEB,
           generat: 'Generat', actualitzat: 'Dades actualitzades', unitats: 'Columnes i unitats', notes: 'Notes',
-          buit: 'Cel·la buida = sense dada.', carregant: 'Preparant…', error: 'No s\'han pogut carregar les dades. Torna-ho a provar.' },
+          buit: 'Cel·la buida = sense dada.', llic: 'Llicència: CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/); les fonts originals mantenen la seva.', carregant: 'Preparant…', error: 'No s\'han pogut carregar les dades. Torna-ho a provar.' },
     es: { font: 'Fuente', cita: 'Cita', citaTxt: 'Roca Camps, M. La neu en xifres: manto nival del Pirineo de Cataluña. ' + WEB,
           generat: 'Generado', actualitzat: 'Datos actualizados', unitats: 'Columnas y unidades', notes: 'Notas',
-          buit: 'Celda vacía = sin dato.', carregant: 'Preparando…', error: 'No se han podido cargar los datos. Vuelve a intentarlo.' },
+          buit: 'Celda vacía = sin dato.', llic: 'Licencia: CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/); las fuentes originales mantienen la suya.', carregant: 'Preparando…', error: 'No se han podido cargar los datos. Vuelve a intentarlo.' },
     en: { font: 'Source', cita: 'Citation', citaTxt: 'Roca Camps, M. La neu en xifres: snowpack of the Catalan Pyrenees. ' + WEB,
           generat: 'Generated', actualitzat: 'Data updated', unitats: 'Columns and units', notes: 'Notes',
-          buit: 'Empty cell = no data.', carregant: 'Preparing…', error: 'Could not load the data. Please try again.' }
+          buit: 'Empty cell = no data.', llic: 'Licence: CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/); original sources keep their own licences.', carregant: 'Preparing…', error: 'Could not load the data. Please try again.' }
   };
   var T = TT[lang] || TT.ca;
 
@@ -33,6 +33,7 @@
     if (actualitzat) { l.push('# ' + T.actualitzat + ': ' + actualitzat); }
     l.push('# ' + T.generat + ': ' + new Date().toISOString().slice(0, 16) + 'Z');
     l.push('# ' + T.cita + ': ' + T.citaTxt);
+    l.push('# ' + T.llic);
     l.push('# ' + T.unitats + ':');
     columnes.forEach(function (c) { l.push('#   ' + c[0] + ': ' + c[1]); });
     if (notes) { l.push('# ' + T.notes + ': ' + notes + ' ' + T.buit); } else { l.push('# ' + T.buit); }
