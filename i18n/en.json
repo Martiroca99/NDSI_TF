@@ -877,5 +877,16 @@
  "En 77 el sensor marcava algun centímetre, per sota del llindar de 2 cm: sovint és una capa fina de neu nova, que el satèl·lit sí que veu.": "In 77 the sensor showed a centimetre or so, below the 2 cm threshold: often a thin layer of fresh snow, which the satellite does see.",
  "La regla completa del web (que també compta la neu a l'ombra i la barrejada amb roca) dona més acord que la regla general sola, amb qualsevol llindar.": "The website's full rule (which also counts shaded snow and snow mixed with rock) agrees better than the general rule alone, at any threshold.",
  "<strong>Nota tècnica.</strong> El mètode complet, les fonts, les incerteses i la comparació entre sensors (Sentinel-2 i MODIS) i amb la literatura estan descrits a la <a href=\"docs/nota-tecnica-metode.pdf\" target=\"_blank\" rel=\"noopener\">nota tècnica del mètode (PDF)</a>.": "<strong>Technical note.</strong> The full method, data sources, uncertainties and the comparison between sensors (Sentinel-2 and MODIS) and with the literature are described in the <a href=\"docs/nota-tecnica-metode.pdf\" target=\"_blank\" rel=\"noopener\">technical note on the method (PDF in Catalan)</a>.",
- "resolució de l'anàlisi al visor (sèrie automàtica: 30 m)": "analysis resolution in the viewer (automatic series: 30 m)"
+ "resolució de l'anàlisi al visor (sèrie automàtica: 30 m)": "analysis resolution in the viewer (automatic series: 30 m)",
+ "<strong>Webcams</strong>: Projecte 4 Estacions, CC BY-NC-SA 4.0. Panoràmiques 360° (Roundshot) de cada estació d'esquí i càmeres de TV3 (3Cat): només enllaçades, sense copiar-ne la imatge.": "<strong>Webcams</strong>: Projecte 4 Estacions, CC BY-NC-SA 4.0. 360° panoramas (Roundshot) from each ski resort and TV3 cameras (3Cat): linked only, their images are not copied.",
+ "Bosque, Teso, Blanhiblar… · Val d'Aran": "Bosque, Teso, Blanhiblar… · Val d'Aran",
+ "Càmeres Roundshot de les pistes: pots girar la vista, fer zoom i tirar enrere dies i hores.": "Roundshot cameras on the slopes: you can pan around, zoom in and go back hours or days.",
+ "Càmeres del temps de TV3": "TV3 weather cameras",
+ "Les càmeres que surten a El temps de TV3 (3Cat), amb imatge en directe.": "The cameras shown on TV3's weather forecast (3Cat), with a live picture.",
+ "Les panoràmiques 360° són de cada estació (Roundshot) i les càmeres de TV3 són de 3Cat. No tenen llicència oberta, per això no en copiem la imatge: cada enllaç s'obre a la seva web.": "The 360° panoramas belong to each resort (Roundshot) and the TV3 cameras to 3Cat. They are not openly licensed, so we don't copy their images: each link opens on its own website.",
+ "Panoràmiques 360° de les estacions": "360° panoramas from the ski resorts",
+ "Pirineu, costa i ciutats": "Pyrenees, coast and cities",
+ "Totes les càmeres de TV3": "All TV3 cameras",
+ "Totes les estacions de FGC": "All FGC ski resorts",
+ "Vall de Núria, Espot, Port Ainé, Boí Taüll… (tria la càmera al visor)": "Vall de Núria, Espot, Port Ainé, Boí Taüll… (pick the camera in the viewer)"
 }
