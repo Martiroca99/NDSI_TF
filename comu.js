@@ -155,3 +155,29 @@ window.netejaGruix = function (punts, op) {
   });
   return p.filter(function (q, i) { return !dolent[i]; });
 };
+
+// Comptador de visites amb GoatCounter (sense galetes ni dades personals; no cal avís de consentiment).
+// Només compta a la web publicada. El total es mostra discretament al peu de pàgina.
+(function () {
+  if (location.hostname !== 'martiroca99.github.io') { return; }
+  var BASE = 'https://nivomarti.goatcounter.com';
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter', BASE + '/count');
+  document.head.appendChild(s);
+
+  var peu = document.querySelector('footer');
+  if (!peu || !window.fetch) { return; }
+  var lang = (document.documentElement.lang || 'ca').slice(0, 2);
+  var mot = { ca: 'visites', es: 'visitas', en: 'visits' }[lang] || 'visites';
+  fetch(BASE + '/counter/TOTAL.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    var n = d && parseInt(String(d.count).replace(/\D/g, ''), 10);
+    if (!n) { return; }
+    var el = document.createElement('div');
+    el.className = 'visites';
+    el.setAttribute('translate', 'no');
+    el.textContent = n.toLocaleString(lang === 'en' ? 'en-GB' : lang + '-ES') + ' ' + mot;
+    peu.appendChild(el);
+  }).catch(function () {});
+})();
