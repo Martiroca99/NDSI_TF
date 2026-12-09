@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=01b2eda8"></script>
+  <script src="i18n/es.js?v=e4bb3960"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cómo funciona · La nieve en cifras</title>
@@ -26,7 +26,7 @@
   <meta name="twitter:description" content="Superficie nevada, cota de nieve y orientación en el Pirineo de Cataluña, actualizadas cada semana con imágenes Sentinel-2.">
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og_es.jpg">
   <meta name="theme-color" content="#12345f">
-  <link rel="stylesheet" href="estil.css?v=23">
+  <link rel="stylesheet" href="estil.css?v=24">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/com-funciona.html">
@@ -179,6 +179,84 @@
     <li><a class="boto-csv" href="dades/validacio_parelles.csv" download>Parejas satélite-estación</a> <span>Todas las comparaciones de la <a href="es/validacio.html">validación</a> con el espesor de nieve de la XEMA.</span></li>
   </ul>
   <p class="nota-grafic">Si usas estos datos, cita la web y las fuentes originales de la lista de abajo. Los valores de la temporada en curso son provisionales.</p>
+
+  <h2 id="glossari">Glosario</h2>
+  <p>Los términos técnicos que aparecen en la web, explicados en pocas palabras. Cada término tiene su enlace, por ejemplo <code>com-funciona.html#glossari-ndsi</code>.</p>
+  <p class="glossari-index" role="navigation" aria-label="Índice del glosario">
+    <a href="es/com-funciona.html#glossari-albedo">Albedo</a> <a href="es/com-funciona.html#glossari-bandes">Bandas</a> <a href="es/com-funciona.html#glossari-biaix">Sesgo</a> <a href="es/com-funciona.html#glossari-cloud-score">Cloud Score+</a> <a href="es/com-funciona.html#glossari-cota-de-neu">Cota de nieve</a> <a href="es/com-funciona.html#glossari-detecciofa">Detección y falsa alarma</a> <a href="es/com-funciona.html#glossari-era5-land">ERA5-Land</a> <a href="es/com-funciona.html#glossari-exactitud">Exactitud global</a> <a href="es/com-funciona.html#glossari-f1">F1</a> <a href="es/com-funciona.html#glossari-franja">Franja de altitud</a> <a href="es/com-funciona.html#glossari-fusio">Fusión</a> <a href="es/com-funciona.html#glossari-gruix">Espesor de nieve</a> <a href="es/com-funciona.html#glossari-habitual">% respecto a lo habitual</a> <a href="es/com-funciona.html#glossari-hm3">hm³</a> <a href="es/com-funciona.html#glossari-isoterma">Isoterma de 0 °C</a> <a href="es/com-funciona.html#glossari-kappa">Kappa</a> <a href="es/com-funciona.html#glossari-loso">Validación cruzada (LOSO)</a> <a href="es/com-funciona.html#glossari-mde">MDE</a> <a href="es/com-funciona.html#glossari-modis">MODIS</a> <a href="es/com-funciona.html#glossari-ndsi">NDSI</a> <a href="es/com-funciona.html#glossari-orientacio">Orientación</a> <a href="es/com-funciona.html#glossari-percentil">Percentil</a> <a href="es/com-funciona.html#glossari-r2">R²</a> <a href="es/com-funciona.html#glossari-sentinel-2">Sentinel-2</a> <a href="es/com-funciona.html#glossari-superficie">Superficie nevada</a> <a href="es/com-funciona.html#glossari-swe">SWE</a> <a href="es/com-funciona.html#glossari-temporada">Temporada</a> <a href="es/com-funciona.html#glossari-tendencia">Tendencia</a> <a href="es/com-funciona.html#glossari-xema">XEMA</a> <a href="es/com-funciona.html#glossari-zona">Zona nivoclimática</a>
+  </p>
+
+  <h3>La nieve</h3>
+  <dl class="glossari">
+    <dt id="glossari-superficie">Superficie nevada y % nevado</dt>
+    <dd>Parte del terreno cubierta de nieve, en hectáreas (1 ha = 10.000 m²) o en % del área. El % se calcula sobre la parte que el satélite ve sin nubes; la superficie total supone que la parte tapada tiene el mismo % que la parte vista de la misma franja de altitud.</dd>
+    <dt id="glossari-cota-de-neu">Cota de nieve</dt>
+    <dd>Altitud a partir de la cual más de la mitad del terreno está nevado. Se obtiene ajustando una curva al % nevado de cada <a href="es/com-funciona.html#glossari-franja">franja de altitud</a> y buscando dónde vale el 50 %. No es la cota donde empieza la nieve (puede haber neveros más abajo) ni la cota de nieve de una nevada, que depende de la temperatura del momento.</dd>
+    <dt id="glossari-franja">Franja de altitud</dt>
+    <dd>Intervalo de 100 m de altitud (por ejemplo, de 1.800 a 1.900 m). El área de estudio se divide en 22 franjas entre 1.000 y 3.200 m.</dd>
+    <dt id="glossari-orientacio">Orientación</dt>
+    <dd>Hacia dónde mira la ladera: norte (umbría), sur (solana), este u oeste. Los terrenos con una pendiente inferior a 5° se cuentan como llanos. En las umbrías el sol da menos y la nieve dura más.</dd>
+    <dt id="glossari-zona">Zona nivoclimática</dt>
+    <dd>Sector del Pirineo con un comportamiento de la nieve parecido, porque recibe el tiempo de la misma manera (por ejemplo, Ribagorçana - Vall Fosca o Vessant Nord del Cadí - Moixeró). La web da las cifras para cada zona y para el conjunto.</dd>
+    <dt id="glossari-gruix">Espesor de nieve</dt>
+    <dd>Altura del manto de nieve, en cm, medida por un sensor en una estación. El satélite ve si hay nieve, pero no cuánta: el espesor solo se conoce en los puntos donde hay estaciones.</dd>
+    <dt id="glossari-swe">Equivalente en agua de la nieve (SWE)</dt>
+    <dd>Lámina de agua, en mm, que saldría si se fundiera toda la nieve de un lugar. Depende del espesor y de la densidad: un metro de nieve polvo puede dar 100 mm de agua y un metro de nieve de primavera, 400 mm o más. Del inglés <i>Snow Water Equivalent</i>.</dd>
+    <dt id="glossari-hm3">hm³ (hectómetro cúbico)</dt>
+    <dd>Mil millones de litros (1.000.000 m³). Es la unidad de los embalses. El volumen de agua en la nieve es el SWE por la superficie: 1 mm sobre 1 km² son 1.000 m³.</dd>
+    <dt id="glossari-fusio">Fusión</dt>
+    <dd>Paso de la nieve a agua líquida. En la web, el inicio de la fusión es el día con más agua en la nieve: a partir de ahí se funde más de la que cae.</dd>
+    <dt id="glossari-albedo">Albedo</dt>
+    <dd>Fracción de la luz del sol que refleja una superficie, del 0 al 100 %. La nieve nueva refleja más del 80 %; cuando envejece, se ensucia o empieza a fundirse, el albedo baja, absorbe más energía y se funde más deprisa.</dd>
+    <dt id="glossari-isoterma">Isoterma de 0 °C</dt>
+    <dd>Altitud donde la temperatura media del día es de 0 °C. Se calcula cada día con las estaciones de la <a href="es/com-funciona.html#glossari-xema">XEMA</a> del Pirineo por encima de los 900 m, ajustando una recta entre temperatura y altitud. Por encima, hiela de media; es un indicador de la cota donde la nieve se puede mantener.</dd>
+    <dt id="glossari-habitual">% respecto a lo habitual</dt>
+    <dd>Superficie nevada de hoy dividida por la media de la misma fecha en las temporadas anteriores. 100 % quiere decir la nieve habitual; 80 %, un 20 % por debajo. En la portada la referencia son las temporadas desde 2017 (Sentinel-2) y en Clima y tendencias, desde 2000 (MODIS), por eso las dos cifras pueden no coincidir.</dd>
+    <dt id="glossari-temporada">Temporada</dt>
+    <dd>Un invierno entero, llamado por los dos años que abarca: la temporada 2025-26 va del otoño de 2025 al verano de 2026. Los gráficos de temporada van del 1 de octubre al 31 de julio, y las medias y la validación, del 1 de noviembre al 1 de junio.</dd>
+  </dl>
+
+  <h3>Satélites y datos</h3>
+  <dl class="glossari">
+    <dt id="glossari-sentinel-2">Sentinel-2</dt>
+    <dd>Satélites europeos del programa Copernicus (ESA) que fotografían el Pirineo cada 5 días, con píxeles de 10 a 20 m. Ven la luz visible y el infrarrojo. En la web hay imágenes desde 2015 y series desde 2017. Son la fuente de las cifras actuales.</dd>
+    <dt id="glossari-modis">MODIS</dt>
+    <dd>Sensor de los satélites Terra y Aqua de la NASA, que fotografía toda la Tierra cada día desde 2000 con píxeles de 500 m. Ve peor los neveros pequeños pero tiene 25 años de datos: es la fuente de las tendencias a largo plazo.</dd>
+    <dt id="glossari-bandes">Bandas</dt>
+    <dd>Cada uno de los «colores» que capta el satélite. Sentinel-2 tiene 13; la web usa sobre todo la B3 (verde), la B4 (rojo), la B8 (infrarrojo cercano) y la B11 (infrarrojo de onda corta).</dd>
+    <dt id="glossari-ndsi">NDSI</dt>
+    <dd>Índice de nieve de diferencia normalizada (<i>Normalized Difference Snow Index</i>): NDSI = (B3 − B11) / (B3 + B11). La nieve es muy brillante en el verde y muy oscura en el infrarrojo de onda corta, y las nubes son brillantes en ambas. Va de −1 a 1; un píxel se considera nieve si supera 0,5 en terreno abierto o 0,4 en bosque, con algunas reglas más para la sombra y la roca (véase <a href="es/com-funciona.html#metodologia">el método</a>).</dd>
+    <dt id="glossari-cloud-score">Cloud Score+</dt>
+    <dd>Modelo de Google que da, para cada píxel de Sentinel-2, la probabilidad de que esté despejado (sin nubes ni sombras de nube). Los píxeles por debajo de 0,6 no se usan, porque las nubes se pueden confundir con nieve.</dd>
+    <dt id="glossari-mde">MDE (modelo digital de elevaciones)</dt>
+    <dd>Mapa de la altitud del terreno. La web usa uno de 5 m para calcular la altitud, la pendiente y la orientación de cada píxel.</dd>
+    <dt id="glossari-era5-land">ERA5-Land</dt>
+    <dd>Reanálisis del clima del Centro Europeo de Previsión (ECMWF, Copernicus): un modelo meteorológico que se corrige con observaciones y reconstruye el tiempo de cada día desde 1950 en celdas de unos 9 km. De aquí salen el agua en la nieve, la nieve caída y la fusión. Reproduce bien las diferencias entre años, pero suaviza las cumbres y da menos nieve de la que hay en valor absoluto.</dd>
+    <dt id="glossari-xema">XEMA</dt>
+    <dd>Red de Estaciones Meteorológicas Automáticas del Servei Meteorològic de Catalunya (Meteocat). La web usa la temperatura y el espesor de nieve de las estaciones del Pirineo, a través del portal de datos abiertos de la Generalitat.</dd>
+  </dl>
+
+  <h3>Estadística y validación</h3>
+  <dl class="glossari">
+    <dt id="glossari-percentil">Percentil</dt>
+    <dd>Valor que deja por debajo un cierto % de los casos. En los gráficos, la franja entre los percentiles 10 y 90 muestra dónde han caído 8 de cada 10 temporadas en esa fecha: si la línea de este año se sale, es una temporada excepcional.</dd>
+    <dt id="glossari-tendencia">Tendencia</dt>
+    <dd>Recta que resume cómo ha cambiado una variable a lo largo de los años, ajustada por mínimos cuadrados. Que sea estadísticamente significativa (test de Mann-Kendall, 95 %) quiere decir que es muy poco probable que se deba a la variación natural de un año a otro.</dd>
+    <dt id="glossari-r2">R² (coeficiente de determinación)</dt>
+    <dd>Indica, del 0 al 1, cómo se ajusta la curva a los puntos. En la cota de nieve, un R² cercano a 1 quiere decir que el % nevado sube de forma limpia con la altitud; si es inferior a 0,7, la cota no se da.</dd>
+    <dt id="glossari-exactitud">Exactitud global</dt>
+    <dd>Porcentaje de días en que el satélite y la estación coinciden (los dos dicen nieve o los dos dicen que no hay). Por sí sola puede engañar: si casi nunca hay nieve, decir siempre «no» ya da una exactitud alta. Por eso se acompaña del <a href="es/com-funciona.html#glossari-kappa">kappa</a>.</dd>
+    <dt id="glossari-kappa">Kappa (de Cohen)</dt>
+    <dd>Medida del acuerdo entre satélite y estación descontando los aciertos que se harían por azar. 0 quiere decir que no es mejor que el azar y 1, acuerdo perfecto; por encima de 0,6 el acuerdo es bueno y por encima de 0,8, muy bueno.</dd>
+    <dt id="glossari-detecciofa">Detección y falsa alarma</dt>
+    <dd>La probabilidad de detección es, de cada 100 días con nieve en la estación, cuántos la ve el satélite. La falsa alarma es, de cada 100 días que el satélite dice nieve, cuántos la estación no tiene.</dd>
+    <dt id="glossari-f1">F1</dt>
+    <dd>Puntuación del 0 al 1 que combina la detección y las falsas alarmas en una sola cifra. Solo es alta si el satélite encuentra la nieve y, a la vez, no se la inventa.</dd>
+    <dt id="glossari-biaix">Sesgo</dt>
+    <dd>Error sistemático, siempre en el mismo sentido. En la validación es el número de días que el satélite dice nieve dividido por los días que la hay: más de 1 quiere decir que la sobreestima y menos de 1, que la subestima.</dd>
+    <dt id="glossari-loso">Validación cruzada (LOSO)</dt>
+    <dd>Manera honesta de medir el error de una estimación: se deja fuera una estación, se estima su valor con las demás y se compara con lo que mide de verdad; después se repite con cada estación. Del inglés <i>Leave-One-Station-Out</i>. Evita que el método se evalúe con los mismos datos con que se ha calibrado.</dd>
+  </dl>
 
   <h2 id="dades">Datos y créditos</h2>
   <ul>

@@ -22,7 +22,7 @@
   <meta name="twitter:description" content="Superfície nevada, cota de neu i orientació al Pirineu de Catalunya, actualitzades cada setmana amb imatges Sentinel-2.">
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
   <meta name="theme-color" content="#12345f">
-  <link rel="stylesheet" href="estil.css?v=23">
+  <link rel="stylesheet" href="estil.css?v=24">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/com-funciona.html">
@@ -175,6 +175,84 @@
     <li><a class="boto-csv" href="dades/validacio_parelles.csv" download>Parelles satèl·lit-estació</a> <span>Totes les comparacions de la <a href="validacio.html">validació</a> amb el gruix de neu de la XEMA.</span></li>
   </ul>
   <p class="nota-grafic">Si fas servir aquestes dades, cita el web i les fonts originals de la llista de sota. Els valors de la temporada en curs són provisionals.</p>
+
+  <h2 id="glossari">Glossari</h2>
+  <p>Els termes tècnics que surten al web, explicats en poques paraules. Cada terme té el seu enllaç, per exemple <code>com-funciona.html#glossari-ndsi</code>.</p>
+  <p class="glossari-index" role="navigation" aria-label="Índex del glossari">
+    <a href="#glossari-albedo">Albedo</a> <a href="#glossari-bandes">Bandes</a> <a href="#glossari-biaix">Biaix</a> <a href="#glossari-cloud-score">Cloud Score+</a> <a href="#glossari-cota-de-neu">Cota de neu</a> <a href="#glossari-detecciofa">Detecció i falsa alarma</a> <a href="#glossari-era5-land">ERA5-Land</a> <a href="#glossari-exactitud">Exactitud global</a> <a href="#glossari-f1">F1</a> <a href="#glossari-franja">Franja d'altitud</a> <a href="#glossari-fusio">Fusió</a> <a href="#glossari-gruix">Gruix de neu</a> <a href="#glossari-habitual">% respecte a l'habitual</a> <a href="#glossari-hm3">hm³</a> <a href="#glossari-isoterma">Isoterma de 0 °C</a> <a href="#glossari-kappa">Kappa</a> <a href="#glossari-loso">Validació creuada (LOSO)</a> <a href="#glossari-mde">MDE</a> <a href="#glossari-modis">MODIS</a> <a href="#glossari-ndsi">NDSI</a> <a href="#glossari-orientacio">Orientació</a> <a href="#glossari-percentil">Percentil</a> <a href="#glossari-r2">R²</a> <a href="#glossari-sentinel-2">Sentinel-2</a> <a href="#glossari-superficie">Superfície nevada</a> <a href="#glossari-swe">SWE</a> <a href="#glossari-temporada">Temporada</a> <a href="#glossari-tendencia">Tendència</a> <a href="#glossari-xema">XEMA</a> <a href="#glossari-zona">Zona nivoclimàtica</a>
+  </p>
+
+  <h3>La neu</h3>
+  <dl class="glossari">
+    <dt id="glossari-superficie">Superfície nevada i % nevat</dt>
+    <dd>Part del terreny coberta de neu, en hectàrees (1 ha = 10.000 m²) o en % de l'àrea. El % es calcula sobre la part que el satèl·lit veu sense núvols; la superfície total suposa que la part tapada té el mateix % que la part vista de la mateixa franja d'altitud.</dd>
+    <dt id="glossari-cota-de-neu">Cota de neu</dt>
+    <dd>Altitud a partir de la qual més de la meitat del terreny està nevat. S'obté ajustant una corba al % nevat de cada <a href="#glossari-franja">franja d'altitud</a> i buscant on val el 50 %. No és la cota on comença la neu (hi pot haver clapes més avall) ni la cota on neva, que depèn de la temperatura del moment.</dd>
+    <dt id="glossari-franja">Franja d'altitud</dt>
+    <dd>Interval de 100 m d'altitud (per exemple, de 1.800 a 1.900 m). L'àrea d'estudi es divideix en 22 franges entre 1.000 i 3.200 m.</dd>
+    <dt id="glossari-orientacio">Orientació</dt>
+    <dd>Cap a on mira el vessant: nord (obaga), sud (solana), est o oest. Els terrenys amb un pendent inferior a 5° es compten com a plans. A les obagues el sol hi toca menys i la neu hi dura més.</dd>
+    <dt id="glossari-zona">Zona nivoclimàtica</dt>
+    <dd>Sector del Pirineu amb un comportament de la neu semblant, perquè rep el temps de la mateixa manera (per exemple, Ribagorçana - Vall Fosca o Vessant Nord del Cadí - Moixeró). El web dona les xifres per a cada zona i per al conjunt.</dd>
+    <dt id="glossari-gruix">Gruix de neu</dt>
+    <dd>Alçada del mantell de neu, en cm, mesurada per un sensor en una estació. El satèl·lit veu si hi ha neu, però no quanta: el gruix només es coneix als punts on hi ha estacions.</dd>
+    <dt id="glossari-swe">Equivalent en aigua de la neu (SWE)</dt>
+    <dd>Làmina d'aigua, en mm, que sortiria si es fongués tota la neu d'un lloc. Depèn del gruix i de la densitat: un metre de neu pols pot fer 100 mm d'aigua i un metre de neu de primavera, 400 mm o més. De l'anglès <i>Snow Water Equivalent</i>.</dd>
+    <dt id="glossari-hm3">hm³ (hectòmetre cúbic)</dt>
+    <dd>Mil milions de litres (1.000.000 m³). És la unitat dels embassaments. El volum d'aigua a la neu és el SWE per la superfície: 1 mm sobre 1 km² són 1.000 m³.</dd>
+    <dt id="glossari-fusio">Fusió</dt>
+    <dd>Pas de la neu a aigua líquida. Al web, l'inici de la fusió és el dia amb més aigua a la neu: a partir d'aquí se'n fon més que no en cau.</dd>
+    <dt id="glossari-albedo">Albedo</dt>
+    <dd>Fracció de la llum del sol que una superfície reflecteix, del 0 al 100 %. La neu nova reflecteix més del 80 %; quan envelleix, s'embruta o es comença a fondre, l'albedo baixa, absorbeix més energia i es fon més de pressa.</dd>
+    <dt id="glossari-isoterma">Isoterma de 0 °C</dt>
+    <dd>Altitud on la temperatura mitjana del dia és de 0 °C. Es calcula cada dia amb les estacions de la <a href="#glossari-xema">XEMA</a> del Pirineu per sobre dels 900 m, ajustant una recta entre temperatura i altitud. Per sobre, gela de mitjana; és un indicador de la cota on la neu es pot mantenir.</dd>
+    <dt id="glossari-habitual">% respecte a l'habitual</dt>
+    <dd>Superfície nevada d'avui dividida per la mitjana de la mateixa data en les temporades anteriors. 100 % vol dir la neu habitual; 80 %, un 20 % per sota. A la portada la referència són les temporades des del 2017 (Sentinel-2) i a Clima i tendències, des del 2000 (MODIS), per això les dues xifres poden no coincidir.</dd>
+    <dt id="glossari-temporada">Temporada</dt>
+    <dd>Un hivern sencer, anomenat pels dos anys que toca: la temporada 2025-26 va de la tardor del 2025 a l'estiu del 2026. Els gràfics de temporada van de l'1 d'octubre al 31 de juliol, i les mitjanes i la validació, de l'1 de novembre a l'1 de juny.</dd>
+  </dl>
+
+  <h3>Satèl·lits i dades</h3>
+  <dl class="glossari">
+    <dt id="glossari-sentinel-2">Sentinel-2</dt>
+    <dd>Satèl·lits europeus del programa Copernicus (ESA) que fotografien el Pirineu cada 5 dies, amb píxels de 10 a 20 m. Veuen la llum visible i l'infraroig. Al web hi ha imatges des del 2015 i sèries des del 2017. Són la font de les xifres d'ara.</dd>
+    <dt id="glossari-modis">MODIS</dt>
+    <dd>Sensor dels satèl·lits Terra i Aqua de la NASA, que fotografia tota la Terra cada dia des del 2000 amb píxels de 500 m. Veu pitjor les clapes petites però té 25 anys de dades: és la font de les tendències a llarg termini.</dd>
+    <dt id="glossari-bandes">Bandes</dt>
+    <dd>Cada un dels «colors» que capta el satèl·lit. Sentinel-2 en té 13; el web en fa servir sobretot la B3 (verd), la B4 (vermell), la B8 (infraroig proper) i la B11 (infraroig d'ona curta).</dd>
+    <dt id="glossari-ndsi">NDSI</dt>
+    <dd>Índex de neu de diferència normalitzada (<i>Normalized Difference Snow Index</i>): NDSI = (B3 − B11) / (B3 + B11). La neu és molt brillant en el verd i molt fosca a l'infraroig d'ona curta, i els núvols són brillants en totes dues. Va de −1 a 1; un píxel es considera neu si supera 0,5 en terreny obert o 0,4 en bosc, amb algunes regles més per a l'ombra i la roca (vegeu <a href="#metodologia">el mètode</a>).</dd>
+    <dt id="glossari-cloud-score">Cloud Score+</dt>
+    <dd>Model de Google que dona, per a cada píxel de Sentinel-2, la probabilitat que estigui clar (sense núvols ni ombres de núvol). Els píxels per sota de 0,6 no es fan servir, perquè els núvols es poden confondre amb neu.</dd>
+    <dt id="glossari-mde">MDE (model digital d'elevacions)</dt>
+    <dd>Mapa de l'altitud del terreny. El web en fa servir un de 5 m per calcular l'altitud, el pendent i l'orientació de cada píxel.</dd>
+    <dt id="glossari-era5-land">ERA5-Land</dt>
+    <dd>Reanàlisi del clima del Centre Europeu de Previsió (ECMWF, Copernicus): un model meteorològic que es corregeix amb observacions i reconstrueix el temps de cada dia des del 1950 en cel·les d'uns 9 km. D'aquí surten l'aigua a la neu, la neu caiguda i la fusió. Reprodueix bé les diferències entre anys, però suavitza els cims i dona menys neu de la que hi ha en valor absolut.</dd>
+    <dt id="glossari-xema">XEMA</dt>
+    <dd>Xarxa d'Estacions Meteorològiques Automàtiques del Servei Meteorològic de Catalunya (Meteocat). El web en fa servir la temperatura i el gruix de neu de les estacions del Pirineu, a través del portal de dades obertes de la Generalitat.</dd>
+  </dl>
+
+  <h3>Estadística i validació</h3>
+  <dl class="glossari">
+    <dt id="glossari-percentil">Percentil</dt>
+    <dd>Valor que deixa per sota un cert % dels casos. Als gràfics, la franja entre els percentils 10 i 90 mostra on han caigut 8 de cada 10 temporades en aquella data: si la línia d'aquest any en surt, és una temporada excepcional.</dd>
+    <dt id="glossari-tendencia">Tendència</dt>
+    <dd>Recta que resumeix com ha canviat una variable al llarg dels anys, ajustada per mínims quadrats. Que sigui estadísticament significativa (test de Mann-Kendall, 95 %) vol dir que és molt poc probable que sigui fruit de la variació natural d'un any a l'altre.</dd>
+    <dt id="glossari-r2">R² (coeficient de determinació)</dt>
+    <dd>Indica, del 0 a l'1, com s'ajusta la corba als punts. A la cota de neu, un R² proper a 1 vol dir que el % nevat puja de manera neta amb l'altitud; si és inferior a 0,7, la cota no es dona.</dd>
+    <dt id="glossari-exactitud">Exactitud global</dt>
+    <dd>Percentatge de dies en què el satèl·lit i l'estació coincideixen (tots dos diuen neu o tots dos diuen que no n'hi ha). Per si sola pot enganyar: si gairebé mai no hi ha neu, dir sempre «no» ja dona una exactitud alta. Per això s'acompanya del <a href="#glossari-kappa">kappa</a>.</dd>
+    <dt id="glossari-kappa">Kappa (de Cohen)</dt>
+    <dd>Mesura de l'acord entre satèl·lit i estació descomptant els encerts que es farien per atzar. 0 vol dir que no és millor que l'atzar i 1, acord perfecte; per sobre de 0,6 l'acord és bo i per sobre de 0,8, molt bo.</dd>
+    <dt id="glossari-detecciofa">Detecció i falsa alarma</dt>
+    <dd>La probabilitat de detecció és, de cada 100 dies amb neu a l'estació, quants la veu el satèl·lit. La falsa alarma és, de cada 100 dies que el satèl·lit diu neu, quants l'estació no en té.</dd>
+    <dt id="glossari-f1">F1</dt>
+    <dd>Puntuació del 0 a l'1 que combina la detecció i les falses alarmes en una sola xifra. Només és alta si el satèl·lit troba la neu i, alhora, no se n'inventa.</dd>
+    <dt id="glossari-biaix">Biaix</dt>
+    <dd>Error sistemàtic, sempre en el mateix sentit. A la validació és el nombre de dies que el satèl·lit diu neu dividit pels dies que n'hi ha: més d'1 vol dir que en sobreestima i menys d'1, que en subestima.</dd>
+    <dt id="glossari-loso">Validació creuada (LOSO)</dt>
+    <dd>Manera honesta de mesurar l'error d'una estimació: es deixa fora una estació, s'estima el seu valor amb les altres i es compara amb el que mesura de debò; després es repeteix amb cada estació. De l'anglès <i>Leave-One-Station-Out</i>. Evita que el mètode s'avaluï amb les mateixes dades amb què s'ha calibrat.</dd>
+  </dl>
 
   <h2 id="dades">Dades i crèdits</h2>
   <ul>

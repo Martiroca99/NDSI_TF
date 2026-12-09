@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=aaf624fa"></script>
+  <script src="i18n/en.js?v=4479f43e"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How it works · Snow in Numbers</title>
@@ -26,7 +26,7 @@
   <meta name="twitter:description" content="Snow-covered area, snow line and aspect in the Catalan Pyrenees, updated every week with Sentinel-2 images.">
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og_en.jpg">
   <meta name="theme-color" content="#12345f">
-  <link rel="stylesheet" href="estil.css?v=23">
+  <link rel="stylesheet" href="estil.css?v=24">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/com-funciona.html">
@@ -179,6 +179,84 @@
     <li><a class="boto-csv" href="dades/validacio_parelles.csv" download>Satellite-station pairs</a> <span>All the <a href="en/validacio.html">validation</a> comparisons against XEMA snow depth.</span></li>
   </ul>
   <p class="nota-grafic">If you use these data, please cite the site and the original sources listed below. Values for the current season are provisional.</p>
+
+  <h2 id="glossari">Glossary</h2>
+  <p>The technical terms used on the site, explained in a few words. Each term has its own link, for example <code>com-funciona.html#glossari-ndsi</code>.</p>
+  <p class="glossari-index" role="navigation" aria-label="Glossary index">
+    <a href="en/com-funciona.html#glossari-albedo">Albedo</a> <a href="en/com-funciona.html#glossari-bandes">Bands</a> <a href="en/com-funciona.html#glossari-biaix">Bias</a> <a href="en/com-funciona.html#glossari-cloud-score">Cloud Score+</a> <a href="en/com-funciona.html#glossari-cota-de-neu">Snow line</a> <a href="en/com-funciona.html#glossari-detecciofa">Detection and false alarm</a> <a href="en/com-funciona.html#glossari-era5-land">ERA5-Land</a> <a href="en/com-funciona.html#glossari-exactitud">Overall accuracy</a> <a href="en/com-funciona.html#glossari-f1">F1</a> <a href="en/com-funciona.html#glossari-franja">Elevation band</a> <a href="en/com-funciona.html#glossari-fusio">Melt</a> <a href="en/com-funciona.html#glossari-gruix">Snow depth</a> <a href="en/com-funciona.html#glossari-habitual">% of usual</a> <a href="en/com-funciona.html#glossari-hm3">hm³</a> <a href="en/com-funciona.html#glossari-isoterma">0 °C isotherm</a> <a href="en/com-funciona.html#glossari-kappa">Kappa</a> <a href="en/com-funciona.html#glossari-loso">Cross-validation (LOSO)</a> <a href="en/com-funciona.html#glossari-mde">DEM</a> <a href="en/com-funciona.html#glossari-modis">MODIS</a> <a href="en/com-funciona.html#glossari-ndsi">NDSI</a> <a href="en/com-funciona.html#glossari-orientacio">Aspect</a> <a href="en/com-funciona.html#glossari-percentil">Percentile</a> <a href="en/com-funciona.html#glossari-r2">R²</a> <a href="en/com-funciona.html#glossari-sentinel-2">Sentinel-2</a> <a href="en/com-funciona.html#glossari-superficie">Snow-covered area</a> <a href="en/com-funciona.html#glossari-swe">SWE</a> <a href="en/com-funciona.html#glossari-temporada">Season</a> <a href="en/com-funciona.html#glossari-tendencia">Trend</a> <a href="en/com-funciona.html#glossari-xema">XEMA</a> <a href="en/com-funciona.html#glossari-zona">Snow-climate zone</a>
+  </p>
+
+  <h3>Snow</h3>
+  <dl class="glossari">
+    <dt id="glossari-superficie">Snow-covered area and % snow cover</dt>
+    <dd>Part of the ground covered by snow, in hectares (1 ha = 10,000 m²) or as a % of the area. The % is computed over the part the satellite sees without clouds; the total area assumes the hidden part has the same % as the visible part of the same elevation band.</dd>
+    <dt id="glossari-cota-de-neu">Snow line</dt>
+    <dd>Elevation above which more than half of the ground is snow-covered. It is found by fitting a curve to the % snow cover of each <a href="en/com-funciona.html#glossari-franja">elevation band</a> and finding where it reaches 50 %. It is not the elevation where snow begins (there may be patches lower down) nor the snow level during a snowfall, which depends on the temperature at that moment.</dd>
+    <dt id="glossari-franja">Elevation band</dt>
+    <dd>A 100 m elevation interval (for example, from 1,800 to 1,900 m). The study area is split into 22 bands between 1,000 and 3,200 m.</dd>
+    <dt id="glossari-orientacio">Aspect</dt>
+    <dd>The direction a slope faces: north (shady side), south (sunny side), east or west. Ground with a slope under 5° counts as flat. North-facing slopes get less sun and snow lasts longer there.</dd>
+    <dt id="glossari-zona">Snow-climate zone</dt>
+    <dd>A sector of the Pyrenees where snow behaves in a similar way because it gets the same weather (for example, Ribagorçana - Vall Fosca or Vessant Nord del Cadí - Moixeró). The site gives figures for each zone and for the whole area.</dd>
+    <dt id="glossari-gruix">Snow depth</dt>
+    <dd>Height of the snowpack, in cm, measured by a sensor at a station. The satellite sees whether there is snow, but not how much: depth is only known where there are stations.</dd>
+    <dt id="glossari-swe">Snow water equivalent (SWE)</dt>
+    <dd>The depth of water, in mm, you would get if all the snow at a place melted. It depends on depth and density: a metre of powder may hold 100 mm of water and a metre of spring snow 400 mm or more.</dd>
+    <dt id="glossari-hm3">hm³ (cubic hectometre)</dt>
+    <dd>One billion litres (1,000,000 m³). It is the unit used for reservoirs. The volume of water in the snow is SWE times area: 1 mm over 1 km² is 1,000 m³.</dd>
+    <dt id="glossari-fusio">Melt</dt>
+    <dd>Snow turning into liquid water. On the site, the start of the melt is the day with the most water in the snow: from then on more melts than falls.</dd>
+    <dt id="glossari-albedo">Albedo</dt>
+    <dd>The fraction of sunlight a surface reflects, from 0 to 100 %. Fresh snow reflects more than 80 %; as it ages, gets dirty or starts to melt, its albedo drops, it absorbs more energy and melts faster.</dd>
+    <dt id="glossari-isoterma">0 °C isotherm</dt>
+    <dd>Elevation where the daily mean temperature is 0 °C. It is computed every day from the Pyrenean <a href="en/com-funciona.html#glossari-xema">XEMA</a> stations above 900 m, by fitting a straight line between temperature and elevation. Above it, it freezes on average; it indicates the elevation where snow can last.</dd>
+    <dt id="glossari-habitual">% of usual</dt>
+    <dd>Today's snow-covered area divided by the average for the same date in previous seasons. 100 % means usual snow; 80 % means 20 % below. On the home page the reference is the seasons since 2017 (Sentinel-2), and on Climate and trends the seasons since 2000 (MODIS), so the two figures may differ.</dd>
+    <dt id="glossari-temporada">Season</dt>
+    <dd>A whole winter, named after the two years it spans: the 2025-26 season runs from autumn 2025 to summer 2026. Season charts run from 1 October to 31 July, and averages and validation from 1 November to 1 June.</dd>
+  </dl>
+
+  <h3>Satellites and data</h3>
+  <dl class="glossari">
+    <dt id="glossari-sentinel-2">Sentinel-2</dt>
+    <dd>European satellites of the Copernicus programme (ESA) that photograph the Pyrenees every 5 days, with 10 to 20 m pixels. They see visible light and infrared. The site has images since 2015 and series since 2017. They are the source of the current figures.</dd>
+    <dt id="glossari-modis">MODIS</dt>
+    <dd>A sensor on NASA's Terra and Aqua satellites that photographs the whole Earth every day since 2000 with 500 m pixels. It sees small snow patches less well but has 25 years of data: it is the source of the long-term trends.</dd>
+    <dt id="glossari-bandes">Bands</dt>
+    <dd>Each of the 'colours' the satellite records. Sentinel-2 has 13; the site mainly uses B3 (green), B4 (red), B8 (near infrared) and B11 (shortwave infrared).</dd>
+    <dt id="glossari-ndsi">NDSI</dt>
+    <dd><i>Normalized Difference Snow Index</i>: NDSI = (B3 − B11) / (B3 + B11). Snow is very bright in green and very dark in shortwave infrared, while clouds are bright in both. It ranges from −1 to 1; a pixel counts as snow above 0.5 in open ground or 0.4 in forest, with a few extra rules for shade and rock (see <a href="en/com-funciona.html#metodologia">the method</a>).</dd>
+    <dt id="glossari-cloud-score">Cloud Score+</dt>
+    <dd>A Google model that gives, for each Sentinel-2 pixel, the probability that it is clear (no clouds or cloud shadows). Pixels below 0.6 are not used, because clouds can be mistaken for snow.</dd>
+    <dt id="glossari-mde">DEM (digital elevation model)</dt>
+    <dd>A map of ground elevation. The site uses a 5 m one to work out the elevation, slope and aspect of every pixel.</dd>
+    <dt id="glossari-era5-land">ERA5-Land</dt>
+    <dd>Climate reanalysis from the European Centre for Medium-Range Weather Forecasts (ECMWF, Copernicus): a weather model corrected with observations that rebuilds each day's weather since 1950 on cells of about 9 km. Water in the snow, snowfall and melt come from it. It captures year-to-year differences well, but smooths out the peaks and gives less snow than there really is in absolute terms.</dd>
+    <dt id="glossari-xema">XEMA</dt>
+    <dd>Network of automatic weather stations of the Meteorological Service of Catalonia (Meteocat). The site uses temperature and snow depth from the Pyrenean stations, through the Government of Catalonia's open data portal.</dd>
+  </dl>
+
+  <h3>Statistics and validation</h3>
+  <dl class="glossari">
+    <dt id="glossari-percentil">Percentile</dt>
+    <dd>A value that a given % of cases fall below. In the charts, the band between the 10th and 90th percentiles shows where 8 out of 10 seasons fell on that date: if this year's line leaves it, the season is exceptional.</dd>
+    <dt id="glossari-tendencia">Trend</dt>
+    <dd>A straight line summarising how a variable has changed over the years, fitted by least squares. Being statistically significant (Mann-Kendall test, 95 %) means it is very unlikely to be just natural year-to-year variation.</dd>
+    <dt id="glossari-r2">R² (coefficient of determination)</dt>
+    <dd>Shows, from 0 to 1, how well the curve fits the points. For the snow line, an R² close to 1 means the % snow cover rises cleanly with elevation; below 0.7 no snow line is given.</dd>
+    <dt id="glossari-exactitud">Overall accuracy</dt>
+    <dd>Percentage of days on which the satellite and the station agree (both say snow or both say none). On its own it can mislead: if there is almost never snow, always saying 'no' already gives high accuracy. That is why it comes with <a href="en/com-funciona.html#glossari-kappa">kappa</a>.</dd>
+    <dt id="glossari-kappa">Kappa (Cohen's)</dt>
+    <dd>A measure of agreement between satellite and station that discounts the matches expected by chance. 0 means no better than chance and 1 perfect agreement; above 0.6 agreement is good and above 0.8 very good.</dd>
+    <dt id="glossari-detecciofa">Detection and false alarm</dt>
+    <dd>Probability of detection is, out of 100 days with snow at the station, how many the satellite sees it. False alarm is, out of 100 days the satellite says snow, how many the station has none.</dd>
+    <dt id="glossari-f1">F1</dt>
+    <dd>A score from 0 to 1 that combines detection and false alarms into one number. It is only high if the satellite finds the snow and, at the same time, doesn't make it up.</dd>
+    <dt id="glossari-biaix">Bias</dt>
+    <dd>A systematic error, always in the same direction. In the validation it is the number of days the satellite says snow divided by the days there is snow: above 1 means it overestimates and below 1 that it underestimates.</dd>
+    <dt id="glossari-loso">Cross-validation (LOSO)</dt>
+    <dd>An honest way to measure the error of an estimate: one station is left out, its value is estimated from the others and compared with what it really measures; then this is repeated for every station. Short for <i>Leave-One-Station-Out</i>. It avoids judging the method on the same data it was calibrated with.</dd>
+  </dl>
 
   <h2 id="dades">Data and credits</h2>
   <ul>
