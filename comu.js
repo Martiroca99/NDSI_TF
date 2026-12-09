@@ -127,3 +127,31 @@ window.capaNeu = function (m, op) {
   grup.setOpacity = function (o) { general.setOpacity(o); peces.forEach(function (l) { l.setOpacity(o); }); return grup; };
   return grup;
 };
+
+// Control de qualitat del gruix de neu de la XEMA (variable 38): treu les lectures errònies del sensor.
+// punts: [{x: temps en ms, y: cm}] ordenats per temps. Retorna una còpia sense les lectures dolentes.
+// 1) Fora de rang: valors no numèrics, negatius (es posen a 0) i > 400 cm (com el filtre del servidor).
+// 2) Pics: una lectura que s'allunya en el mateix sentit de la mediana de les lectures d'abans i de les d'després
+//    (finestra de 3 h) més de 8 cm + 10 % del gruix es descarta. Una nevada real puja de mica en mica i es queda,
+//    per això no la toca. A la vora de la sèrie (només hi ha lectures d'un costat) el marge és de 20 cm + 10 %.
+// Per a sèries diàries, opcions {finestra: 3 * 86400000, marge: 15}.
+window.netejaGruix = function (punts, op) {
+  op = op || {};
+  var F = op.finestra || 3 * 3600000, M = op.marge == null ? 8 : op.marge, MV = op.margeVora || 20, MAX = op.max || 400;
+  var p = punts.filter(function (q) { return isFinite(q.y) && q.y <= MAX; })
+    .map(function (q) { return { x: q.x, y: Math.max(0, q.y) }; });
+  function mediana(v) { v.sort(function (a, b) { return a - b; }); var n = v.length; return n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2; }
+  var dolent = p.map(function (q, i) {
+    var abans = [], despres = [], j;
+    for (j = i - 1; j >= 0 && q.x - p[j].x <= F; j--) { abans.push(p[j].y); }
+    for (j = i + 1; j < p.length && p[j].x - q.x <= F; j++) { despres.push(p[j].y); }
+    var a = abans.length >= 2 ? mediana(abans) : null, d = despres.length >= 2 ? mediana(despres) : null;
+    if (a != null && d != null) {
+      var da = q.y - a, dd = q.y - d, m = M + 0.1 * Math.max(a, d);
+      return (da > m && dd > m) || (da < -m && dd < -m);
+    }
+    var r = a != null ? a : d;
+    return r != null && Math.abs(q.y - r) > MV + 0.1 * r;
+  });
+  return p.filter(function (q, i) { return !dolent[i]; });
+};
