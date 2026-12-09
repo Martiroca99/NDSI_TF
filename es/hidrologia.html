@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=916ba3eb"></script>
+  <script src="i18n/es.js?v=1c4172d0"></script>
   <script src="i18n/idioma.js?v=1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hidrología nival · La nieve en cifras</title>
@@ -92,6 +92,7 @@
     <div class="xifra"><span class="etiqueta">Volumen de agua en la nieve (SWE)</span><span class="valor" id="k-vol">–</span><span class="detall" id="k-vol-d"></span></div>
     <div class="xifra"><span class="etiqueta">Lámina de agua media</span><span class="valor" id="k-mm">–</span><span class="detall" id="k-mm-d"></span></div>
     <div class="xifra"><span class="etiqueta">Anomalía respecto a 2000–2025</span><span class="valor" id="k-anom">–</span><span class="detall" id="k-anom-d"></span></div>
+    <div class="xifra" id="k-alta-c" hidden><span class="etiqueta">Estimación de alta resolución (Sentinel-2 + estaciones)</span><span class="valor" id="k-alta">–</span><span class="detall" id="k-alta-d"></span></div>
     <div class="xifra"><span class="etiqueta">Embalses de cabecera (Ter y Llobregat)</span><span class="valor" id="k-emb">–</span><span class="detall" id="k-emb-d"></span></div>
   </div>
 </section>
@@ -131,8 +132,13 @@
     <div class="grafic"><h3>Contribución de cada zona al volumen total</h3><div id="c-barres" class="m-comp"><p class="carregant">Cargando…</p></div></div>
   </div>
   <div class="taula-wrap" style="margin-top:14px"><table class="taula" id="c-taula">
-    <thead><tr><th>Zona</th><th class="n">SWE</th><th class="n">Volumen</th><th class="n">% normal</th><th class="n" id="c-th-max">Pico temporada pasada</th><th class="n">Área &gt; 1.000 m</th><th>Río principal</th><th>Vertiente</th></tr></thead>
+    <thead><tr><th>Zona</th><th class="n">SWE</th><th class="n">Volumen</th><th class="n c-alta" hidden title="Sentinel-2 + ERA5-Land + estaciones XEMA">Alta resolución</th><th class="n">% normal</th><th class="n" id="c-th-max">Pico temporada pasada</th><th class="n">Área &gt; 1.000 m</th><th>Río principal</th><th>Vertiente</th></tr></thead>
     <tbody></tbody></table></div>
+  <div class="grafics" id="c-franges-g" hidden>
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-franges">Dónde está el agua: volumen por franja de altitud</h3></div>
+      <div class="lloc"><canvas id="g-franges"></canvas></div>
+      <p class="nota-grafic" id="n-franges"></p></div>
+  </div>
   <p class="peu">Toca una fila o una zona del mapa para verla en el resto de la página. Asignación a cuencas aproximada: algunas zonas (Prepirineo, Ribagorçana – Vall Fosca) drenan a más de una.</p>
 </section>
 
@@ -168,6 +174,8 @@
     <p><b>Volumen.</b> V (hm³) = SWE (mm) × A (km²) / 1.000, donde A es la superficie de la zona por encima de 1.000 m. 1 mm de SWE sobre 1 km² son 1.000 m³.</p>
     <p><b>Climatología.</b> Media, percentiles 10 y 90, mínimo y máximo diarios de las temporadas completas 2000–01 a 2025–26. La anomalía es el volumen actual dividido por la media del mismo día.</p>
     <p><b>Limitaciones.</b> Con celdas de 9 km el relieve queda muy suavizado: las crestas y las cotas altas, donde hay más nieve, pesan poco, y ERA5-Land tiende a subestimar el SWE absoluto en el Pirineo. Los valores deben leerse sobre todo como un índice relativo (comparación entre años y zonas) más que como un volumen exacto. La fusión no equivale directamente a caudal: una parte se infiltra, se evapora o llega a los ríos semanas después.</p>
+    <p id="m-alta-p" hidden><b>Estimación de alta resolución.</b> Con celdas de 9 km, ERA5-Land da en las estaciones de la XEMA un 85 % menos de espesor de nieve del que se mide en ellas. Por eso también se calcula el volumen a 50 m de resolución: la nieve se localiza con la máscara de Sentinel-2 de la web (última observación clara de cada píxel de los 7 días anteriores; los píxeles tapados por nubes toman la fracción nevada de la misma zona, franja de altitud y orientación) y el espesor sale de las estaciones automáticas de la XEMA: la media de las estaciones de más de 2.100 m con nieve, que por debajo de 1.900 m se reduce al factor que se observa en las estaciones bajas (≈ 0,35) y entre 1.900 y 2.200 m varía linealmente. Se descartan las lecturas de más de 4 m, que corresponden a sensores atascados, y los saltos de espesor que no justifica la precipitación (ERA5-Land en el punto de la estación). La densidad sigue el modelo de nieve alpina de Sturm et al. (2010), según el espesor y la fecha. Se calcula una vez por semana desde la temporada 2021–22: antes, muchas lecturas de espesor de las estaciones no pasan el filtro y quedan demasiado pocas. La banda de incertidumbre (80 %) sale de la validación cruzada e incluye un ±15 % por la densidad, que las estaciones no miden. Las estaciones están en lugares llanos entre 1.000 y 2.550 m: las crestas barridas por el viento, las acumulaciones y las cotas más altas no están representadas. También se probó a corregir ERA5-Land con la altitud, pero en la validación no mejoraba la media de las estaciones.</p>
+    <p id="m-alta-v" hidden></p>
     <p><b>Embalses.</b> Volumen diario de los embalses de las cuencas internas (<a href="https://analisi.transparenciacatalunya.cat/d/gn9e-3qhr" target="_blank" rel="noopener">ACA, datos abiertos</a>). Capacidades de los de la cuenca del Ebro según la CHE.</p>
     <p>Más detalles de cómo se calcula todo en <a href="es/com-funciona.html">Cómo funciona</a> y la tendencia a largo plazo en <a href="es/clima.html#aigua">Clima y tendencias</a>.</p>
   </div>
@@ -182,6 +190,6 @@
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="hidrologia.js?v=1"></script>
+<script src="hidrologia.js?v=2"></script>
 </body>
 </html>
