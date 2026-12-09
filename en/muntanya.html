@@ -1,0 +1,208 @@
+<!-- Pàgina generada automàticament per scripts/idiomes.py a partir de ../muntanya.html. No l'editis a mà. -->
+<!DOCTYPE html>
+<html lang="en">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('tema');if(t==='fosc'||t==='clar'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}</script>
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <script src="i18n/en.js?v=433cf60c"></script>
+  <script src="i18n/idioma.js?v=1"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>In the mountains · Snow in Numbers</title>
+  <meta name="description" content="Pick a summit, a ski resort or a mountain hut in the Pyrenees and see whether there is snow: Sentinel-2 satellite, snow line by aspect, nearest snow depth, avalanche danger, webcam and forecast.">
+  <link rel="canonical" href="https://martiroca99.github.io/nivomarti/en/muntanya.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Snow in Numbers">
+  <meta property="og:title" content="In the mountains · Snow in Numbers">
+  <meta property="og:description" content="Will there be snow where you're going? Pick a summit, a resort or a hut and get everything on a single card.">
+  <meta property="og:url" content="https://martiroca99.github.io/nivomarti/en/muntanya.html">
+  <meta property="og:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Snow in Numbers: snowy mountains under a blue night sky">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="In the mountains · Snow in Numbers">
+  <meta name="twitter:description" content="Will there be snow where you're going? Pick a summit, a resort or a hut and get everything on a single card.">
+  <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta name="theme-color" content="#12345f">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="estil.css?v=11">
+<!-- idiomes:inici (generat per scripts/idiomes.py) -->
+  <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/muntanya.html">
+  <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/muntanya.html">
+  <link rel="alternate" hreflang="en" href="https://martiroca99.github.io/nivomarti/en/muntanya.html">
+  <link rel="alternate" hreflang="x-default" href="https://martiroca99.github.io/nivomarti/muntanya.html">
+  <style>.idiomes{position:absolute;top:0;right:0;z-index:3;display:flex;gap:2px;font-size:.82rem;font-weight:600}.idiomes a{color:#fff;text-decoration:none;padding:3px 7px;border-radius:6px;opacity:.75;letter-spacing:.03em}.idiomes a:hover{opacity:1;background:rgba(255,255,255,.15)}.idiomes a[aria-current]{opacity:1;background:rgba(255,255,255,.22)}header .contingut{padding-right:0}@media(max-width:600px){.idiomes{font-size:.75rem}}</style>
+  <!-- idiomes:fi -->
+</head>
+<body>
+
+<header>
+  <canvas id="neu-cau" aria-hidden="true"></canvas>
+  <div class="contingut">
+    <!-- idiomes:selector --><div class="idiomes" role="navigation" aria-label="Idioma · Language"><a href="muntanya.html" hreflang="ca" lang="ca" title="Català">CA</a><a href="es/muntanya.html" hreflang="es" lang="es" title="Español">ES</a><a href="en/muntanya.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a></div><!-- /idiomes:selector -->
+    
+    
+    
+    
+    
+    <h1>In the mountains</h1>
+    <p class="subtitol">Will there be snow where you're going?</p>
+    <p class="tecnic">Summits, ski resorts and huts · snow from satellite · snow line by aspect · depth · avalanches · webcam · forecast</p>
+    <nav>
+      <div class="pagines" aria-label="Site pages">
+        <a class="pag" href="en/">Snow in Numbers</a>
+        <a class="pag" href="en/clima.html">Climate and trends</a>
+        <a class="pag" href="en/muntanya.html" aria-current="page">In the mountains</a>
+        <a class="pag" href="en/hidrologia.html">Snow hydrology</a>
+        <a class="pag" href="en/com-funciona.html">How it works</a>
+      </div>
+      <div class="seccions"><span class="et-seccions">On this page:</span>
+        <a href="en/muntanya.html#tria">Pick a place</a>
+        <a href="en/muntanya.html#fitxa">The card</a>
+        <a href="en/muntanya.html#previsio">Forecast</a>
+        <a href="en/muntanya.html#avui">Where there is snow today</a>
+        <a href="en/muntanya.html#atles">Atlas</a>
+        <a href="en/muntanya.html#allaus">Avalanches</a>
+        <a href="en/hidrologia.html">Snow and water →</a>
+      </div>
+    </nav>
+  </div>
+<svg class="muntanyes" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<clipPath id="clip-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath>
+<clipPath id="clip-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath>
+</defs>
+<path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z" fill="#a9c3e3" fill-opacity="0.55"/><clipPath id="ombra-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath><path d="M90 82 L160 104 L98 149Z M260 48 L340 96 L270 141Z M430 70 L520 108 L441 153Z M620 38 L720 94 L632 139Z M820 64 L900 100 L830 145Z M1010 42 L1100 88 L1021 133Z M1190 58 L1290 104 L1202 149Z" fill="#0c2a52" fill-opacity="0.22" clip-path="url(#ombra-far)"/>
+<path d="M1440 0 L0 0 L0 75 L22 71 L44 79 L66 72 L88 77 L110 70 L132 73 L154 69 L176 72 L198 69 L220 73 L242 71 L264 76 L286 67 L308 73 L330 71 L352 78 L374 66 L396 78 L418 70 L440 82 L462 72 L484 81 L506 70 L528 73 L550 71 L572 75 L594 67 L616 74 L638 69 L660 78 L682 70 L704 77 L726 72 L748 73 L770 71 L792 79 L814 69 L836 75 L858 68 L880 77 L902 70 L924 80 L946 68 L968 74 L990 69 L1012 77 L1034 67 L1056 79 L1078 70 L1100 82 L1122 71 L1144 76 L1166 67 L1188 74 L1210 69 L1232 72 L1254 68 L1276 80 L1298 69 L1320 81 L1342 70 L1364 79 L1386 68 L1408 78 L1430 69 L1440 72Z" fill="#ffffff" fill-opacity="0.7" clip-path="url(#clip-far)"/>
+<path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z" fill="#4f78ab" fill-opacity="0.9"/><clipPath id="ombra-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath><path d="M70 128 L150 150 L80 195Z M240 96 L300 126 L247 171Z M380 110 L470 146 L391 191Z M560 92 L640 132 L570 177Z M740 104 L830 146 L751 191Z M930 86 L1020 130 L941 175Z M1120 100 L1210 142 L1131 187Z M1300 98 L1380 132 L1310 177Z" fill="#0a2244" fill-opacity="0.3" clip-path="url(#ombra-mid)"/>
+<path d="M1440 0 L0 0 L0 130 L22 116 L44 127 L66 118 L88 123 L110 118 L132 128 L154 116 L176 130 L198 120 L220 126 L242 118 L264 122 L286 119 L308 124 L330 121 L352 123 L374 117 L396 123 L418 121 L440 126 L462 117 L484 123 L506 119 L528 127 L550 117 L572 130 L594 117 L616 125 L638 120 L660 126 L682 117 L704 132 L726 121 L748 124 L770 121 L792 124 L814 119 L836 128 L858 120 L880 122 L902 119 L924 126 L946 119 L968 132 L990 118 L1012 127 L1034 118 L1056 129 L1078 122 L1100 131 L1122 117 L1144 131 L1166 117 L1188 126 L1210 120 L1232 123 L1254 118 L1276 123 L1298 122 L1320 124 L1342 121 L1364 125 L1386 122 L1408 122 L1430 121 L1440 122Z" fill="#ffffff" fill-opacity="0.85" clip-path="url(#clip-mid)"/>
+<path d="M0 220 L0 176 L110 150 L200 176 L320 140 L420 180 L540 152 L650 184 L780 146 L900 182 L1010 156 L1130 186 L1250 150 L1360 178 L1440 160 L1440 220Z" class="primer-pla" fill="#ecf3fa" fill-opacity="1"/>
+</svg>
+</header>
+
+<section class="dades revela visible" id="tria">
+  <h2>My mountain</h2>
+  <p class="intro-clima">Pick a summit, a ski resort or a hut, or <b>tap anywhere on the map</b>. We tell you whether there is snow, at what altitude it starts on that aspect, how much depth the nearest station shows, the avalanche danger and what the forecast says.</p>
+  <div class="m-cerca">
+    <input id="m-cerca" type="search" list="m-llista" placeholder="Search: Pica d'Estats, Baqueira, Colomers hut…" autocomplete="off" aria-label="Search for a place">
+    <datalist id="m-llista"></datalist>
+    <div class="m-filtres" role="group" aria-label="Type of place">
+      <button type="button" class="m-filtre actiu" data-tipus="">All</button>
+      <button type="button" class="m-filtre" data-tipus="cim">⛰ Summits</button>
+      <button type="button" class="m-filtre" data-tipus="estacio">⛷ Ski resorts</button>
+      <button type="button" class="m-filtre" data-tipus="refugi">⌂ Huts</button>
+    </div>
+  </div>
+  <div class="m-mapa-tria" id="m-mapa"></div>
+  <p class="peu">The colour of each point is the probability of finding snow there according to the latest Sentinel-2 image (<span id="m-data-sat">–</span>). Tap anywhere on the map to get the card for that exact point.</p>
+</section>
+
+<section class="dades revela visible" id="fitxa" hidden>
+  <div class="m-cap">
+    <div>
+      <span class="m-tipus" id="f-tipus"></span>
+      <h2 id="f-nom">–</h2>
+      <p class="m-sub" id="f-sub"></p>
+    </div>
+    <button type="button" class="m-comparteix" id="f-comparteix">Copy the link</button>
+  </div>
+
+  <div class="m-veredicte" id="f-veredicte">
+    <svg viewBox="0 0 120 70" class="m-indicador" aria-hidden="true">
+      <path d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke="var(--targeta-vora)" stroke-width="12" stroke-linecap="round"/>
+      <path id="f-arc" d="M10 62 A50 50 0 0 1 110 62" fill="none" stroke="#1f6feb" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+      <text x="60" y="58" text-anchor="middle" id="f-pct" class="m-pct">–</text>
+    </svg>
+    <div>
+      <p class="m-frase" id="f-frase">–</p>
+      <p class="m-explica" id="f-explica"></p>
+    </div>
+  </div>
+
+  <div class="estat">
+    <div class="xifra"><span class="etiqueta">Snow line on its aspect</span><span class="valor" id="k-cota">–</span><span class="detall" id="k-cota-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Depth at the nearest station</span><span class="valor" id="k-gruix">–</span><span class="detall" id="k-gruix-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Avalanche danger (BPA)</span><span class="valor" id="k-bpa">–</span><span class="detall" id="k-bpa-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Forecast new snow (4 days)</span><span class="valor" id="k-nova">–</span><span class="detall" id="k-nova-d"></span></div>
+  </div>
+
+  <div class="grafics">
+    <div class="grafic"><h3>The place, seen from the satellite</h3><div class="m-mapa-lloc" id="f-mapa"></div>
+      <p class="peu">In blue, the snow detected on <span id="f-data-mapa">–</span>. The circle marks the 500 m radius we use for the figure.</p></div>
+    <div class="grafic"><h3 id="f-perfil-t">% snow cover by altitude in the zone</h3><div class="lloc"><canvas id="g-perfil"></canvas></div>
+      <p class="peu">The highlighted bar is the place's altitude band.</p></div>
+    <div class="grafic ample"><h3 id="f-cota-t">This season's snow line vs. the place's altitude</h3><div class="lloc"><canvas id="g-cota"></canvas></div>
+      <p class="peu">When the snow line is below the dashed line, the place is inside the snow.</p></div>
+  </div>
+
+  <div class="grafics">
+    <div class="grafic"><h3>Nearest webcam</h3><div id="f-cam" class="m-cam"><p class="carregant">Loading…</p></div></div>
+    <div class="grafic"><h3>Avalanches in the zone</h3><div id="f-bpa" class="m-bpa"><p class="carregant">Loading…</p></div></div>
+  </div>
+</section>
+
+<section class="dades revela visible" id="previsio" hidden>
+  <h2>Forecast for <span id="p-nom">–</span></h2>
+  <p class="intro-clima">Forecast for the exact altitude of the place (<span id="p-alt">–</span>): new snow, temperatures, wind and height of the 0 °C isotherm. When the isotherm is below the place, precipitation falls as snow.</p>
+  <div class="m-dies" id="p-dies"><p class="carregant">Loading…</p></div>
+  <p class="peu">Forecast: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (ECMWF, ICON, AROME… models, adjusted to the place's altitude). It is only a guide: before you go, check <a href="https://www.meteo.cat/" target="_blank" rel="noopener">Meteocat</a> and the <a href="https://bpa.icgc.cat/" target="_blank" rel="noopener">BPA</a>.</p>
+</section>
+
+<section class="dades revela" id="avui">
+  <h2>Where there is snow today</h2>
+  <p class="intro-clima">All places sorted by the probability of finding snow according to the latest satellite image. Tap one to see its card.</p>
+  <div class="m-ranquing" id="r-llista"><p class="carregant">Loading…</p></div>
+</section>
+
+<section class="dades revela" id="atles">
+  <h2>Snow atlas</h2>
+  <p class="intro-clima">Each row is a season and each column a day, from 1 October to 31 July: the bluer, the larger the snow-covered area (MODIS satellites, since 2000). Below, the typical calendar: the probability that, in each week of the year, more than a quarter of the zone is snow-covered.</p>
+  <div class="barra m-tria-atles">
+    <label>Zone: <select id="a-zona"></select></label>
+    <label>Aspect: <select id="a-or"><option value="total">All</option><option value="N">North</option><option value="E">East</option><option value="S">South</option><option value="O">West</option></select></label>
+  </div>
+  <div class="m-atles-cont"><canvas id="a-mapa" class="m-atles" height="300"></canvas><div class="m-atles-info" id="a-info">Hover over the chart to see the value.</div></div>
+  <div class="m-atles-eix"><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span></div>
+  <h3 class="m-h3">Typical calendar: probability of finding snow (2000–2025)</h3>
+  <div class="m-setmanes" id="a-setmanes"><p class="carregant">Loading…</p></div>
+  <p class="peu">Probability = % of seasons in which, that week, more than a quarter of the zone was snow-covered. Data: MODIS MOD10A1/MYD10A1 (500 m), above 1,000 m.</p>
+</section>
+
+<section class="dades revela" id="allaus">
+  <h2>Avalanches and conditions</h2>
+  <p class="intro-clima">Today's avalanche danger by zone (ICGC Avalanche Danger Bulletin) and how snow depth has changed at the high-mountain automatic stations over the last 10 days.</p>
+  <p class="peu" id="al-dates"></p>
+  <div class="grafics">
+    <div class="grafic"><h3>Avalanche danger by zone</h3><div class="m-mapa-lloc" id="al-mapa"></div>
+      <div class="bpa-escala"><span><i style="background:#ccff66"></i>1 Low</span><span><i style="background:#ffff00"></i>2 Moderate</span><span><i style="background:#ff9900"></i>3 Considerable</span><span><i style="background:#ff0000"></i>4 High</span><span><i style="background:#000"></i>5 Very high</span><span><i style="background:#cfd6e0"></i>No rating</span></div></div>
+    <div class="grafic"><h3 id="al-zona-t">Tap a zone on the map</h3><div id="al-zona" class="m-bpa"><p class="carregant">Loading the bulletin…</p></div></div>
+    <div class="grafic ample"><h3>Snow depth over the last 10 days (XEMA stations ≥ 1,800 m)</h3><div class="lloc"><canvas id="al-gruix"></canvas></div>
+      <p class="peu">XEMA open data (Meteocat), every 30 minutes. Tap the legend to hide or show stations.</p></div>
+  </div>
+</section>
+
+<section class="dades revela" id="aigua">
+  <h2>Snow and water</h2>
+  <p class="intro-clima">How much water the Pyrenean snow holds, how it compares with the last 25 years, how much has melted and how it compares with the reservoirs: it now has its own page.</p>
+  <p><a class="m-comparteix" href="en/hidrologia.html">💧 Open the Snow hydrology page →</a></p>
+</section>
+
+<main>
+  <p class="peu m-credits">Sources: Sentinel-2 snow (Copernicus) processed with Google Earth Engine; depth and wind from XEMA (Meteocat, open data); avalanche danger from the BPA (ICGC); webcams from Projecte 4 Estacions (CC BY-NC-SA); forecast and altitudes from Open-Meteo; MODIS snow cover (NASA); ICGC basemaps. Place coordinates are approximate. This page does not replace the avalanche bulletin or your own judgement in the mountains.</p>
+</main>
+
+<footer>
+  Martí Roca Camps · <span id="any"></span> · <a href="en/">Snow in Numbers</a> · <a href="en/clima.html">Climate and trends</a> · <a href="en/hidrologia.html">Snow hydrology</a> · <a href="en/com-funciona.html">How it works</a>
+  <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
+</footer>
+
+<script src="comu.js?v=6"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/chart.umd.js"></script>
+<script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
+<script src="muntanya.js?v=3"></script>
+<script src="muntanya-seccions.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+name: Versions en castellà i anglès
+
+# Cada cop que canvia una pàgina en català (o les traduccions) a main, es tornen a generar
+# es/ i en/ amb scripts/idiomes.py. Els textos nous que encara no tenen traducció surten en
+# català i es llisten al resum de l'execució (i18n/falten.json).
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.html'
+      - 'sitemap.xml'
+      - 'i18n/*.json'
+      - 'i18n/idioma.js'
+      - 'scripts/idiomes.py'
+      - '.github/workflows/idiomes.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: idiomes
+  cancel-in-progress: false
+
+jobs:
+  genera:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Genera les pàgines es/ i en/
+        run: |
+          python scripts/idiomes.py --falten | tee -a "$GITHUB_STEP_SUMMARY"
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          f = json.load(open('i18n/falten.json'))
+          for idi, l in f.items():
+              if l:
+                  print(f'\n### Textos sense traduir ({idi})\n')
+                  for x in l[:60]:
+                      print('- ' + x.replace('<', '&lt;')[:200])
+          PY
+          rm -f i18n/falten.json
+
+      - name: Desa els canvis
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A es en i18n sitemap.xml *.html
+          if git diff --cached --quiet; then echo "Res a canviar"; exit 0; fi
+          git commit -q -m "Versions es/en regenerades"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
