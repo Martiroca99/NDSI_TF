@@ -758,3 +758,111 @@ section[hidden] { display: none !important; }
     hyphens: auto;
   }
 }
+
+/* ===================================================================
+   Polit del disseny (des. 2026): mateixa identitat, colors i estructura;
+   només afina tipografia, ritme, targetes, interaccions, mapa fosc i mòbil.
+   =================================================================== */
+:root { --accent-2: #22d3ee; --ombra-targeta: 0 1px 2px rgba(13, 43, 85, .05), 0 6px 18px rgba(13, 43, 85, .06);
+        --ombra-hover: 0 2px 6px rgba(13, 43, 85, .08), 0 12px 28px rgba(13, 43, 85, .12); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="clar"]) { --ombra-targeta: inset 0 1px 0 rgba(255, 255, 255, .04), 0 6px 18px rgba(0, 0, 0, .18);
+                                  --ombra-hover: inset 0 1px 0 rgba(255, 255, 255, .06), 0 14px 30px rgba(0, 0, 0, .35); }
+}
+:root[data-tema="fosc"] { --ombra-targeta: inset 0 1px 0 rgba(255, 255, 255, .04), 0 6px 18px rgba(0, 0, 0, .18);
+                          --ombra-hover: inset 0 1px 0 rgba(255, 255, 255, .06), 0 14px 30px rgba(0, 0, 0, .35); }
+
+/* Tipografia */
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+h1, h2, h3 { text-wrap: balance; }
+p, li, figcaption { text-wrap: pretty; }
+h2 { letter-spacing: -.012em; font-weight: 700; }
+header h1 { font-weight: 800; letter-spacing: -.025em; }
+.valor, .orients b, .xifra b, .m-val { font-variant-numeric: tabular-nums; }
+::selection { background: rgba(31, 111, 235, .22); }
+
+/* Títols de secció: línia fina + accent curt de color (en lloc de la ratlla gruixuda grisa) */
+h2 { position: relative; border-bottom: 1px solid var(--vora); padding-bottom: 8px; }
+h2::after { content: ''; position: absolute; left: 0; bottom: -2px; width: 44px; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--neu), var(--accent-2)); }
+
+/* Targetes: mateix radi i ombra suau a tot arreu */
+.dades, main { border-radius: 16px; }
+.grafic, .mapa-neu, .targeta, .xifra, .enllac-pagina { border-radius: 12px; box-shadow: var(--ombra-targeta); }
+.grafic, .mapa-neu, .xifra { transition: border-color .2s, box-shadow .2s; }
+.grafic:hover, .mapa-neu:hover { border-color: color-mix(in srgb, var(--neu) 35%, var(--targeta-vora)); }
+
+/* Enllaços en forma de targeta: s'aixequen en passar-hi per sobre */
+.enllac-pagina { transition: transform .2s ease, border-color .2s, box-shadow .2s; }
+.enllac-pagina:hover, .enllac-pagina:focus-visible { transform: translateY(-2px); border-color: var(--neu); box-shadow: var(--ombra-hover); }
+.enllac-pagina strong { letter-spacing: -.01em; }
+
+/* Controls: selects, xips i botons amb la mateixa resposta */
+.dades select, main select { transition: border-color .15s, box-shadow .15s; cursor: pointer; }
+.dades select:hover, main select:hover { border-color: var(--neu); }
+.xip, .boto-play { transition: background .15s, color .15s, transform .15s, box-shadow .15s; }
+.xip:not(.total):hover, .boto-play:hover { transform: translateY(-1px); box-shadow: 0 3px 10px color-mix(in srgb, var(--c, var(--neu)) 30%, transparent); }
+.boto-play:hover { background: color-mix(in srgb, var(--neu) 10%, transparent); }
+.boto-play[aria-pressed="true"]:hover { background: var(--neu); }
+.pestanyes button { transition: color .15s, background .15s; }
+.ranking li { transition: background .15s; }
+.ranking .barra-r i { transition: width .5s ease; }
+:where(a, button, select, input, [tabindex]):focus-visible { outline: 2px solid var(--neu); outline-offset: 2px; border-radius: 6px; }
+nav .pag:focus-visible, .idiomes a:focus-visible { outline-color: #fff; }
+html { scroll-padding-top: 12px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* Mapes: fons del color del web mentre carreguen i controls Leaflet integrats */
+.leaflet-container { background: var(--terra); font-family: inherit; }
+.leaflet-bar { border: 1px solid var(--targeta-vora) !important; border-radius: 10px !important; box-shadow: var(--ombra-targeta) !important; overflow: hidden; }
+.leaflet-bar a { background: var(--targeta-b); color: var(--text); border-bottom-color: var(--targeta-vora); transition: background .15s; }
+.leaflet-bar a:hover { background: var(--targeta-a); color: var(--neu); }
+.leaflet-control-layers { border-radius: 10px !important; border: 1px solid var(--targeta-vora) !important; box-shadow: var(--ombra-targeta) !important;
+  background: var(--targeta-b); color: var(--text); }
+.leaflet-container .leaflet-control-attribution { background: color-mix(in srgb, var(--targeta-b) 80%, transparent); color: var(--suau); border-top-left-radius: 6px; }
+.leaflet-container .leaflet-control-attribution a { color: var(--neu); }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--targeta-b); color: var(--text); box-shadow: var(--ombra-hover); }
+.leaflet-popup-content-wrapper { border-radius: 12px; }
+/* Mode fosc: el mapa topogràfic gris de l'ICGC passa a fosc (la neu i les zones es mantenen igual) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="clar"]) .leaflet-tile[src*="topografic-gris"] { filter: invert(1) hue-rotate(180deg) brightness(.92) contrast(.82) saturate(.6); }
+  :root:not([data-tema="clar"]) .leaflet-control-layers-toggle { filter: invert(1) brightness(1.4); }
+}
+:root[data-tema="fosc"] .leaflet-tile[src*="topografic-gris"] { filter: invert(1) hue-rotate(180deg) brightness(.92) contrast(.82) saturate(.6); }
+:root[data-tema="fosc"] .leaflet-control-layers-toggle { filter: invert(1) brightness(1.4); }
+/* Sobre el fons fosc, la capa de neu s'aclareix una mica perquè ressalti igual que en mode clar */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="clar"]) .leaflet-container:has(.leaflet-tile[src*="topografic-gris"]) .capa-neu { filter: brightness(1.45) saturate(1.15); }
+}
+:root[data-tema="fosc"] .leaflet-container:has(.leaflet-tile[src*="topografic-gris"]) .capa-neu { filter: brightness(1.45) saturate(1.15); }
+
+/* Pàgina principal: el bloc final d'enllaços fa la mateixa amplada que la resta de seccions */
+main.ample { max-width: 1200px; padding: 18px 32px 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 14px; }
+main.ample .enllac-pagina { margin: 0; }
+
+/* Peu de pàgina */
+footer { position: relative; padding: 30px 24px 34px; line-height: 2; background: linear-gradient(180deg, #0c2141 0%, #081831 100%); }
+footer::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--neu) 25%, var(--accent-2) 75%, transparent); opacity: .7; }
+footer a { color: #d6e6ff; text-decoration: none; border-bottom: 1px solid rgba(143, 193, 255, .35); transition: color .15s, border-color .15s; }
+footer a:hover { color: #fff; border-bottom-color: #fff; }
+footer a[rel="author"] { font-weight: 700; }
+footer a { white-space: nowrap; }
+
+/* Mòbil: menús de la capçalera en una sola fila lliscant (en lloc de 4 files) */
+@media (max-width: 700px) {
+  nav .pagines, nav .seccions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    margin: 0 -16px; padding: 2px 16px 4px; scroll-padding-inline: 16px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 28px), transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 28px), transparent 100%); }
+  nav .pagines::-webkit-scrollbar, nav .seccions::-webkit-scrollbar { display: none; }
+  nav .pag, nav .seccions a, nav .et-seccions { white-space: nowrap; flex-shrink: 0; }
+  nav .seccions { gap: 6px 16px; }
+  h2::after { width: 36px; }
+  main.ample { padding: 12px 14px 14px; }
+  .enllac-pagina { padding: 14px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .enllac-pagina, .xip, .boto-play, .grafic, .mapa-neu, .ranking .barra-r i { transition: none; }
+  .enllac-pagina:hover, .xip:hover, .boto-play:hover { transform: none; }
+}
