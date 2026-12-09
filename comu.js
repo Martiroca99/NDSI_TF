@@ -188,3 +188,37 @@ window.netejaGruix = function (punts, op) {
   if (!act || fila.scrollWidth <= fila.clientWidth) return;
   fila.scrollLeft = Math.max(0, act.offsetLeft - fila.offsetLeft - 16);
 })();
+
+// Data d'actualització de les dades al peu de cada pàgina (llegida del fitxer de dades de la pàgina)
+(function () {
+  var el = document.getElementById('dades-act');
+  if (!el || !window.fetch) { return; }
+  var peu = el.closest('footer');
+  var url = (peu && peu.getAttribute('data-dades')) || 'dades/actual.json';
+  var camp = (peu && peu.getAttribute('data-camp')) || 'actualitzat';
+  fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+    var s = d && d[camp]; if (!s) { return; }
+    var dt = new Date(s); if (isNaN(dt)) { return; }
+    var lang = document.documentElement.lang || 'ca';
+    el.textContent = dt.toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' });
+    el.setAttribute('datetime', dt.toISOString());
+    el.title = dt.toLocaleString(lang, { dateStyle: 'long', timeStyle: 'short' });
+  }).catch(function () { el.parentNode && (el.textContent = '–'); });
+})();
+
+// Cita: posa la data d'avui i botó per copiar-la (Sobre el projecte)
+(function () {
+  var cita = document.getElementById('cita-text');
+  if (!cita) { return; }
+  var avui = cita.querySelector('.cita-avui');
+  if (avui) { avui.textContent = new Date().toLocaleDateString('ca-ES', { day: '2-digit', month: '2-digit', year: 'numeric' }); }
+  var boto = document.getElementById('cita-copia');
+  if (!boto || !navigator.clipboard) { if (boto) { boto.hidden = true; } return; }
+  var txt0 = boto.textContent;
+  boto.addEventListener('click', function () {
+    navigator.clipboard.writeText(cita.textContent.replace(/\s+/g, ' ').trim()).then(function () {
+      boto.textContent = ({ es: 'Copiada ✓', en: 'Copied ✓' })[(document.documentElement.lang || 'ca').slice(0, 2)] || 'Copiada ✓';
+      setTimeout(function () { boto.textContent = txt0; }, 2000);
+    });
+  });
+})();
