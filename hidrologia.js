@@ -190,7 +190,7 @@
     });
     var st = estat(t, E.zona);
     $('n-corba').textContent = st ? 'Última dada (' + etDia(st.md) + '): ' + fmtU(st.swe) + (st.mitjana > 0.05 ? ', ' + Math.round(100 * st.swe / st.mitjana) + ' % de la mitjana. ' + posicio(st) + '.' : '.') : '';
-    var na = x ? 'En lila, l\'estimació setmanal d\'alta resolució (Sentinel-2 + estacions), que recupera la neu de les cotes altes.' : (E.alta && E.temp < 2016 ? 'L\'estimació d\'alta resolució comença la temporada 2016–17.' : '');
+    var na = x ? 'En lila, l\'estimació setmanal d\'alta resolució (Sentinel-2 + estacions), que recupera la neu de les cotes altes.' : (E.alta && E.temp < 2021 ? 'L\'estimació d\'alta resolució comença la temporada 2021–22.' : '');
     if (na) { var sp = document.createElement('span'); sp.textContent = na; $('n-corba').appendChild(document.createTextNode(' ')); $('n-corba').appendChild(sp); }
   }
 

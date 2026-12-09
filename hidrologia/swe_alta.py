@@ -58,7 +58,8 @@ DIR_VALIDACIO = os.path.join(ARREL, 'dades', 'validacio')
 ZONA_TOTA = "Tota l'àrea"
 
 ERA5 = 'ECMWF/ERA5_LAND/DAILY_AGGR'
-PRIMERA_TEMPORADA = 2016        # primer hivern amb Sentinel-2 i Cloud Score+ complets
+PRIMERA_TEMPORADA = 2021        # al web, des de 2021-22: abans, el filtre de salts deixa massa poques
+                                # estacions de referència (dades de gruix de la XEMA poc fiables 2016-2021)
 INICI = (10, 1)                 # com la resta de la pàgina d'hidrologia: 1 d'octubre…
 FI = (7, 31)                    # …31 de juliol
 PAS_DIES = 7                    # una estimació per setmana
@@ -598,7 +599,7 @@ def resum():
     temporades, zones, arees = {}, [], {}
     for f in sorted(glob.glob(os.path.join(DIR, 'temporada_*.json'))):
         t = llegeix(f, {})
-        if t.get('model') != calib['generat'] or t.get('versio') != VERSIO:
+        if t.get('model') != calib['generat'] or t.get('versio') != VERSIO or t['temporada'] < PRIMERA_TEMPORADA:
             continue
         dates = sorted(t['dies'])
         for v in t['dies'].values():

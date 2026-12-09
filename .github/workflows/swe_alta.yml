@@ -14,9 +14,9 @@ on:
   workflow_dispatch:
     inputs:
       des_de:
-        description: "Primera temporada a calcular (any d'inici, p. ex. 2016)"
+        description: "Primera temporada a calcular (any d'inici, p. ex. 2021)"
         required: false
-        default: '2016'
+        default: '2021'
       recalibra:
         description: "Torna a calibrar el model amb les estacions (sí/no). Recalcula totes les temporades"
         required: false
@@ -70,7 +70,7 @@ jobs:
           if [ "$RECALIBRA" = "sí" ] || [ "$RECALIBRA" = "si" ]; then extra="--forca"; fi
           python hidrologia/swe_alta.py --calibra $extra | tee -a "$GITHUB_STEP_SUMMARY"
           desa "Aigua de la neu d'alta resolució: calibració"
-          primer=${DES_DE:-2016}
+          primer=${DES_DE:-2021}
           darrer=$(( 10#$(date -u +%m) >= 10 ? $(date -u +%Y) : $(date -u +%Y) - 1 ))   # inclou la temporada en curs
           errors=0
           for any in $(seq "$darrer" -1 "$primer"); do
