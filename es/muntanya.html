@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=4e029f26"></script>
+  <script src="i18n/es.js?v=df21aa59"></script>
   <script src="i18n/idioma.js?v=1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>En la montaña · La nieve en cifras</title>
@@ -44,7 +44,7 @@
     <!-- idiomes:selector --><div class="idiomes" role="navigation" aria-label="Idioma · Language"><a href="muntanya.html" hreflang="ca" lang="ca" title="Català">CA</a><a href="es/muntanya.html" hreflang="es" lang="es" title="Español" aria-current="true">ES</a><a href="en/muntanya.html" hreflang="en" lang="en" title="English">EN</a></div><!-- /idiomes:selector -->
     <h1>En la montaña</h1>
     <p class="subtitol">¿Habrá nieve donde vas?</p>
-    <p class="tecnic">Cumbres, estaciones y refugios · nieve del satélite · cota por orientación · espesor · aludes · webcam · previsión</p>
+    <p class="tecnic">Cumbres, estaciones y refugios · nieve del satélite · cota por orientación · espesor · aludes · webcam · previsión · cota de nieve a 7 días</p>
     <nav>
       <div class="pagines" aria-label="Páginas de la web">
         <a class="pag" href="es/">La nieve en cifras</a>
@@ -60,6 +60,7 @@
         <a href="es/muntanya.html#fitxa">La ficha</a>
         <a href="es/muntanya.html#previsio">Previsión</a>
         <a href="es/muntanya.html#avui">Dónde hay nieve hoy</a>
+        <a href="es/muntanya.html#cota-prev">Cota prevista</a>
         <a href="es/muntanya.html#atles">Atlas</a>
         <a href="es/muntanya.html#allaus">Aludes</a>
         <a href="es/hidrologia.html">Nieve y agua →</a>
@@ -153,6 +154,23 @@
   <div class="m-ranquing" id="r-llista"><p class="carregant">Cargando…</p></div>
 </section>
 
+<section class="dades revela" id="cota-prev">
+  <h2>La cota de nieve, los próximos 7 días</h2>
+  <p class="intro-clima">Cómo subirá o bajará la cota de nieve y cuánta nieve nueva puede caer en cada zona del Pirineo catalán durante la semana, según el modelo meteorológico. La cota de nieve se estima unos 300 m por debajo de la isoterma de 0 °C, y solo cuenta cuando hay precipitación.</p>
+  <div class="barra m-tria-atles">
+    <label>Zona: <select id="cp-zona"></select></label>
+    <label>Nieve nueva a: <select id="cp-alt"><option value="1500">1.500 m</option><option value="2000" selected>2.000 m</option><option value="2500">2.500 m</option></select></label>
+  </div>
+  <div class="m-dies m-cp-dies" id="cp-dies"><p class="carregant">Cargando la previsión…</p></div>
+  <div class="grafics">
+    <div class="grafic ample"><h3 id="cp-t">Cota de nieve prevista hora a hora</h3><div class="lloc m-cp-lloc"><canvas id="cp-graf"></canvas></div>
+      <p class="peu">Línea continua: horas con precipitación (la cota que tendría la nieve que cae). Línea de puntos: horas secas. La línea naranja es la cota de nieve que vio el satélite la última vez (<span id="cp-data-sat">–</span>). Las barras son la nieve nueva de cada hora a la altitud elegida.</p></div>
+  </div>
+  <h3 class="m-h3">Todas las zonas de un vistazo</h3>
+  <div class="m-cp-taula-cont"><table class="m-cp-taula" id="cp-taula"><tbody><tr><td class="carregant">Cargando…</td></tr></tbody></table></div>
+  <p class="peu">En cada casilla: nieve nueva prevista a la altitud elegida y, debajo, la cota de nieve más baja del día mientras llueve o nieva. Toca una zona para verla en el gráfico. Previsión de Open-Meteo (modelo de mejor ajuste: ECMWF, ICON, AROME…), un punto de montaña representativo por zona; se actualiza cada vez que abres la página. Nieve nueva = precipitación × parte que cae en forma de nieve, con 1 cm de nieve por cada litro.</p>
+</section>
+
 <section class="dades revela" id="atles">
   <h2>Atlas de la nieve</h2>
   <p class="intro-clima">Cada fila es una temporada y cada columna un día, del 1 de octubre al 31 de julio: cuanto más azul, más superficie nevada (satélites MODIS, desde 2000). Debajo, el calendario típico: la probabilidad de que, en cada semana del año, la zona tenga más de un cuarto del terreno nevado.</p>
@@ -200,6 +218,6 @@
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="muntanya.js?v=3"></script>
-<script src="muntanya-seccions.js?v=2"></script>
+<script src="muntanya-seccions.js?v=3"></script>
 </body>
 </html>
