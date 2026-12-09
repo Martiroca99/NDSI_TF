@@ -23,6 +23,9 @@ REPO = os.environ.get('GITHUB_REPOSITORY', 'Martiroca99/nivomarti')
 TOKEN = os.environ.get('GITHUB_TOKEN', '')
 # Gràfics que depenen de fonts externes (XEMA...): si són buits és un avís, no un error nostre
 CANVAS_EXTERNS = {'g-est', 'cp-graf'}   # gruix XEMA; previsió de cota a 7 dies (Open-Meteo)
+# Missatges de consola de tercers que no són errors de la web: el visor de Google Earth Engine
+# (iframe) intenta un inici de sessió passiu a accounts.google.com i el navegador el bloqueja per CORS
+SOROLL_CONSOLA = ('accounts.google.com/ServiceLogin',)
 AVUI = dt.datetime.now(dt.timezone.utc)
 
 informe = {'data': AVUI.strftime('%Y-%m-%dT%H:%MZ'), 'errors': [], 'avisos': [], 'ok': [], 'detalls': {}}
@@ -342,7 +345,8 @@ def revisa_pagines():
                 errors_js, fallades = [], []
                 pg.on('pageerror', lambda e, l=errors_js: l.append(str(e)[:300]))
                 pg.on('console', lambda m, l=errors_js: l.append('console: ' + m.text[:300])
-                      if m.type == 'error' and 'Failed to load resource' not in m.text else None)
+                      if m.type == 'error' and 'Failed to load resource' not in m.text
+                      and not any(x in m.text for x in SOROLL_CONSOLA) else None)
                 pg.on('requestfailed', lambda r, l=fallades: l.append(r.url) if WEB in r.url else None)
                 pg.on('response', lambda r, l=fallades: l.append(f'{r.status} {r.url}') if WEB in r.url and r.status >= 400 else None)
                 try:
