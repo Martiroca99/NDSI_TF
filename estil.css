@@ -513,6 +513,49 @@ header .primer-pla { fill: var(--terra); }
 .opacitat-capes input { width: 110px; margin: 2px 0; }
 .mapa-int .leaflet-interactive:focus, .mapa-int path:focus { outline: none; }
 .mapa-int { -webkit-tap-highlight-color: transparent; }
+/* Fitxa d'una zona del mapa: a sobre del mapa (a l'esquerra) a pantalla ampla; sota el mapa al mòbil */
+.mapa-caixa { position: relative; }
+.fitxa-zona { position: absolute; z-index: 800; left: 54px; top: 10px; width: 310px; max-height: calc(100% - 46px); overflow-y: auto;
+  box-sizing: border-box; padding: 12px 14px 12px; background: var(--targeta-b); color: var(--text); border: 1px solid var(--targeta-vora);
+  border-radius: 10px; box-shadow: 0 8px 24px rgba(13, 35, 70, .22); font-size: .85rem; }
+.fitxa-zona[hidden] { display: none; }
+.fitxa-zona h3 { margin: 0 26px 0 0; font-size: 1.02rem; line-height: 1.25; }
+.fz-data { margin: 2px 0 8px; color: var(--suau); font-size: .78rem; }
+.fz-tanca { position: absolute; top: 6px; right: 8px; border: 0; background: none; color: var(--suau); font-size: 1.4rem; line-height: 1; cursor: pointer; padding: 2px 6px; }
+.fz-tanca:hover { color: var(--text); }
+.fz-xifres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.fz-xifres > div { background: var(--targeta-a); border: 1px solid var(--targeta-vora); border-radius: 8px; padding: 6px 7px; min-width: 0; }
+.fitxa-zona .etiqueta { display: block; font-size: .72rem; color: var(--suau); }
+.fz-xifres b { display: block; font-size: 1.12rem; font-weight: 800; color: var(--xifra); white-space: nowrap; letter-spacing: -.01em; }
+.fz-xifres b.deficit { color: #b45309; }
+.fz-xifres b.superavit { color: #0f7c8a; }
+:root[data-tema="fosc"] .fz-xifres b.deficit { color: #f0a53a; }
+:root[data-tema="fosc"] .fz-xifres b.superavit { color: #3cc8b4; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="clar"]) .fz-xifres b.deficit { color: #f0a53a; } :root:not([data-tema="clar"]) .fz-xifres b.superavit { color: #3cc8b4; } }
+.fz-xifres .detall { display: block; font-size: .7rem; color: var(--suau); line-height: 1.2; margin-top: 1px; }
+.fz-orient { margin-top: 8px; }
+.fz-orient .orients { margin-top: 2px; }
+.fz-graf { margin-top: 9px; }
+.fz-graf svg { display: block; width: 100%; height: 70px; margin-top: 4px; overflow: visible; }
+.fz-banda { fill: var(--suau); opacity: .2; }
+.fz-mitj { fill: none; stroke: var(--suau); stroke-width: 1.4; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+.fz-ara { fill: none; stroke: var(--neu); stroke-width: 2.4; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.fz-punt { fill: var(--neu); }
+.fz-reixa { stroke: var(--vora); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.fz-mesos { position: relative; height: 1.2em; font-size: .68rem; color: var(--suau); }
+.fz-mesos span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.fz-llegenda { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: .7rem; color: var(--suau); }
+.fz-llegenda i { display: inline-block; width: 16px; height: 0; vertical-align: middle; margin-right: 4px; }
+.fz-llegenda .l-ara { border-top: 2.4px solid var(--neu); }
+.fz-llegenda .l-mitj { border-top: 1.6px dashed var(--suau); }
+.fz-llegenda .l-rang { height: 8px; background: var(--suau); opacity: .35; }
+.fz-accions { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 9px; font-size: .8rem; }
+.fz-accions button { border: 0; background: none; padding: 0; font: inherit; color: var(--neu); cursor: pointer; }
+.fz-accions a { color: var(--neu); text-decoration: none; }
+.fz-accions button:hover, .fz-accions a:hover { text-decoration: underline; }
+@media (max-width: 700px) {
+  .fitxa-zona { position: static; width: auto; max-height: none; border-radius: 0; border-width: 1px 0 0; box-shadow: none; }
+}
 
 /* ===== Clima i tendències (clima.html) ===== */
 .tria-clima {
