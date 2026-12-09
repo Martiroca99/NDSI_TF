@@ -970,39 +970,78 @@
     bloc.hidden = false;
   }
 
-  // ▶ Reprodueix la temporada: els gràfics es dibuixen dia a dia i el perfil per franges el segueix
+  // ▶ Reprodueix la temporada: les línies es van destapant d'esquerra a dreta, i el perfil per franges les segueix.
+  // Fluïdesa: no es toquen les dades ni es recalculen els gràfics a cada pas; cada fotograma (requestAnimationFrame)
+  // només retalla el dibuix fins a la data actual i el torna a pintar (chart.draw(), molt barat). Els eixos queden fixos.
   var animacio = null;
   function aMs(x) { if (typeof x === 'number') { return x; } var p = String(x).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).getTime(); }
+  function retalla(ch, a) {
+    var x = ch.scales.x.getPixelForValue(a.t), ctx = ch.ctx;
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, Math.max(0, x), ch.height); ctx.clip();
+  }
+  if (typeof Chart !== 'undefined') {
+    Chart.register({
+      id: 'tallTemps',
+      // Si es retallen tots els conjunts, el retall va abans de tot (així també afecta l'ombra de sota la línia)
+      beforeDatasetsDraw: function (ch) { var a = ch.$tall; if (a && a.tots) { retalla(ch, a); } },
+      afterDatasetsDraw: function (ch) { var a = ch.$tall; if (a && a.tots) { ch.ctx.restore(); } },
+      beforeDatasetDraw: function (ch, args) { var a = ch.$tall; if (a && !a.tots && a.sets[args.index]) { retalla(ch, a); } },
+      afterDatasetDraw: function (ch, args) { var a = ch.$tall; if (a && !a.tots && a.sets[args.index]) { ch.ctx.restore(); } },
+      beforeEvent: function (ch) { if (ch.$tall) { return false; } }   // sense tooltips de dades encara no dibuixades
+    });
+  }
   function aturaAnimacio(restaura) {
     if (!animacio) { return; }
-    clearInterval(animacio.id);
-    if (restaura) { animacio.copies.forEach(function (c) { c.ds.data = c.full; c.ch.update('none'); }); }
+    cancelAnimationFrame(animacio.id);
+    animacio.charts.forEach(function (ch) { ch.$tall = null; if (restaura && ch.ctx) { ch.tooltip && ch.tooltip.setActiveElements([], { x: 0, y: 0 }); ch.draw(); } });
     animacio = null;
     var b = document.getElementById('play-temp'); b.setAttribute('aria-pressed', 'false'); b.textContent = '▶ Reprodueix';
   }
   function reprodueix() {
     if (animacio) { aturaAnimacio(true); return; }
-    var ids = ['g-sup', 'g-cota', 'g-comp', 'g-est'], copies = [], ini = Infinity, fi = -Infinity;
+    var ids = ['g-sup', 'g-cota', 'g-comp', 'g-est'], charts = [], ini = Infinity, fi = -Infinity;
     ids.forEach(function (id) {
       var ch = grafics[id]; if (!ch) { return; }
-      ch.data.datasets.forEach(function (ds) {
+      var sets = {};
+      ch.data.datasets.forEach(function (ds, i) {
         if (id === 'g-comp' && ds.label.indexOf('Temporada') !== 0) { return; }   // la mitjana i el rang es queden
-        var full = ds.data.slice();
-        copies.push({ ch: ch, ds: ds, full: full });
-        if (id === 'g-sup' || id === 'g-cota') { full.forEach(function (p) { if (p.y != null) { var t = aMs(p.x); ini = Math.min(ini, t); fi = Math.max(fi, t); } }); }
+        sets[i] = true;
+        if (id === 'g-sup' || id === 'g-cota') { ds.data.forEach(function (p) { if (p.y != null) { var t = aMs(p.x); ini = Math.min(ini, t); fi = Math.max(fi, t); } }); }
       });
+      ch.$tall = { t: -Infinity, sets: sets, tots: Object.keys(sets).length === ch.data.datasets.length };
+      charts.push(ch);
     });
-    if (!copies.length || !isFinite(fi)) { return; }
+    if (!charts.length || !isFinite(fi)) { charts.forEach(function (ch) { ch.$tall = null; }); return; }
     var b = document.getElementById('play-temp'); b.setAttribute('aria-pressed', 'true'); b.textContent = '⏸ Atura';
-    var t = ini, pas = (fi - ini) / 90, ultimDia = null;   // uns 5 segons per temporada
-    animacio = { copies: copies, id: setInterval(function () {
-      t += pas;
-      copies.forEach(function (c) { c.ds.data = c.full.filter(function (p) { return aMs(p.x) <= t; }); });
-      ids.forEach(function (id) { if (grafics[id]) { grafics[id].update('none'); } });
-      var d = diesPerfil.filter(function (x) { return aMs(x) <= t; }).pop();
-      if (d && d !== ultimDia) { ultimDia = d; triaDia(aMs(d)); }
-      if (t >= fi) { aturaAnimacio(true); }
-    }, 60) };
+    // Durada segons els dies que cal recórrer: de 4 s (un tros de temporada) a 8 s (temporada sencera)
+    var durada = Math.min(8000, Math.max(4000, (fi - ini) / 86400000 * 38)), inici = null, ultimDia = null;
+    animacio = { charts: charts, id: 0 };
+    function pas(ara) {
+      if (!animacio) { return; }
+      if (inici === null) { inici = ara; }
+      var f = Math.min(1, (ara - inici) / durada);
+      f = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;   // arrencada i final suaus
+      var t = ini + (fi - ini) * f;
+      charts.forEach(function (ch) { if (ch.$tall) { ch.$tall.t = t; ch.draw(); } });
+      var d = null;
+      for (var i = 0; i < diesPerfil.length; i++) { if (aMs(diesPerfil[i]) <= t) { d = diesPerfil[i]; } }
+      if (d && d !== ultimDia) { ultimDia = d; perfilAnimat(d); }
+      if (f >= 1) { aturaAnimacio(true); return; }
+      animacio.id = requestAnimationFrame(pas);
+    }
+    animacio.id = requestAnimationFrame(pas);
+  }
+  // Durant la reproducció, el perfil canvia les alçades de les barres en lloc de refer el gràfic sencer
+  function perfilAnimat(d) {
+    var g = grafics['g-perfil'], zona = document.getElementById('sel-zona').value, pf = perfilDe(d, zona);
+    diaTriat = d; document.getElementById('sel-dia').value = d;
+    if (!g || !pf) { pintaPerfil(); return; }
+    var idx = [];
+    pf.franges.forEach(function (f, i) { if (Number(f.split('-')[0]) < 3100) { idx.push(i); } });
+    if (idx.length !== g.data.labels.length) { pintaPerfil(); return; }
+    var talla = function (l) { return idx.map(function (i) { return l ? l[i] : null; }); };
+    g.data.datasets.forEach(function (ds) { ds.data = talla(ds.orient ? pf[ds.orient] : pf.total); });
+    g.update();
   }
 
   // Mapa de neu: interactiu (Leaflet) si hi ha capes georeferenciades; si no, la imatge estàtica de la zona
