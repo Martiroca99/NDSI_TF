@@ -85,3 +85,39 @@
     nav.appendChild(boto);
   }
 })();
+
+// 4. Capa de neu dels mapes, lleugera per al mòbil: a vista general es fa servir una sola imatge
+//    (dades/mapa_neu_capa.png) i, només en apropar-s'hi, les peces de 20 m que queden a la vista.
+window.capaNeu = function (m, op) {
+  var v = '?v=' + encodeURIComponent(m.data);
+  var general = L.imageOverlay(m.capes.neu + v, m.limits, op);
+  if (!m.capes.neu_parts || !m.capes.neu_parts.length) { return general; }
+  var grup = L.featureGroup(), llest = {}, limits = L.latLngBounds(m.limits);
+  var peces = m.capes.neu_parts.map(function (p, i) {
+    var l = L.imageOverlay(p.fitxer + v, p.limits, op);
+    l.once('load', function () { llest[i] = true; actualitza(); });
+    return l;
+  });
+  function actualitza() {
+    var mapa = grup._map;
+    if (!mapa) { return; }
+    var z = mapa.getZoom(), vista = mapa.getBounds();
+    var ample = mapa.project(limits.getNorthEast(), z).x - mapa.project(limits.getSouthWest(), z).x;
+    var ampleGeneral = (general.getElement() && general.getElement().naturalWidth) || 3000;
+    var detall = ample * Math.min(window.devicePixelRatio || 1, 2) > ampleGeneral * 1.2;
+    var totes = true;
+    peces.forEach(function (l, i) {
+      if (detall && vista.intersects(l.getBounds())) {
+        if (!grup.hasLayer(l)) { grup.addLayer(l); }
+        if (!llest[i]) { totes = false; }
+      } else if (!detall && grup.hasLayer(l)) { grup.removeLayer(l); }
+    });
+    // La imatge general es manté a sota mentre les peces es carreguen
+    if (detall && totes) { if (grup.hasLayer(general)) { grup.removeLayer(general); } }
+    else if (!grup.hasLayer(general)) { grup.addLayer(general); general.bringToBack(); }
+  }
+  grup.onAdd = function (mapa) { L.FeatureGroup.prototype.onAdd.call(grup, mapa); mapa.on('zoomend moveend', actualitza); actualitza(); };
+  grup.onRemove = function (mapa) { mapa.off('zoomend moveend', actualitza); L.FeatureGroup.prototype.onRemove.call(grup, mapa); };
+  grup.setOpacity = function (o) { general.setOpacity(o); peces.forEach(function (l) { l.setOpacity(o); }); return grup; };
+  return grup;
+};
