@@ -1,0 +1,67 @@
+name: "📷 Observació de neu"
+description: "On començava la neu? Comparteix-ho perquè ho vegi qui hi anirà després (es revisa abans de sortir al web)."
+title: "Observació: "
+labels: ["observacio"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gràcies per compartir-ho! Si has obert aquest formulari des de **La neu en xifres**, el lloc i les coordenades ja hi són.
+        L'observació es revisa a mà abans de sortir al mapa del web. No hi posis dades personals de ningú.
+  - type: input
+    id: data
+    attributes:
+      label: Data de l'observació
+      description: "Format AAAA-MM-DD, per exemple 2026-12-10"
+      placeholder: "2026-12-10"
+    validations:
+      required: true
+  - type: input
+    id: lloc
+    attributes:
+      label: Lloc
+      description: "Cim, coll, refugi o vall"
+    validations:
+      required: true
+  - type: input
+    id: lat
+    attributes:
+      label: Latitud
+      placeholder: "42.3912"
+    validations:
+      required: true
+  - type: input
+    id: lon
+    attributes:
+      label: Longitud
+      placeholder: "2.1190"
+    validations:
+      required: true
+  - type: input
+    id: cota
+    attributes:
+      label: Cota on comença la neu (m)
+      description: "L'altitud on comença la neu continuada, en metres"
+      placeholder: "2150"
+    validations:
+      required: true
+  - type: dropdown
+    id: orient
+    attributes:
+      label: Orientació del vessant
+      options: ["No ho sé", "N", "NE", "E", "SE", "S", "SO", "O", "NO"]
+  - type: dropdown
+    id: neu
+    attributes:
+      label: Com és la neu
+      options: ["Pols (neu nova)", "Humida", "Crosta o gel", "Transformada (de primavera)", "Només clapes", "Altres"]
+  - type: textarea
+    id: foto
+    attributes:
+      label: Foto
+      description: "Arrossega-hi una foto (o toca aquí i tria-la al mòbil). Al web es publica reduïda i sense la ubicació."
+  - type: textarea
+    id: comentari
+    attributes:
+      label: Comentari
+      description: "Gruix aproximat, si cal grampons, plaques de vent, cornises…"

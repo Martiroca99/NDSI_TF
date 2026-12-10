@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=c754a067"></script>
+  <script src="i18n/en.js?v=5725e6ca"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snow in Numbers · Snow in the Catalan Pyrenees every week</title>
@@ -37,7 +37,7 @@
   <meta name="apple-mobile-web-app-title" content="Snow in Numbers">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=33">
+  <link rel="stylesheet" href="estil.css?v=34">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/">
@@ -383,6 +383,7 @@
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="punt.js?v=1"></script>
+<script src="camp.js?v=2"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script>
@@ -1160,6 +1161,7 @@
       inp.addEventListener('input', function () { (inp.getAttribute('data-capa') === 'neu' ? neu : rgb).setOpacity(inp.value / 100); });
     });
     mapaL.on('overlayadd', function (e) { if (e.layer === rgb) { neu.bringToFront(); } });
+    if (window.ObsCamp) { window.ObsCamp.capa(mapaL, ctrlCapes); }   // observacions de camp recents (camp.js)
     L.control.scale({ imperial: false }).addTo(mapaL);
     mapaL.fitBounds(m.limits);
     mapaL.on('focus click', function () { mapaL.scrollWheelZoom.enable(); });
