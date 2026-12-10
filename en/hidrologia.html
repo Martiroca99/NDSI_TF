@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=3fa40379"></script>
+  <script src="i18n/en.js?v=5d26679b"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snow hydrology · Snow in Numbers</title>
@@ -101,21 +101,20 @@
     <p class="resposta-text"><span id="r-quant">Loading…</span> <span id="r-comp"></span></p>
   </div>
   <div class="estat">
-    <div class="xifra"><span class="etiqueta">Water stored in the snow (best estimate)</span><span class="valor" id="k-alta">–</span><span class="detall" id="k-alta-d"></span></div>
-    <div class="xifra"><span class="etiqueta">Compared with what is usual for this date</span><span class="valor" id="k-anom">–</span><span class="detall" id="k-anom-d"></span></div>
-    <div class="xifra"><span class="etiqueta">Equivalent to</span><span class="valor" id="k-equiv">–</span><span class="detall" id="k-equiv-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Water stored in the snow (experimental estimate)</span><span class="valor" id="k-alta">–</span><span class="detall" id="k-alta-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Snow compared with the usual for this date</span><span class="valor" id="k-anom">–</span><span class="detall" id="k-anom-d"></span></div>
     <div class="xifra"><span class="etiqueta">Headwater reservoirs (Ter and Llobregat)</span><span class="valor" id="k-emb">–</span><span class="detall" id="k-emb-d"></span></div>
   </div>
   <div class="com-llegir">
     <h3>How to read this page</h3>
     <ul>
       <li><b>Snow water (<abbr title="Snow Water Equivalent">SWE</abbr>).</b> The water you would get if all the snow melted at once. Given in hm³ (1 hm³ = one billion litres) or in mm of water depth (1 mm = 1 litre per m²).</li>
-      <li><b>Two sources, two questions.</b> <i>How much is there?</i> The <span class="t-lila">best estimate</span>: the Sentinel-2 satellite says where there is snow (at 50 m) and Meteocat's automatic stations say how deep it is. It is weekly and starts in 2021. <i>Is it a lot or a little?</i> The <span class="t-blau">ERA5-Land</span> weather model: it has daily data since 2000, but with 9 km cells it tends to underestimate the volume. That is why we only use it to compare one year with another.</li>
-      <li><b>How accurate it is.</b> It is an approximate estimate: 8 times out of 10 the real volume is inside the band shown (roughly between 30 % less and 30 % more). It tells you whether the year is plentiful or short and where the water is, not an exact water balance.</li>
+      <li><b>Two questions, two sources.</b> <i>Is there a lot or a little snow?</i> The Sentinel-2 snow-covered area, compared with the mean of the other seasons on the same date: it is the same figure as on the home page and it is validated against the snow stations. <i>How much water does it hold?</i> The <span class="t-lila">best estimate</span>: Sentinel-2 says where there is snow and Meteocat's automatic stations say how deep it is. It is weekly and starts in 2021. The <span class="t-blau">ERA5-Land</span> model (since 2000) is further down, only as context.</li>
+      <li><b>How precise the water figure is.</b> Not very: it is an experimental estimate. Snow depth comes from a dozen stations on flat sites and is applied across the whole area, and the volume of a zone has not yet been checked against independent data. That is why we only give its order of magnitude. It shows how the season evolves; it is not a water balance.</li>
     </ul>
   </div>
   <div class="grafics" id="g-alta-g" hidden>
-    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-alta">Weekly best estimate: this season and previous ones</h3><div class="ajuda" id="aj-alta" hidden><p><b>What it shows.</b> The water stored in the snow each week according to the satellite and the stations, for the current season (purple) and previous ones since 2021 (grey).</p><p><b>How to read it.</b> The purple band is the margin of error: 8 times out of 10 the real value is inside it. Compare the purple line with the grey ones on the same date.</p><p><b>Careful.</b> There are only five previous seasons, too few to say what is «normal»: that is why the comparison with usual conditions uses the ERA5-Land model (next chart). Weeks with too much cloud are not shown.</p></div></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-alta">Weekly best estimate: this season and previous ones</h3><div class="ajuda" id="aj-alta" hidden><p><b>What it shows.</b> The water stored in the snow each week according to the satellite and the stations, for the current season (purple) and previous ones since 2021 (grey).</p><p><b>How to read it.</b> Look at the shape of the season and compare the purple line with the grey ones on the same date. The purple band only covers the station and density error: the real error can be larger.</p><p><b>Careful.</b> There are only five previous seasons, too few to say what is «normal»: that is why the comparison with usual conditions uses the ERA5-Land model (next chart). Weeks with too much cloud are not shown.</p></div></div>
       <div class="lloc"><canvas id="g-alta"></canvas></div>
       <p class="nota-grafic" id="n-alta"></p></div>
   </div>
@@ -227,6 +226,6 @@
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="hidrologia.js?v=8"></script>
+<script src="hidrologia.js?v=9"></script>
 </body>
 </html>
