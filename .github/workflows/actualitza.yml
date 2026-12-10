@@ -2,7 +2,8 @@ name: Actualitza el mantell nival
 
 on:
   schedule:
-    - cron: '7 6 * * 1'        # cada dilluns a les 06:07 UTC (07:07 a Catalunya a l'hivern; minut no rodó perquè GitHub no se'l salti)
+    - cron: '7 6 * * *'        # cada dia a les 06:07 UTC (07:07 a Catalunya a l'hivern; minut no rodó perquè GitHub no se'l salti).
+                               # Si no hi ha cap imatge Sentinel-2 nova, només es consulta quins dies hi ha imatge: gasta molt poca quota
   push:                        # també quan es canvien els scripts que fa servir aquest workflow (no tots: cada execució gasta quota d'Earth Engine)
     branches: [main]
     paths:
