@@ -283,6 +283,7 @@
     bpa(ll);
     webcam(ll);
     previsio(ll);
+    if (window.fusioFitxa) { window.fusioFitxa(ll.alt, ll.or, z.nom); }
     $('fitxa').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }
   var actualLloc = null;

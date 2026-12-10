@@ -54,6 +54,7 @@ jobs:
             else
               python scripts/actualitza_neu.py
             fi
+            python scripts/fusio.py || echo "::warning::No s'ha pogut calcular dades/fusio.json"
             git add dades/
             if git diff --cached --quiet; then echo "Cap canvi."; exit 0; fi
             git commit -q -m "Dades de neu actualitzades ($(date -u +%Y-%m-%d))"

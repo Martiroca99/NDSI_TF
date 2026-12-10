@@ -1359,5 +1359,16 @@
  "Exemple: Núria – Puigmal": "Example: Núria – Puigmal",
  "Avui al Pirineu": "Today in the Pyrenees",
  "🥾 Planifica una sortida": "🥾 Plan an outing",
- "📍 On hi ha neu, lloc a lloc": "📍 Where the snow is, place by place"
+ "📍 On hi ha neu, lloc a lloc": "📍 Where the snow is, place by place",
+ "Quan es fon": "When it melts",
+ "Quan es fondrà la neu?": "When will the snow melt?",
+ "<b>Què mostra.</b> El dia de primavera en què, normalment, cada franja d'altitud deixa d'estar nevada: quan passa a tenir menys de la meitat del terreny cobert de neu.": "<b>What it shows.</b> The spring day on which each altitude band usually stops being snow-covered: when less than half of its ground is under snow.",
+ "<b>Com es calcula.</b> Amb totes les imatges Sentinel-2 sense núvols des del 2017, per zona, orientació i franja de 100 m. La data típica és la mediana de les temporades; l'interval és el que passa la majoria d'anys (del 20 % al 80 %).": "<b>How it is calculated.</b> From every cloud-free Sentinel-2 image since 2017, by zone, aspect and 100 m band. The typical date is the median over the seasons; the range is what happens in most years (20th to 80th percentile).",
+ "<b>Compte.</b> Són dates de la franja sencera: en un clot ombrívol o en una congesta la neu hi dura més. Les imatges s'acaben a finals de maig, i per sobre de certa altitud la neu encara hi és.": "<b>Note.</b> These are dates for the whole band: in a shady hollow or a snow patch, snow lasts longer. The images end in late May, and above a certain altitude the snow is still there.",
+ "Fins quan hi haurà neu a la teva muntanya? Tria la zona, l'orientació i l'altitud i mira quan sol desaparèixer la neu, segons totes les primaveres que ha vist el satèl·lit Sentinel-2. A mesura que avanci l'hivern, t'hi direm també si aquesta temporada va avançada o endarrerida.": "How long will there be snow on your mountain? Pick the zone, aspect and altitude and see when the snow usually disappears, based on every spring the Sentinel-2 satellite has seen. As the winter goes on, we will also tell you whether this season is running early or late.",
+ "Altitud:": "Altitude:",
+ "Data típica de la fi de la neu per altitud": "Typical end-of-snow date by altitude",
+ "Cada línia és una orientació: com més amunt, més tard es fon la neu, i a les obagues (nord) aguanta més que a les solanes (sud). L'ombra és l'interval habitual de l'orientació triada, i el punt gros és la franja triada.": "Each line is an aspect: the higher up, the later the snow melts, and it lasts longer on north-facing than on south-facing slopes. The shading is the usual range for the selected aspect, and the big dot is the selected band.",
+ "Any a any, a la franja triada": "Year by year, in the selected band",
+ "«Sense mantell»: aquell hivern la franja no va arribar a tenir més de la meitat del terreny nevat. «Encara nevat al maig»: la neu hi era a l'última imatge de la temporada. L'estimació d'aquesta temporada fa servir la neu acumulada d'ERA5-Land (Copernicus) i la superfície nevada de MODIS (NASA) des del 2000, i només es mostra quan la relació entre totes dues és prou forta.": "“No snowpack”: that winter the band never had more than half its ground snow-covered. “Still snowy in May”: snow was there in the last image of the season. This season's estimate uses accumulated snow from ERA5-Land (Copernicus) and MODIS snow cover (NASA) since 2000, and is only shown when the relationship between the two is strong enough."
 }

@@ -30,7 +30,7 @@
   <meta name="apple-mobile-web-app-title" content="Neu en xifres">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=28">
+  <link rel="stylesheet" href="estil.css?v=29">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/muntanya.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/muntanya.html">
@@ -67,6 +67,7 @@
         <a href="#avui">On hi ha neu avui</a>
         <a href="#cota-prev">Cota prevista</a>
         <a href="#simulador">Simulador</a>
+        <a href="#fusio">Quan es fon</a>
         <a href="hidrologia.html">Neu i aigua →</a>
       </div>
     </nav>
@@ -120,6 +121,7 @@
     <div>
       <p class="m-frase" id="f-frase">–</p>
       <p class="m-explica" id="f-explica"></p>
+      <p class="m-explica m-fusio" id="f-fusio" hidden></p>
     </div>
   </div>
 
@@ -246,6 +248,25 @@
   <p class="peu">Relleu: Copernicus DEM GLO-30 (© DLR e.V. 2010-2014 i © Airbus Defence and Space GmbH 2014-2018, proporcionat sota COPERNICUS per la Unió Europea i l'ESA). Obaga = vessants orientats entre el nord-oest i el nord-est; solana = entre el sud-est i el sud-oest; els terrenys plans i els vessants est i oest fan servir la cota triada.</p>
 </section>
 
+<section class="dades revela" id="fusio">
+  <h2>Quan es fondrà la neu?</h2><div class="ajuda" id="aj-fusio" hidden><p><b>Què mostra.</b> El dia de primavera en què, normalment, cada franja d'altitud deixa d'estar nevada: quan passa a tenir menys de la meitat del terreny cobert de neu.</p><p><b>Com es calcula.</b> Amb totes les imatges Sentinel-2 sense núvols des del 2017, per zona, orientació i franja de 100 m. La data típica és la mediana de les temporades; l'interval és el que passa la majoria d'anys (del 20 % al 80 %).</p><p><b>Compte.</b> Són dates de la franja sencera: en un clot ombrívol o en una congesta la neu hi dura més. Les imatges s'acaben a finals de maig, i per sobre de certa altitud la neu encara hi és.</p><p class="ajuda-mes"><a href="com-funciona.html#glossari">Més al glossari →</a></p></div>
+  <p class="intro-clima">Fins quan hi haurà neu a la teva muntanya? Tria la zona, l'orientació i l'altitud i mira quan sol desaparèixer la neu, segons totes les primaveres que ha vist el satèl·lit Sentinel-2. A mesura que avanci l'hivern, t'hi direm també si aquesta temporada va avançada o endarrerida.</p>
+  <div class="barra m-tria-atles">
+    <label>Zona: <select id="fu-zona"></select></label>
+    <label>Orientació: <select id="fu-or"></select></label>
+    <label>Altitud: <select id="fu-alt"></select></label>
+  </div>
+  <p class="fu-frase" id="fu-frase"><span class="carregant">Carregant…</span></p>
+  <p class="fu-est" id="fu-est"></p>
+  <div class="grafics">
+    <div class="grafic ample"><h3>Data típica de la fi de la neu per altitud</h3><div class="lloc fu-lloc"><canvas id="fu-graf"></canvas></div>
+      <p class="peu">Cada línia és una orientació: com més amunt, més tard es fon la neu, i a les obagues (nord) aguanta més que a les solanes (sud). L'ombra és l'interval habitual de l'orientació triada, i el punt gros és la franja triada.</p></div>
+  </div>
+  <h3 class="m-h3">Any a any, a la franja triada</h3>
+  <div class="fu-anys" id="fu-anys"></div>
+  <p class="peu">«Sense mantell»: aquell hivern la franja no va arribar a tenir més de la meitat del terreny nevat. «Encara nevat al maig»: la neu hi era a l'última imatge de la temporada. L'estimació d'aquesta temporada fa servir la neu acumulada d'ERA5-Land (Copernicus) i la superfície nevada de MODIS (NASA) des del 2000, i només es mostra quan la relació entre totes dues és prou forta.</p>
+</section>
+
 <main>
   <p class="peu m-credits">Fonts: neu de Sentinel-2 (Copernicus) processada amb Google Earth Engine; gruix i vent de la XEMA (Meteocat, dades obertes); perill d'allaus del BPA (ICGC); webcams del Projecte 4 Estacions (CC BY-NC-SA); previsió i altituds d'Open-Meteo; superfície nevada MODIS (NASA); mapes base de l'ICGC. Les coordenades dels llocs són aproximades. Aquesta pàgina no substitueix el butlletí d'allaus ni el teu criteri a la muntanya.</p>
 </main>
@@ -260,9 +281,10 @@
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="muntanya.js?v=5"></script>
+<script src="muntanya.js?v=6"></script>
 <script src="muntanya-seccions.js?v=8"></script>
 <script src="simulador.js?v=1"></script>
 <script src="ruta.js?v=1"></script>
+<script src="fusio.js?v=1"></script>
 </body>
 </html>
