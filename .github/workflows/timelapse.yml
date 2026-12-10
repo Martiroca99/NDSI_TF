@@ -5,7 +5,7 @@ name: Timelapse de la temporada
 # Per afegir temporades anteriors, llança'l a mà amb "des_de" (p. ex. 2017). Si s'atura per temps, torna'l a llançar.
 on:
   schedule:
-    - cron: '30 9 * * 1'        # cada dilluns a les 09:30 UTC, després de les altres actualitzacions
+    - cron: '47 9 * * 1'        # cada dilluns a les 09:47 UTC, després de les altres actualitzacions
   push:
     paths:
       - 'scripts/timelapse_neu.py'

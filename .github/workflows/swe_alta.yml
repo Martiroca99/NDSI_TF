@@ -6,7 +6,7 @@ name: Aigua de la neu d'alta resolució
 # setmana només es calcula la temporada en curs. Si s'atura per temps, torna-la a llançar.
 on:
   schedule:
-    - cron: '30 8 * * 1'        # cada dilluns a les 08:30 UTC, després de Clima i tendències
+    - cron: '43 8 * * 1'        # cada dilluns a les 08:43 UTC, després de Clima i tendències
   push:
     paths:
       - 'hidrologia/**'

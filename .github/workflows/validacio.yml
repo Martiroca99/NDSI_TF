@@ -6,7 +6,7 @@ name: Validació amb estacions
 # només es recalcula la temporada en curs. Resultats: dades/validacio.json (pàgina validacio.html).
 on:
   schedule:
-    - cron: '0 8 1 * *'         # el dia 1 de cada mes a les 08:00 UTC
+    - cron: '13 8 1 * *'        # el dia 1 de cada mes a les 08:13 UTC
   push:
     paths:
       - 'validacio/**'

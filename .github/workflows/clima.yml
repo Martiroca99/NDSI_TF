@@ -6,7 +6,7 @@ name: Clima i tendències
 # Si s'atura per temps, torna-la a llançar: continua on ho havia deixat.
 on:
   schedule:
-    - cron: '30 7 * * 1'        # cada dilluns a les 07:30 UTC, després de l'actualització principal
+    - cron: '37 7 * * 1'        # cada dilluns a les 07:37 UTC, després de l'actualització principal
   push:
     paths:
       - 'scripts/clima_neu.py'
