@@ -154,7 +154,7 @@
     <li>Les ombres topogràfiques fortes (vessants obagues a l'hivern) poden reduir la detecció.</li>
     <li>La superfície estimada sota núvols suposa que la part tapada es comporta com la part visible de la mateixa franja.</li>
     <li>Sentinel-2 passa cada 5 dies, però molts dies estan coberts de núvols: només es fan servir els dies amb almenys la meitat de l'àrea visible, i entre dues imatges les gràfiques uneixen els punts.</li>
-    <li>El «% respecte a l'habitual» de la portada es calcula amb Sentinel-2 i les temporades des del 2017; el de Clima i tendències, amb MODIS i les temporades des del 2000. Com que la resolució i el període de referència són diferents, les dues xifres poden no coincidir.</li>
+    <li>El «% respecte a l'habitual» es calcula sempre amb Sentinel-2 i les temporades des del 2017, i és el mateix a tot el web (portada, fitxa de cada zona, Clima i tendències, crònica i targeta per compartir). MODIS, de menys detall però amb temporades des del 2000, només serveix per situar la temporada entre les altres, sense donar-ne un percentatge propi.</li>
     <li>El satèl·lit veu si hi ha neu, no quanta: el gruix de neu només es pot mesurar a les estacions.</li>
     <li>La cota del 50 % només es dona quan hi ha prou neu (≥ 2 % de la superfície) i l'ajust és bo (R² ≥ 0,7). Si cap franja arriba al 50 %, es mostra la cota on comença la neu (primera franja amb un 20 % nevat).</li>
   </ul>
@@ -215,7 +215,7 @@
     <dt id="glossari-isoterma">Isoterma de 0 °C</dt>
     <dd>Altitud on la temperatura mitjana del dia és de 0 °C. Es calcula cada dia amb les estacions de la <a href="#glossari-xema">XEMA</a> del Pirineu per sobre dels 900 m, ajustant una recta entre temperatura i altitud. Per sobre, gela de mitjana; és un indicador de la cota on la neu es pot mantenir.</dd>
     <dt id="glossari-habitual">% respecte a l'habitual</dt>
-    <dd>Superfície nevada d'avui dividida per la mitjana de la mateixa data en les temporades anteriors. 100 % vol dir la neu habitual; 80 %, un 20 % per sota. A la portada la referència són les temporades des del 2017 (Sentinel-2) i a Clima i tendències, des del 2000 (MODIS), per això les dues xifres poden no coincidir.</dd>
+    <dd>Superfície nevada d'avui dividida per la mitjana de la mateixa data en les temporades anteriors. 100 % vol dir la neu habitual; 80 %, un 20 % per sota. La referència són les temporades des del 2017 vistes per Sentinel-2, i la xifra és la mateixa a tot el web.</dd>
     <dt id="glossari-temporada">Temporada</dt>
     <dd>Un hivern sencer, anomenat pels dos anys que toca: la temporada 2025-26 va de la tardor del 2025 a l'estiu del 2026. Els gràfics de temporada van de l'1 d'octubre al 31 de juliol, i les mitjanes i la validació, de l'1 de novembre a l'1 de juny.</dd>
   </dl>

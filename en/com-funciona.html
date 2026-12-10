@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=ffd219e4"></script>
+  <script src="i18n/en.js?v=cb4abe71"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How it works · Snow in Numbers</title>
@@ -158,7 +158,7 @@
     <li>Strong terrain shadows (north-facing slopes in winter) can reduce detection.</li>
     <li>The area estimated under cloud assumes the hidden part behaves like the visible part of the same band.</li>
     <li>Sentinel-2 passes every 5 days, but many days are cloudy: only days with at least half of the area visible are used, and between two images the charts join the points.</li>
-    <li>The “% vs. usual” on the home page is calculated with Sentinel-2 and the seasons since 2017; the one on Climate and trends, with MODIS and the seasons since 2000. Because resolution and reference period differ, the two figures may not match.</li>
+    <li>The «% of usual» is always calculated with Sentinel-2 and the seasons since 2017, and it is the same across the whole site (home page, zone card, Climate and trends, chronicle and share card). MODIS, less detailed but with seasons since 2000, only places the season among the others, without a percentage of its own.</li>
     <li>The satellite sees whether there is snow, not how much: snow depth can only be measured at stations.</li>
     <li>The 50 % snow line is only given when there is enough snow (≥ 2 % of the area) and the fit is good (R² ≥ 0.7). If no band reaches 50 %, the altitude where snow starts is shown instead (first band with 20 % snow cover).</li>
   </ul>
@@ -219,7 +219,7 @@
     <dt id="glossari-isoterma">0 °C isotherm</dt>
     <dd>Elevation where the daily mean temperature is 0 °C. It is computed every day from the Pyrenean <a href="en/com-funciona.html#glossari-xema">XEMA</a> stations above 900 m, by fitting a straight line between temperature and elevation. Above it, it freezes on average; it indicates the elevation where snow can last.</dd>
     <dt id="glossari-habitual">% of usual</dt>
-    <dd>Today's snow-covered area divided by the average for the same date in previous seasons. 100 % means usual snow; 80 % means 20 % below. On the home page the reference is the seasons since 2017 (Sentinel-2), and on Climate and trends the seasons since 2000 (MODIS), so the two figures may differ.</dd>
+    <dd>Today's snow-covered area divided by the average for the same date in previous seasons. 100 % means the usual amount of snow; 80 %, 20 % below. The reference is the seasons since 2017 seen by Sentinel-2, and the figure is the same across the whole site.</dd>
     <dt id="glossari-temporada">Season</dt>
     <dd>A whole winter, named after the two years it spans: the 2025-26 season runs from autumn 2025 to summer 2026. Season charts run from 1 October to 31 July, and averages and validation from 1 November to 1 June.</dd>
   </dl>

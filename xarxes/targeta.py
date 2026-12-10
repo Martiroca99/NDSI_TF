@@ -138,6 +138,8 @@ def pinta(llengua, act, hab, fons):
 def main():
     act = json.load(open(os.path.join(ARREL, 'dades', 'actual.json'), encoding='utf-8'))
     serie = json.load(open(os.path.join(ARREL, 'dades', 'serie.json'), encoding='utf-8'))
+    # Com la portada (dinsTemporada): només 1 de novembre – 1 de juny, perquè el % sigui exactament el mateix
+    serie['dies'] = [d for d in serie['dies'] if int(d['data'][5:7]) >= 11 or int(d['data'][5:7]) <= 5 or d['data'][5:10] == '06-01']
     hab = respecte_habitual(serie, act['data'])
     fons = Image.open(os.path.join(ARREL, 'xarxes', 'fons.png')).convert('RGB')
     for ll, nom in [('ca', 'og.jpg'), ('es', 'og_es.jpg'), ('en', 'og_en.jpg')]:

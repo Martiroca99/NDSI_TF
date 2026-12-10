@@ -8,7 +8,13 @@ Escriu:
   dades/croniques/AAAA-MM-DD.json   una per dilluns (data de la crònica)
   dades/croniques/index.json        llista, la més nova primer
   cronica.xml                       canal RSS (en català) amb les 20 últimes
-Fonts: Sentinel-2 (dades/serie.json), MODIS i ERA5-Land (dades/clima/), fusió (dades/fusio.json).
+Sentinel-2 sempre per davant (com a tot el web):
+  - superfície nevada, cota i «respecte a l'habitual»: Sentinel-2 (dades/serie.json), el mateix càlcul que la portada
+    (index.html pintaComparacio) i la targeta per a xarxes (xarxes/targeta.py);
+  - aigua a la neu: la millor estimació (Sentinel-2 + estacions, dades/swe_alta.json), la mateixa xifra que hidrologia.html;
+  - MODIS i ERA5-Land (dades/clima/) només com a context històric 2000–2025, i dit així: posició entre els 25 hiverns
+    (MODIS) i % del normal de l'aigua (ERA5-Land, com la targeta «És molt o poc?» d'hidrologia);
+  - fusió (dades/fusio.json).
 """
 import datetime as dt
 import json
@@ -22,7 +28,8 @@ TOT = "Tota l'àrea"
 VISIBLE_MIN = 90      # % visible perquè una imatge Sentinel-2 compti (les ennuvolades enganyen)
 DIES_MIN = 5          # la imatge de comparació ha de ser com a mínim 5 dies més antiga
 CANVI = 50            # km²: per sota, la setmana es considera estable
-MIN_NORMAL = 5        # % nevat normal mínim per comparar amb el normal (a la tardor és massa soroll)
+MIN_NORMAL = 5        # % nevat habitual mínim per comparar amb l'habitual (a la tardor és massa soroll)
+MIN_MITJANA_SWE = 5   # mm: com MIN_MITJANA d'hidrologia.js (per sota, el % del normal no diu res)
 
 MESOS = {
     'ca': ['de gener', 'de febrer', 'de març', "d'abril", 'de maig', 'de juny', 'de juliol', "d'agost", 'de setembre', "d'octubre", 'de novembre', 'de desembre'],
@@ -57,6 +64,21 @@ def pct_txt(x, l):
     return t if l == 'en' else t.replace('.', ',')
 
 
+def el_pc(t, l):
+    """En català, «l'11 %», «l'1 %», «el 54 %»; en castellà «el 54 %» ja va al text; en anglès res."""
+    if l != 'ca':
+        return t
+    return ("l'" if t.split(',')[0] in ('1', '11') else 'el ') + t
+
+
+def mm_txt(x, l):
+    """mm com hidrologia.html: un decimal per sota de 10."""
+    if x >= 10:
+        return nf(x, l)
+    t = '%.1f' % x
+    return t if l == 'en' else t.replace('.', ',')
+
+
 def data_txt(iso, l):
     d = dt.date.fromisoformat(iso)
     return ('%d %s' % (d.day, MESOS[l][d.month - 1])) if l != 'en' else '%d %s' % (d.day, MESOS[l][d.month - 1])
@@ -68,6 +90,51 @@ def zona(z, l):
 
 def temporada(d):
     return d.year if d.month >= 10 else d.year - 1
+
+
+# Sèrie Sentinel-2 interpolada cada 2 dies des de l'1 de novembre (igual que index.html i xarxes/targeta.py)
+PAS_S2, N_S2 = 2, 106
+
+
+def temporada_s2(d):
+    a, m = int(d[:4]), int(d[5:7])
+    return a if m >= 11 else a - 1
+
+
+def dins_temporada_s2(d):
+    m, dia = int(d[5:7]), int(d[8:10])
+    return m >= 11 or m <= 5 or (m == 6 and dia == 1)
+
+
+def interpolada_s2(dies, a0):
+    ini = dt.date(a0, 11, 1)
+    pts = [((dt.date.fromisoformat(d['data']) - ini).days, d['zones'][TOT]['neu_est_ha'] / 100) for d in dies
+           if temporada_s2(d['data']) == a0 and d['zones'].get(TOT) and d['zones'][TOT].get('neu_est_ha') is not None]
+    if len(pts) < 3:
+        return None
+    if pts[0][0] > 0:
+        pts.insert(0, (0, 0))
+    out, j = [], 0
+    for i in range(N_S2 + 1):
+        x = i * PAS_S2
+        while j < len(pts) - 2 and pts[j + 1][0] < x:
+            j += 1
+        a, b = pts[j], pts[j + 1]
+        if x < pts[0][0] or x > pts[-1][0]:
+            out.append(None)
+            continue
+        out.append(a[1] if b[0] == a[0] else a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]))
+    return out
+
+
+def fmt_v(v, l):
+    """Volum arrodonit com a hidrologia.html (fmtV): dues xifres significatives."""
+    if v >= 100:
+        return nf(round(v / 10) * 10, l)
+    if v >= 10:
+        return nf(v, l)
+    t = '%.1f' % v
+    return t if l == 'en' else t.replace('.', ',')
 
 
 def llegeix(*cami):
@@ -87,6 +154,11 @@ class Dades:
                 self.temp[a] = llegeix('dades', 'clima', 'temporada_%d.json' % a)
             except OSError:
                 pass
+        self.serie_tota = s['dies']          # totes les imatges, com la portada (per al % respecte a l'habitual)
+        try:
+            self.alta = llegeix('dades', 'swe_alta.json')
+        except OSError:
+            self.alta = None
         try:
             self.fusio = llegeix('dades', 'fusio.json')
         except OSError:
@@ -133,6 +205,39 @@ class Dades:
         return {'dia': (dt.date(t, 10, 1) + dt.timedelta(days=i)).isoformat(), 'mm': serie[i], 'normal': normal,
                 'hm3': serie[i] * km2 / 1000}
 
+    def habitual(self, dia_m):
+        """% de superfície nevada (Sentinel-2) respecte a la mitjana de les altres temporades: el MATEIX càlcul que la portada
+        (index.html, pintaComparacio + serieInterpolada) i xarxes/targeta.py, amb les imatges fins al dilluns."""
+        fins = dia_m.isoformat()
+        dies = [d for d in self.serie_tota if d['data'] <= fins and dins_temporada_s2(d['data'])]
+        actual = temporada_s2(fins)
+        anys = sorted({temporada_s2(d['data']) for d in dies} - {actual})
+        altres = [x for x in (interpolada_s2(dies, a) for a in anys) if x]
+        meva = interpolada_s2(dies, actual) or []
+        for k in range(len(meva) - 1, -1, -1):
+            v = [x[k] for x in altres if x[k] is not None]
+            if meva[k] is not None and len(v) >= 3 and sum(v):
+                mitj = sum(v) / len(v)
+                return {'dia': (dt.date(actual, 11, 1) + dt.timedelta(days=k * PAS_S2)).isoformat(), 'km2': meva[k], 'mitjana': mitj,
+                        'pct': round(100 * meva[k] / mitj), 'des_de': min(anys), 'fins_a': max(anys) + 1}
+        return None
+
+    def aigua(self, dia_m):
+        """Millor estimació de l'aigua a la neu (Sentinel-2 + estacions), la mateixa que hidrologia.html:
+        última data amb valor fins al dilluns, en hm³, amb l'interval del 80 %."""
+        if not self.alta:
+            return None
+        t = self.alta['temporades'].get(str(temporada(dia_m)))
+        z = t and t['zones'].get(TOT)
+        if not z:
+            return None
+        for i in range(len(t['dies']) - 1, -1, -1):
+            if t['dies'][i] <= dia_m.isoformat() and z['mm'][i] is not None:
+                hm3 = z['mm'][i] * self.alta['arees_km2'][TOT] / 1000
+                return {'dia': t['dies'][i], 'mm': z['mm'][i], 'hm3': hm3,
+                        'lo': hm3 * self.alta['factor_baix'], 'hi': hm3 * self.alta['factor_alt']}
+        return None
+
     def serie_temporada(self, dia_m):
         t = temporada(dia_m)
         ini = dt.date(t, 10, 1).isoformat()
@@ -144,19 +249,22 @@ T = {
     'ca': {
         'puja': 'La neu guanya terreny: {0} km²', 'baixa': 'La neu recula: {0} km²',
         'estable': 'Setmana estable per a la neu al Pirineu', 'primera': 'Primera crònica de la temporada', 'sense': 'Setmana sense imatges noves del satèl·lit',
-        'ara': 'El {0}, el satèl·lit Sentinel-2 veia {1} km² nevats al Pirineu català, el {2} % del territori.',
+        'ara': 'El {0}, el satèl·lit Sentinel-2 veia {1} km² nevats al Pirineu català, {2} % del territori.',
         'compara': ' A la imatge clara anterior, del {0}, n\'hi havia {1} km²: la superfície nevada ha variat {2} km².',
         'repe': ' No hi ha cap imatge clara més nova: és la mateixa que la setmana passada.',
         'zona_mes': ' On més ha canviat és {0} ({1} km²).',
         'pic': ' Entremig, el {0}, havia arribat a {1} km².',
         'cota': 'La neu comença cap als {0} m a les obagues', 'cota_s': ' i cap als {0} m a les solanes', 'cota_s_no': ', i a les solanes encara n\'hi ha poca',
         'cota_dif': ' ({0} m respecte a la imatge anterior)', 'punt': '.',
-        'modis': 'Comparat amb els 25 hiverns des del 2000 (satèl·lit MODIS), la superfície nevada del {0} és el {1} % de la normal per aquestes dates: {2}. És la {3} temporada amb més neu en aquesta data, de {4}.',
-        'molt_mes': 'molt per sobre del normal', 'mes': 'per sobre del normal', 'normal': 'dins del normal', 'menys': 'per sota del normal', 'molt_menys': 'molt per sota del normal',
-        'aviat': 'Encara és massa aviat per comparar amb el normal: a la tardor la neu va i ve.',
-        'swe': 'L\'aigua guardada a la neu (ERA5-Land, {0}) és d\'uns {1} hm³ ({2} mm de mitjana), el {3} % del normal.',
-        'swe_cap': 'Encara gairebé no hi ha aigua guardada a la neu (ERA5-Land, {0}), quan el normal per aquestes dates és d\'uns {1} mm.',
-        'fusio_ok': ' Amb la neu acumulada fins ara, la fusió apunta a {0}.', 'fusio_hora': '{0} dies abans del normal', 'fusio_tard': '{0} dies més tard del normal', 'fusio_normal': 'dates normals',
+        'hab': 'Comparat amb la mitjana de les temporades {0} vistes per Sentinel-2, la superfície nevada del {1} és {2} % de l\'habitual: {3}.',
+        'modis': ' Amb la perspectiva més llarga dels hiverns des del 2000 (satèl·lit MODIS, de menys detall), és la {0} temporada amb més neu en aquesta data, de {1}.',
+        'molt_mes': 'molta més neu que de costum', 'mes': 'més neu que de costum', 'normal': 'una quantitat normal', 'menys': 'menys neu que de costum', 'molt_menys': 'molta menys neu que de costum',
+        'aviat': 'Encara és massa aviat per comparar amb l\'habitual: a la tardor la neu va i ve.',
+        'aigua': 'La neu guarda uns {0} hm³ d\'aigua ({1} mm de mitjana), probablement entre {2} i {3} hm³: és la millor estimació, feta amb Sentinel-2 i les estacions de neu ({4}).',
+        'aigua_cap': 'Encara gairebé no hi ha aigua guardada a la neu (estimació del {0} amb Sentinel-2 i les estacions).',
+        'aigua_model': 'Encara no hi ha estimació de l\'aigua amb satèl·lit; el model ERA5-Land, que sol quedar-se curt, en calcula unes {0} hm³ ({1}).',
+        'era5': ' Per saber si és molt o poc cal la sèrie llarga del model ERA5-Land (2000–2025): hi ha {0} % de l\'aigua habitual per aquestes dates.',
+        'fusio_ok': ' Amb la neu acumulada fins ara, el model de fusió (MODIS i ERA5-Land, 2000–2025) apunta a {0}.', 'fusio_hora': '{0} dies abans del normal', 'fusio_tard': '{0} dies més tard del normal', 'fusio_normal': 'dates normals',
         'rang': ['1a', '2a', '3a', '4a', '5a', '6a', '7a', '8a', '9a', '10a'], 'rang_n': '{0}a',
     },
     'es': {
@@ -169,12 +277,15 @@ T = {
         'pic': ' Entre medias, el {0}, había llegado a {1} km².',
         'cota': 'La nieve empieza hacia los {0} m en las umbrías', 'cota_s': ' y hacia los {0} m en las solanas', 'cota_s_no': ', y en las solanas aún hay poca',
         'cota_dif': ' ({0} m respecto a la imagen anterior)', 'punt': '.',
-        'modis': 'Comparado con los 25 inviernos desde 2000 (satélite MODIS), la superficie nevada del {0} es el {1} % de la normal en estas fechas: {2}. Es la {3} temporada con más nieve en esta fecha, de {4}.',
-        'molt_mes': 'muy por encima de lo normal', 'mes': 'por encima de lo normal', 'normal': 'dentro de lo normal', 'menys': 'por debajo de lo normal', 'molt_menys': 'muy por debajo de lo normal',
-        'aviat': 'Aún es demasiado pronto para comparar con lo normal: en otoño la nieve va y viene.',
-        'swe': 'El agua guardada en la nieve (ERA5-Land, {0}) es de unos {1} hm³ ({2} mm de media), el {3} % de lo normal.',
-        'swe_cap': 'Aún casi no hay agua guardada en la nieve (ERA5-Land, {0}), cuando lo normal en estas fechas son unos {1} mm.',
-        'fusio_ok': ' Con la nieve acumulada hasta ahora, la fusión apunta a {0}.', 'fusio_hora': '{0} días antes de lo normal', 'fusio_tard': '{0} días más tarde de lo normal', 'fusio_normal': 'fechas normales',
+        'hab': 'Comparada con la media de las temporadas {0} vistas por Sentinel-2, la superficie nevada del {1} es el {2} % de lo habitual: {3}.',
+        'modis': ' Con la perspectiva más larga de los inviernos desde 2000 (satélite MODIS, de menos detalle), es la {0} temporada con más nieve en esta fecha, de {1}.',
+        'molt_mes': 'mucha más nieve de lo habitual', 'mes': 'más nieve de lo habitual', 'normal': 'una cantidad normal', 'menys': 'menos nieve de lo habitual', 'molt_menys': 'mucha menos nieve de lo habitual',
+        'aviat': 'Aún es demasiado pronto para comparar con lo habitual: en otoño la nieve va y viene.',
+        'aigua': 'La nieve guarda unos {0} hm³ de agua ({1} mm de media), probablemente entre {2} y {3} hm³: es la mejor estimación, hecha con Sentinel-2 y las estaciones de nieve ({4}).',
+        'aigua_cap': 'Aún casi no hay agua guardada en la nieve (estimación del {0} con Sentinel-2 y las estaciones).',
+        'aigua_model': 'Aún no hay estimación del agua con satélite; el modelo ERA5-Land, que suele quedarse corto, calcula unos {0} hm³ ({1}).',
+        'era5': ' Para saber si es mucha o poca hace falta la serie larga del modelo ERA5-Land (2000–2025): hay el {0} % del agua habitual en estas fechas.',
+        'fusio_ok': ' Con la nieve acumulada hasta ahora, el modelo de fusión (MODIS y ERA5-Land, 2000–2025) apunta a {0}.', 'fusio_hora': '{0} días antes de lo normal', 'fusio_tard': '{0} días más tarde de lo normal', 'fusio_normal': 'fechas normales',
         'rang': ['1.ª', '2.ª', '3.ª', '4.ª', '5.ª', '6.ª', '7.ª', '8.ª', '9.ª', '10.ª'], 'rang_n': '{0}.ª',
     },
     'en': {
@@ -187,12 +298,15 @@ T = {
         'pic': ' In between, on {0}, it had reached {1} km².',
         'cota': 'Snow starts at around {0} m on north-facing slopes', 'cota_s': ' and around {0} m on south-facing slopes', 'cota_s_no': ', with little yet on south-facing slopes',
         'cota_dif': ' ({0} m compared with the previous image)', 'punt': '.',
-        'modis': 'Compared with the 25 winters since 2000 (MODIS satellite), the snow-covered area on {0} is {1} % of normal for the date: {2}. It is the {3} snowiest season on this date, out of {4}.',
-        'molt_mes': 'well above normal', 'mes': 'above normal', 'normal': 'within the normal range', 'menys': 'below normal', 'molt_menys': 'well below normal',
-        'aviat': 'It is still too early to compare with normal: in autumn snow comes and goes.',
-        'swe': 'Water stored in the snow (ERA5-Land, {0}) is about {1} hm³ ({2} mm on average), {3} % of normal.',
-        'swe_cap': 'There is still hardly any water stored in the snow (ERA5-Land, {0}), against a normal of about {1} mm for the date.',
-        'fusio_ok': ' With the snow accumulated so far, melt points to {0}.', 'fusio_hora': '{0} days earlier than normal', 'fusio_tard': '{0} days later than normal', 'fusio_normal': 'normal dates',
+        'hab': 'Compared with the average of the {0} seasons seen by Sentinel-2, the snow-covered area on {1} is {2} % of usual: {3}.',
+        'modis': ' Over the longer view of the winters since 2000 (MODIS satellite, less detailed), it is the {0} snowiest season on this date, out of {1}.',
+        'molt_mes': 'much more snow than usual', 'mes': 'more snow than usual', 'normal': 'about the usual amount', 'menys': 'less snow than usual', 'molt_menys': 'much less snow than usual',
+        'aviat': 'It is still too early to compare with the usual: in autumn snow comes and goes.',
+        'aigua': 'The snow holds about {0} hm³ of water ({1} mm on average), probably between {2} and {3} hm³: this is the best estimate, made with Sentinel-2 and the snow stations ({4}).',
+        'aigua_cap': 'There is still hardly any water stored in the snow (estimate of {0} with Sentinel-2 and the stations).',
+        'aigua_model': 'There is no satellite estimate of the water yet; the ERA5-Land model, which tends to fall short, puts it at about {0} hm³ ({1}).',
+        'era5': ' To tell whether that is a lot or a little takes the long record of the ERA5-Land model (2000–2025): there is {0} % of the usual water for the date.',
+        'fusio_ok': ' With the snow accumulated so far, the melt model (MODIS and ERA5-Land, 2000–2025) points to {0}.', 'fusio_hora': '{0} days earlier than normal', 'fusio_tard': '{0} days later than normal', 'fusio_normal': 'normal dates',
         'rang': ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th'], 'rang_n': '{0}th',
     },
 }
@@ -205,12 +319,16 @@ def f(t, *a):
 
 
 def rang(n, l):
-    return T[l]['rang'][n - 1] if n <= 10 else f(T[l]['rang_n'], n)
+    if n <= 10:
+        return T[l]['rang'][n - 1]
+    if l == 'en':
+        return '%d%s' % (n, 'th' if 10 < n % 100 < 14 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th'))
+    return f(T[l]['rang_n'], n)
 
 
-def judici(pct, normal):
-    r = pct / normal if normal else 1
-    return 'molt_mes' if r >= 1.5 else 'mes' if r >= 1.15 else 'normal' if r >= 0.85 else 'menys' if r >= 0.5 else 'molt_menys'
+def judici(pc):
+    """Mateixos llindars que la portada: ≥ 115 % per sobre, ≤ 85 % per sota."""
+    return 'molt_mes' if pc >= 150 else 'mes' if pc >= 115 else 'normal' if pc > 85 else 'menys' if pc > 50 else 'molt_menys'
 
 
 def cronica(D, dilluns, darrera):
@@ -247,9 +365,16 @@ def cronica(D, dilluns, darrera):
     m = D.modis(dilluns)
     if m:
         x['modis'] = m
+    h = D.habitual(dilluns)
+    if h:
+        x['habitual'] = h
+    a = D.aigua(dilluns)
+    if a:
+        x['aigua'] = a
     s = D.swe(dilluns)
     if s:
         x['swe'] = s
+    area = km * 100 / z1['pct_nevat'] if z1.get('pct_nevat') else None
     if darrera and D.fusio:
         e = D.fusio.get('estimacio', {}).get(TOT)
         if e and e.get('valida'):
@@ -269,7 +394,7 @@ def cronica(D, dilluns, darrera):
         else:
             tit = L['estable']
         p = []
-        t1 = f(L['ara'], data_txt(im['data'], l), nf(km, l), pct_txt(z1['pct_nevat'], l))
+        t1 = f(L['ara'], data_txt(im['data'], l), nf(km, l), el_pc(pct_txt(z1['pct_nevat'], l), l))
         if repe:
             t1 += L['repe']
         elif ant:
@@ -285,16 +410,26 @@ def cronica(D, dilluns, darrera):
                 t2 += f(L['cota_dif'], nf_sig(round(x['cota_n_dif'] / 50) * 50, l))
             t2 += f(L['cota_s'], nf(round(x['cota_s'] / 50) * 50, l)) if x['cota_s'] else L['cota_s_no']
             p.append(t2 + L['punt'])
-        if m:
-            if m['normal'] >= MIN_NORMAL:
-                p.append(f(L['modis'], data_txt(m['dia'], l), str(round(100 * m['pct'] / m['normal'])), L[judici(m['pct'], m['normal'])], rang(m['rang'], l), m['n']))
+        # 3. Respecte a l'habitual: Sentinel-2 (la xifra de la portada); MODIS només per situar-ho entre els 25 hiverns
+        if h and area and 100 * h['mitjana'] / area >= MIN_NORMAL:
+            t3 = f(L['hab'], '%d–%d' % (h['des_de'], h['fins_a']), data_txt(h['dia'], l), el_pc(str(h['pct']), l), L[judici(h['pct'])])
+            if m and m['normal'] >= MIN_NORMAL:
+                t3 += f(L['modis'], rang(m['rang'], l), m['n'])
+            p.append(t3)
+        elif h or m:
+            p.append(L['aviat'])
+        # 4. Aigua: la millor estimació (Sentinel-2 + estacions, la xifra d'hidrologia); ERA5-Land només per dir si és molt o poc
+        t4 = ''
+        if a:
+            if a['hm3'] < 0.5:
+                t4 = f(L['aigua_cap'], data_txt(a['dia'], l))
             else:
-                p.append(L['aviat'])
-        if s and s['normal'] and s['normal'] >= 10:
-            if s['mm'] < 1:
-                t4 = f(L['swe_cap'], data_txt(s['dia'], l), nf(s['normal'], l))
-            else:
-                t4 = f(L['swe'], data_txt(s['dia'], l), nf(s['hm3'], l), nf(s['mm'], l), str(round(100 * s['mm'] / s['normal'])))
+                t4 = f(L['aigua'], fmt_v(a['hm3'], l), mm_txt(a['mm'], l), fmt_v(a['lo'], l), fmt_v(a['hi'], l), data_txt(a['dia'], l))
+        elif s and s['mm'] >= 1:
+            t4 = f(L['aigua_model'], fmt_v(s['hm3'], l), data_txt(s['dia'], l))
+        if t4 and s and s['normal'] and s['normal'] >= MIN_MITJANA_SWE and (not a or a['hm3'] >= 0.5):
+            t4 += f(L['era5'], el_pc(str(round(100 * s['mm'] / s['normal'])), l))
+        if t4:
             if 'fusio' in x:
                 d = x['fusio']
                 t4 += f(L['fusio_ok'], L['fusio_normal'] if abs(d) < 4 else f(L['fusio_hora'], -d) if d < 0 else f(L['fusio_tard'], d))

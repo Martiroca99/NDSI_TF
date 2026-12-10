@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=a459c7e7"></script>
+  <script src="i18n/es.js?v=47f42f13"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La nieve en cifras · Nieve en el Pirineo de Cataluña cada semana</title>
@@ -209,13 +209,6 @@
       <span>Cada semana muestra la última observación sin nubes de cada punto de los 14 días anteriores (Sentinel-2). El último fotograma es la última imagen, la misma de la tarjeta y de «Antes y ahora».</span></p>
   </div>
 
-  <div class="grafic tendencia-portada" id="tend-bloc" hidden>
-    <div class="cap-grafic"><h3>La nieve desde el 2000 · días de nieve por temporada</h3><div class="ajuda" id="aj-tend" hidden><p><b>Qué muestra.</b> Para cada temporada (del 1 de octubre al 31 de julio), cuántos días, de media, un punto del Pirineo catalán ha estado nevado, según el satélite MODIS.</p><p><b>Cómo leerlo.</b> Cada barra es una temporada. La línea discontinua es la tendencia lineal: si baja, cada año hay menos días de nieve.</p><p><b>Ojo.</b> De un año a otro hay mucha diferencia, y con 25 temporadas la tendencia es orientativa. La temporada en curso aún no está completa y no cuenta para la tendencia.</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari-tendencia">Más en el glosario →</a></p></div><a class="tend-enllac" href="es/clima.html#historia">Más indicadores y zonas →</a></div>
-    <p class="tend-xifra"><b id="tend-xifra"></b> <span id="tend-sub"></span></p>
-    <div class="lloc"><canvas id="g-tend" role="img" aria-label="Días de nieve por temporada desde el 2000, con la tendencia"></canvas></div>
-    <p class="nota-grafic" id="tend-text"></p>
-  </div>
-
   <div class="barra" style="margin-top:18px">
     <h2 style="margin-top:.4em">Evolución de la temporada <span class="zona-evol" id="zona-evol"></span></h2>
     <div class="accions"><button type="button" class="boto-play" id="play-temp" aria-pressed="false">▶ Reproducir</button>
@@ -230,6 +223,14 @@
     <div class="grafic ample"><div class="cap-grafic"><h3>Ranking de temporadas</h3><div class="xips" id="rank-xips"><button type="button" class="xip" style="--c: var(--neu)" aria-pressed="true" data-rank="mitjana">Media</button><button type="button" class="xip" style="--c: var(--neu)" aria-pressed="false" data-rank="maxim">Máximo</button></div></div><ol class="ranking" id="ranking"></ol><p class="nota-grafic" id="rank-nota"></p></div>
     <div class="grafic ample"><div class="cap-grafic"><h3>Satélite vs. espesor en la estación</h3><div class="ajuda" id="aj-estacio" hidden><p><b>Qué muestra.</b> Para una estación meteorológica, el % de terreno nevado que ve el satélite en la franja de altitud de la estación (azul) y el espesor de nieve que mide la estación (gris).</p><p><b>Cómo leerlo.</b> Si las dos curvas suben y bajan a la vez, el satélite y la estación cuentan la misma historia.</p><p><b>Ojo.</b> No miden lo mismo: el satélite mira toda una franja de la zona, y la estación, un solo punto, donde el viento puede barrer o acumular la nieve.</p><p class="ajuda-mes"><a href="es/validacio.html">Más en la validación →</a></p></div><label class="sel-dia">Estación: <select id="sel-est" style="max-width:15em"></select></label></div><div class="lloc"><canvas id="g-est"></canvas><div class="sense-dades" id="est-buit" hidden><span id="est-buit-t">Cargando…</span></div></div><p class="nota-grafic" id="est-nota"></p></div>
   </div>
+  <!-- Context històric (MODIS) després de les xifres de Sentinel-2 -->
+  <div class="grafic tendencia-portada" id="tend-bloc" hidden>
+    <div class="cap-grafic"><h3>La nieve desde el 2000 · días de nieve por temporada</h3><div class="ajuda" id="aj-tend" hidden><p><b>Qué muestra.</b> Para cada temporada (del 1 de octubre al 31 de julio), cuántos días, de media, un punto del Pirineo catalán ha estado nevado, según el satélite MODIS.</p><p><b>Cómo leerlo.</b> Cada barra es una temporada. La línea discontinua es la tendencia lineal: si baja, cada año hay menos días de nieve.</p><p><b>Ojo.</b> De un año a otro hay mucha diferencia, y con 25 temporadas la tendencia es orientativa. La temporada en curso aún no está completa y no cuenta para la tendencia.</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari-tendencia">Más en el glosario →</a></p></div><a class="tend-enllac" href="es/clima.html#historia">Más indicadores y zonas →</a></div>
+    <p class="tend-xifra"><b id="tend-xifra"></b> <span id="tend-sub"></span></p>
+    <div class="lloc"><canvas id="g-tend" role="img" aria-label="Días de nieve por temporada desde el 2000, con la tendencia"></canvas></div>
+    <p class="nota-grafic" id="tend-text"></p>
+  </div>
+
   <p class="peu" id="e-peu"></p>
 </section>
 

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=a459c7e7"></script>
+  <script src="i18n/es.js?v=47f42f13"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cómo funciona · La nieve en cifras</title>
@@ -158,7 +158,7 @@
     <li>Las sombras topográficas fuertes (vertientes umbrías en invierno) pueden reducir la detección.</li>
     <li>La superficie estimada bajo nubes supone que la parte tapada se comporta como la parte visible de la misma franja.</li>
     <li>Sentinel-2 pasa cada 5 días, pero muchos días están cubiertos de nubes: solo se usan los días con al menos la mitad del área visible, y entre dos imágenes los gráficos unen los puntos.</li>
-    <li>El «% respecto a lo habitual» de la portada se calcula con Sentinel-2 y las temporadas desde 2017; el de Clima y tendencias, con MODIS y las temporadas desde 2000. Como la resolución y el periodo de referencia son distintos, las dos cifras pueden no coincidir.</li>
+    <li>El «% respecto a lo habitual» se calcula siempre con Sentinel-2 y las temporadas desde 2017, y es el mismo en toda la web (portada, ficha de cada zona, Clima y tendencias, crónica y tarjeta para compartir). MODIS, con menos detalle pero con temporadas desde 2000, solo sirve para situar la temporada entre las demás, sin dar un porcentaje propio.</li>
     <li>El satélite ve si hay nieve, no cuánta: el espesor de nieve solo se puede medir en las estaciones.</li>
     <li>La cota del 50 % solo se da cuando hay suficiente nieve (≥ 2 % de la superficie) y el ajuste es bueno (R² ≥ 0,7). Si ninguna franja llega al 50 %, se muestra la cota donde empieza la nieve (primera franja con un 20 % nevado).</li>
   </ul>
@@ -219,7 +219,7 @@
     <dt id="glossari-isoterma">Isoterma de 0 °C</dt>
     <dd>Altitud donde la temperatura media del día es de 0 °C. Se calcula cada día con las estaciones de la <a href="es/com-funciona.html#glossari-xema">XEMA</a> del Pirineo por encima de los 900 m, ajustando una recta entre temperatura y altitud. Por encima, hiela de media; es un indicador de la cota donde la nieve se puede mantener.</dd>
     <dt id="glossari-habitual">% respecto a lo habitual</dt>
-    <dd>Superficie nevada de hoy dividida por la media de la misma fecha en las temporadas anteriores. 100 % quiere decir la nieve habitual; 80 %, un 20 % por debajo. En la portada la referencia son las temporadas desde 2017 (Sentinel-2) y en Clima y tendencias, desde 2000 (MODIS), por eso las dos cifras pueden no coincidir.</dd>
+    <dd>Superficie nevada de hoy dividida por la media de la misma fecha en las temporadas anteriores. 100 % quiere decir la nieve habitual; 80 %, un 20 % por debajo. La referencia son las temporadas desde 2017 vistas por Sentinel-2, y la cifra es la misma en toda la web.</dd>
     <dt id="glossari-temporada">Temporada</dt>
     <dd>Un invierno entero, llamado por los dos años que abarca: la temporada 2025-26 va del otoño de 2025 al verano de 2026. Los gráficos de temporada van del 1 de octubre al 31 de julio, y las medias y la validación, del 1 de noviembre al 1 de junio.</dd>
   </dl>
