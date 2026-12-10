@@ -1472,7 +1472,6 @@
  "📷 Obre el formulari": "📷 Open the form",
  "Aviat podràs enviar les teves observacions des d'aquí.": "Soon you'll be able to send your observations from here.",
  "En taronja, les observacions dels últims 7 dies; en gris, les anteriors. Toca el mapa on començava la neu per enviar una observació amb el lloc i l'altitud ja posats.": "In orange, observations from the last 7 days; in grey, older ones. Tap the map where the snow started to send an observation with the place and altitude already filled in.",
- "Cada observació la revisa una persona abans de publicar-la. Per pujar la foto, Google et demana iniciar sessió, però la teva adreça no surt enlloc. Les fotos es publiquen reduïdes i sense la ubicació ni les dades del mòbil.": "Every observation is reviewed by a person before it's published. To upload the photo, Google asks you to sign in, but your address isn't shown anywhere. Photos are published resized, without location or phone data. The form is in Catalan.",
  "Neu des de": "Snow from",
  "neu des de": "snow from",
  "Encara no hi ha cap observació publicada. Sigues la primera persona a enviar-ne una!": "No observations published yet. Be the first to send one!",
@@ -1484,5 +1483,6 @@
  "No s'ha pogut obtenir la posició.": "Couldn't get your position.",
  "Observació de camp a prop": "Field observation nearby",
  "i 2 més": "and 2 more",
- "Hi has estat? Envia una observació d'aquí": "Been there? Send an observation from here"
+ "Hi has estat? Envia una observació d'aquí": "Been there? Send an observation from here",
+ "Cada observació la revisa una persona abans de publicar-la al mapa. S'envia des de GitHub, on cal un compte gratuït, i allà queda pública des del primer moment. Al web, les fotos es publiquen reduïdes i sense la ubicació ni les dades del mòbil.": "Every observation is reviewed by a person before it appears on the map. It's sent through GitHub, which needs a free account, and is public there from the start. On the site, photos are published resized, without location or phone data. The form is in Catalan."
 }

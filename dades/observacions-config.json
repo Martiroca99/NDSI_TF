@@ -1,6 +1,6 @@
 {
- "_nota": "Configuració de les observacions de camp (formulari de Google). La omple qui crea el formulari: vegeu docs/observacions-google.md",
- "formulari": "",
- "camps": {"lloc": "", "lat": "", "lon": "", "cota": ""},
- "csv": ""
+ "_nota": "Observacions de camp: s'envien com a issues del repositori amb la plantilla .github/ISSUE_TEMPLATE/observacio.yml. Surten al web les que tenen l'etiqueta «aprovada».",
+ "repo": "Martiroca99/nivomarti",
+ "plantilla": "observacio.yml",
+ "etiqueta": "aprovada"
 }

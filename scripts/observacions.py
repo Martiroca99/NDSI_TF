@@ -1,15 +1,12 @@
-"""Observacions de camp: llegeix les respostes APROVADES del formulari de Google (pestanya «Publiques»
-del full de càlcul, publicada al web en CSV) i escriu dades/observacions.json i les fotos reduïdes a
-dades/observacions/. Sense Earth Engine.
+"""Observacions de camp: llegeix les issues del repositori amb les etiquetes «observacio» i «aprovada»
+(enviades amb la plantilla .github/ISSUE_TEMPLATE/observacio.yml) i escriu dades/observacions.json i les
+fotos reduïdes a dades/observacions/. Sense Earth Engine.
 
-La URL del CSV és a dades/observacions-config.json ("csv"). Si és buida, no fa res.
-Les fotos es baixen de Google Drive (la carpeta de fitxers del formulari ha d'estar compartida
-«qualsevol amb l'enllaç»), es redueixen a 1000 px i 320 px en WebP i es desa sense dades EXIF
-(ni ubicació ni mòbil).
+Moderar = posar l'etiqueta «aprovada» a la issue. Si es treu, la següent execució l'esborra del web.
+Les fotos es redueixen a 1000 i 320 px en WebP i es desen sense dades EXIF (ni ubicació ni mòbil).
 
-Ús:  python scripts/observacions.py
+Ús:  GITHUB_TOKEN=... python scripts/observacions.py   (el token és opcional; sense, 60 consultes/hora)
 """
-import csv
 import datetime as dt
 import hashlib
 import io
@@ -41,32 +38,29 @@ def norm(s):
     return s
 
 
-# Columnes per paraules clau de la capçalera (el formulari pot estar en qualsevol idioma o ordre)
-CLAUS = {
-    'marca': ['marca de temps', 'timestamp', 'marca temporal'],
-    'data': ["data de l'observacio", 'data', 'fecha', 'date'],
-    'lloc': ['lloc', 'lugar', 'place'],
-    'lat': ['latitud', 'latitude'],
-    'lon': ['longitud', 'longitude'],
-    'cota': ['cota'],
-    'orient': ['orientacio', 'orientacion', 'aspect'],
-    'neu': ['com es la neu', 'tipus de neu', 'nieve', 'snow type'],
-    'comentari': ['comentari', 'comentario', 'comment'],
-    'nom': ['nom o alies', 'nom', 'nombre', 'name'],
-    'foto': ['foto', 'photo', 'imatge'],
-}
+CAMPS = {"Data de l'observació": 'data', 'Lloc': 'lloc', 'Latitud': 'lat', 'Longitud': 'lon',
+         'Cota on comença la neu (m)': 'cota', 'Orientació del vessant': 'orient', 'Com és la neu': 'neu',
+         'Foto': 'foto', 'Comentari': 'comentari'}
 
 
-def columnes(cap):
-    c = {}
-    n = [norm(x.strip()) for x in cap]
-    for clau, paraules in CLAUS.items():
-        for p in paraules:
-            i = next((k for k, x in enumerate(n) if x.startswith(p) and k not in c.values()), None)
-            if i is not None:
-                c[clau] = i
-                break
-    return c
+def llegeix_cos(cos):
+    """Cos d'una issue feta amb una plantilla de formulari: «### Títol» seguit del valor."""
+    v = {}
+    for m in re.finditer(r'^### (.+?)\s*\n(.*?)(?=^### |\Z)', cos or '', re.S | re.M):
+        clau = CAMPS.get(m.group(1).strip())
+        val = m.group(2).strip()
+        if clau and val and val != '_No response_':
+            v[clau] = val
+    return v
+
+
+def api(cami):
+    cap = dict(AGENT, Accept='application/vnd.github+json')
+    if os.environ.get('GITHUB_TOKEN'):
+        cap['Authorization'] = 'Bearer ' + os.environ['GITHUB_TOKEN']
+    req = urllib.request.Request('https://api.github.com/' + cami, headers=cap)
+    with urllib.request.urlopen(req, timeout=40) as r:
+        return json.loads(r.read().decode())
 
 
 def nombre(t):
@@ -93,8 +87,8 @@ def data_iso(t):
     return None
 
 
-def foto(url, oid):
-    m = re.search(r'(?:id=|/d/)([\w-]{20,})', url or '')
+def foto(text, oid):
+    m = re.search(r'(https://(?:github\.com/user-attachments/assets/|user-images\.githubusercontent\.com/|private-user-images\.githubusercontent\.com/)[^\s)"\'<>]+)', text or '')
     if not m:
         return None
     from PIL import Image, ImageOps
@@ -103,7 +97,7 @@ def foto(url, oid):
     if os.path.exists(gran) and os.path.exists(petita):
         return oid
     try:
-        dades = baixa('https://drive.google.com/thumbnail?id=%s&sz=w1600' % m.group(1))
+        dades = baixa(m.group(1))
         im = Image.open(io.BytesIO(dades))
         im = ImageOps.exif_transpose(im).convert('RGB')
     except Exception as e:  # noqa: BLE001
@@ -118,45 +112,35 @@ def foto(url, oid):
 
 def main():
     cfg = json.load(open(CONFIG, encoding='utf-8'))
-    if not cfg.get('csv'):
-        print('Sense URL del CSV a dades/observacions-config.json: res a fer.')
-        return 0
-    text = baixa(cfg['csv']).decode('utf-8-sig')
-    files = list(csv.reader(io.StringIO(text)))
-    if not files:
-        print('CSV buit')
-        return 0
-    c = columnes(files[0])
-    falten = [k for k in ('lat', 'lon', 'cota') if k not in c]
-    if falten:
-        print('Falten columnes al CSV:', falten, files[0])
-        return 1
+    repo, etiqueta = cfg['repo'], cfg.get('etiqueta', 'aprovada')
+    issues, pag = [], 1
+    while True:
+        r = api('repos/%s/issues?state=all&labels=observacio,%s&per_page=100&page=%d' % (repo, etiqueta, pag))
+        issues += [i for i in r if 'pull_request' not in i]
+        if len(r) < 100:
+            break
+        pag += 1
     os.makedirs(FOTOS, exist_ok=True)
     avui = dt.date.today()
     obs = []
-
-    def v(f, k):
-        i = c.get(k)
-        return f[i].strip() if i is not None and i < len(f) else ''
-
-    for f in files[1:]:
-        if not any(x.strip() for x in f):
-            continue
-        lat, lon, cota = nombre(v(f, 'lat')), nombre(v(f, 'lon')), nombre(v(f, 'cota'))
-        data = data_iso(v(f, 'data')) or data_iso(v(f, 'marca').split(' ')[0])
-        if None in (lat, lon, cota) or not data:
-            print('  fila descartada (dades incompletes):', v(f, 'marca'))
+    for i in issues:
+        v = llegeix_cos(i.get('body'))
+        lat, lon, cota = nombre(v.get('lat')), nombre(v.get('lon')), nombre(v.get('cota'))
+        data = data_iso(v.get('data')) or i['created_at'][:10]
+        if None in (lat, lon, cota):
+            print('  #%d descartada (dades incompletes)' % i['number'])
             continue
         if not (LIMITS[0] <= lat <= LIMITS[1] and LIMITS[2] <= lon <= LIMITS[3]) or not 300 <= cota <= 3500:
-            print('  fila descartada (fora de rang):', v(f, 'marca'), lat, lon, cota)
+            print('  #%d descartada (fora de rang): %s %s %s' % (i['number'], lat, lon, cota))
             continue
-        if (avui - dt.date.fromisoformat(data)).days > DIES_MAX:
+        if data > avui.isoformat() or (avui - dt.date.fromisoformat(data)).days > DIES_MAX:
             continue
-        oid = hashlib.sha1(('%s|%.5f|%.5f' % (v(f, 'marca'), lat, lon)).encode()).hexdigest()[:12]
+        oid = 'o%d' % i['number']
         o = {'id': oid, 'data': data, 'lat': round(lat, 5), 'lon': round(lon, 5), 'cota': int(round(cota / 10.0) * 10),
-             'lloc': v(f, 'lloc')[:80], 'orient': v(f, 'orient')[:20], 'neu': v(f, 'neu')[:60],
-             'comentari': v(f, 'comentari')[:400], 'nom': v(f, 'nom')[:40]}
-        if foto(v(f, 'foto'), oid):
+             'lloc': v.get('lloc', '')[:80], 'orient': v.get('orient', '')[:20], 'neu': v.get('neu', '')[:60],
+             'comentari': re.sub(r'\s+', ' ', v.get('comentari', ''))[:400], 'nom': i['user']['login'][:40],
+             'issue': i['number']}
+        if foto(v.get('foto'), oid):
             o['foto'] = True
         obs.append(o)
 

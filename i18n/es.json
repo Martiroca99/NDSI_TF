@@ -1463,7 +1463,6 @@
  "📷 Obre el formulari": "📷 Abre el formulario",
  "Aviat podràs enviar les teves observacions des d'aquí.": "Pronto podrás enviar tus observaciones desde aquí.",
  "En taronja, les observacions dels últims 7 dies; en gris, les anteriors. Toca el mapa on començava la neu per enviar una observació amb el lloc i l'altitud ja posats.": "En naranja, las observaciones de los últimos 7 días; en gris, las anteriores. Toca el mapa donde empezaba la nieve para enviar una observación con el lugar y la altitud ya puestos.",
- "Cada observació la revisa una persona abans de publicar-la. Per pujar la foto, Google et demana iniciar sessió, però la teva adreça no surt enlloc. Les fotos es publiquen reduïdes i sense la ubicació ni les dades del mòbil.": "Cada observación la revisa una persona antes de publicarla. Para subir la foto, Google te pide iniciar sesión, pero tu dirección no aparece en ningún sitio. Las fotos se publican reducidas y sin la ubicación ni los datos del móvil. El formulario está en catalán.",
  "Neu des de": "Nieve desde",
  "neu des de": "nieve desde",
  "Encara no hi ha cap observació publicada. Sigues la primera persona a enviar-ne una!": "Aún no hay ninguna observación publicada. ¡Sé la primera persona en enviar una!",
@@ -1475,5 +1474,6 @@
  "No s'ha pogut obtenir la posició.": "No se ha podido obtener la posición.",
  "Observació de camp a prop": "Observación de campo cerca",
  "i 2 més": "y 2 más",
- "Hi has estat? Envia una observació d'aquí": "¿Has estado? Envía una observación de aquí"
+ "Hi has estat? Envia una observació d'aquí": "¿Has estado? Envía una observación de aquí",
+ "Cada observació la revisa una persona abans de publicar-la al mapa. S'envia des de GitHub, on cal un compte gratuït, i allà queda pública des del primer moment. Al web, les fotos es publiquen reduïdes i sense la ubicació ni les dades del mòbil.": "Cada observación la revisa una persona antes de publicarla en el mapa. Se envía desde GitHub, donde hace falta una cuenta gratuita, y allí queda pública desde el primer momento. En la web, las fotos se publican reducidas y sin la ubicación ni los datos del móvil. El formulario está en catalán."
 }

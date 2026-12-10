@@ -1,7 +1,7 @@
 // Observacions de camp: la gent que és a la muntanya diu on comença la neu i en penja una foto.
-// - S'envien amb un formulari de Google (dades/observacions-config.json: enllaç i número de cada camp).
-// - Es moderen al full de càlcul (casella «Aprovada») i scripts/observacions.py publica les aprovades
-//   a dades/observacions.json i dades/observacions/ID(_p).webp cada 2 hores.
+// - S'envien com a issue del repositori amb la plantilla .github/ISSUE_TEMPLATE/observacio.yml (camps
+//   omplerts per l'enllaç). Es moderen amb l'etiqueta «aprovada»; el workflow observacions.yml publica
+//   les aprovades a dades/observacions.json i dades/observacions/ID(_p).webp (scripts/observacions.py).
 // - Aquí: secció #camp de muntanya.html (mapa, llista, enviar), línia a la fitxa del lloc i capa al mapa
 //   de la portada (ObsCamp.capa).
 (function () {
@@ -28,12 +28,15 @@
     ]).then(function (r) { return { obs: r[0].obs || [], cfg: r[1] || {} }; }));
   }
 
-  // Enllaç al formulari amb els camps omplerts
+  // Enllaç al formulari (issue nova amb la plantilla) amb els camps omplerts
   function enllac(cfg, v) {
-    if (!cfg.formulari) { return null; }
-    var c = cfg.camps || {}, q = ['usp=pp_url'];
-    Object.keys(v || {}).forEach(function (k) { if (c[k] && v[k] != null && v[k] !== '') { q.push(c[k] + '=' + encodeURIComponent(v[k])); } });
-    return cfg.formulari + (cfg.formulari.indexOf('?') < 0 ? '?' : '&') + q.join('&');
+    if (!cfg.repo) { return null; }
+    v = v || {};
+    var d = new Date(), q = ['template=' + encodeURIComponent(cfg.plantilla || 'observacio.yml'),
+      'data=' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')];
+    if (v.lloc) { q.push('title=' + encodeURIComponent('Observació: ' + v.lloc)); }
+    ['lloc', 'lat', 'lon', 'cota'].forEach(function (k) { if (v[k] != null && v[k] !== '') { q.push(k + '=' + encodeURIComponent(v[k])); } });
+    return 'https://github.com/' + cfg.repo + '/issues/new?' + q.join('&');
   }
 
   function foto(o, petita) { return 'dades/observacions/' + o.id + (petita ? '_p' : '') + '.webp'; }
