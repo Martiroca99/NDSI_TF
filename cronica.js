@@ -34,6 +34,7 @@
       $('cr-ant').hidden = i < 0 || i >= index.length - 1;
       $('cr-seg').hidden = i <= 0;
       $('cr-ant').onclick = function () { obre(index[i + 1].data, true); };
+      $('cr-pdf').href = 'butlleti.html?dia=' + dia + '&idioma=' + LANG;   // dues pàgines A4 per desar en PDF (butlleti.html)
       $('cr-seg').onclick = function () { obre(index[i - 1].data, true); };
       Array.prototype.forEach.call(document.querySelectorAll('#cr-arxiu a'), function (a) { a.classList.toggle('actiu', a.getAttribute('data-dia') === dia); });
       if (history.replaceState) { history.replaceState(null, '', dia === index[0].data ? location.pathname : '#' + dia); }
