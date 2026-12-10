@@ -97,21 +97,20 @@
     <p class="resposta-text"><span id="r-quant">Carregant…</span> <span id="r-comp"></span></p>
   </div>
   <div class="estat">
-    <div class="xifra"><span class="etiqueta">Aigua guardada a la neu (millor estimació)</span><span class="valor" id="k-alta">–</span><span class="detall" id="k-alta-d"></span></div>
-    <div class="xifra"><span class="etiqueta">Comparat amb l'habitual per a aquesta data</span><span class="valor" id="k-anom">–</span><span class="detall" id="k-anom-d"></span></div>
-    <div class="xifra"><span class="etiqueta">Equival a</span><span class="valor" id="k-equiv">–</span><span class="detall" id="k-equiv-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Aigua guardada a la neu (estimació experimental)</span><span class="valor" id="k-alta">–</span><span class="detall" id="k-alta-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Neu comparada amb l'habitual per a aquesta data</span><span class="valor" id="k-anom">–</span><span class="detall" id="k-anom-d"></span></div>
     <div class="xifra"><span class="etiqueta">Embassaments de capçalera (Ter i Llobregat)</span><span class="valor" id="k-emb">–</span><span class="detall" id="k-emb-d"></span></div>
   </div>
   <div class="com-llegir">
     <h3>Com llegir aquesta pàgina</h3>
     <ul>
       <li><b>Aigua de la neu (<abbr title="Snow Water Equivalent">SWE</abbr>).</b> L'aigua que sortiria si es fongués tota la neu de cop. Es dona en hm³ (1 hm³ = mil milions de litres) o en mm de làmina d'aigua (1 mm = 1 litre per m²).</li>
-      <li><b>Dues fonts, dues preguntes.</b> <i>Quanta n'hi ha?</i> La <span class="t-lila">millor estimació</span>: on hi ha neu ho diu el satèl·lit Sentinel-2 (a 50 m) i quin gruix té, les estacions automàtiques de Meteocat. És setmanal i comença el 2021. <i>És molt o poc?</i> El model meteorològic <span class="t-blau">ERA5-Land</span>: té dades diàries des del 2000, però amb cel·les de 9 km sol quedar-se curt de volum. Per això només el fem servir per comparar un any amb un altre.</li>
-      <li><b>Quina precisió té.</b> És una estimació orientativa: el volum real és, 8 cops de cada 10, dins de la franja que es mostra (aproximadament entre un 30 % menys i un 30 % més). Serveix per saber si l'any va sobrat o just i on és l'aigua, no per fer un balanç hídric exacte.</li>
+      <li><b>Dues preguntes, dues fonts.</b> <i>Hi ha molta o poca neu?</i> La superfície nevada del satèl·lit Sentinel-2, comparada amb la mitjana de les altres temporades a la mateixa data: és la mateixa xifra que a la portada i està validada amb les estacions de neu. <i>Quanta aigua guarda?</i> La <span class="t-lila">millor estimació</span>: on hi ha neu ho diu Sentinel-2 i quin gruix té, les estacions automàtiques de Meteocat. És setmanal i comença el 2021. El model <span class="t-blau">ERA5-Land</span> (des del 2000) queda més avall, només com a context.</li>
+      <li><b>Quina precisió té l'aigua.</b> Poca: és una estimació experimental. El gruix surt d'una dotzena d'estacions en llocs plans i s'aplica a tot el territori, i el volum d'una zona encara no s'ha pogut comprovar amb dades independents. Per això en donem només l'ordre de magnitud. Serveix per veure com evoluciona la temporada, no per fer un balanç hídric.</li>
     </ul>
   </div>
   <div class="grafics" id="g-alta-g" hidden>
-    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-alta">Millor estimació setmanal: aquesta temporada i les anteriors</h3><div class="ajuda" id="aj-alta" hidden><p><b>Què mostra.</b> L'aigua guardada a la neu cada setmana segons el satèl·lit i les estacions, per a la temporada actual (lila) i les anteriors des del 2021 (gris).</p><p><b>Com llegir-lo.</b> La franja lila és el marge d'error: 8 cops de cada 10 el valor real hi és dins. Compara la línia lila amb les grises a la mateixa data.</p><p><b>Compte.</b> Només hi ha cinc temporades anteriors, massa poques per dir què és «normal»: per això la comparació amb l'habitual es fa amb el model ERA5-Land (gràfic següent). Les setmanes amb massa núvols no surten.</p></div></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-alta">Millor estimació setmanal: aquesta temporada i les anteriors</h3><div class="ajuda" id="aj-alta" hidden><p><b>Què mostra.</b> L'aigua guardada a la neu cada setmana segons el satèl·lit i les estacions, per a la temporada actual (lila) i les anteriors des del 2021 (gris).</p><p><b>Com llegir-lo.</b> Fixa't en la forma de la temporada i compara la línia lila amb les grises a la mateixa data. La franja lila només inclou l'error de les estacions i de la densitat: l'error real pot ser més gran.</p><p><b>Compte.</b> Només hi ha cinc temporades anteriors, massa poques per dir què és «normal»: per això la comparació amb l'habitual es fa amb el model ERA5-Land (gràfic següent). Les setmanes amb massa núvols no surten.</p></div></div>
       <div class="lloc"><canvas id="g-alta"></canvas></div>
       <p class="nota-grafic" id="n-alta"></p></div>
   </div>
@@ -223,6 +222,6 @@
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="hidrologia.js?v=8"></script>
+<script src="hidrologia.js?v=9"></script>
 </body>
 </html>

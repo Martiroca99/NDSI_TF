@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=e15ed2f3"></script>
+  <script src="i18n/es.js?v=919d3260"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hidrología nival · La nieve en cifras</title>
@@ -101,21 +101,20 @@
     <p class="resposta-text"><span id="r-quant">Cargando…</span> <span id="r-comp"></span></p>
   </div>
   <div class="estat">
-    <div class="xifra"><span class="etiqueta">Agua guardada en la nieve (mejor estimación)</span><span class="valor" id="k-alta">–</span><span class="detall" id="k-alta-d"></span></div>
-    <div class="xifra"><span class="etiqueta">Comparado con lo habitual para esta fecha</span><span class="valor" id="k-anom">–</span><span class="detall" id="k-anom-d"></span></div>
-    <div class="xifra"><span class="etiqueta">Equivale a</span><span class="valor" id="k-equiv">–</span><span class="detall" id="k-equiv-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Agua guardada en la nieve (estimación experimental)</span><span class="valor" id="k-alta">–</span><span class="detall" id="k-alta-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Nieve comparada con lo habitual para esta fecha</span><span class="valor" id="k-anom">–</span><span class="detall" id="k-anom-d"></span></div>
     <div class="xifra"><span class="etiqueta">Embalses de cabecera (Ter y Llobregat)</span><span class="valor" id="k-emb">–</span><span class="detall" id="k-emb-d"></span></div>
   </div>
   <div class="com-llegir">
     <h3>Cómo leer esta página</h3>
     <ul>
       <li><b>Agua de la nieve (<abbr title="Snow Water Equivalent">SWE</abbr>).</b> El agua que saldría si se fundiera toda la nieve de golpe. Se da en hm³ (1 hm³ = mil millones de litros) o en mm de lámina de agua (1 mm = 1 litro por m²).</li>
-      <li><b>Dos fuentes, dos preguntas.</b> <i>¿Cuánta hay?</i> La <span class="t-lila">mejor estimación</span>: dónde hay nieve lo dice el satélite Sentinel-2 (a 50 m) y qué espesor tiene, las estaciones automáticas de Meteocat. Es semanal y empieza en 2021. <i>¿Es mucho o poco?</i> El modelo meteorológico <span class="t-blau">ERA5-Land</span>: tiene datos diarios desde 2000, pero con celdas de 9 km suele quedarse corto de volumen. Por eso solo lo usamos para comparar un año con otro.</li>
-      <li><b>Qué precisión tiene.</b> Es una estimación orientativa: el volumen real está, 8 de cada 10 veces, dentro de la franja que se muestra (aproximadamente entre un 30 % menos y un 30 % más). Sirve para saber si el año va sobrado o justo y dónde está el agua, no para hacer un balance hídrico exacto.</li>
+      <li><b>Dos preguntas, dos fuentes.</b> <i>¿Hay mucha o poca nieve?</i> La superficie nevada del satélite Sentinel-2, comparada con la media de las otras temporadas en la misma fecha: es la misma cifra que en la portada y está validada con las estaciones de nieve. <i>¿Cuánta agua guarda?</i> La <span class="t-lila">mejor estimación</span>: dónde hay nieve lo dice Sentinel-2 y qué espesor tiene, las estaciones automáticas de Meteocat. Es semanal y empieza en 2021. El modelo <span class="t-blau">ERA5-Land</span> (desde 2000) está más abajo, solo como contexto.</li>
+      <li><b>Qué precisión tiene el agua.</b> Poca: es una estimación experimental. El espesor sale de una docena de estaciones en lugares llanos y se aplica a todo el territorio, y el volumen de una zona aún no se ha podido comprobar con datos independientes. Por eso solo damos su orden de magnitud. Sirve para ver cómo evoluciona la temporada, no para hacer un balance hídrico.</li>
     </ul>
   </div>
   <div class="grafics" id="g-alta-g" hidden>
-    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-alta">Mejor estimación semanal: esta temporada y las anteriores</h3><div class="ajuda" id="aj-alta" hidden><p><b>Qué muestra.</b> El agua guardada en la nieve cada semana según el satélite y las estaciones, para la temporada actual (lila) y las anteriores desde 2021 (gris).</p><p><b>Cómo leerlo.</b> La franja lila es el margen de error: 8 de cada 10 veces el valor real está dentro. Compara la línea lila con las grises en la misma fecha.</p><p><b>Ojo.</b> Solo hay cinco temporadas anteriores, demasiado pocas para decir qué es «normal»: por eso la comparación con lo habitual se hace con el modelo ERA5-Land (gráfico siguiente). Las semanas con demasiadas nubes no salen.</p></div></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-alta">Mejor estimación semanal: esta temporada y las anteriores</h3><div class="ajuda" id="aj-alta" hidden><p><b>Qué muestra.</b> El agua guardada en la nieve cada semana según el satélite y las estaciones, para la temporada actual (lila) y las anteriores desde 2021 (gris).</p><p><b>Cómo leerlo.</b> Fíjate en la forma de la temporada y compara la línea lila con las grises en la misma fecha. La franja lila solo incluye el error de las estaciones y de la densidad: el error real puede ser mayor.</p><p><b>Ojo.</b> Solo hay cinco temporadas anteriores, demasiado pocas para decir qué es «normal»: por eso la comparación con lo habitual se hace con el modelo ERA5-Land (gráfico siguiente). Las semanas con demasiadas nubes no salen.</p></div></div>
       <div class="lloc"><canvas id="g-alta"></canvas></div>
       <p class="nota-grafic" id="n-alta"></p></div>
   </div>
@@ -227,6 +226,6 @@
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="hidrologia.js?v=8"></script>
+<script src="hidrologia.js?v=9"></script>
 </body>
 </html>
