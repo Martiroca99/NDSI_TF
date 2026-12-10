@@ -30,7 +30,7 @@
   <meta name="apple-mobile-web-app-title" content="Neu en xifres">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="alternate" type="application/rss+xml" title="La neu en xifres · Crònica setmanal" href="cronica.xml">
-  <link rel="stylesheet" href="estil.css?v=30">
+  <link rel="stylesheet" href="estil.css?v=31">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/cronica.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/cronica.html">
@@ -63,6 +63,7 @@
         <a href="#cronica">L'última crònica</a>
         <a href="#arxiu">Totes les cròniques</a>
         <a href="#subscriu">Rep-la cada dilluns</a>
+        <a href="#avisos">Avisa'm al mòbil</a>
       </div>
     </nav>
   </div>
@@ -101,6 +102,23 @@
   <p class="cr-rss"><a href="cronica.xml" class="m-comparteix" id="cr-rss">📰 Canal RSS de la crònica</a> <button type="button" class="m-comparteix" id="cr-copia">Copia l'adreça</button></p>
   <p class="peu">El canal és en català. Si prefereixes rebre-la per correu, molts serveis gratuïts converteixen un canal RSS en un correu setmanal.</p>
 
+  <h2 id="avisos">Avisa'm al mòbil</h2>
+  <p>Vols saber-ho sense haver de mirar el web? T'enviem un avís al mòbil quan:</p>
+  <ul class="av-tipus">
+    <li><b>❄️ Hi ha una nevada a la vista:</b> la previsió dona 15 cm o més de neu nova a 2.000 m en les pròximes 72 hores en alguna zona.</li>
+    <li><b>⚠️ Puja el perill d'allaus:</b> el butlletí de l'ICGC arriba a grau 3 (marcat) o més, i és més alt que el dia anterior.</li>
+    <li><b>📰 Hi ha crònica nova:</b> cada dilluns, quan s'escriu la crònica de la setmana.</li>
+  </ul>
+  <p>Fem servir <a href="https://ntfy.sh/" target="_blank" rel="noopener">ntfy</a>, una app de notificacions gratuïta i de codi obert: no cal registrar-se ni donar cap correu, i et pots donar de baixa quan vulguis. Són pocs avisos: com a molt un o dos per setmana a l'hivern.</p>
+  <ol class="av-passos">
+    <li>Instal·la l'app ntfy: <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android (Google Play)</a> · <a href="https://f-droid.org/packages/io.heckel.ntfy/" target="_blank" rel="noopener">F-Droid</a> · <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a>.</li>
+    <li>Toca «+» i subscriu-te al tema <code class="av-tema" translate="no">neu-en-xifres-ca</code> <button type="button" class="m-comparteix av-copia" id="av-copia">Copia el nom</button></li>
+    <li>Ja està: els avisos t'arribaran al mòbil, i si en toques un s'obre la pàgina amb el detall.</li>
+  </ol>
+  <p class="cr-rss"><a class="m-comparteix" id="av-web" href="https://ntfy.sh/neu-en-xifres-ca" target="_blank" rel="noopener">🔔 Rep-los també al navegador</a></p>
+  <h3 class="m-h3">Últims avisos</h3>
+  <ul class="cr-arxiu av-darrers" id="av-darrers"><li class="carregant">Carregant…</li></ul>
+
   <p class="peu">Com s'escriu: un programa llegeix cada setmana les mateixes dades que mostra el web (superfície nevada i cota de Sentinel-2, comparació amb els 25 hiverns de MODIS, aigua a la neu d'ERA5-Land) i les converteix en frases. Només fa servir les imatges amb més del 90 % del territori sense núvols. No hi intervé ningú, així que si una dada surt estranya, el millor és mirar-la al <a href="./">mapa</a>.</p>
 </main>
 
@@ -112,6 +130,6 @@
 
 <script src="comu.js?v=16"></script>
 <script src="vendor/chart.umd.js"></script>
-<script src="cronica.js?v=1"></script>
+<script src="cronica.js?v=2"></script>
 </body>
 </html>

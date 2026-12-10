@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=def81256"></script>
+  <script src="i18n/en.js?v=a8f88da4"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Weekly chronicle · La neu en xifres</title>
@@ -34,7 +34,7 @@
   <meta name="apple-mobile-web-app-title" content="Snow in Numbers">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="alternate" type="application/rss+xml" title="La neu en xifres · Weekly chronicle" href="cronica.xml">
-  <link rel="stylesheet" href="estil.css?v=30">
+  <link rel="stylesheet" href="estil.css?v=31">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/cronica.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/cronica.html">
@@ -67,6 +67,7 @@
         <a href="en/cronica.html#cronica">Latest chronicle</a>
         <a href="en/cronica.html#arxiu">All chronicles</a>
         <a href="en/cronica.html#subscriu">Get it every Monday</a>
+        <a href="en/cronica.html#avisos">Alert me on my phone</a>
       </div>
     </nav>
   </div>
@@ -105,6 +106,23 @@
   <p class="cr-rss"><a href="cronica.xml" class="m-comparteix" id="cr-rss">📰 Chronicle RSS feed</a> <button type="button" class="m-comparteix" id="cr-copia">Copy the address</button></p>
   <p class="peu">The feed is in Catalan. If you prefer to get it by email, many free services turn an RSS feed into a weekly email.</p>
 
+  <h2 id="avisos">Alert me on my phone</h2>
+  <p>Want to know without checking the site? We send an alert to your phone when:</p>
+  <ul class="av-tipus">
+    <li><b>❄️ A snowfall is on the way:</b> the forecast shows 15 cm or more of new snow at 2,000 m in the next 72 hours in any zone.</li>
+    <li><b>⚠️ Avalanche danger rises:</b> the ICGC bulletin reaches level 3 (considerable) or higher, and is higher than the day before.</li>
+    <li><b>📰 There is a new chronicle:</b> every Monday, when the week's chronicle is written.</li>
+  </ul>
+  <p>We use <a href="https://ntfy.sh/" target="_blank" rel="noopener">ntfy</a>, a free, open-source notification app: no sign-up or email needed, and you can unsubscribe whenever you like. Alerts are few: one or two a week at most in winter.</p>
+  <ol class="av-passos">
+    <li>Install the ntfy app: <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android (Google Play)</a> · <a href="https://f-droid.org/packages/io.heckel.ntfy/" target="_blank" rel="noopener">F-Droid</a> · <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a>.</li>
+    <li>Tap “+” and subscribe to the topic <code class="av-tema" translate="no">neu-en-xifres-en</code> <button type="button" class="m-comparteix av-copia" id="av-copia">Copy the name</button></li>
+    <li>That's it: alerts will reach your phone, and tapping one opens the page with the details.</li>
+  </ol>
+  <p class="cr-rss"><a class="m-comparteix" id="av-web" href="https://ntfy.sh/neu-en-xifres-ca" target="_blank" rel="noopener">🔔 Get them in your browser too</a></p>
+  <h3 class="m-h3">Latest alerts</h3>
+  <ul class="cr-arxiu av-darrers" id="av-darrers"><li class="carregant">Loading…</li></ul>
+
   <p class="peu">How it is written: every week a program reads the same data the site shows (Sentinel-2 snow cover and snow line, comparison with 25 MODIS winters, ERA5-Land snow water) and turns them into sentences. It only uses images with more than 90 % of the area cloud-free. Nobody edits it, so if a figure looks odd, check it on the <a href="en/">map</a>.</p>
 </main>
 
@@ -116,6 +134,6 @@
 
 <script src="comu.js?v=16"></script>
 <script src="vendor/chart.umd.js"></script>
-<script src="cronica.js?v=1"></script>
+<script src="cronica.js?v=2"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=7dd76884"></script>
+  <script src="i18n/es.js?v=28b428cd"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Crónica semanal · La neu en xifres</title>
@@ -34,7 +34,7 @@
   <meta name="apple-mobile-web-app-title" content="Nieve en cifras">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="alternate" type="application/rss+xml" title="La neu en xifres · Crónica semanal" href="cronica.xml">
-  <link rel="stylesheet" href="estil.css?v=30">
+  <link rel="stylesheet" href="estil.css?v=31">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/cronica.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/cronica.html">
@@ -67,6 +67,7 @@
         <a href="es/cronica.html#cronica">La última crónica</a>
         <a href="es/cronica.html#arxiu">Todas las crónicas</a>
         <a href="es/cronica.html#subscriu">Recíbela cada lunes</a>
+        <a href="es/cronica.html#avisos">Avísame en el móvil</a>
       </div>
     </nav>
   </div>
@@ -105,6 +106,23 @@
   <p class="cr-rss"><a href="cronica.xml" class="m-comparteix" id="cr-rss">📰 Canal RSS de la crónica</a> <button type="button" class="m-comparteix" id="cr-copia">Copia la dirección</button></p>
   <p class="peu">El canal está en catalán. Si prefieres recibirla por correo, muchos servicios gratuitos convierten un canal RSS en un correo semanal.</p>
 
+  <h2 id="avisos">Avísame en el móvil</h2>
+  <p>¿Quieres saberlo sin tener que mirar la web? Te enviamos un aviso al móvil cuando:</p>
+  <ul class="av-tipus">
+    <li><b>❄️ Hay una nevada a la vista:</b> la previsión da 15 cm o más de nieve nueva a 2.000 m en las próximas 72 horas en alguna zona.</li>
+    <li><b>⚠️ Sube el peligro de aludes:</b> el boletín del ICGC llega a grado 3 (notable) o más, y es más alto que el día anterior.</li>
+    <li><b>📰 Hay crónica nueva:</b> cada lunes, cuando se escribe la crónica de la semana.</li>
+  </ul>
+  <p>Usamos <a href="https://ntfy.sh/" target="_blank" rel="noopener">ntfy</a>, una app de notificaciones gratuita y de código abierto: no hace falta registrarse ni dar ningún correo, y puedes darte de baja cuando quieras. Son pocos avisos: como mucho uno o dos por semana en invierno.</p>
+  <ol class="av-passos">
+    <li>Instala la app ntfy: <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android (Google Play)</a> · <a href="https://f-droid.org/packages/io.heckel.ntfy/" target="_blank" rel="noopener">F-Droid</a> · <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a>.</li>
+    <li>Toca «+» y suscríbete al tema <code class="av-tema" translate="no">neu-en-xifres-es</code> <button type="button" class="m-comparteix av-copia" id="av-copia">Copia el nombre</button></li>
+    <li>Ya está: los avisos te llegarán al móvil, y si tocas uno se abre la página con el detalle.</li>
+  </ol>
+  <p class="cr-rss"><a class="m-comparteix" id="av-web" href="https://ntfy.sh/neu-en-xifres-ca" target="_blank" rel="noopener">🔔 Recíbelos también en el navegador</a></p>
+  <h3 class="m-h3">Últimos avisos</h3>
+  <ul class="cr-arxiu av-darrers" id="av-darrers"><li class="carregant">Cargando…</li></ul>
+
   <p class="peu">Cómo se escribe: un programa lee cada semana los mismos datos que muestra la web (superficie nevada y cota de Sentinel-2, comparación con los 25 inviernos de MODIS, agua en la nieve de ERA5-Land) y los convierte en frases. Solo usa las imágenes con más del 90 % del territorio sin nubes. No interviene nadie, así que si un dato sale extraño, lo mejor es mirarlo en el <a href="es/">mapa</a>.</p>
 </main>
 
@@ -116,6 +134,6 @@
 
 <script src="comu.js?v=16"></script>
 <script src="vendor/chart.umd.js"></script>
-<script src="cronica.js?v=1"></script>
+<script src="cronica.js?v=2"></script>
 </body>
 </html>
