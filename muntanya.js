@@ -328,6 +328,8 @@
     $('fitxa').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }
   var actualLloc = null;
+  window.llocMuntanya = function () { return actualLloc; };
+  window.actualMuntanya = function () { return actual; };
 
   function mapaDelLloc(ll) {
     if (!mapaLloc) {

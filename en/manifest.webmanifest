@@ -54,6 +54,16 @@
    ]
   },
   {
+   "name": "My saved trips",
+   "url": "./sortida.html",
+   "icons": [
+    {
+     "src": "../img/app/icona-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
    "name": "Climate and trends",
    "url": "./clima.html",
    "icons": [

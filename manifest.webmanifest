@@ -54,6 +54,16 @@
    ]
   },
   {
+   "name": "Les meves sortides",
+   "url": "sortida.html",
+   "icons": [
+    {
+     "src": "img/app/icona-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
    "name": "Clima i tendències",
    "url": "clima.html",
    "icons": [
