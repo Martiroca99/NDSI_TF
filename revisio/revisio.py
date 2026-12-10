@@ -23,7 +23,7 @@ WEB = os.environ.get('WEB_URL', 'https://martiroca99.github.io/nivomarti/').rstr
 REPO = os.environ.get('GITHUB_REPOSITORY', 'Martiroca99/nivomarti')
 TOKEN = os.environ.get('GITHUB_TOKEN', '')
 # Gràfics que depenen de fonts externes (XEMA...): si són buits és un avís, no un error nostre
-CANVAS_EXTERNS = {'g-est', 'cp-graf'}   # gruix XEMA; previsió de cota a 7 dies (Open-Meteo)
+CANVAS_EXTERNS = {'g-est', 'al-gruix', 'cp-graf'}   # gruix XEMA (portada i Allaus); previsió de cota a 7 dies (Open-Meteo)
 # Missatges de consola de tercers que no són errors de la web: el visor de Google Earth Engine
 # (iframe) intenta un inici de sessió passiu a accounts.google.com i el navegador el bloqueja per CORS
 SOROLL_CONSOLA = ('accounts.google.com/ServiceLogin',)

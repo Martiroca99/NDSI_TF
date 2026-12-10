@@ -29,7 +29,7 @@ TASQUES = [
     ('revisio.yml', 'diari', (5, 41)),
     ('observacions.yml', 'diari', (5, 23)),
     ('avisos.yml', 'diari', (6, 17)),
-    ('actualitza.yml', 'dilluns', (6, 7)),
+    ('actualitza.yml', 'diari', (6, 7)),
     ('clima.yml', 'dilluns', (7, 37)),
     ('swe_alta.yml', 'dilluns', (8, 43)),
     ('timelapse.yml', 'dilluns', (9, 47)),
