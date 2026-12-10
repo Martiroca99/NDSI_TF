@@ -149,7 +149,7 @@
         $('k-alta').innerHTML = fmtV(hm3) + '<span class="unitat">hm³</span>';
         $('k-alta-d').textContent = 'Probablement entre ' + fmtV(lo) + ' i ' + fmtV(hi) + ' hm³ · ' + nf(a.mm, a.mm < 10 ? 1 : 0) + ' mm · satèl·lit + estacions';
         $('r-data').textContent = 'Estimació del ' + dd.getDate() + ' ' + MESOS[dd.getMonth()];
-        $('r-quant').textContent = hm3 < 0.5 ? 'Pràcticament no hi ha neu.' : 'La neu guarda unes ' + fmtV(hm3) + ' hm³ d\'aigua, probablement entre ' + fmtV(lo) + ' i ' + fmtV(hi) + ' hm³.';
+        $('r-quant').textContent = hm3 < 0.5 ? 'Pràcticament no hi ha neu.' : 'La neu guarda uns ' + fmtV(hm3) + ' hm³ d\'aigua, probablement entre ' + fmtV(lo) + ' i ' + fmtV(hi) + ' hm³.';
       } else if (s) {
         hm3 = s.swe * area() / 1000; dd = s.data;
         $('k-alta').innerHTML = fmtV(hm3) + '<span class="unitat">hm³</span>';
@@ -297,8 +297,10 @@
       var tot = f.reduce(function (x, y) { return x + y.vb; }, 0);
       $('c-taula').querySelector('tbody').innerHTML = f.map(function (r) {
         return '<tr data-z="' + esc(r.z) + '"' + (r.z === E.zona ? ' class="triada"' : '') + '><td>' + esc(r.z) + '</td>' +
-          '<td class="n">' + nf(r.swe, r.swe < 10 ? 1 : 0) + ' mm</td><td class="n">' + nf(r.vol, r.vol < 10 ? 1 : 0) + ' hm³</td>' + (E.alta ? '<td class="n c-alta">' + (r.alta == null ? '–' : nf(r.alta, r.alta < 10 ? 1 : 0) + ' hm³') + '</td>' : '') +
-          '<td class="n"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:' + colorAnom(r.pc) + '"></i>' + (r.pc == null ? '–' : r.pc + ' %') + '</td><td class="n">' + (r.pic ? nf(r.pic) + ' hm³' : '–') + '</td>' +
+          // Primer la millor estimació (Sentinel-2 + estacions); després el model ERA5-Land, com a context
+          (E.alta ? '<td class="n c-alta">' + (r.alta == null ? '–' : nf(r.alta, r.alta < 10 ? 1 : 0) + ' hm³') + '</td>' : '') +
+          '<td class="n"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:' + colorAnom(r.pc) + '"></i>' + (r.pc == null ? '–' : r.pc + ' %') + '</td>' +
+          '<td class="n">' + nf(r.swe, r.swe < 10 ? 1 : 0) + ' mm</td><td class="n">' + nf(r.vol, r.vol < 10 ? 1 : 0) + ' hm³</td><td class="n">' + (r.pic ? nf(r.pic) + ' hm³' : '–') + '</td>' +
           '<td class="n">' + nf(area(r.z)) + ' km²</td><td class="ajusta">' + esc(RIUS[r.z] ? RIUS[r.z][0] : '') + (RIUS[r.z] ? '<br><small>' + esc(RIUS[r.z][1]) + '</small>' : '') + '</td></tr>';
       }).join('');
       $('c-taula').querySelectorAll('tbody tr').forEach(function (tr) { tr.addEventListener('click', function () { triaZona(tr.getAttribute('data-z')); }); });
@@ -428,6 +430,14 @@
         tt.era5[TOT].swe.forEach(function (v, i) { if (v != null) { punts.push({ x: d0.getTime() + i * 86400000, y: v * ar / 1000 }); } });
       });
       E.neu = punts; E.emb = [];
+      // Millor estimació setmanal (Sentinel-2 + estacions) dels mateixos mesos: és la línia principal del gràfic
+      var pa = [], t0 = punts.length ? punts[0].x : 0;
+      [a - 1, a].forEach(function (any) {
+        var x = alta(any, TOT);
+        if (!x) { return; }
+        x.t.dies.forEach(function (d, i) { var ms = new Date(d + 'T00:00:00').getTime(); if (x.s.mm[i] != null && ms >= t0) { pa.push({ x: ms, y: x.s.mm[i] * x.area / 1000 }); } });
+      });
+      E.neuAlta = pa;
       var hm3 = punts.length ? punts[punts.length - 1].y : 0, ant = E.r.indicadors[String(a - 1)] && E.r.indicadors[String(a - 1)][TOT];
       var ua = ultimAlta(a, TOT), xa = alta(a - 1, TOT);
       if (ua) { hm3 = ua.mm * ua.x.area / 1000; }
@@ -457,8 +467,9 @@
   function comparacio(hm3, maxAnt) {
     var max = Math.max.apply(null, CAPACITATS.map(function (c) { return c[1]; }).concat([hm3, maxAnt || 0]));
     function quant(v, cap, qui) { return v >= cap ? qui + ' l\'omple ' + nf(v / cap, 1) + ' cops' : qui + ' n\'ompliria el ' + Math.round(100 * v / cap) + ' %'; }
-    $('w-comp').innerHTML = '<div class="m-comp-fila m-comp-neu"><span>❄ Neu d\'ara</span><span class="m-barra"><i style="width:' + (100 * hm3 / max) + '%"></i></span><b>' + nf(hm3) + ' hm³</b></div>' +
-      (maxAnt ? '<div class="m-comp-fila m-comp-neu2"><span>❄ Pic de la temporada passada</span><span class="m-barra"><i style="width:' + (100 * maxAnt / max) + '%"></i></span><b>' + nf(maxAnt) + ' hm³</b></div>' : '') +
+    // fmtV: la mateixa xifra arrodonida que la targeta de dalt
+    $('w-comp').innerHTML = '<div class="m-comp-fila m-comp-neu"><span>❄ Neu d\'ara</span><span class="m-barra"><i style="width:' + (100 * hm3 / max) + '%"></i></span><b>' + fmtV(hm3) + ' hm³</b></div>' +
+      (maxAnt ? '<div class="m-comp-fila m-comp-neu2"><span>❄ Pic de la temporada passada</span><span class="m-barra"><i style="width:' + (100 * maxAnt / max) + '%"></i></span><b>' + fmtV(maxAnt) + ' hm³</b></div>' : '') +
       CAPACITATS.map(function (c) {
         return '<div class="m-comp-fila"><span>' + esc(c[0]) + '</span><span class="m-barra"><i style="width:' + (100 * c[1] / max) + '%"></i></span><b>' + nf(c[1]) + ' hm³</b>' +
           '<small>' + quant(hm3, c[1], 'la neu d\'ara') + (maxAnt ? ' · ' + quant(maxAnt, c[1], 'el pic de l\'any passat') : '') + '</small></div>';
@@ -469,10 +480,14 @@
     var s = estil();
     graf('w-graf', {
       type: 'line',
-      data: { datasets: [
-        { label: 'Aigua a la neu (hm³)', data: E.neu, yAxisID: 'y', borderColor: s.neu, backgroundColor: 'rgba(31,111,235,.18)', fill: 'origin', pointRadius: 0, borderWidth: 2, tension: 0.2 },
+      data: { datasets: (E.neuAlta && E.neuAlta.length ? [
+        { label: 'Aigua a la neu, millor estimació (hm³)', data: E.neuAlta, yAxisID: 'y', borderColor: LILA, backgroundColor: 'rgba(124,58,237,.16)', fill: 'origin', pointRadius: 2, borderWidth: 2.4, tension: 0.2 },
+        { label: 'Model ERA5-Land (es queda curt)', data: E.neu, yAxisID: 'y', borderColor: s.neu, borderDash: [5, 4], pointRadius: 0, borderWidth: 1.4, tension: 0.2 }
+      ] : [
+        { label: 'Aigua a la neu, model ERA5-Land (hm³)', data: E.neu, yAxisID: 'y', borderColor: s.neu, backgroundColor: 'rgba(31,111,235,.18)', fill: 'origin', pointRadius: 0, borderWidth: 2, tension: 0.2 }
+      ]).concat([
         { label: 'Embassaments de capçalera (% ple)', data: E.emb, yAxisID: 'y2', borderColor: '#10b981', pointRadius: 0, borderWidth: 2, tension: 0.2 }
-      ] },
+      ]) },
       options: { maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false },
         plugins: { legend: { labels: { color: s.c, boxWidth: 14 } },
           tooltip: { callbacks: { title: function (it) { var d = new Date(it[0].raw.x); return d.getDate() + ' ' + MESOS[d.getMonth()] + ' ' + d.getFullYear(); }, label: function (c) { return c.dataset.label + ': ' + nf(c.raw.y); } } } },

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=ffd219e4"></script>
+  <script src="i18n/en.js?v=cb4abe71"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snow in Numbers · Snow in the Catalan Pyrenees every week</title>
@@ -209,13 +209,6 @@
       <span>Each week shows the latest cloud-free observation of each point over the previous 14 days (Sentinel-2). The last frame is the latest image, the same one as in the card and in «Before and now».</span></p>
   </div>
 
-  <div class="grafic tendencia-portada" id="tend-bloc" hidden>
-    <div class="cap-grafic"><h3>Snow since 2000 · snow days per season</h3><div class="ajuda" id="aj-tend" hidden><p><b>What it shows.</b> For each season (1 October to 31 July), how many days, on average, a point in the Catalan Pyrenees was snow-covered, according to the MODIS satellite.</p><p><b>How to read it.</b> Each bar is a season. The dashed line is the linear trend: if it goes down, there are fewer snow days every year.</p><p><b>Caveat.</b> Years differ a lot, and with 25 seasons the trend is only indicative. The current season is not complete yet and doesn't count towards the trend.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-tendencia">More in the glossary →</a></p></div><a class="tend-enllac" href="en/clima.html#historia">More indicators and zones →</a></div>
-    <p class="tend-xifra"><b id="tend-xifra"></b> <span id="tend-sub"></span></p>
-    <div class="lloc"><canvas id="g-tend" role="img" aria-label="Snow days per season since 2000, with the trend"></canvas></div>
-    <p class="nota-grafic" id="tend-text"></p>
-  </div>
-
   <div class="barra" style="margin-top:18px">
     <h2 style="margin-top:.4em">Season evolution <span class="zona-evol" id="zona-evol"></span></h2>
     <div class="accions"><button type="button" class="boto-play" id="play-temp" aria-pressed="false">▶ Play</button>
@@ -230,6 +223,14 @@
     <div class="grafic ample"><div class="cap-grafic"><h3>Season ranking</h3><div class="xips" id="rank-xips"><button type="button" class="xip" style="--c: var(--neu)" aria-pressed="true" data-rank="mitjana">Mean</button><button type="button" class="xip" style="--c: var(--neu)" aria-pressed="false" data-rank="maxim">Maximum</button></div></div><ol class="ranking" id="ranking"></ol><p class="nota-grafic" id="rank-nota"></p></div>
     <div class="grafic ample"><div class="cap-grafic"><h3>Satellite vs. depth at the station</h3><div class="ajuda" id="aj-estacio" hidden><p><b>What it shows.</b> For a weather station, the % of snow-covered ground the satellite sees in the station's elevation band (blue) and the snow depth measured at the station (grey).</p><p><b>How to read it.</b> If both curves rise and fall together, the satellite and the station tell the same story.</p><p><b>Caveat.</b> They don't measure the same thing: the satellite looks at a whole band of the zone, the station at a single point, where wind can strip or pile up snow.</p><p class="ajuda-mes"><a href="en/validacio.html">More on the validation page →</a></p></div><label class="sel-dia">Station: <select id="sel-est" style="max-width:15em"></select></label></div><div class="lloc"><canvas id="g-est"></canvas><div class="sense-dades" id="est-buit" hidden><span id="est-buit-t">Loading…</span></div></div><p class="nota-grafic" id="est-nota"></p></div>
   </div>
+  <!-- Context històric (MODIS) després de les xifres de Sentinel-2 -->
+  <div class="grafic tendencia-portada" id="tend-bloc" hidden>
+    <div class="cap-grafic"><h3>Snow since 2000 · snow days per season</h3><div class="ajuda" id="aj-tend" hidden><p><b>What it shows.</b> For each season (1 October to 31 July), how many days, on average, a point in the Catalan Pyrenees was snow-covered, according to the MODIS satellite.</p><p><b>How to read it.</b> Each bar is a season. The dashed line is the linear trend: if it goes down, there are fewer snow days every year.</p><p><b>Caveat.</b> Years differ a lot, and with 25 seasons the trend is only indicative. The current season is not complete yet and doesn't count towards the trend.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-tendencia">More in the glossary →</a></p></div><a class="tend-enllac" href="en/clima.html#historia">More indicators and zones →</a></div>
+    <p class="tend-xifra"><b id="tend-xifra"></b> <span id="tend-sub"></span></p>
+    <div class="lloc"><canvas id="g-tend" role="img" aria-label="Snow days per season since 2000, with the trend"></canvas></div>
+    <p class="nota-grafic" id="tend-text"></p>
+  </div>
+
   <p class="peu" id="e-peu"></p>
 </section>
 

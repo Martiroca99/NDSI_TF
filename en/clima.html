@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=ffd219e4"></script>
+  <script src="i18n/en.js?v=cb4abe71"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Climate and trends · Snow in Numbers</title>
@@ -107,8 +107,8 @@
 <section class="dades revela" id="context">
   <h2>The season in context</h2>
   <div class="avis" id="c-avis" hidden></div>
-  <p class="intro-clima">How this season compares with every season of the last 25 years. Snow cover comes from the MODIS satellites, which have photographed the Pyrenees every day since 2000.</p>
-  <p class="nota-grafic"><b>Why doesn't this percentage match the one on the home page?</b> The home page compares snow cover with the seasons since 2017 as seen by Sentinel-2 (20 m pixels, an image every few days). Here we use MODIS (500 m pixels, every day since 2000): it sees small patches and shaded slopes less well, but has 25 reference seasons. Both figures are correct within their own frame: Sentinel-2 for the current state, MODIS for the long term.</p>
+  <p class="intro-clima">How this season compares with all those of the last 25 years. The current figures are from Sentinel-2; the chart, from the MODIS satellites, which have photographed the Pyrenees every day since 2000.</p>
+  <p class="nota-grafic"><b>Two sources, two roles.</b> The current figures (snow cover, % of usual and water in the snow) come from Sentinel-2, the same as on the <a href="en/">home page</a> and on <a href="en/hidrologia.html">Hydrology</a>: 20 m pixels, the finest detail. MODIS (500 m pixels, every day since 2000) sees small patches and shady slopes less well, but has 25 reference seasons: here it only places the season among the others, it does not give today's figures.</p>
   <div class="estat">
     <div class="xifra"><span class="etiqueta">Snow-covered area</span><span class="valor" id="k-sup">–</span><span class="detall" id="k-sup-d"></span></div>
     <div class="xifra"><span class="etiqueta">Water stored in the snow</span><span class="valor" id="k-swe">–</span><span class="detall" id="k-swe-d"></span></div>
@@ -211,7 +211,7 @@
 <script src="comu.js?v=16"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="clima.js?v=7"></script>
+<script src="clima.js?v=8"></script>
 <script src="atles.js?v=1"></script>
 </body>
 </html>

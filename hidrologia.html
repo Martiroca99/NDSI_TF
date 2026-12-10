@@ -152,7 +152,7 @@
     <div class="grafic"><h3>Contribució de cada zona al volum total</h3><div id="c-barres" class="m-comp"><p class="carregant">Carregant…</p></div></div>
   </div>
   <div class="taula-wrap" style="margin-top:14px"><table class="taula" id="c-taula">
-    <thead><tr><th>Zona</th><th class="n" title="Model ERA5-Land">Aigua (model)</th><th class="n" title="Model ERA5-Land">Volum (model)</th><th class="n c-alta" hidden title="Sentinel-2 + estacions de Meteocat">Volum (millor estimació)</th><th class="n" title="Respecte a la mitjana 2000–2025 del mateix dia (model ERA5-Land)">vs. habitual</th><th class="n" id="c-th-max">Pic temporada passada</th><th class="n">Àrea &gt; 1.000 m</th><th>Riu principal (vessant)</th></tr></thead>
+    <thead><tr><th>Zona</th><th class="n c-alta" hidden title="Sentinel-2 + estacions de Meteocat">Volum (millor estimació)</th><th class="n" title="Respecte a la mitjana 2000–2025 del mateix dia (model ERA5-Land)">vs. habitual</th><th class="n" title="Model ERA5-Land">Aigua (model)</th><th class="n" title="Model ERA5-Land">Volum (model)</th><th class="n" id="c-th-max">Pic temporada passada</th><th class="n">Àrea &gt; 1.000 m</th><th>Riu principal (vessant)</th></tr></thead>
     <tbody></tbody></table></div>
   <div class="grafics" id="c-franges-g" hidden>
     <div class="grafic ample"><div class="cap-grafic"><h3 id="t-franges">On és l'aigua: volum per franja de cota</h3></div>
@@ -181,8 +181,8 @@
   <h2>Neu i embassaments</h2>
   <p class="intro-clima">La neu actua com un embassament natural que regula el règim dels rius: reté la precipitació hivernal i l'allibera a la primavera. Aquí es compara la reserva nival de tot el Pirineu català amb els embassaments.</p>
   <div class="grafics">
-    <div class="grafic ample"><h3>Aigua a la neu segons el model (hm³) i embassaments de capçalera (% ple), últims 15 mesos</h3><div class="lloc"><canvas id="w-graf"></canvas></div>
-      <p class="peu">Embassaments de la Baells, la Llosa del Cavall, Sant Ponç, Sau i Susqueda (Agència Catalana de l'Aigua, dades obertes diàries). Aigua a la neu: model ERA5-Land per sobre de 1.000 m (es queda curt de volum; serveix per veure quan puja i quan baixa).</p></div>
+    <div class="grafic ample"><h3>Aigua a la neu (hm³) i embassaments de capçalera (% ple), últims 15 mesos</h3><div class="lloc"><canvas id="w-graf"></canvas></div>
+      <p class="peu">Embassaments de la Baells, la Llosa del Cavall, Sant Ponç, Sau i Susqueda (Agència Catalana de l'Aigua, dades obertes diàries). Aigua a la neu: la millor estimació setmanal (Sentinel-2 + estacions), amb el model ERA5-Land diari en línia discontínua (es queda curt de volum, però mostra bé quan puja i quan baixa).</p></div>
     <div class="grafic ample"><h3>Quants embassaments «hi caben» a la neu d'ara?</h3><div id="w-comp" class="m-comp"><p class="carregant">Carregant…</p></div>
       <p class="peu">Neu: millor estimació (satèl·lit + estacions). Embassaments: capacitat total. Els del Segre i les Nogueres (conca de l'Ebre) no publiquen dades obertes accessibles des del navegador, per això en mostrem la capacitat.</p></div>
   </div>
@@ -223,6 +223,6 @@
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="hidrologia.js?v=7"></script>
+<script src="hidrologia.js?v=8"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=a459c7e7"></script>
+  <script src="i18n/es.js?v=47f42f13"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hidrología nival · La nieve en cifras</title>
@@ -156,7 +156,7 @@
     <div class="grafic"><h3>Contribución de cada zona al volumen total</h3><div id="c-barres" class="m-comp"><p class="carregant">Cargando…</p></div></div>
   </div>
   <div class="taula-wrap" style="margin-top:14px"><table class="taula" id="c-taula">
-    <thead><tr><th>Zona</th><th class="n" title="Modelo ERA5-Land">Agua (modelo)</th><th class="n" title="Modelo ERA5-Land">Volumen (modelo)</th><th class="n c-alta" hidden title="Sentinel-2 + estaciones de Meteocat">Volumen (mejor estimación)</th><th class="n" title="Respecto a la media 2000–2025 del mismo día (modelo ERA5-Land)">vs. habitual</th><th class="n" id="c-th-max">Pico temporada pasada</th><th class="n">Área &gt; 1.000 m</th><th>Río principal (vertiente)</th></tr></thead>
+    <thead><tr><th>Zona</th><th class="n c-alta" hidden title="Sentinel-2 + estaciones de Meteocat">Volumen (mejor estimación)</th><th class="n" title="Respecto a la media 2000–2025 del mismo día (modelo ERA5-Land)">vs. habitual</th><th class="n" title="Modelo ERA5-Land">Agua (modelo)</th><th class="n" title="Modelo ERA5-Land">Volumen (modelo)</th><th class="n" id="c-th-max">Pico temporada pasada</th><th class="n">Área &gt; 1.000 m</th><th>Río principal (vertiente)</th></tr></thead>
     <tbody></tbody></table></div>
   <div class="grafics" id="c-franges-g" hidden>
     <div class="grafic ample"><div class="cap-grafic"><h3 id="t-franges">Dónde está el agua: volumen por franja de altitud</h3></div>
@@ -185,8 +185,8 @@
   <h2>Nieve y embalses</h2>
   <p class="intro-clima">La nieve actúa como un embalse natural que regula el régimen de los ríos: retiene la precipitación invernal y la libera en primavera. Aquí se compara la reserva nival de todo el Pirineo catalán con los embalses.</p>
   <div class="grafics">
-    <div class="grafic ample"><h3>Agua en la nieve según el modelo (hm³) y embalses de cabecera (% lleno), últimos 15 meses</h3><div class="lloc"><canvas id="w-graf"></canvas></div>
-      <p class="peu">Embalses de la Baells, la Llosa del Cavall, Sant Ponç, Sau y Susqueda (Agència Catalana de l'Aigua, datos abiertos diarios). Agua en la nieve: modelo ERA5-Land por encima de 1.000 m (se queda corto de volumen; sirve para ver cuándo sube y cuándo baja).</p></div>
+    <div class="grafic ample"><h3>Agua en la nieve (hm³) y embalses de cabecera (% lleno), últimos 15 meses</h3><div class="lloc"><canvas id="w-graf"></canvas></div>
+      <p class="peu">Embalses de la Baells, la Llosa del Cavall, Sant Ponç, Sau y Susqueda (Agència Catalana de l'Aigua, datos abiertos diarios). Agua en la nieve: la mejor estimación semanal (Sentinel-2 + estaciones), con el modelo ERA5-Land diario en línea discontinua (se queda corto de volumen, pero muestra bien cuándo sube y cuándo baja).</p></div>
     <div class="grafic ample"><h3>¿Cuántos embalses «caben» en la nieve de ahora?</h3><div id="w-comp" class="m-comp"><p class="carregant">Cargando…</p></div>
       <p class="peu">Nieve: mejor estimación (satélite + estaciones). Embalses: capacidad total. Los del Segre y las Nogueras (cuenca del Ebro) no publican datos abiertos accesibles desde el navegador, por eso mostramos su capacidad.</p></div>
   </div>
@@ -227,6 +227,6 @@
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="hidrologia.js?v=7"></script>
+<script src="hidrologia.js?v=8"></script>
 </body>
 </html>

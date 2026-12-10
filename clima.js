@@ -4,7 +4,7 @@
   var MESOS = ['gen.', 'febr.', 'març', 'abr.', 'maig', 'juny', 'jul.', 'ag.', 'set.', 'oct.', 'nov.', 'des.'];
   var ORIENT = [['N', '#7048e8'], ['E', '#2f9e44'], ['S', '#e03131'], ['O', '#f08c00']];
   var NOMS_BONS = { 'Ribagor�ana': 'Ribagorçana', 'Puigpedr�s': 'Puigpedrós', 'Cad�': 'Cadí', 'Moixer�': 'Moixeró' };
-  var resum, serieS2 = null, temporades = {}, grafics = {}, orientActives = {}, metrica = 'dies_neu';
+  var resum, serieS2 = null, alta = null, temporades = {}, grafics = {}, orientActives = {}, metrica = 'dies_neu';
   var ordre = { col: 'dies_neu', desc: true };
 
   // ---------- utilitats
@@ -151,6 +151,7 @@
     pintaXips();
     pinta();
     carrega('dades/serie.json').then(function (s) { serieS2 = s; pinta(); }).catch(function () {});
+    carrega('dades/swe_alta.json').then(function (a) { alta = a && a.temporades ? a : null; pinta(); }).catch(function () {});
   }).catch(function () {
     document.getElementById('c-avis').hidden = false;
     document.getElementById('c-avis').textContent = 'Encara no hi ha dades d\'aquesta pàgina: s\'estan calculant.';
@@ -176,29 +177,93 @@
     pintaRanquing(zona, a);
   }
 
+  // ---------- Sentinel-2 per davant: les xifres d'ara són les mateixes que a la portada i a Hidrologia
+  // % respecte a l'habitual: el MATEIX càlcul que index.html (serieInterpolada + pintaComparacio / habitualZona)
+  var PAS_S2 = 2, N_S2 = 106;
+  function dinsTempS2(d) { var m = Number(d.slice(5, 7)), dia = Number(d.slice(8, 10)); return m >= 11 || m <= 5 || (m === 6 && dia === 1); }
+  function tempS2(d) { var a = Number(d.slice(0, 4)), m = Number(d.slice(5, 7)); return m >= 11 ? a + '-' + (a + 1) : (a - 1) + '-' + a; }
+  function interpS2(dies, zona, t) {
+    var a0 = Number(t.slice(0, 4)), ini = Date.UTC(a0, 10, 1);
+    var pts = dies.filter(function (d) { return tempS2(d.data) === t && d.zones[zona] && d.zones[zona].neu_est_ha != null; })
+      .map(function (d) { var p = d.data.split('-'); return [(Date.UTC(+p[0], +p[1] - 1, +p[2]) - ini) / 86400000, d.zones[zona].neu_est_ha / 100]; });
+    if (pts.length < 3) { return null; }
+    if (pts[0][0] > 0) { pts.unshift([0, 0]); }
+    var out = [], j = 0;
+    for (var i = 0; i <= N_S2; i++) {
+      var x = i * PAS_S2;
+      while (j < pts.length - 2 && pts[j + 1][0] < x) { j++; }
+      var a = pts[j], b = pts[j + 1];
+      if (x < pts[0][0] || x > pts[pts.length - 1][0]) { out.push(null); continue; }
+      out.push(b[0] === a[0] ? a[1] : a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]));
+    }
+    return out;
+  }
+  // Estat d'ara segons Sentinel-2 per a una zona: última imatge i % respecte a l'habitual (null si no hi ha sèrie)
+  function araS2(zona) {
+    if (!serieS2 || !serieS2.dies || !serieS2.dies.length) { return null; }
+    var dies = serieS2.dies.filter(function (d) { return dinsTempS2(d.data); });
+    if (!dies.length) { return null; }
+    var ult = null;
+    for (var i = dies.length - 1; i >= 0 && !ult; i--) { if (dies[i].zones[zona] && dies[i].zones[zona].neu_est_ha != null) { ult = dies[i]; } }
+    if (!ult) { return null; }
+    var actualT = tempS2(dies[dies.length - 1].data), anys = [];
+    dies.forEach(function (d) { var t = tempS2(d.data); if (t !== actualT && anys.indexOf(t) < 0) { anys.push(t); } });
+    anys.sort();
+    var altres = anys.map(function (t) { return interpS2(dies, zona, t); }).filter(Boolean);
+    var meva = interpS2(dies, zona, actualT) || [], r = null;
+    for (var k = meva.length - 1; k >= 0 && r == null; k--) {
+      var v = altres.map(function (x) { return x[k]; }).filter(function (x) { return x != null; });
+      if (meva[k] != null && v.length >= 3) { var mj = v.reduce(function (a, b) { return a + b; }, 0) / v.length; if (mj) { r = Math.round(100 * meva[k] / mj); } }
+    }
+    var z = ult.zones[zona];
+    return { data: ult.data, km2: z.neu_est_ha / 100, pct: z.pct_nevat, r: r, temp: Number(actualT.slice(0, 4)),
+             rang: anys.length ? anys[0].slice(0, 4) + '–' + anys[anys.length - 1].slice(-4) : '' };
+  }
+  // Aigua a la neu: la millor estimació (Sentinel-2 + estacions), la mateixa xifra que Hidrologia
+  function fmtV(v) { return v >= 100 ? num(Math.round(v / 10) * 10) : v >= 10 ? num(v) : num(v, 1); }
+  function araAigua(zona, temp) {
+    var t = alta && alta.temporades[String(temp)], s = t && t.zones[zona], ar = alta && alta.arees_km2[zona];
+    if (!s || !ar) { return null; }
+    for (var i = t.dies.length - 1; i >= 0; i--) {
+      if (s.mm[i] != null) { var h = s.mm[i] * ar / 1000; return { data: t.dies[i], mm: s.mm[i], hm3: h, lo: h * alta.factor_baix, hi: h * alta.factor_alt }; }
+    }
+    return null;
+  }
+
   // ---------- 1. La temporada en context
   function pintaContext(t, zona, c) {
     var mz = t.modis.zones[zona] || {}, cl = (resum.clima[zona] || {}).neu, area = (t.arees_km2[zona] || {}).total;
     var enCurs = !t.complet, ind = (resum.indicadors[t.temporada] || {})[zona] || {};
     // Xifra: superfície nevada
-    var iu = ultimIdx(mz.total);
-    if (enCurs && iu >= 0) {
-      var d = dataIdx(t, iu), v = mz.total[iu], m = climaDia(cl && cl.mitjana, d);
+    var iu = ultimIdx(mz.total), s2 = enCurs ? araS2(zona) : null;
+    if (s2 && s2.temp === t.temporada) {
+      // Sentinel-2: la mateixa xifra i el mateix % que la portada
+      document.getElementById('k-sup').innerHTML = num(s2.km2) + '<span class="unitat">km²</span>';
+      document.getElementById('k-sup-d').textContent = 'Sentinel-2, ' + dataCurta(s2.data) + (s2.r != null ? ' · ' + s2.r + ' % de l\'habitual (' + s2.rang + ')' : '');
+    } else if (enCurs && iu >= 0) {
+      var d = dataIdx(t, iu), v = mz.total[iu];
       document.getElementById('k-sup').innerHTML = num(v * area / 100) + '<span class="unitat">km²</span>';
-      document.getElementById('k-sup-d').textContent = num(v) + ' % de la zona el ' + dataCurta(d) + (m ? ' · ' + num(100 * v / m) + ' % del normal de 25 anys (MODIS)' : '');
+      document.getElementById('k-sup-d').textContent = num(v) + ' % de la zona el ' + dataCurta(d) + ' (MODIS)';
     } else {
       document.getElementById('k-sup').innerHTML = num(ind.sup_max_km2) + '<span class="unitat">km²</span>';
-      document.getElementById('k-sup-d').textContent = ind.data_max ? 'màxim de la temporada, el ' + dataLlarga(ind.data_max) : '';
+      document.getElementById('k-sup-d').textContent = ind.data_max ? 'màxim de la temporada, el ' + dataLlarga(ind.data_max) + ' (MODIS)' : '';
     }
     // Xifra: aigua
-    var ez = (t.era5 || {})[zona] || {}, clS = (resum.clima[zona] || {}).swe, iw = ultimIdx(ez.swe);
-    if (enCurs && iw >= 0) {
-      var dw = dataIdx(t, iw), mw = climaDia(clS && clS.mitjana, dw);
+    var ez = (t.era5 || {})[zona] || {}, clS = (resum.clima[zona] || {}).swe, iw = ultimIdx(ez.swe), aa = enCurs ? araAigua(zona, t.temporada) : null;
+    var pcE = null;
+    if (iw >= 0) { var mw = climaDia(clS && clS.mitjana, dataIdx(t, iw)); if (mw && mw >= 5) { pcE = Math.round(100 * ez.swe[iw] / mw); } }
+    if (aa) {
+      // Millor estimació (Sentinel-2 + estacions): la mateixa xifra que Hidrologia; ERA5-Land només diu si és molt o poc
+      document.getElementById('k-swe').innerHTML = fmtV(aa.hm3) + '<span class="unitat">hm³</span>';
+      document.getElementById('k-swe-d').textContent = 'Sentinel-2 + estacions, ' + dataCurta(aa.data) + ' · entre ' + fmtV(aa.lo) + ' i ' + fmtV(aa.hi) + ' hm³' +
+        (pcE != null ? ' · ' + pcE + ' % del normal (model ERA5-Land)' : '');
+    } else if (enCurs && iw >= 0) {
+      var dw = dataIdx(t, iw);
       document.getElementById('k-swe').innerHTML = num(ez.swe[iw] * area / 1000) + '<span class="unitat">hm³</span>';
-      document.getElementById('k-swe-d').textContent = num(ez.swe[iw]) + ' mm el ' + dataCurta(dw) + (mw ? ' · ' + num(100 * ez.swe[iw] / mw) + ' % del normal' : '');
+      document.getElementById('k-swe-d').textContent = 'model ERA5-Land, ' + dataCurta(dw) + ' (sol quedar-se curt)' + (pcE != null ? ' · ' + pcE + ' % del normal' : '');
     } else {
       document.getElementById('k-swe').innerHTML = num(ind.swe_max_hm3) + '<span class="unitat">hm³</span>';
-      document.getElementById('k-swe-d').textContent = ind.data_swe_max ? 'màxim, el ' + dataLlarga(ind.data_swe_max) : '';
+      document.getElementById('k-swe-d').textContent = ind.data_swe_max ? 'màxim, el ' + dataLlarga(ind.data_swe_max) + ' (model ERA5-Land)' : '';
     }
     // Xifra: dies de neu acumulats vs. mitjana fins a la mateixa data
     if (iu >= 0) {
@@ -239,8 +304,10 @@
       var ig = ultimDiaGrafic(t, iu), dd = dataIdx(t, ig), vv = mz.total[ig];
       var mm2 = climaDia(cl.mitjana, dd), p10 = climaDia(cl.p10, dd), p90 = climaDia(cl.p90, dd);
       if (mm2) {
-        txt = 'El ' + dataLlarga(dd) + ' la neu cobria el ' + num(vv) + ' % de la zona (' + num(vv * area / 100) + ' km²), un ' + num(100 * vv / mm2) +
-              ' % del que és normal aquell dia segons MODIS' + (vv > p90 ? ': de les temporades més nevades.' : vv < p10 ? ': de les temporades amb menys neu.' : '.');
+        // Sense xifres pròpies d'avui (les d'avui són les de Sentinel-2, a dalt): MODIS només situa la temporada entre les del 2000 ençà
+        txt = 'Segons MODIS, el ' + dataLlarga(dd) + ' la temporada ' + (vv > p90 ? 'era de les més nevades des del 2000 en aquesta data.' :
+              vv < p10 ? 'era de les que tenien menys neu des del 2000 en aquesta data.' : vv >= mm2 ? 'estava dins del que passa 8 anys de cada 10, per sobre de la mitjana.' :
+              'estava dins del que passa 8 anys de cada 10, per sota de la mitjana.');
       }
     }
     document.getElementById('t-sca').textContent = cl ? txt + ' La banda grisa és on cauen 8 de cada 10 temporades.' : 'La mitjana i el rang habitual sortiran quan s\'hagin calculat les temporades anteriors.';
@@ -260,11 +327,14 @@
     dibuixa('g-swe', { type: 'line', data: { datasets: sets }, options: opcions({
       plugins: { legend: { labels: llegendaRang() }, tooltip: tooltipData('hm³') },
       scales: { x: eix(t.temporada), y: { beginAtZero: true, title: { display: true, text: 'hm³' } } } }) });
-    var iw = ultimIdx(ez.swe), txt = '';
+    var iw = ultimIdx(ez.swe), txt = '', aa = !t.complet ? araAigua(zona, t.temporada) : null;
     if (iw >= 0) {
       var d = dataIdx(t, ultimDiaGrafic(t, iw)), v = ez.swe[ultimDiaGrafic(t, iw)], m = cl && climaDia(cl.mitjana, d);
-      txt = 'El ' + dataLlarga(d) + ' hi havia ' + num(hm3(v)) + ' hm³ d\'aigua a la neu (' + num(v) + ' mm de mitjana a la zona)' +
-            (m ? ', un ' + num(100 * v / m) + ' % del normal.' : '.') + ' 1 hm³ = mil milions de litres.';
+      // La quantitat d'ara és la millor estimació (Sentinel-2 + estacions, com a Hidrologia); el model ERA5-Land
+      // d'aquest gràfic només serveix per comparar amb 2000–2025
+      txt = (aa ? 'Ara: uns ' + fmtV(aa.hm3) + ' hm³ d\'aigua a la neu (millor estimació, Sentinel-2 + estacions, ' + dataCurta(aa.data) + '). ' : '') +
+            'El gràfic és el model ERA5-Land, que sol quedar-se curt però permet comparar amb el 2000–2025' +
+            (m && m >= 5 ? ': el ' + dataLlarga(d) + ' hi havia un ' + num(100 * v / m) + ' % de l\'aigua normal per aquella data.' : '.') + ' 1 hm³ = mil milions de litres.';
     }
     document.getElementById('t-swe').textContent = txt;
     dibuixa('g-bal', { type: 'bar', data: { datasets: [
