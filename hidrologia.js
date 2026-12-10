@@ -201,7 +201,7 @@
         hm3 = a.mm * a.x.area / 1000;
         $('k-alta').innerHTML = (hm3 < 0.5 ? '0' : '≈ ' + fmtAprox(hm3)) + '<span class="unitat">hm³</span>';
         $('k-alta-d').textContent = 'Ordre de magnitud · setmana del ' + diaMes(a.d) + ' · satèl·lit + estacions';
-        q = hm3 < 0.5 ? 'Pràcticament no hi ha aigua guardada a la neu.' : 'La neu guarda de l\'ordre de ' + fmtAprox(hm3) + ' hm³ d\'aigua (estimació experimental).';
+        q = hm3 < 0.5 ? 'Pràcticament no hi ha aigua guardada a la neu.' : 'La neu guarda de l\'ordre de ' + fmtAprox(hm3) + ' hm³ d\'aigua (estimació BETA).';
       } else if (s) {
         hm3 = s.swe * area() / 1000;
         $('k-alta').innerHTML = (hm3 < 0.5 ? '0' : '≈ ' + fmtAprox(hm3)) + '<span class="unitat">hm³</span>';
@@ -259,7 +259,7 @@
                   y: { min: 0, title: { display: true, text: uTxt(), color: s.c }, ticks: { color: s.c }, grid: { color: s.gr } } } }
     });
     var u = ultimAlta(E.actual);
-    $('n-alta').textContent = u ? 'Última estimació (' + etDia(u.d.slice(5)) + '): de l\'ordre de ' + fmtAprox(u.x.conv(u.mm)) + ' ' + uTxt() + ' (experimental). Les setmanes amb massa núvols no surten.' : 'Encara no hi ha cap estimació aquesta temporada.';
+    $('n-alta').textContent = u ? 'Última estimació (' + etDia(u.d.slice(5)) + '): de l\'ordre de ' + fmtAprox(u.x.conv(u.mm)) + ' ' + uTxt() + ' (BETA). Les setmanes amb massa núvols no surten.' : 'Encara no hi ha cap estimació aquesta temporada.';
   }
 
   // =================== CORBA SWE ===================

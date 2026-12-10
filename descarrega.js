@@ -186,7 +186,7 @@
         desa('aigua_neu_conques.csv',
           capcalera('Aigua a la neu (SWE) per conca, d\'alta resolució',
             'Copernicus Sentinel-2 + gruix de neu de la XEMA (Meteocat), comparat amb Copernicus ERA5-Land', act, col,
-            'Estimació experimental; vegeu la validació a ' + WEB + 'hidrologia.html.'),
+            'Estimació BETA; vegeu la validació a ' + WEB + 'hidrologia.html.'),
           col, files);
       });
     }

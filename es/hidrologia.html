@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=f86f106c"></script>
+  <script src="i18n/es.js?v=1a9980cd"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hidrología nival · La nieve en cifras</title>
@@ -34,7 +34,7 @@
   <meta name="apple-mobile-web-app-title" content="Nieve en cifras">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=36">
+  <link rel="stylesheet" href="estil.css?v=37">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/hidrologia.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/hidrologia.html">
@@ -101,7 +101,7 @@
     <p class="resposta-text"><span id="r-quant">Cargando…</span> <span id="r-comp"></span></p>
   </div>
   <div class="estat">
-    <div class="xifra"><span class="etiqueta">Agua guardada en la nieve (estimación experimental)</span><span class="valor" id="k-alta">–</span><span class="detall" id="k-alta-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Agua guardada en la nieve (estimación) <a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></span><span class="valor" id="k-alta">–</span><span class="detall" id="k-alta-d"></span></div>
     <div class="xifra"><span class="etiqueta">Nieve comparada con lo habitual para esta fecha</span><span class="valor" id="k-anom">–</span><span class="detall" id="k-anom-d"></span></div>
     <div class="xifra"><span class="etiqueta">Embalses de cabecera (Ter y Llobregat)</span><span class="valor" id="k-emb">–</span><span class="detall" id="k-emb-d"></span></div>
   </div>
@@ -110,11 +110,11 @@
     <ul>
       <li><b>Agua de la nieve (<abbr title="Snow Water Equivalent">SWE</abbr>).</b> El agua que saldría si se fundiera toda la nieve de golpe. Se da en hm³ (1 hm³ = mil millones de litros) o en mm de lámina de agua (1 mm = 1 litro por m²).</li>
       <li><b>Dos preguntas, dos fuentes.</b> <i>¿Hay mucha o poca nieve?</i> La superficie nevada del satélite Sentinel-2, comparada con la media de las otras temporadas en la misma fecha: es la misma cifra que en la portada y está validada con las estaciones de nieve. <i>¿Cuánta agua guarda?</i> La <span class="t-lila">mejor estimación</span>: dónde hay nieve lo dice Sentinel-2 y qué espesor tiene, las estaciones automáticas de Meteocat. Es semanal y empieza en 2021. El modelo <span class="t-blau">ERA5-Land</span> (desde 2000) está más abajo, solo como contexto.</li>
-      <li><b>Qué precisión tiene el agua.</b> Poca: es una estimación experimental. El espesor sale de una docena de estaciones en lugares llanos y se aplica a todo el territorio, y el volumen de una zona aún no se ha podido comprobar con datos independientes. Por eso solo damos su orden de magnitud. Sirve para ver cómo evoluciona la temporada, no para hacer un balance hídrico.</li>
+      <li><b>Qué precisión tiene el agua.</b> Poca: es una estimación BETA. El espesor sale de una docena de estaciones en lugares llanos y se aplica a todo el territorio, y el volumen de una zona aún no se ha podido comprobar con datos independientes. Por eso solo damos su orden de magnitud. Sirve para ver cómo evoluciona la temporada, no para hacer un balance hídrico.</li>
     </ul>
   </div>
   <div class="grafics" id="g-alta-g" hidden>
-    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-alta">Mejor estimación semanal: esta temporada y las anteriores</h3><div class="ajuda" id="aj-alta" hidden><p><b>Qué muestra.</b> El agua guardada en la nieve cada semana según el satélite y las estaciones, para la temporada actual (lila) y las anteriores desde 2021 (gris).</p><p><b>Cómo leerlo.</b> Fíjate en la forma de la temporada y compara la línea lila con las grises en la misma fecha. La franja lila solo incluye el error de las estaciones y de la densidad: el error real puede ser mayor.</p><p><b>Ojo.</b> Solo hay cinco temporadas anteriores, demasiado pocas para decir qué es «normal»: por eso la comparación con lo habitual se hace con el modelo ERA5-Land (gráfico siguiente). Las semanas con demasiadas nubes no salen.</p></div></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3><span id="t-alta">Mejor estimación semanal: esta temporada y las anteriores</span> <a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></h3><div class="ajuda" id="aj-alta" hidden><p><b>Qué muestra.</b> El agua guardada en la nieve cada semana según el satélite y las estaciones, para la temporada actual (lila) y las anteriores desde 2021 (gris).</p><p><b>Cómo leerlo.</b> Fíjate en la forma de la temporada y compara la línea lila con las grises en la misma fecha. La franja lila solo incluye el error de las estaciones y de la densidad: el error real puede ser mayor.</p><p><b>Ojo.</b> Solo hay cinco temporadas anteriores, demasiado pocas para decir qué es «normal»: por eso la comparación con lo habitual se hace con el modelo ERA5-Land (gráfico siguiente). Las semanas con demasiadas nubes no salen.</p></div></div>
       <div class="lloc"><canvas id="g-alta"></canvas></div>
       <p class="nota-grafic" id="n-alta"></p></div>
   </div>
@@ -152,13 +152,13 @@
   <div class="grafics">
     <div class="grafic"><h3>Cada zona comparada con lo habitual</h3><div class="m-mapa-lloc" id="c-mapa"></div>
       <div class="bpa-escala" id="c-escala"></div></div>
-    <div class="grafic"><h3>Contribución de cada zona al volumen total</h3><div id="c-barres" class="m-comp"><p class="carregant">Cargando…</p></div></div>
+    <div class="grafic"><h3>Contribución de cada zona al volumen total <a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></h3><div id="c-barres" class="m-comp"><p class="carregant">Cargando…</p></div></div>
   </div>
   <div class="taula-wrap" style="margin-top:14px"><table class="taula" id="c-taula">
     <thead><tr><th>Zona</th><th class="n c-alta" hidden title="Sentinel-2 + estaciones de Meteocat">Volumen (mejor estimación)</th><th class="n" title="Respecto a la media 2000–2025 del mismo día (modelo ERA5-Land)">vs. habitual</th><th class="n" title="Modelo ERA5-Land">Agua (modelo)</th><th class="n" title="Modelo ERA5-Land">Volumen (modelo)</th><th class="n" id="c-th-max">Pico temporada pasada</th><th class="n">Área &gt; 1.000 m</th><th>Río principal (vertiente)</th></tr></thead>
     <tbody></tbody></table></div>
   <div class="grafics" id="c-franges-g" hidden>
-    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-franges">Dónde está el agua: volumen por franja de altitud</h3></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3><span id="t-franges">Dónde está el agua: volumen por franja de altitud</span> <a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></h3></div>
       <div class="lloc"><canvas id="g-franges"></canvas></div>
       <p class="nota-grafic" id="n-franges"></p></div>
   </div>
@@ -186,7 +186,7 @@
   <div class="grafics">
     <div class="grafic ample"><h3>Agua en la nieve (hm³) y embalses de cabecera (% lleno), últimos 15 meses</h3><div class="lloc"><canvas id="w-graf"></canvas></div>
       <p class="peu">Embalses de la Baells, la Llosa del Cavall, Sant Ponç, Sau y Susqueda (Agència Catalana de l'Aigua, datos abiertos diarios). Agua en la nieve: la mejor estimación semanal (Sentinel-2 + estaciones), con el modelo ERA5-Land diario en línea discontinua (se queda corto de volumen, pero muestra bien cuándo sube y cuándo baja).</p></div>
-    <div class="grafic ample"><h3>¿Cuántos embalses «caben» en la nieve de ahora?</h3><div id="w-comp" class="m-comp"><p class="carregant">Cargando…</p></div>
+    <div class="grafic ample"><h3>¿Cuántos embalses «caben» en la nieve de ahora? <a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></h3><div id="w-comp" class="m-comp"><p class="carregant">Cargando…</p></div>
       <p class="peu">Nieve: mejor estimación (satélite + estaciones). Embalses: capacidad total. Los del Segre y las Nogueras (cuenca del Ebro) no publican datos abiertos accesibles desde el navegador, por eso mostramos su capacidad.</p></div>
   </div>
 </section>
@@ -226,6 +226,6 @@
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="hidrologia.js?v=9"></script>
+<script src="hidrologia.js?v=10"></script>
 </body>
 </html>

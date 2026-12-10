@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=676dc3a6"></script>
+  <script src="i18n/en.js?v=92cbc1ec"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How it works · Snow in Numbers</title>
@@ -33,7 +33,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Snow in Numbers">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="estil.css?v=36">
+  <link rel="stylesheet" href="estil.css?v=37">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/com-funciona.html">
@@ -65,6 +65,7 @@
       <div class="seccions"><span class="et-seccions">On this page:</span>
         <a href="en/com-funciona.html#resum">In 5 steps</a>
         <a href="en/com-funciona.html#metodologia">The method</a>
+        <a href="en/com-funciona.html#estat-validacio">Validation status</a>
         <a href="en/com-funciona.html#limitacions">Limitations</a>
         <a href="en/com-funciona.html#us">How to use it</a>
         <a href="en/com-funciona.html#descarrega">Download</a>
@@ -150,6 +151,26 @@
   <p>For each day the detected snow is compared with the "snow" class of the scene classification (SCL) in ESA's Sentinel-2 L2A product, on the pixels both sources consider valid. The viewer shows the % agreement and the hectares of disagreement in each direction.</p>
 
   <p class="nota-tecnica"><strong>Technical note.</strong> The full method, data sources, uncertainties and the comparison between sensors (Sentinel-2 and MODIS) and with the literature are described in the <a href="docs/nota-tecnica-metode.pdf" target="_blank" rel="noopener">technical note on the method (PDF in Catalan)</a>.</p>
+
+  <h2 id="estat-validacio">Validation status of each figure</h2>
+  <p>Every figure on this site has a published basis, an official source or our own validation against independent measurements. Those that don't yet carry the <span class="beta">BETA</span> label: they are estimates, may change and should not be used as exact figures.</p>
+  <div class="taula-wrap"><table class="taula taula-estat">
+    <thead><tr><th>Figure</th><th>Status</th><th>Basis</th><th>Validation</th></tr></thead>
+    <tbody>
+      <tr><td class="ajusta">Snow map and snow-covered area (Sentinel-2)</td><td><span class="estat-ok">Validated</span></td><td class="ajusta">NDSI index (Dozier 1989; Hall et al. 1995) and Theia thresholds (Gascoin et al. 2019)</td><td class="ajusta">18 XEMA stations, 2016–2026: 87 % accuracy, kappa 0.74 (<a href="en/validacio.html">validation</a>)</td></tr>
+      <tr><td class="ajusta">% of usual, % by elevation and aspect</td><td><span class="estat-ok">Validated</span></td><td class="ajusta">Computed directly from the snow map; “usual” = mean of the Sentinel-2 seasons since 2017</td><td class="ajusta">Inherits the map validation</td></tr>
+      <tr><td class="ajusta">Series since 2000 (MODIS)</td><td><span class="estat-ok">Validated</span></td><td class="ajusta">NASA MOD10A1 product</td><td class="ajusta">Same stations: 86.6 % accuracy, kappa 0.73</td></tr>
+      <tr><td class="ajusta">Snow line (50 %)</td><td>Published method</td><td class="ajusta">Regional snowline elevation (Krajčí et al. 2014), with a logistic fit</td><td class="ajusta">Not yet compared with direct observations</td></tr>
+      <tr><td class="ajusta">Snow water, snowfall and melt (ERA5-Land)</td><td>External source</td><td class="ajusta">ECMWF reanalysis (Muñoz-Sabater et al. 2021)</td><td class="ajusta">Underestimates in the mountains: only for comparing years</td></tr>
+      <tr><td class="ajusta">0 °C isotherm</td><td>Standard method</td><td class="ajusta">Temperature lapse rate, XEMA stations</td><td class="ajusta">Not yet compared with radiosondes</td></tr>
+      <tr><td class="ajusta">Avalanche danger and station snow depth</td><td>Official source</td><td class="ajusta">ICGC and Meteocat</td><td class="ajusta">That of each agency</td></tr>
+      <tr><td class="ajusta">Trip planner slopes</td><td>Standard method</td><td class="ajusta">Copernicus 30 m terrain model; 30° as the avalanche-terrain threshold (McClung and Schaerer, <i>The Avalanche Handbook</i>)</td><td class="ajusta">A 30 m terrain model smooths slopes: the real one may be steeper</td></tr>
+      <tr><td class="ajusta">Snow water (Sentinel-2 + stations)</td><td><span class="beta">BETA</span></td><td class="ajusta">Snow density from Sturm et al. (2010) and XEMA station snow depth</td><td class="ajusta">Done: it does not yet get each zone's volume right. That is why only its order of magnitude is given</td></tr>
+      <tr><td class="ajusta">When the snow will melt</td><td><span class="beta">BETA</span></td><td class="ajusta">Median of the springs seen by Sentinel-2 since 2017 (few seasons)</td><td class="ajusta">Still to be compared with snow melt-out at the stations</td></tr>
+      <tr><td class="ajusta">Forecast snow line and new snow</td><td><span class="beta">BETA</span></td><td class="ajusta">Forecast 0 °C level (Open-Meteo) minus 300 m; 1 mm of precipitation = 1 cm of snow</td><td class="ajusta">Still to be compared with the snow seen the next day</td></tr>
+      <tr><td class="ajusta">Snow line simulator</td><td><span class="beta">BETA</span></td><td class="ajusta">Terrain-based simulation: not a measurement or a forecast</td><td class="ajusta">Not applicable</td></tr>
+    </tbody></table></div>
+  <p class="peu">Full references and the detail of each threshold are in the <a href="docs/nota-tecnica-metode.pdf" target="_blank" rel="noopener">technical method note (PDF)</a>.</p>
 
   <h2 id="limitacions">Limitations</h2>
   <p>How accurate is the snow detection compared with the snow depth measured at weather stations? We explain it on the <a href="en/validacio.html">validation</a> page.</p>
@@ -302,6 +323,6 @@
   s.value = String(a);
 })();
 </script>
-<script src="descarrega.js?v=2"></script>
+<script src="descarrega.js?v=3"></script>
 </body>
 </html>
