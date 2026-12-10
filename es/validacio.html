@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=1a9980cd"></script>
+  <script src="i18n/es.js?v=9649fb0b"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Validación · La nieve en cifras</title>
@@ -146,9 +146,9 @@
     <div class="grafic"><h3>Sensibilidad al umbral de espesor</h3>
       <div class="lloc"><canvas id="g-llindar"></canvas></div>
       <p class="nota-grafic">Kappa según cuántos centímetros hacen falta para decir que hay nieve en el suelo. Si el resultado no depende mucho del umbral elegido, la validación es robusta.</p></div>
-    <div class="grafic"><h3>Sensibilidad al umbral de NDSI</h3><div class="ajuda" id="aj-ndsi" hidden><p><b>Qué muestra.</b> Cómo cambiaría el acuerdo con las estaciones (kappa, detección y falsa alarma) si la regla de nieve usara otro umbral de NDSI.</p><p><b>Cómo leerlo.</b> Si la kappa es alta y plana cerca de 0,5 (el valor de la web), el umbral está bien elegido y el resultado apenas depende de él. Bajarlo detecta más nieve pero da más falsas alarmas.</p><p><b>Ojo.</b> Solo varía la regla general; las reglas de sombra y de nieve mezclada con roca quedan igual.</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari-ndsi">Más en el glosario →</a></p></div>
+    <div class="grafic"><h3>Sensibilidad al umbral de NDSI</h3><div class="ajuda" id="aj-ndsi" hidden><p><b>Qué muestra.</b> Cómo cambiaría el acuerdo con las estaciones (kappa, detección y falsa alarma) si la regla de nieve usara otro umbral de NDSI.</p><p><b>Cómo leerlo.</b> Si la kappa es alta y plana cerca de 0,4 (el valor de la web, el publicado por Hall et al. 2002), el umbral está bien elegido y el resultado apenas depende de él. Bajarlo detecta más nieve pero da más falsas alarmas.</p><p><b>Ojo.</b> Solo varía la regla general; las reglas de sombra y de nieve mezclada con roca quedan igual.</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari-ndsi">Más en el glosario →</a></p></div>
       <div class="lloc"><canvas id="g-ndsi"></canvas></div>
-      <p class="nota-grafic">Cómo cambiaría el acuerdo con las estaciones si la regla de nieve usara otro umbral de NDSI (solo la regla general, NDSI e infrarrojo cercano). La web usa 0,5.</p>
+      <p class="nota-grafic">Cómo cambiaría el acuerdo con las estaciones si la regla de nieve usara otro umbral de NDSI (solo la regla general, NDSI e infrarrojo cercano). La web usa 0,4, el valor publicado.</p>
       <p class="nota-grafic" id="n-ndsi-extra"></p></div>
     <div class="grafic"><h3>Por temporada</h3>
       <div class="lloc"><canvas id="g-temp"></canvas></div>

@@ -43,9 +43,11 @@ ZONES = 'users/Marti_roca/zn'                                 # zones nivoclimà
 CAMP_NOM_ZONA = 'NOM'
 MDE = 'projects/eemartiroca/assets/MDE_5X5'
 
-# En bosc la capçada amaga part de la neu i l'NDSI baixa: llindar 0,4 (com la passada 1 de Theia/LIS i
-# Klein et al. 1998). Validació (des. 2026): triat només amb les temporades 2016-17 a 2020-21.
-PAR = {'ndsi': 0.5, 'ndsiBosc': 0.4, 'nuvols': 0.6}
+# Llindar NDSI 0,4 a tot arreu: el valor publicat de SNOMAP (Hall et al. 2002, Ann. Glaciol. 34: NDSI >= 0,4 i
+# NIR >= 0,11) i de la passada 1 de Theia/LIS (Gascoin et al. 2019). Fins al des. 2026 les zones obertes feien
+# servir 0,5; amb les 4.825 parelles de validació XEMA, 0,4 i 0,5 només difereixen en 3 parelles (kappa de prova
+# 0,747 i 0,748), així que es fa servir el valor publicat. Cloud Score+ 0,6: dins el 0,50-0,65 que recomana Google.
+PAR = {'ndsi': 0.4, 'ndsiBosc': 0.4, 'nuvols': 0.6}
 LLINDAR_NIR = 0.11
 # Cloud Score+ de vegades marca la neu molt brillant com a núvol (sobretot a l'hivern amb sol baix).
 # Un píxel amb aspecte clar de neu (NDSI alt, verd brillant i SWIR fosc, a diferència dels núvols d'aigua,
@@ -66,7 +68,7 @@ NEU_BARREJA = {'ndsi': 0.4, 'vermell': 0.2}
 # segons les estacions XEMA (validació des. 2026), davant d'1 de cada 10 a la resta de píxels sense neu.
 CLAPES = {'ndsi': 0.1, 'verd': 0.2, 'vermell': 0.2}
 COLOR_CLAPES = '93c5fd'
-VERSIO_MASCARA = 5          # 5: neu a l'ombra profunda i llindar de bosc 0,4 (des. 2026)
+VERSIO_MASCARA = 6          # 6: llindar NDSI 0,4 a tot arreu, el publicat (des. 2026)
 VERSIO_MAPA = 7             # 7: clapes més àmplies i el mapa es refà quan canvia VERSIO_MASCARA
 MIDA_PIXEL_NEU = 20         # m per píxel de la capa de neu del mapa interactiu (la banda B11 és de 20 m)
 MAX_PECA = 3000             # píxels màxims per costat de cada peça          # augmenta-la força a refer el mapa (p. ex. si canvia el dibuix)

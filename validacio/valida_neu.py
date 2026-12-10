@@ -41,7 +41,7 @@ import urllib.request
 ARREL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ARREL, 'scripts'))
 
-VERSIO = 2                       # puja-la si canvia el càlcul: es recalcularan totes les temporades
+VERSIO = 3                       # puja-la si canvia el càlcul: es recalcularan totes les temporades
                                  # 2 (des. 2026): nova regla de neu a l'ombra profunda i en bosc
 DIR = os.path.join(ARREL, 'dades', 'validacio')
 F_METRIQUES = os.path.join(ARREL, 'dades', 'validacio.json')
@@ -369,7 +369,7 @@ def neu_regla(p, versio):
     if p['ndsi'] <= -9:
         return bool(p['neu'])
     n, b3, b4, b8, b11 = p['ndsi'], p['b3'], p['b4'], p['b8'], p['b11']
-    llindar = 0.4 if (versio >= 2 and p['bosc']) else 0.5
+    llindar = 0.4 if (versio >= 3 or (versio >= 2 and p['bosc'])) else 0.5   # v3: 0,4 a tot arreu (Hall et al. 2002)
     neu = (n >= llindar and b8 > 0.11) or (n >= 0.6 and b8 > 0.04 and b3 > 0.03) or (n >= 0.4 and b4 > 0.2)
     if versio >= 2:
         neu = neu or (n >= 0.88 and b11 <= 0.006 and b3 >= 0.04)
