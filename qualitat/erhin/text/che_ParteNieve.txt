@@ -1,0 +1,888 @@
+                                                                                                                                                                                                                          Programa ERHIN
+
+                                          EVOLUCIÓN DE LA RESERVA DE NIEVE Y DE LAS APORTACIONES EN LAS SUBCUENCAS NIVALES DE
+                                              LAS VERTIENTES CANTÁBRICA Y PIRENAICA DE LA DEMARCACIÓN HIDROGRÁFICA DEL EBRO
+                                                                                                  Fecha del informe: 07/12/2026
+
+   TOTAL                                                                                                                                              TOTAL
+                                                                                          (4)
+                                                                                  RESERVA DE NIEVE                                                                                                                   APORTACIONES CONTROLADAS(1)
+   DEMARCACIÓN                                                                                                                                        DEMARCACIÓN
+                                                                           (Calculada con el modelo ASTER)                                                                                                       (Red de estaciones de aforo y modelo ASTER)
+                                    3.500                                                                                                                                                          9.000
+                                                                            6         7
+                                                                            5         6                                                                                                            8.000
+                                    3.000
+
+
+
+
+                                                                                                                                                           hm³ acumulados desde el 1 de octubre
+                                                                                                                                                                                                   7.000
+
+
+
+
+          hm³ equivalente de agua
+                                    2.500                                                                                                                                                          6.000
+
+                                                                                                                                                                                                   5.000
+                                    2.000
+                                                                                                                                                                                                   4.000
+
+                                    1.500                                                                                                                                                          3.000
+
+                                                                                                                                                                                                   2.000
+                                    1.000
+                                                                                                                                                                                                   1.000
+                                     500                                                                                                                                                               0
+                                                                                                                                                                                                           Oct   Nov    Dic    Ene    Feb    Mar   Abr     May         Jun     Jul      Ago   Sep
+                                                0                                                                                                                                                                Promedio últimos 5 años                               Año 2025 /26
+                                                    Oct     Nov      Dic        Ene         Feb    Mar   Abr   May   Jun   Jul   Ago   Sep                                                                       Año 2026 /27                                          Previsión
+
+                                                                                                                                                                                                                                                                 (2)
+                                                                                                                                                                                                                                                                       VARIACIONES PREVISTAS
+                                                                                                                                                    ESTADO A FECHA: 07/12/2026
+                                                                            CUENCAS NIVALES                                                                                                                                                                                   A 7 DÍAS
+                                                                                                                                              RESERVA DE NIEVE                                                              APORTACIONES (1)                            NIEVE       APORTACIÓN
+    Nº                                              Codigo
+                                                    Pto. de control                                                                          (hm³)                             Comparativa (3)                         (hm³)       Comparativa (3)                             (hm³)                   (hm³)
+                                     Cantá-         B
+     1                                                                Embalse del Ebro                                                           0                                                 Normal               19,5              Baja                               +0,0                    +1,7
+                                                    .B
+     2                               brica                            Nela en Trespaderne                                                      0,0                                                  Baja                15,6          Mínima 5 años                          -0,0                    +5,0
+                                                     .A
+     3                                                                Irati en Itoiz                                                           1,9                                                  Alta                25,2          Mínima 5 años                          -1,8                    +7,4
+                                                      .A
+     4                                                                Salazar en Aspurz                                                        2,4                                                  Alta                 9,4              Baja                               -1,3                    +4,1
+                                                       .A
+     5                                                                Aragón en E. de Yesa                                                    27,3                                                  Baja               100,4             Normal                              -7,8                   +13,4
+                                                        .A
+     6                                                                Gállego en E. de Búbal                                                  23,5                                                  Baja                38,0              Baja                               +0,7                    +4,5
+                                                         .A
+     7                                                                Gállego en Sabiñánigo                                                    6,1                                                  Baja                51,1             Normal                              -0,4                    +0,9
+                                                          .A
+     8                                                                Ara en Boltaña                                                          15,3                                                  Baja                50,4              Baja                               -0,3                    +5,2
+                                                           .A
+
+                                      PIRINEO
+     9                                                                Cinca en Escalona                                                       37,6                                                 Normal              152,1             Normal                              -1,2                   +10,2
+                                                            .A
+    10                                                                Ésera en Campo                                                          19,3                                                Muy baja              56,9             Normal                              -0,5                    +4,6
+                                                             .A
+    11                                                                Ésera en Emb. Barasona                                                   1,5                                                  Baja                87,0             Normal                              -0,5                    +3,7
+                                                              .A
+    12                                                                Garona en Bossòst                                                       27,5                                                 Normal               39,7             Normal                              +4,2                    +4,4
+                                                               .A
+    13                                                                Garona en Torán                                                          1,0                                                Muy baja              11,6               Alta                              +1,1                    +1,1
+                                                                .A
+    14                                                                N. Ribagorzana Pont de Suert                                            10,3                                                  Baja                42,9            Muy baja                             +1,1                    +6,0
+                                                                 .A
+    15                                                                Pallaresa en E. de Talárn                                               39,2                                                 Normal               89,3              Baja                               +5,8                   +10,3
+                                                                  .A
+    16                                                                Valira en Seo D´Urgel                                                   10,8                                                Muy baja              11,4              Baja                               +2,3                    +1,5
+                                                                   .A
+    17                                                                Segre en Seo D´Urgel                                                     6,5                                                Muy baja              36,9               Alta                              +1,0                    +3,7
+                                                                    .
+                                                    A
+
+
+    TOTALES
+                                                     Total cuenca del Ebro (Pirineo + C. Cantábrica):                                        201,8                                                 Baja                786,1                 Baja                            -3,0                   +82,1
+                                                    .
+                                                     Total cuenca del Garona (hasta frontera Francia):                                        28,5                                                 Baja                 51,3                Normal                           +5,4                    +5,5
+                                                     Total Demarcación (Cuenca del Ebro + Garona):                                           230,3                                                 Baja                837,4                 Baja                            +2,4                   +87,6
+          1, 2 Cabecera del Ebro y Nela (1+2):                                                                                                0,0                                                  Baja                 35,1                Muy baja                      -0,0                       +6,6
+
+
+
+
+    Agrupado por ríos
+         3, 4, 5 Aragón, Irati y Salazar (3+4+5):                                                                                            31,6                                                 Normal               135,0                 Baja                        -10,9                      +24,9
+Gállego hasta    Gállego (7)
+          6, 7Sabiñánigo  (6+7):                                                                                                             29,6                                                  Baja                 51,1                Normal                        +0,3                       +5,5
+                 Ara, Cinca y Ésera (8+9+11):
+      8, 9, 10, 11                                                                                                                           73,7                                                  Baja                289,5                Normal                        -2,5                      +23,6
+         12, 13 Garona hasta frontera con Francia (12+13):                                                                                   28,5                                                  Baja                 51,3                Normal                        +5,4                       +5,5
+           14 N. Ribagorzana hasta Pont de Suert (14):                                                                                       10,3                                                  Baja                 42,9                Muy baja                      +1,1                       +6,0
+           15 N. Pallaresa hasta E. de Talárn (15):                                                                                          39,2                                                 Normal                89,3                 Baja                         +5,8                      +10,3
+         16, 17 Segre aguas abajo de Seo D´Urgel (16+17):                                                                                    17,3                                                 Muy baja              48,3                Normal                        +3,3                       +5,2
+   (1) Las Aportaciones son el volumen total de agua que ha llegado a los embalses o                                                                                (3) Valoración del dato actual respecto de las mismas fechas de los 5 años anteriores
+  puntos de cierre de las cuencas nivales desde el inicio del año hidrológico (1 de octubre)                                                                       (percentil estadístico)
+   (2) Obtenida a partir de las previsiones HRES.IFS (ECMWF)                                                                                                        (4) Series estadísticas calculadas desde el año 2002
+
+                                                                                                                                                                                                                       PREVISIONES PRÓXIMOS 7 DÍAS
+                                                                                                                                                             +20
+
+
+                                                                                                                                                             +15
+
+
+                                                                                                                                                     hm³     +10
+
+
+                                                                                                                                                                               +5
+
+
+                                                                                                                                                                               +0
+
+
+                                                                                                                                                                                       -5
+                                                                                                                                                                                                    08/12/26     09/12/26      10/12/26     11/12/26     12/12/26            13/12/26     14/12/26
+
+                                                                                                                                                                                                                                NIEVE        Aportaciones
+                                                                                                                                                                                                                             Programa ERHIN
+
+                                               EVOLUCIÓN DE LA RESERVA DE NIEVE Y DE LAS APORTACIONES EN LAS SUBCUENCAS NIVALES DE
+                                                   LAS VERTIENTES CANTÁBRICA Y PIRENAICA DE LA DEMARCACIÓN HIDROGRÁFICA DEL EBRO
+                                                                                           Fecha del informe: 07/12/2026
+
+  TOTAL                                                                                                                                                 TOTAL
+                                       EBRO EN E. DEL EBRO                                                                                               NELA EN TRASPADERNE
+
+                                                           RESERVA DE NIEVE                                            0,0 hm³                                                                              RESERVA DE NIEVE                                                    0,0 hm³
+                                       80                                                                                                                                                 70
+                                                                        6     7                                                                                                                                              6         7
+                                                                        5     6                                                                                                                                              5         6
+                                       70
+                                                                                                                                                                                          60
+
+
+
+
+            hm³ equivalente de agua                                                                                                                            hm³ equivalente de agua
+                                       60
+                                                                                                                                                                                          50
+
+                                       50
+                                                                                                                                                                                          40
+                                       40
+
+                                                                                                                                                                                          30
+                                       30
+
+                                                                                                                                                                                          20
+                                       20
+
+
+                                       10                                                                                                                                                 10
+
+
+                                           0                                                                                                                                                  0
+                                               Oct       Nov     Dic        Ene     Feb       Mar     Abr      May      Jun     Jul    Ago   Sep                                                  Oct       Nov      Dic         Ene        Feb    Mar        Abr      May      Jun     Jul   Ago   Sep
+
+
+                                                                  APORTACIONES CONTROLADAS                                                                                                                            APORTACIONES CONTROLADAS
+                                       250                                                                                                                                                    400
+
+                                                                                                                                                                                              350
+                                       200
+
+
+
+
+hm³ acumulados a origen                                                                                                                                 hm³ acumulados a origen
+                                                                                                                                                                                              300
+
+
+                                       150                                                                                                                                                    250
+
+                                                                                                                                                                                              200
+
+                                       100
+                                                                                                                                                                                              150
+
+                                                                                                                                                                                              100
+                                           50
+                                                                                                                                                                                               50
+
+                                               0                                                                                                                                                  0
+                                                   Oct    Nov     Dic        Ene     Feb      Mar      Abr     May      Jun     Jul   Ago    Sep                                                      Oct     Nov      Dic        Ene        Feb      Mar      Abr     May       Jun    Jul   Ago   Sep
+                                                               Promedio últimos 5 años                                   Año 2025 /26                                                                               Promedio últimos 5 años                                     Año 2025 /26
+                                                               Año 2026 /27                                              Previsión                                                                                  Año 2026 /27                                                Previsión
+
+                                                                       PREVISIONES PRÓXIMOS 7 DÍAS                                                                                                                               PREVISIONES PRÓXIMOS 7 DÍAS
+                                      +2                                                                                                                                                 +2
+
+
+
+                 hm³                  +0                                                                                                                            hm³                  +0
+
+
+
+                                      -2                                                                                                                                                 -2
+                                                   08/12/26      09/12/26          10/12/26         11/12/26         12/12/26     13/12/26   14/12/26                                              08/12/26          09/12/26              10/12/26         11/12/26         12/12/26    13/12/26   14/12/26
+
+                                                                             NIEVE                             Aportaciones                                                                                                       NIEVE                                Aportaciones
+                                                                                                                                                                                                                                                 Programa ERHIN
+
+                                       EVOLUCIÓN DE LA RESERVA DE NIEVE Y DE LAS APORTACIONES EN LAS SUBCUENCAS NIVALES DE
+                                           LAS VERTIENTES CANTÁBRICA Y PIRENAICA DE LA DEMARCACIÓN HIDROGRÁFICA DEL EBRO
+                                                                                                   Fecha del informe: 07/12/2026
+
+TOTAL                                                                                                                                                           TOTAL
+                                  IRATI EN ITOIZ                                                                                                                 SALAZAR EN ASPURZ
+
+                                                    RESERVA DE NIEVE                                                   1,9 hm³                                                                                                         RESERVA DE NIEVE                                            2,4 hm³
+                                 100                                                                                                                                                                70
+                                                                                                                                                                                                                                             6     7
+                                                                      6     7
+                                                                                                                                                                                                                                             5     6
+                                  90                                  5     6
+                                                                                                                                                                                                    60
+                                  80
+
+                                                                                                                                                                                                    50
+                                  70
+
+
+
+
+       hm³ equivalente de agua                                                                                                                                            hm³ equivalente de agua
+                                  60
+                                                                                                                                                                                                    40
+
+                                  50
+                                                                                                                                                                                                    30
+                                  40
+
+                                  30                                                                                                                                                                20
+
+                                  20
+                                                                                                                                                                                                    10
+                                  10
+
+                                   0                                                                                                                                                                     0
+                                       Oct         Nov         Dic         Ene         Feb         Mar      Abr       May      Jun     Jul    Ago   Sep                                                      Oct         Nov         Dic         Ene      Feb     Mar     Abr      May      Jun     Jul   Ago   Sep
+
+
+
+                                                                 APORTACIONES CONTROLADAS                                                                                                                                             APORTACIONES CONTROLADAS
+                                      600                                                                                                                                                                250
+
+
+                                      500
+                                                                                                                                                                                                         200
+
+
+
+
+hm³ acumulados a origen                                                                                                                                         hm³ acumulados a origen
+                                      400
+                                                                                                                                                                                                         150
+
+                                      300
+
+                                                                                                                                                                                                         100
+                                      200
+
+
+                                                                                                                                                                                                             50
+                                      100
+
+
+                                        0                                                                                                                                                                     0
+                                             Oct         Nov         Dic         Ene         Feb     Mar      Abr       May     Jun     Jul   Ago   Sep                                                            Oct         Nov         Dic     Ene      Feb     Mar     Abr     May      Jun    Jul   Ago   Sep
+                                                           Promedio últimos 5 años                                             Año 2025 /26                                                                                    Promedio últimos 5 años                                      Año 2025 /26
+                                                           Año 2026 /27                                                        Previsión                                                                                       Año 2026 /27                                                 Previsión
+
+
+                                                                       PREVISIONES PRÓXIMOS 7 DÍAS                                                                                                                                                PREVISIONES PRÓXIMOS 7 DÍAS
+                                  4                                                                                                                                                                 2
+
+
+                                  2
+               hm³                                                                                                                                                          hm³                     0
+                                  0
+
+
+                                 -2                                                                                                                                                                 -2
+                                         08/12/26              09/12/26                10/12/26            11/12/26         12/12/26     13/12/26    14/12/26                                                 08/12/26               09/12/26            10/12/26       11/12/26         12/12/26    13/12/26   14/12/26
+
+                                                                             NIEVE                                     Aportaciones                                                                                                               NIEVE                             Aportaciones
+                                                                                                                                                                                                                                                   Programa ERHIN
+
+                                    EVOLUCIÓN DE LA RESERVA DE NIEVE Y DE LAS APORTACIONES EN LAS SUBCUENCAS NIVALES DE
+                                        LAS VERTIENTES CANTÁBRICA Y PIRENAICA DE LA DEMARCACIÓN HIDROGRÁFICA DEL EBRO
+                                                                                         Fecha del informe: 07/12/2026
+
+TOTAL                                                                                                                                                                                TOTAL
+                               ARAGÓN EN E. DE YESA                                                                                                                                   GÁLLEGO EN E. DE BÚBAL
+
+                                                          RESERVA DE NIEVE                                        27,3 hm³                                                                                                                         RESERVA DE NIEVE                                   23,5 hm³
+                               400                                                                                                                                                     250
+                                                                                                                                                                                                                                         6     7
+                                                                    6         7
+                                                                                                                                                                                                                                         5     6
+                                                                    5         6
+                               350
+                                                                                                                                                                                       200
+                               300
+
+
+
+
+    hm³ equivalente de agua                                                                                                                      hm³ equivalente de agua
+                               250                                                                                                                                                     150
+
+                               200
+
+                                                                                                                                                                                       100
+                               150
+
+
+                               100
+                                                                                                                                                                                                     50
+
+                                   50
+
+
+                                    0                                                                                                                                                                0
+                                        Oct         Nov     Dic         Ene       Feb     Mar      Abr     May     Jun    Jul   Ago   Sep                                                                 Oct          Nov         Dic         Ene          Feb       Mar      Abr     May    Jun     Jul    Ago      Sep
+
+
+
+                                                            APORTACIONES CONTROLADAS                                                                                                                                          APORTACIONES CONTROLADAS
+                                   1.400                                                                                                                                                              450
+
+                                                                                                                                                                                                      400
+                                   1.200
+                                                                                                                                                                                                      350
+
+
+
+
+hm³ acumulados a origen                                                                                                                                                    hm³ acumulados a origen
+                                   1.000
+                                                                                                                                                                                                      300
+
+                                    800                                                                                                                                                               250
+
+                                                                                                                                                                                                      200
+                                    600
+
+                                                                                                                                                                                                      150
+                                    400
+                                                                                                                                                                                                      100
+
+                                    200
+                                                                                                                                                                                                          50
+
+                                        0                                                                                                                                                                   0
+                                              Oct     Nov     Dic         Ene      Feb     Mar      Abr     May    Jun    Jul   Ago   Sep                                                                        Oct         Nov         Dic         Ene      Feb       Mar     Abr     May    Jun    Jul    Ago     Sep
+                                                      Promedio últimos 5 años                                     Año 2025 /26                                                                                                           Promedio últimos 5 años                              Año 2025 /26
+                                                      Año 2026 /27                                                Previsión                                                                                                              Año 2026 /27                                         Previsión
+
+
+                                                          PREVISIONES PRÓXIMOS 7 DÍAS                                                                                                                                              PREVISIONES PRÓXIMOS 7 DÍAS
+                              3                                                                                                                                                                       2
+                              2
+                              1
+        hm³                   0                                                                                                                               hm³                                     0
+                              -1
+                              -2
+                              -3                                                                                                                                                                     -2
+                                     08/12/26             09/12/26            10/12/26          11/12/26     12/12/26      13/12/26   14/12/26                                                                  08/12/26           09/12/26                10/12/26         11/12/26     12/12/26     13/12/26     14/12/26
+                                                                     NIEVE                                 Aportaciones                                                                                                                          NIEVE                                 Aportaciones
+                                                                                                                                                                                                                              Programa ERHIN
+
+                                            EVOLUCIÓN DE LA RESERVA DE NIEVE Y DE LAS APORTACIONES EN LAS SUBCUENCAS NIVALES DE
+                                                LAS VERTIENTES CANTÁBRICA Y PIRENAICA DE LA DEMARCACIÓN HIDROGRÁFICA DEL EBRO
+                                                                                                  Fecha del informe: 07/12/2026
+
+ TOTAL                                                                                                                                                        TOTAL
+                                    GÁLLEGO EN SABIÑÁNIGO                                                                                                      ARA EN BOLTAÑA
+
+                                                                     RESERVA DE NIEVE                                           6,1 hm³                                                                               RESERVA DE NIEVE                                    15,3 hm³
+                                    80                                                                                                                                                      180
+                                                                            6     7                                                                                                                                           6         7
+                                                                            5     6                                                                                                                                           5         6
+                                    70                                                                                                                                                      160
+
+                                                                                                                                                                                            140
+                                    60
+
+
+
+
+                                                                                                                                                                 hm³ equivalente de agua
+                                                                                                                                                                                            120
+
+
+
+
+         hm³ equivalente de agua
+                                    50
+                                                                                                                                                                                            100
+                                    40
+                                                                                                                                                                                                80
+                                    30
+                                                                                                                                                                                                60
+
+                                    20
+                                                                                                                                                                                                40
+
+                                    10                                                                                                                                                          20
+
+                                        0                                                                                                                                                        0
+                                            Oct         Nov         Dic          Ene      Feb       Mar     Abr      May       Jun    Jul   Ago   Sep                                                Oct    Nov        Dic        Ene       Feb    Mar      Abr     May   Jun    Jul   Ago   Sep
+
+
+                                                                     APORTACIONES CONTROLADAS                                                                                                                          APORTACIONES CONTROLADAS
+                                        700                                                                                                                                                     500
+
+                                                                                                                                                                                                450
+                                        600
+                                                                                                                                                                                                400
+
+
+
+
+hm³ acumulados a origen                                                                                                                                      hm³ acumulados a origen
+                                        500                                                                                                                                                     350
+
+                                                                                                                                                                                                300
+                                        400
+                                                                                                                                                                                                250
+                                        300
+                                                                                                                                                                                                200
+
+                                        200                                                                                                                                                     150
+
+                                                                                                                                                                                                100
+                                        100
+                                                                                                                                                                                                 50
+
+                                             0                                                                                                                                                    0
+                                                  Oct         Nov         Dic      Ene      Feb      Mar      Abr     May      Jun    Jul   Ago   Sep                                                 Oct       Nov     Dic       Ene       Feb    Mar      Abr     May   Jun    Jul   Ago   Sep
+                                                               Promedio últimos 5 años                                        Año 2025 /26                                                                        Promedio últimos 5 años                                 Año 2025 /26
+                                                               Año 2026 /27                                                   Previsión                                                                           Año 2026 /27                                            Previsión
+
+
+                                                                                PREVISIONES PRÓXIMOS 7 DÍAS                                                                                                                        PREVISIONES PRÓXIMOS 7 DÍAS
+                                   2                                                                                                                                                       2
+
+
+
+              hm³                  0                                                                                                                                     hm³               0
+
+
+
+                                   -2                                                                                                                                                      -2
+                                             08/12/26               09/12/26             10/12/26         11/12/26         12/12/26    13/12/26   14/12/26                                           08/12/26         09/12/26          10/12/26         11/12/26     12/12/26    13/12/26   14/12/26
+
+                                                                                  NIEVE                              Aportaciones                                                                                                 NIEVE                             Aportaciones
+                                                                                                                                                                                                                Programa ERHIN
+
+                                  EVOLUCIÓN DE LA RESERVA DE NIEVE Y DE LAS APORTACIONES EN LAS SUBCUENCAS NIVALES DE
+                                      LAS VERTIENTES CANTÁBRICA Y PIRENAICA DE LA DEMARCACIÓN HIDROGRÁFICA DEL EBRO
+                                                                                          Fecha del informe: 07/12/2026
+
+ TOTAL                                                                                                                                            TOTAL
+                             CINCA EN E. DE ESCALONA                                                                                               ÉSERA EN CAMPO
+
+                                                              RESERVA DE NIEVE                                     37,6 hm³                                                                                RESERVA DE NIEVE                                  19,3 hm³
+                            400                                                                                                                                               350
+                                                                      6     7
+                                                                                                                                                                                                                  6       7
+                                                                      5     6
+                            350                                                                                                                                                                                   5       6
+                                                                                                                                                                              300
+
+                            300
+                                                                                                                                                                              250
+
+
+
+
+  hm³ equivalente de agua                                                                                                                         hm³ equivalente de agua
+                            250
+                                                                                                                                                                              200
+                            200
+                                                                                                                                                                              150
+                            150
+
+                                                                                                                                                                              100
+                            100
+
+
+                                 50                                                                                                                                               50
+
+
+                                 0                                                                                                                                                0
+                                      Oct         Nov         Dic         Ene     Feb      Mar      Abr     May    Jun   Jul     Ago   Sep                                             Oct       Nov      Dic       Ene       Feb    Mar      Abr     May   Jun    Jul   Ago   Sep
+
+
+                                                              APORTACIONES CONTROLADAS                                                                                                                    APORTACIONES CONTROLADAS
+                             1.000                                                                                                                                                500
+
+                                  900                                                                                                                                             450
+
+                                  800                                                                                                                                             400
+
+
+
+
+hm³ acumulados a origen                                                                                                                            hm³ acumulados a origen
+                                  700                                                                                                                                             350
+
+                                  600                                                                                                                                             300
+
+                                  500                                                                                                                                             250
+
+                                  400                                                                                                                                             200
+
+                                  300                                                                                                                                             150
+
+                                  200                                                                                                                                             100
+
+                                  100                                                                                                                                              50
+
+                                       0                                                                                                                                               0
+                                            Oct         Nov         Dic     Ene     Feb     Mar      Abr     May   Jun     Jul   Ago   Sep                                                 Oct     Nov      Dic       Ene      Feb    Mar      Abr    May    Jun   Jul   Ago   Sep
+                                                         Promedio últimos 5 años                                   Año 2025 /26                                                                    Promedio últimos 5 años                                  Año 2025 /26
+                                                         Año 2026 /27                                              Previsión                                                                       Año 2026 /27                                             Previsión
+
+
+                                                                PREVISIONES PRÓXIMOS 7 DÍAS                                                                                                                       PREVISIONES PRÓXIMOS 7 DÍAS
+                            2                                                                                                                                                2
+
+
+
+              hm³           0                                                                                                                                 hm³            0
+
+
+
+                            -2                                                                                                                                               -2
+                                      08/12/26            09/12/26              10/12/26         11/12/26     12/12/26      13/12/26   14/12/26                                        08/12/26          09/12/26         10/12/26         11/12/26     12/12/26    13/12/26   14/12/26
+
+                                                                          NIEVE                             Aportaciones                                                                                            NIEVE                             Aportaciones
+                                                                                                                                                                                                                         Programa ERHIN
+
+                                   EVOLUCIÓN DE LA RESERVA DE NIEVE Y DE LAS APORTACIONES EN LAS SUBCUENCAS NIVALES DE
+                                       LAS VERTIENTES CANTÁBRICA Y PIRENAICA DE LA DEMARCACIÓN HIDROGRÁFICA DEL EBRO
+                                                                                            Fecha del informe: 07/12/2026
+
+TOTAL ÉSERA EN E. DE BARASONA                                                                                                                            TOTAL
+                                                                                                                                                          GARONA EN BOSSOST
+
+                                                           RESERVA DE NIEVE                                            1,5 hm³                                                                                    RESERVA DE NIEVE                                  27,5 hm³
+                             140                                                                                                                                                       350
+                                                                   6     7                                                                                                                                               6        7
+                                                                   5     6                                                                                                                                               5        6
+                             120                                                                                                                                                       300
+
+
+                             100                                                                                                                                                       250
+
+
+
+
+                                                                                                                                                            hm³ equivalente de agua
+   hm³ equivalente de agua
+                             80                                                                                                                                                        200
+
+
+                             60                                                                                                                                                        150
+
+
+                             40                                                                                                                                                        100
+
+
+                             20                                                                                                                                                            50
+
+
+                               0                                                                                                                                                            0
+                                   Oct         Nov         Dic         Ene         Feb      Mar       Abr      May      Jun     Jul    Ago   Sep                                                Oct    Nov         Dic      Ene       Feb    Mar      Abr     May   Jun    Jul   Ago   Sep
+
+
+                                                             APORTACIONES CONTROLADAS                                                                                                                              APORTACIONES CONTROLADAS
+                                  800                                                                                                                                                      600
+
+                                  700
+                                                                                                                                                                                           500
+
+
+
+
+hm³ acumulados a origen                                                                                                                                 hm³ acumulados a origen
+                                  600
+                                                                                                                                                                                           400
+                                  500
+
+                                  400                                                                                                                                                      300
+
+                                  300
+                                                                                                                                                                                           200
+                                  200
+                                                                                                                                                                                           100
+                                  100
+
+                                    0                                                                                                                                                        0
+                                         Oct         Nov         Dic         Ene      Feb     Mar       Abr     May      Jun     Jul   Ago   Sep                                                 Oct       Nov     Dic      Ene       Feb    Mar      Abr     May   Jun    Jul   Ago   Sep
+                                                      Promedio últimos 5 años                                          Año 2025 /26                                                                              Promedio últimos 5 años                            Año 2025 /26
+                                                      Año 2026 /27                                                     Previsión                                                                                 Año 2026 /27                                       Previsión
+
+
+                                                                       PREVISIONES PRÓXIMOS 7 DÍAS                                                                                                                       PREVISIONES PRÓXIMOS 7 DÍAS
+                              2                                                                                                                                                       4
+
+
+                                                                                                                                                                                      2
+            hm³               0                                                                                                                                     hm³
+                                                                                                                                                                                      0
+
+
+                             -2                                                                                                                                                       -2
+                                     08/12/26              09/12/26                10/12/26         11/12/26         12/12/26     13/12/26   14/12/26                                           08/12/26         09/12/26         10/12/26         11/12/26     12/12/26    13/12/26   14/12/26
+
+                                                                         NIEVE                                  Aportaciones                                                                                                NIEVE                             Aportaciones
+                                                                                                                                                                                                                       Programa ERHIN
+
+                                        EVOLUCIÓN DE LA RESERVA DE NIEVE Y DE LAS APORTACIONES EN LAS SUBCUENCAS NIVALES DE
+                                            LAS VERTIENTES CANTÁBRICA Y PIRENAICA DE LA DEMARCACIÓN HIDROGRÁFICA DEL EBRO
+                                                                                               Fecha del informe: 07/12/2026
+
+TOTAL GARONA EN TORÁN                                                                                                                                     TOTAL
+                                                                                                                                                           NOGUERA RIBAGORZANA EN PONT DE SUERT
+
+                                                                RESERVA DE NIEVE                                            1,0 hm³                                                                       RESERVA DE NIEVE                                          10,3 hm³
+                               60                                                                                                                                                    300
+                                                                        6     7                                                                                                                                          6       7
+                                                                        5     6                                                                                                                                          5       6
+
+                               50                                                                                                                                                    250
+
+
+
+
+hm³ equivalente de agua                                                                                                                                   hm³ equivalente de agua
+                               40                                                                                                                                                    200
+
+
+
+                               30                                                                                                                                                    150
+
+
+
+                               20                                                                                                                                                    100
+
+
+
+                               10                                                                                                                                                        50
+
+
+
+                                    0                                                                                                                                                    0
+                                        Oct         Nov         Dic         Ene      Feb       Mar       Abr      May       Jun    Jul   Ago   Sep                                            Oct       Nov      Dic       Ene       Feb    Mar      Abr     May    Jun    Jul   Ago   Sep
+
+
+                                                                 APORTACIONES CONTROLADAS                                                                                                                        APORTACIONES CONTROLADAS
+                                    120                                                                                                                                                  450
+
+                                                                                                                                                                                         400
+                                    100
+                                                                                                                                                                                         350
+
+
+
+
+     hm³ acumulados a origen                                                                                                                              hm³ acumulados a origen
+                                        80                                                                                                                                               300
+
+                                                                                                                                                                                         250
+                                        60
+                                                                                                                                                                                         200
+
+                                        40                                                                                                                                               150
+
+                                                                                                                                                                                         100
+                                        20
+                                                                                                                                                                                          50
+
+                                         0                                                                                                                                                    0
+                                              Oct         Nov         Dic     Ene      Feb       Mar       Abr     May      Jun    Jul   Ago   Sep                                                Oct     Nov      Dic       Ene      Feb    Mar      Abr     May    Jun   Jul   Ago   Sep
+                                                                Promedio últimos 5 años                                  Año 2025 /26                                                                         Promedio últimos 5 años                               Año 2025 /26
+                                                                Año 2026 /27                                             Previsión                                                                            Año 2026 /27                                          Previsión
+
+                                                                            PREVISIONES PRÓXIMOS 7 DÍAS                                                                                                            PREVISIONES PRÓXIMOS 7 DÍAS
+                               2                                                                                                                                                    2
+
+
+
+          hm³                  0                                                                                                                               hm³                  0
+
+
+
+                               -2                                                                                                                                                   -2
+                                         08/12/26               09/12/26            10/12/26           11/12/26         12/12/26    13/12/26   14/12/26                                       08/12/26          09/12/26         10/12/26         11/12/26     12/12/26     13/12/26   14/12/26
+
+                                                                             NIEVE                                Aportaciones                                                                                             NIEVE                             Aportaciones
+                                                                                                                                                                                                                             Programa ERHIN
+
+                                      EVOLUCIÓN DE LA RESERVA DE NIEVE Y DE LAS APORTACIONES EN LAS SUBCUENCAS NIVALES DE
+                                          LAS VERTIENTES CANTÁBRICA Y PIRENAICA DE LA DEMARCACIÓN HIDROGRÁFICA DEL EBRO
+                                                                                                  Fecha del informe: 07/12/2026
+
+TOTAL NOGUERA PALLARESA EN E. DE TALARN                                                                                                                         TOTAL
+                                                                                                                                                                 VALIRA EN SEO D´URGEL
+
+                                                             RESERVA DE NIEVE                                                  39,2 hm³                                                                               RESERVA DE NIEVE                                         10,8 hm³
+                                 600                                                                                                                                                       180
+                                                                          6     7                                                                                                                                            6        7
+                                                                          5     6                                                                                                                                            5        6
+                                                                                                                                                                                           160
+                                 500
+                                                                                                                                                                                           140
+
+
+
+
+                                                                                                                                                                hm³ equivalente de agua
+                                 400                                                                                                                                                       120
+
+
+
+
+hm³ equivalente de agua
+                                                                                                                                                                                           100
+                                 300
+                                                                                                                                                                                               80
+
+                                 200                                                                                                                                                           60
+
+                                                                                                                                                                                               40
+                                 100
+                                                                                                                                                                                               20
+
+                                      0                                                                                                                                                         0
+                                          Oct         Nov         Dic         Ene         Feb         Mar     Abr      May      Jun     Jul    Ago   Sep                                            Oct     Nov       Dic       Ene       Feb     Mar      Abr     May   Jun    Jul   Ago   Sep
+
+
+                                                                  APORTACIONES CONTROLADAS                                                                                                                            APORTACIONES CONTROLADAS
+                                     1.200                                                                                                                                                     350
+
+
+                                                                                                                                                                                               300
+                                     1.000
+
+
+
+
+       hm³ acumulados a origen                                                                                                                                  hm³ acumulados a origen
+                                                                                                                                                                                               250
+                                      800
+
+                                                                                                                                                                                               200
+                                      600
+                                                                                                                                                                                               150
+
+                                      400
+                                                                                                                                                                                               100
+
+                                      200
+                                                                                                                                                                                                50
+
+
+                                           0                                                                                                                                                     0
+                                                Oct         Nov         Dic         Ene         Feb     Mar     Abr      May      Jun    Jul   Ago   Sep                                              Oct      Nov     Dic       Ene      Feb     Mar      Abr     May   Jun    Jul   Ago   Sep
+                                                              Promedio últimos 5 años                                          Año 2025 /26                                                                                                     Promedio últimos 5 años
+                                                              Año 2026 /27                                                     Previsión                                                                                                        Año 2025 /26
+
+
+                                                                   PREVISIONES PRÓXIMOS 7 DÍAS                                                                                                                         PREVISIONES PRÓXIMOS 7 DÍAS
+                                 6                                                                                                                                                        4
+
+                                 4
+                                                                                                                                                                                          2
+           hm³                   2                                                                                                                                           hm³
+                                                                                                                                                                                          0
+                                 0
+
+                                 -2                                                                                                                                                       -2
+                                          08/12/26            09/12/26                10/12/26              11/12/26         12/12/26     13/12/26   14/12/26                                       08/12/26         09/12/26          10/12/26         11/12/26     12/12/26    13/12/26   14/12/26
+
+                                                                              NIEVE                                    Aportaciones                                                                                             NIEVE                              Aportaciones
+                                                                                                                                                             Programa ERHIN
+
+                                 EVOLUCIÓN DE LA RESERVA DE NIEVE Y DE LAS APORTACIONES EN LAS SUBCUENCAS NIVALES DE
+                                     LAS VERTIENTES CANTÁBRICA Y PIRENAICA DE LA DEMARCACIÓN HIDROGRÁFICA DEL EBRO
+                                                                                        Fecha del informe: 07/12/2026
+
+TOTAL                                                                                                                                                TOTAL
+
+                            SEGRE EN SEO D´URGEL
+                                                                   RESERVA DE NIEVE                                         6,5 hm³
+                            200
+                                                                   6    7
+                                                                   5    6
+                            180
+
+                            160
+
+
+
+
+  hm³ equivalente de agua
+                            140
+
+                            120
+
+                            100
+
+                             80
+
+                             60
+
+                             40
+
+                             20
+
+                                 0
+                                     Oct         Nov         Dic       Ene      Feb       Mar      Abr      May       Jun    Jul    Ago   Sep
+
+
+                                                              APORTACIONES CONTROLADAS
+                                 500
+
+                                 450
+
+                                 400
+
+
+
+
+hm³ acumulados a origen
+                                 350
+
+                                 300
+
+                                 250
+
+                                 200
+
+                                 150
+
+                                 100
+
+                                     50
+
+                                     0
+                                           Oct         Nov     Dic       Ene      Feb      Mar      Abr      May      Jun     Jul   Ago   Sep
+                                                       Promedio últimos 5 años                                      Año 2025 /26
+                                                       Año 2026 /27                                                 Previsión
+
+                                                                       PREVISIONES PRÓXIMOS 7 DÍAS
+                            2
+
+
+
+            hm³             0
+
+
+
+                            -2
+                                      08/12/26               09/12/26          10/12/26          11/12/26         12/12/26     13/12/26   14/12/26
+
+                                                                        NIEVE                               Aportaciones
+
