@@ -110,9 +110,11 @@
   var CP_MARGE = 300;          // cota de neu ≈ isoterma de 0 °C − 300 m
   var CP_PLUJA = 0.1;          // mm/h mínims per considerar que hi ha precipitació
   var cp = { zona: 0, alt: 2000, dades: null, graf: null, sat: {} };
-  function cpNeu(pr, iso, alt) {   // cm de neu d'una hora a l'altitud alt: sòlida del tot per sota de la cota, aiguaneu fins a la isoterma
+  // cm de neu d'una hora a l'altitud alt: pluja per sota de la cota de neu (isoterma − 300 m),
+  // neu del tot per sobre de la isoterma i barreja entremig
+  function cpNeu(pr, iso, alt) {
     if (!pr || iso == null) { return 0; }
-    var f = Math.max(0, Math.min(1, (iso - alt) / CP_MARGE));
+    var f = Math.max(0, Math.min(1, (alt - (iso - CP_MARGE)) / CP_MARGE));
     return pr * f;
   }
   function cpDies(z) {   // resum diari d'una zona

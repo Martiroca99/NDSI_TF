@@ -1285,5 +1285,8 @@
  "Càlcul automàtic setmanal amb Google Earth Engine (xifres calculades sobre una graella de 30 m; el mapa es dibuixa a 20 m. Només dies amb almenys un 50 % de l'àrea visible). La cota de neu només es mostra quan hi ha almenys un 2 % de superfície nevada i l'ajust té R² ≥ 0,7. Darrera actualització: 2026-12-10 06:00 UTC.": "Automatic weekly calculation with Google Earth Engine (figures computed on a 30 m grid; the map is drawn at 20 m. Only days with at least 50 % of the area visible). The snow line is only shown when at least 2 % of the area is snow-covered and the fit has R² ≥ 0,7. Last update: 2026-12-10 06:00 UTC.",
  "Massa aviat per comparar: en aquesta data normalment hi ha molt poca neu": "Too early to compare: there is normally very little snow on this date",
  "Aquesta temporada encara no hi ha cap estimació d'alta resolució per franja de cota. ": "There is no high-resolution estimate by elevation band for this season yet. ",
- "Mostra la de la temporada 2025-26": "Show the 2025-26 season"
+ "Mostra la de la temporada 2025-26": "Show the 2025-26 season",
+ "Avui al Pirineu": "Today in the Pyrenees",
+ "🥾 Planifica una sortida": "🥾 Plan an outing",
+ "📍 On hi ha neu, lloc a lloc": "📍 Where the snow is, place by place"
 }

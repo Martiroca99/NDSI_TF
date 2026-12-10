@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=bfeedc14"></script>
+  <script src="i18n/es.js?v=3a4526fc"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La nieve en cifras · Nieve en el Pirineo de Cataluña cada semana</title>
@@ -37,7 +37,7 @@
   <meta name="apple-mobile-web-app-title" content="Nieve en cifras">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=26">
+  <link rel="stylesheet" href="estil.css?v=27">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/">
@@ -126,6 +126,13 @@
     <label>Zona: <select id="sel-zona"></select></label>
   </div>
   <div class="avis" id="avis-exemple" hidden></div>
+  <div class="resposta-dia" id="resposta-dia" hidden>
+    <h3>Hoy en el Pirineo</h3>
+    <p class="rd-l" id="rd-cota" hidden><span class="rd-ic" aria-hidden="true">🏔</span><span class="rd-t"></span></p>
+    <p class="rd-l" id="rd-allaus" hidden><span class="rd-ic" aria-hidden="true">⚠️</span><span class="rd-t"></span></p>
+    <p class="rd-l" id="rd-previsio" hidden><span class="rd-ic" aria-hidden="true">🌨</span><span class="rd-t"></span></p>
+    <div class="rd-accions"><a class="rd-boto" href="es/muntanya.html#ruta">🥾 Planifica una salida</a><a class="rd-boto" href="es/muntanya.html#avui">📍 Dónde hay nieve, lugar a lugar</a></div>
+  </div>
   <div class="estat">
     <div class="xifra"><span class="etiqueta">Última imagen válida</span><span class="valor" id="e-data">–</span><span class="detall" id="e-vis"></span></div>
     <div class="xifra"><span class="etiqueta">Superficie nevada estimada</span><span class="valor" id="e-sup">–</span><span class="detall" id="e-pct"></span></div>
@@ -1423,5 +1430,6 @@
 </script>
 <script src="observacio.js?v=4"></script>
 <script src="timelapse.js?v=1" defer></script>
+<script src="resposta.js?v=1" defer></script>
 </body>
 </html>

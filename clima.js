@@ -185,7 +185,7 @@
     if (enCurs && iu >= 0) {
       var d = dataIdx(t, iu), v = mz.total[iu], m = climaDia(cl && cl.mitjana, d);
       document.getElementById('k-sup').innerHTML = num(v * area / 100) + '<span class="unitat">km²</span>';
-      document.getElementById('k-sup-d').textContent = num(v) + ' % de la zona el ' + dataCurta(d) + (m ? ' · ' + num(100 * v / m) + ' % del normal (MODIS)' : '');
+      document.getElementById('k-sup-d').textContent = num(v) + ' % de la zona el ' + dataCurta(d) + (m ? ' · ' + num(100 * v / m) + ' % del normal de 25 anys (MODIS)' : '');
     } else {
       document.getElementById('k-sup').innerHTML = num(ind.sup_max_km2) + '<span class="unitat">km²</span>';
       document.getElementById('k-sup-d').textContent = ind.data_max ? 'màxim de la temporada, el ' + dataLlarga(ind.data_max) : '';
