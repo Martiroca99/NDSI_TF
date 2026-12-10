@@ -3,10 +3,14 @@ name: Actualitza el mantell nival
 on:
   schedule:
     - cron: '7 6 * * 1'        # cada dilluns a les 06:07 UTC (07:07 a Catalunya a l'hivern; minut no rodó perquè GitHub no se'l salti)
-  push:                        # també quan es canvia l'script o aquest fitxer
+  push:                        # també quan es canvien els scripts que fa servir aquest workflow (no tots: cada execució gasta quota d'Earth Engine)
     branches: [main]
     paths:
-      - 'scripts/**'
+      - 'scripts/actualitza_neu.py'
+      - 'scripts/portada.py'
+      - 'scripts/timelapse_ara.py'
+      - 'scripts/fusio.py'
+      - 'scripts/cronica.py'
       - '.github/workflows/actualitza.yml'
   workflow_dispatch:
     inputs:
