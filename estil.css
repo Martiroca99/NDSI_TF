@@ -1029,3 +1029,25 @@ h2 .boto-ajuda { width: 22px; height: 22px; margin-left: 10px; font-size: 13px; 
 .fu-any.buit { opacity: .6; font-style: italic; }
 .m-fusio a { margin-left: .3rem; white-space: nowrap; color: var(--neu); }
 @media (max-width: 600px) { .fu-lloc { height: 320px; } .fu-any { min-width: 4.8rem; } }
+
+/* ---------- Crònica setmanal (cronica.html) ---------- */
+.cr-article { background: linear-gradient(var(--targeta-a), var(--targeta-b)); border: 1px solid var(--targeta-vora); border-radius: 14px; padding: 1.4rem 1.6rem; margin: 1.2rem 0 2rem; }
+.cr-data { margin: 0; font-size: .85rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--suau); }
+.cr-titol { margin: .3rem 0 .9rem; font-size: 1.6rem; line-height: 1.25; }
+.cr-titol::after { display: none; }
+.cr-cos p { font-size: 1.05rem; line-height: 1.6; margin: 0 0 .8rem; }
+.cr-grafic { margin: 1rem 0; }
+.cr-lloc { height: 240px; }
+.cr-nav { display: flex; justify-content: space-between; gap: .5rem; margin-top: .6rem; }
+.cr-nav #cr-seg { margin-left: auto; }
+.cr-mes { font-size: .9rem; color: var(--suau); margin: 1rem 0 0; }
+.cr-mes a, .cr-arxiu a { color: var(--neu); }
+.cr-arxiu { list-style: none; padding: 0; margin: .5rem 0 2rem; }
+.cr-arxiu li { border-bottom: 1px solid var(--targeta-vora); }
+.cr-arxiu a { display: block; padding: .55rem .2rem; text-decoration: none; }
+.cr-arxiu a:hover, .cr-arxiu a.actiu { background: rgba(31, 111, 235, .07); }
+.cr-arxiu a.actiu { font-weight: 600; }
+.cr-arxiu-data { display: inline-block; min-width: 11rem; color: var(--suau); font-size: .9rem; }
+.cr-rss { display: flex; flex-wrap: wrap; gap: .5rem; }
+.cr-rss a.m-comparteix { text-decoration: none; }
+@media (max-width: 600px) { .cr-article { padding: 1rem; } .cr-titol { font-size: 1.3rem; } .cr-arxiu-data { display: block; min-width: 0; } .cr-lloc { height: 200px; } }

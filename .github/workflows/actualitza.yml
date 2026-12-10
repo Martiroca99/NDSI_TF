@@ -55,6 +55,8 @@ jobs:
               python scripts/actualitza_neu.py
             fi
             python scripts/fusio.py || echo "::warning::No s'ha pogut calcular dades/fusio.json"
+            python scripts/cronica.py || echo "::warning::No s'ha pogut escriure la crònica setmanal"
+            git add cronica.xml
             git add dades/
             if git diff --cached --quiet; then echo "Cap canvi."; exit 0; fi
             git commit -q -m "Dades de neu actualitzades ($(date -u +%Y-%m-%d))"

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=29b96639"></script>
+  <script src="i18n/en.js?v=def81256"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snow in Numbers · Snow in the Catalan Pyrenees every week</title>
@@ -37,7 +37,7 @@
   <meta name="apple-mobile-web-app-title" content="Snow in Numbers">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=29">
+  <link rel="stylesheet" href="estil.css?v=30">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/">
@@ -96,6 +96,7 @@
         <a class="pag" href="en/clima.html">Climate and trends</a>
         <a class="pag" href="en/muntanya.html">In the mountains</a>
         <a class="pag" href="en/hidrologia.html">Snow hydrology</a>
+        <a class="pag" href="en/cronica.html">Chronicle</a>
         <a class="pag" href="en/com-funciona.html">How it works</a>
         <a class="pag" href="en/validacio.html">Validation</a>
         <a class="pag" href="en/sobre.html">About</a>
@@ -344,6 +345,12 @@
     <span class="fletxa-pagina" aria-hidden="true">→</span>
   </a>
 
+  <a class="enllac-pagina revela" href="en/cronica.html">
+    <strong>Weekly chronicle</strong>
+    <span>How the week went for snow, told in four sentences every Monday. Also via RSS.</span>
+    <span class="fletxa-pagina" aria-hidden="true">→</span>
+  </a>
+
   <a class="enllac-pagina revela" href="en/hidrologia.html">
     <strong>Snow hydrology</strong>
     <span>Snow as a water reserve: snow water equivalent, melt, basins and reservoirs.</span>
@@ -366,7 +373,7 @@
 </main>
 
 <footer data-dades="dades/actual.json" data-camp="actualitzat">
-  <a href="en/sobre.html" rel="author">Martí Roca Camps</a> · <span id="any"></span> · <a href="en/clima.html">Climate and trends</a> · <a href="en/muntanya.html">In the mountains</a> · <a href="en/hidrologia.html">Snow hydrology</a> · <a href="en/com-funciona.html">How it works</a> · <a href="en/com-funciona.html#dades">Data and credits</a> · <a href="en/com-funciona.html#descarrega">Download the data (CSV)</a> · <a href="en/sobre.html">About</a> · Viewer built with <a href="https://earthengine.google.com/" target="_blank" rel="noopener">Google Earth Engine</a>
+  <a href="en/sobre.html" rel="author">Martí Roca Camps</a> · <span id="any"></span> · <a href="en/clima.html">Climate and trends</a> · <a href="en/muntanya.html">In the mountains</a> · <a href="en/hidrologia.html">Snow hydrology</a> · <a href="en/cronica.html">Weekly chronicle</a> · <a href="en/com-funciona.html">How it works</a> · <a href="en/com-funciona.html#dades">Data and credits</a> · <a href="en/com-funciona.html#descarrega">Download the data (CSV)</a> · <a href="en/sobre.html">About</a> · Viewer built with <a href="https://earthengine.google.com/" target="_blank" rel="noopener">Google Earth Engine</a>
   <p class="peu-llicencia">Data updated on <time id="dades-act">…</time> · Data and maps licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en" rel="license noopener" target="_blank">CC BY-NC 4.0</a> · Sources: Copernicus Sentinel-2 (ESA), NASA MODIS, ECMWF ERA5-Land, Meteocat (XEMA) and ICGC · <a href="en/sobre.html#citar">How to cite</a></p>
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
