@@ -110,6 +110,8 @@ def main():
     # Es treu el fotograma «ara» que hi hagués (es torna a fer a sota si encara cal)
     for clau, fotos in idx.get('temporades', {}).items():
         idx['temporades'][clau] = [f for f in fotos if not f.get('ara')]
+        for f in idx['temporades'][clau]:
+            f.pop('amaga', None)
     vells = set(glob.glob(os.path.join(DIR, '*', 'ara_*.png')))
 
     fotos = idx.get('temporades', {}).get(any_) or []
@@ -118,15 +120,19 @@ def main():
         motiu = 'no hi ha capa de neu del mapa'
     elif not fotos:
         motiu = 'encara no hi ha fotogrames setmanals d\'aquesta temporada'
-    elif data <= fotos[-1]['d']:
-        motiu = 'el darrer fotograma setmanal (%s) ja és igual o posterior a la darrera imatge (%s)' % (fotos[-1]['d'], data)
     elif not mateixos_limits(mapa.get('limits'), idx.get('limits')):
         motiu = 'la capa del mapa i el timelapse no tenen els mateixos límits'
 
     if motiu is None:
         mida = tuple(idx['mida'])
-        f_ant = os.path.join(ARREL, fotos[-1]['f'])
-        anterior = Image.open(f_ant) if os.path.exists(f_ant) else None
+        # Perquè el timelapse acabi sempre amb la mateixa imatge que la targeta i «Abans i ara», els fotogrames
+        # setmanals del mateix dia o posteriors a la darrera imatge no es mostren (tornen quan hi ha imatge nova).
+        for f in fotos:
+            if f['d'] >= data:
+                f['amaga'] = True
+        abans = [f for f in fotos if not f.get('amaga')]
+        f_ant = os.path.join(ARREL, abans[-1]['f']) if abans else ''
+        anterior = Image.open(f_ant) if f_ant and os.path.exists(f_ant) else None
         im = fotograma(Image.open(os.path.join(ARREL, f_capa)), anterior, mida)
         rel = 'dades/timelapse/%s/ara_%s.png' % (any_, data)
         desa_paleta(im, os.path.join(ARREL, rel))
@@ -136,7 +142,7 @@ def main():
         fotos.append({'d': data, 'f': rel, 'm': actual.get('m'), 'ara': True,
                       'neu_ha': zona.get('neu_est_ha', zona.get('neu_obs_ha')),
                       'vist': round(vis / 100, 3) if isinstance(vis, (int, float)) else None})
-        idx['temporades'][any_] = fotos
+        idx['temporades'][any_] = sorted(fotos, key=lambda f: (f['d'], bool(f.get('ara'))))
         print('Fotograma «ara» del timelapse: %s · neu %s ha.' % (data, fotos[-1]['neu_ha']))
     else:
         print('Sense fotograma «ara»: %s.' % motiu)

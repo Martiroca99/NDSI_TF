@@ -74,7 +74,7 @@
 
   function triaTemporada(a) {
     atura();
-    fotos = (idx.temporades[a] || []).filter(function (f) { return f.f; });
+    fotos = (idx.temporades[a] || []).filter(function (f) { return f.f && !f.amaga; });
     llis.max = Math.max(0, fotos.length - 1);
     llis.disabled = fotos.length < 2; boto.disabled = fotos.length < 2;
     el('tl-ini').textContent = fotos.length ? dataText(fotos[0].d) : '';
