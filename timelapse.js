@@ -38,6 +38,7 @@
     llis.value = i;
     var f = fotos[i], torn = ++demanat;
     el('tl-data').textContent = dataText(f.d, true);
+    el('tl-ara').hidden = !f.ara;     // darrer fotograma: la darrera imatge (la de la targeta i «Abans i ara»)
     el('tl-xifra').textContent = f.neu_ha != null ? '· ' + km2(f.neu_ha) + ' km² amb neu' : '';
     var lent = setTimeout(function () { if (torn === demanat) { el('tl-carrega').hidden = false; } }, 250);
     carrega(f.f).then(function () {
