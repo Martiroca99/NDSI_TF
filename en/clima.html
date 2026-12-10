@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=5725e6ca"></script>
+  <script src="i18n/en.js?v=d00c9505"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Climate and trends · Snow in Numbers</title>
@@ -33,7 +33,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Snow in Numbers">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="estil.css?v=34">
+  <link rel="stylesheet" href="estil.css?v=35">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/clima.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/clima.html">
@@ -139,9 +139,9 @@
 
 <section class="dades revela" id="aigua">
   <h2>Water in the snow</h2>
-  <p class="intro-clima">Snow water equivalent (SWE) is the water you would get if all the snow melted. It is the reserve that will feed rivers and reservoirs in spring. It comes from the Copernicus ERA5-Land reanalysis (≈ 9 km).</p>
+  <p class="intro-clima">Snow water equivalent (SWE) is the water you would get if all the snow melted. It is the reserve that will feed rivers and reservoirs in spring. It comes from the Copernicus ERA5-Land model (≈ 9 km), which underestimates the volume: it is useful for comparing seasons. The best estimate of the current volume is on <a href="en/hidrologia.html">Snow hydrology</a>.</p>
   <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3>Water stored in the snow (hm³)</h3><div class="ajuda" id="aj-swe" hidden><p><b>What it shows.</b> The water stored in the snow (SWE) over the whole zone, in cubic hectometres, according to the ERA5-Land reanalysis.</p><p><b>How to read it.</b> It rises when it snows and falls as the snow melts. Compared with the average, it tells whether there is more or less water in reserve than usual. 1 hm³ is a billion litres.</p><p><b>Caveat.</b> ERA5-Land has cells of about 9 km and falls short in the mountains: use it to compare seasons, not as an exact figure. Snow hydrology has a high-resolution estimate.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-swe">More in the glossary →</a></p></div></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>Water stored in the snow according to the ERA5-Land model (hm³)</h3><div class="ajuda" id="aj-swe" hidden><p><b>What it shows.</b> The water stored in the snow (SWE) over the whole zone, in cubic hectometres, according to the ERA5-Land reanalysis.</p><p><b>How to read it.</b> It rises when it snows and falls as the snow melts. Compared with the average, it tells whether there is more or less water in reserve than usual. 1 hm³ is a billion litres.</p><p><b>Caveat.</b> ERA5-Land has cells of about 9 km and falls short in the mountains: use it to compare seasons, not as an exact figure. Snow hydrology has a high-resolution estimate.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-swe">More in the glossary →</a></p></div></div>
       <div class="lloc"><canvas id="g-swe"></canvas></div><p class="nota-grafic" id="t-swe"></p></div>
     <div class="grafic ample"><div class="cap-grafic"><h3>Snowfall and melt (mm of water per day)</h3></div>
       <div class="lloc"><canvas id="g-bal"></canvas></div>
