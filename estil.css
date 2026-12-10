@@ -972,6 +972,19 @@ h2 .boto-ajuda { width: 22px; height: 22px; margin-left: 10px; font-size: 13px; 
 .targetes-v > .targeta:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .m-bpa a, p.carregant a { color: var(--neu); }
 
+/* Portada: «Avui al Pirineu», la resposta del dia (resposta.js) */
+.resposta-dia { margin: 14px 0 12px; padding: 16px 20px 14px; border-radius: 14px; border: 1px solid var(--targeta-vora); background: linear-gradient(135deg, var(--targeta-a), var(--targeta-b, var(--targeta-a))); box-shadow: var(--ombra-targeta); }
+.resposta-dia h3 { margin: 0 0 8px; font-size: 1.15rem; letter-spacing: -.01em; }
+.rd-l { display: flex; gap: 10px; align-items: baseline; margin: 6px 0; font-size: 1.02rem; line-height: 1.45; }
+.rd-ic { flex: none; width: 1.4em; text-align: center; }
+.rd-t a { color: var(--neu); font-weight: 600; white-space: nowrap; }
+.rd-d { color: var(--suau); font-size: .9rem; }
+.rd-grau { display: inline-grid; place-items: center; width: 1.45em; height: 1.45em; border-radius: 6px; font-style: normal; font-weight: 700; font-size: .85em; color: #111; vertical-align: .05em; }
+.rd-accions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.rd-boto { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--neu); color: var(--neu); font-weight: 600; font-size: .92rem; text-decoration: none; transition: background .2s, color .2s; }
+.rd-boto:hover, .rd-boto:focus-visible { background: var(--neu); color: #fff; }
+@media (max-width: 700px) { .resposta-dia { padding: 14px 14px 12px; } .rd-l { font-size: .96rem; } }
+
 /* A la muntanya: Planifica la sortida (ruta.js) */
 .ruta-entrada { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
 .ruta-deixa { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 2px dashed var(--targeta-vora); border-radius: 12px; cursor: pointer; background: var(--targeta-a); transition: border-color .2s, background .2s; }
