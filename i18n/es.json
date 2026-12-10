@@ -1397,5 +1397,19 @@
  "Ja està: els avisos t'arribaran al mòbil, i si en toques un s'obre la pàgina amb el detall.": "Ya está: los avisos te llegarán al móvil, y si tocas uno se abre la página con el detalle.",
  "🔔 Rep-los també al navegador": "🔔 Recíbelos también en el navegador",
  "Últims avisos": "Últimos avisos",
- "🔔 Vols saber quan puja el perill d'allaus o quan ve una nevada? <a href=\"cronica.html#avisos\">Avisa'm al mòbil →</a>": "🔔 ¿Quieres saber cuándo sube el peligro de aludes o cuándo llega una nevada? <a href=\"cronica.html#avisos\">Avísame en el móvil →</a>"
+ "🔔 Vols saber quan puja el perill d'allaus o quan ve una nevada? <a href=\"cronica.html#avisos\">Avisa'm al mòbil →</a>": "🔔 ¿Quieres saber cuándo sube el peligro de aludes o cuándo llega una nevada? <a href=\"cronica.html#avisos\">Avísame en el móvil →</a>",
+ "Clapes de neu": "Manchas de nieve",
+ "Núvol: avui no es veu": "Nube: hoy no se ve",
+ "satèl·lit": "satélite",
+ "Pendent 32°": "Pendiente 32°",
+ "Pla (pendent 2°)": "Llano (pendiente 2°)",
+ "Terreny de 34° a tocar: pot fer allaus": "Terreno de 34° al lado: puede haber aludes",
+ "Fora del relleu d'alta muntanya (sense altitud)": "Fuera del relieve de alta montaña (sin altitud)",
+ "Fora del mapa de neu": "Fuera del mapa de nieve",
+ "A la zona, a aquesta altitud i orientació, hi ha neu al 45 % del terreny": "En la zona, a esta altitud y orientación, hay nieve en el 45 % del terreno",
+ "A la zona, a aquesta altitud, hi ha neu al 45 % del terreny": "En la zona, a esta altitud, hay nieve en el 45 % del terreno",
+ "Fitxa de la zona →": "Ficha de la zona →",
+ "Fitxa completa del punt →": "Ficha completa del punto →",
+ "No s'ha pogut calcular": "No se ha podido calcular",
+ "Arrossega per moure't i fes servir + / − per apropar-te. Toca qualsevol punt per saber-ne l'altitud, el pendent, l'orientació i si avui hi ha neu, i des d'allà obre la fitxa de la zona. Amb el botó de capes (a dalt a la dreta) pots canviar el fons, afegir la imatge del satèl·lit i ajustar-ne la transparència.": "Arrastra para moverte y usa + / − para acercarte. Toca cualquier punto para saber su altitud, pendiente, orientación y si hoy hay nieve, y desde allí abre la ficha de la zona. Con el botón de capas (arriba a la derecha) puedes cambiar el fondo, añadir la imagen del satélite y ajustar su transparencia."
 }

@@ -252,9 +252,11 @@
     var i = y * w + x, a = alt[i];
     if (a < 0) { L.popup().setLatLng(ll).setContent('Fora de les zones del simulador').openOn(mapa); return; }
     var o = ori[i], c = cotes()[o], z = zones.features[zon[i] - 1];
+    var sim = a >= c ? '❄ Amb aquesta cota, hi hauria neu' : 'Amb aquesta cota, sense neu (cal baixar ' + nf(Math.ceil((c - a) / 10) * 10) + ' m més)';
+    // Amb punt.js: altitud, pendent i neu real d'avui al punt (relleu de 30 m), més la simulació
+    if (window.Punt) { window.Punt.popup(mapa, ll, { extra: '<span class="punt-sim">' + sim + '</span>' }); return; }
     var t = '<b>≈ ' + nf(Math.round(a / 10) * 10) + ' m</b>' + (o === 1 ? ' · obaga' : o === 2 ? ' · solana' : '') +
-      (z ? '<br>' + z.properties.nom : '') +
-      '<br>' + (a >= c ? '❄ Amb aquesta cota, hi hauria neu' : 'Amb aquesta cota, sense neu (cal baixar ' + nf(Math.ceil((c - a) / 10) * 10) + ' m més)');
+      (z ? '<br>' + z.properties.nom : '') + '<br>' + sim;
     L.popup().setLatLng(ll).setContent(t).openOn(mapa);
   }
 

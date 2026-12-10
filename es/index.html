@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=28b428cd"></script>
+  <script src="i18n/es.js?v=c4b375a8"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La nieve en cifras · Nieve en el Pirineo de Cataluña cada semana</title>
@@ -37,7 +37,7 @@
   <meta name="apple-mobile-web-app-title" content="Nieve en cifras">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=31">
+  <link rel="stylesheet" href="estil.css?v=32">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/">
@@ -173,7 +173,7 @@
     <a id="mapa-enllac" target="_blank" rel="noopener"><img id="mapa-img" alt="Mapa de la nieve detectada en la última imagen de satélite" loading="lazy"></a>
     <figcaption><b>Mapa de nieve · <span id="mapa-data"></span></b>
       <span class="llegenda-mapa"><i class="m-neu"></i> nieve detectada <span><i class="m-clapes"></i> manchas de nieve</span> <span><i class="m-dubte"></i> nube / posible nieve</span> <span><i class="m-fora"></i> <span id="mapa-fora">fuera del ámbito</span></span></span>
-      <span class="peu-mapa" id="mapa-ajuda" hidden>Arrastra para moverte y usa + / − para acercarte. Toca una zona para ver su ficha. Con el botón de capas (arriba a la derecha) puedes cambiar el fondo, añadir la imagen del satélite y ajustar su transparencia.</span>
+      <span class="peu-mapa" id="mapa-ajuda" hidden>Arrastra para moverte y usa + / − para acercarte. Toca cualquier punto para saber su altitud, pendiente, orientación y si hoy hay nieve, y desde allí abre la ficha de la zona. Con el botón de capas (arriba a la derecha) puedes cambiar el fondo, añadir la imagen del satélite y ajustar su transparencia.</span>
       <span class="peu-mapa" id="mapa-peu-estatic">Imagen Sentinel-2 en color real. Las nubes se ven blancas o grises pero no se cuentan como nieve.</span></figcaption>
   </figure>
   <div class="comp-bloc" id="comp-bloc" hidden>
@@ -382,6 +382,7 @@
 <script src="comu.js?v=16"></script>
 
 <script src="vendor/leaflet/leaflet.js"></script>
+<script src="punt.js?v=1"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script>
@@ -1162,6 +1163,13 @@
     L.control.scale({ imperial: false }).addTo(mapaL);
     mapaL.fitBounds(m.limits);
     mapaL.on('focus click', function () { mapaL.scrollWheelZoom.enable(); });
+    // Toca qualsevol punt: altitud, pendent, orientació i neu d'avui (punt.js). Al mòbil, des d'aquí s'obre la fitxa de la zona.
+    if (window.Punt) {
+      window.Punt.activa(mapaL, { zonaBoto: window.matchMedia('(min-width: 701px)').matches ? null : function (nom) {
+        var sel = document.getElementById('sel-zona');
+        if ([].some.call(sel.options, function (o) { return o.value === nom; })) { fitxaOberta = nom; sel.value = nom; pinta(); vesAFitxa(); }
+      } });
+    }
     mapaL.on('mouseout', function () { mapaL.scrollWheelZoom.disable(); });
     carrega('dades/zones.geojson').then(function (gj) {
       zonesGeo = gj;
@@ -1170,6 +1178,7 @@
         onEachFeature: function (f, capa) {
           capa.bindTooltip(netejaNom(f.properties.nom), { sticky: true });
           capa.on('click', function () {
+            if (!window.matchMedia('(min-width: 701px)').matches && window.Punt) { return; }   // al mòbil, primer la fitxa del punt
             var sel = document.getElementById('sel-zona');
             if ([].some.call(sel.options, function (o) { return o.value === f.properties.nom; })) { fitxaOberta = f.properties.nom; sel.value = f.properties.nom; pinta(); vesAFitxa(); }
           });

@@ -249,8 +249,18 @@
     });
   }
 
-  // Punt lliure: altitud, orientació i pendent amb 5 altituds d'Open-Meteo (MDE de 90 m)
+  // Punt lliure: altitud, orientació i pendent amb el relleu de 30 m del web (punt.js); fora d'aquest
+  // relleu (zones baixes), amb 5 altituds d'Open-Meteo (MDE de 90 m)
   function triaPunt(lat, lon) {
+    var nom = 'Punt ' + lat.toFixed(4) + ', ' + lon.toFixed(4);
+    $('m-cerca').value = '';
+    (window.Punt ? window.Punt.relleu(lat, lon) : Promise.resolve(null)).catch(function () { return null; }).then(function (r) {
+      if (!r || r.pend == null) { triaPuntMeteo(lat, lon); return; }
+      var or = r.pend < 4 ? null : ['N', 'E', 'S', 'O'][Math.round(r.az / 90) % 4];
+      mostra({ id: null, nom: nom, tipus: 'punt', lat: lat, lon: lon, alt: Math.round(r.alt), or: or, pendent: r.pend, az: r.az });
+    });
+  }
+  function triaPuntMeteo(lat, lon) {
     var d = 0.0012, lats = [lat, lat + d, lat - d, lat, lat], lons = [lon, lon, lon, lon + d / Math.cos(lat * Math.PI / 180), lon - d / Math.cos(lat * Math.PI / 180)];
     $('m-cerca').value = '';
     json(METEO + 'elevation?latitude=' + lats.map(function (x) { return x.toFixed(5); }).join(',') + '&longitude=' + lons.map(function (x) { return x.toFixed(5); }).join(','))
@@ -330,6 +340,7 @@
       if (actual.mapa && actual.mapa.capes) { capes['Neu detectada'] = capaNeu(actual.mapa).addTo(mapaLloc); }
       L.control.layers({ 'Topogràfic (ICGC)': topo, 'Topogràfic gris': gris, 'Ortofoto': orto }, capes, { collapsed: true }).addTo(mapaLloc);
       mapaLloc.capaLloc = L.layerGroup().addTo(mapaLloc);
+      if (window.Punt) { window.Punt.activa(mapaLloc); }
       $('f-data-mapa').textContent = actual.mapa ? dataCat(actual.mapa.data) : '–';
     }
     mapaLloc.capaLloc.clearLayers();
@@ -543,6 +554,7 @@
         .then(function () { setTimeout(function () { b.textContent = 'Copia l\'enllaç'; }, 2500); });
     });
   }
+  window.addEventListener('hashchange', function () { if (/^#punt=/.test(location.hash)) { obreHash(location.hash); } });
   function obreHash(h) {
     if (!h || h.length < 2) { return false; }
     var m = h.match(/^#punt=(-?[\d.]+),(-?[\d.]+)$/);
