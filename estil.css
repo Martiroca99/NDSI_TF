@@ -1149,3 +1149,32 @@ h2 .boto-ajuda { width: 22px; height: 22px; margin-left: 10px; font-size: 13px; 
 .camp-fitxa { margin: .1rem 0 .8rem; font-size: .92rem; }
 .camp-fitxa a { font-weight: 600; }
 .camp-lloc { color: var(--suau); }
+
+/* ===== Hidrologia entenedora: resposta de dalt, com llegir-la, fonts ===== */
+.resposta { margin: 14px 0 6px; padding: 16px 20px; border-radius: 14px; border-left: 5px solid #7c3aed;
+  background: linear-gradient(160deg, var(--targeta-a), var(--targeta-b)); border-top: 1px solid var(--targeta-vora);
+  border-right: 1px solid var(--targeta-vora); border-bottom: 1px solid var(--targeta-vora); }
+.resposta-cap { margin: 0 0 4px; font-size: .85rem; color: var(--suau); font-weight: 600; }
+.resposta-text { margin: 0; font-size: 1.22rem; line-height: 1.45; color: var(--text); font-weight: 500; }
+.resposta-text #r-quant { font-weight: 700; color: var(--xifra); }
+.xifra .detall span { display: inline; }
+.com-llegir { margin: 16px 0 4px; padding: 12px 18px; border-radius: 12px; border: 1px dashed var(--targeta-vora); }
+.com-llegir h3 { margin: 4px 0 6px; font-size: 1rem; }
+.com-llegir ul { margin: 0; padding-left: 1.1em; }
+.com-llegir li { margin: 6px 0; line-height: 1.5; font-size: .95rem; }
+.t-lila { color: #7c3aed; font-weight: 700; }
+.t-blau { color: var(--neu); font-weight: 700; }
+html[data-tema="fosc"] .t-lila { color: #b69cff; }
+@media (prefers-color-scheme: dark) { html:not([data-tema="clar"]) .t-lila { color: #b69cff; } }
+.fonts-taula td { vertical-align: top; }
+.fonts-taula small { color: var(--suau); }
+.m-detalls { margin-top: 12px; }
+.m-detalls > summary { cursor: pointer; color: var(--neu); font-weight: 600; padding: 6px 0; }
+.m-detalls[open] > summary { margin-bottom: 6px; }
+@media (max-width: 600px) {
+  .resposta { padding: 12px 14px; }
+  .resposta-text { font-size: 1.05rem; }
+}
+.fonts-taula td, .fonts-taula th { white-space: normal; }
+.fonts-taula tbody tr { cursor: default; }
+.taula td.ajusta small { color: var(--suau); }

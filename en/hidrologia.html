@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=5725e6ca"></script>
+  <script src="i18n/en.js?v=d00c9505"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snow hydrology · Snow in Numbers</title>
@@ -34,7 +34,7 @@
   <meta name="apple-mobile-web-app-title" content="Snow in Numbers">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=34">
+  <link rel="stylesheet" href="estil.css?v=35">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/hidrologia.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/hidrologia.html">
@@ -51,7 +51,7 @@
     <!-- idiomes:selector --><div class="idiomes" role="navigation" aria-label="Idioma · Language"><a href="hidrologia.html" hreflang="ca" lang="ca" title="Català">CA</a><a href="es/hidrologia.html" hreflang="es" lang="es" title="Español">ES</a><a href="en/hidrologia.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a></div><!-- /idiomes:selector -->
     <h1>Snow hydrology</h1>
     <p class="subtitol">Snow as the water reserve of the Pyrenees</p>
-    <p class="tecnic">Snow water equivalent (SWE) · anomaly and percentiles · mass balance · volume by basin · reservoirs</p>
+    <p class="tecnic">How much water the snow holds · whether it is a lot or a little · where it is · when it melts · compared with reservoirs</p>
     <nav>
       <div class="pagines" aria-label="Site pages">
         <a class="pag" href="en/">Snow in Numbers</a>
@@ -64,13 +64,13 @@
         <a class="pag" href="en/sobre.html">About</a>
       </div>
       <div class="seccions"><span class="et-seccions">On this page:</span>
-        <a href="en/hidrologia.html#reserva">Snow reserve</a>
-        <a href="en/hidrologia.html#corba">SWE evolution</a>
-        <a href="en/hidrologia.html#balanc">Mass balance</a>
-        <a href="en/hidrologia.html#conques">By basin</a>
-        <a href="en/hidrologia.html#historic">2000–present series</a>
+        <a href="en/hidrologia.html#reserva">How much water</a>
+        <a href="en/hidrologia.html#corba">A lot or a little?</a>
+        <a href="en/hidrologia.html#balanc">Fallen and melted</a>
+        <a href="en/hidrologia.html#conques">By zone and river</a>
+        <a href="en/hidrologia.html#historic">Past years</a>
         <a href="en/hidrologia.html#embassaments">Reservoirs</a>
-        <a href="en/hidrologia.html#metode">Method</a>
+        <a href="en/hidrologia.html#metode">How it is computed</a>
       </div>
     </nav>
   </div>
@@ -94,54 +94,69 @@
 </div>
 
 <section class="dades revela" id="reserva">
-  <h2>Snow reserve</h2>
+  <h2>How much water is in the snow now</h2>
   <div class="avis" id="h-avis" hidden></div>
-  <p class="intro-clima">The snow water equivalent (<abbr title="Snow Water Equivalent">SWE</abbr>) is the depth of water you would get by melting the whole snowpack. Multiplied by the area of the zone it gives the volume of water stored as snow: the reserve that will feed meltwater runoff in Pyrenean rivers in spring.</p>
+  <div class="resposta" id="h-resposta" aria-live="polite">
+    <p class="resposta-cap"><span id="r-zona"></span> · <span id="r-data"></span></p>
+    <p class="resposta-text"><span id="r-quant">Loading…</span> <span id="r-comp"></span></p>
+  </div>
   <div class="estat">
-    <div class="xifra"><span class="etiqueta">Volume of water in the snow (SWE)</span><span class="valor" id="k-vol">–</span><span class="detall" id="k-vol-d"></span></div>
-    <div class="xifra"><span class="etiqueta">Mean water depth</span><span class="valor" id="k-mm">–</span><span class="detall" id="k-mm-d"></span></div>
-    <div class="xifra"><span class="etiqueta">Relative to the 2000–2025 mean</span><span class="valor" id="k-anom">–</span><span class="detall" id="k-anom-d"></span></div>
-    <div class="xifra" id="k-alta-c" hidden><span class="etiqueta">High-resolution estimate (Sentinel-2 + stations)</span><span class="valor" id="k-alta">–</span><span class="detall" id="k-alta-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Water stored in the snow (best estimate)</span><span class="valor" id="k-alta">–</span><span class="detall" id="k-alta-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Compared with what is usual for this date</span><span class="valor" id="k-anom">–</span><span class="detall" id="k-anom-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Equivalent to</span><span class="valor" id="k-equiv">–</span><span class="detall" id="k-equiv-d"></span></div>
     <div class="xifra"><span class="etiqueta">Headwater reservoirs (Ter and Llobregat)</span><span class="valor" id="k-emb">–</span><span class="detall" id="k-emb-d"></span></div>
+  </div>
+  <div class="com-llegir">
+    <h3>How to read this page</h3>
+    <ul>
+      <li><b>Snow water (<abbr title="Snow Water Equivalent">SWE</abbr>).</b> The water you would get if all the snow melted at once. Given in hm³ (1 hm³ = one billion litres) or in mm of water depth (1 mm = 1 litre per m²).</li>
+      <li><b>Two sources, two questions.</b> <i>How much is there?</i> The <span class="t-lila">best estimate</span>: the Sentinel-2 satellite says where there is snow (at 50 m) and Meteocat's automatic stations say how deep it is. It is weekly and starts in 2021. <i>Is it a lot or a little?</i> The <span class="t-blau">ERA5-Land</span> weather model: it has daily data since 2000, but with 9 km cells it tends to underestimate the volume. That is why we only use it to compare one year with another.</li>
+      <li><b>How accurate it is.</b> It is an approximate estimate: 8 times out of 10 the real volume is inside the band shown (roughly between 30 % less and 30 % more). It tells you whether the year is plentiful or short and where the water is, not an exact water balance.</li>
+    </ul>
+  </div>
+  <div class="grafics" id="g-alta-g" hidden>
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-alta">Weekly best estimate: this season and previous ones</h3><div class="ajuda" id="aj-alta" hidden><p><b>What it shows.</b> The water stored in the snow each week according to the satellite and the stations, for the current season (purple) and previous ones since 2021 (grey).</p><p><b>How to read it.</b> The purple band is the margin of error: 8 times out of 10 the real value is inside it. Compare the purple line with the grey ones on the same date.</p><p><b>Careful.</b> There are only five previous seasons, too few to say what is «normal»: that is why the comparison with usual conditions uses the ERA5-Land model (next chart). Weeks with too much cloud are not shown.</p></div></div>
+      <div class="lloc"><canvas id="g-alta"></canvas></div>
+      <p class="nota-grafic" id="n-alta"></p></div>
   </div>
 </section>
 
 <section class="dades revela" id="corba">
-  <h2>SWE evolution and climatology</h2>
-  <p class="intro-clima">The current season compared with the distribution of all 2000–2025 seasons for each day of the snow hydrological year (1 October – 31 July): minimum–maximum, 10th–90th percentiles and mean.</p>
+  <h2>A lot or a little? The season compared with 2000–2025</h2>
+  <p class="intro-clima">Each day of the season (in red) compared with the same day of the previous 25 winters, according to the ERA5-Land model. The dark blue band is where 8 out of 10 years fall; the light one, from minimum to maximum. If the red line is below the dark band, it is a very poor snow year; above it, a very rich one. The model's absolute values are low: look at the position, not the number.</p>
   <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-corba">Snow water equivalent</h3><div class="ajuda" id="aj-corba" hidden><p><b>What it shows.</b> The water stored in the snow this season, over the spread of all seasons 2000–2025 (ERA5-Land). The purple line is the high-resolution estimate (Sentinel-2 + stations).</p><p><b>How to read it.</b> The dark band holds 8 out of 10 seasons (10th–90th percentiles) and the light one goes from the minimum to the maximum. If the line leaves the band, the season is exceptional.</p><p><b>Caveat.</b> ERA5-Land falls short in absolute terms (9 km cells). The high-resolution estimate is weekly, since 2021-22, and the purple band shows its uncertainty (80 % interval).</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-swe">More in the glossary →</a></p></div></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-corba">Snow water equivalent</h3><div class="ajuda" id="aj-corba" hidden><p><b>What it shows.</b> The water accumulated in the snow this season, over the distribution of all 2000–2025 seasons, all according to the ERA5-Land model.</p><p><b>How to read it.</b> The dark band holds 8 out of 10 seasons (10th–90th percentiles) and the light one goes from the minimum to the maximum. If the line leaves the band, the season is exceptional.</p><p><b>Careful.</b> ERA5-Land falls short in absolute terms (9 km cells): it is for comparing years, not for knowing the volume. For the volume, see the purple chart above.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-swe">More in the glossary →</a></p></div></div>
       <div class="lloc lloc-alt"><canvas id="g-corba"></canvas></div>
       <p class="nota-grafic" id="n-corba"></p></div>
   </div>
 </section>
 
 <section class="dades revela" id="balanc">
-  <h2>Seasonal mass balance</h2>
-  <p class="intro-clima">The snowpack is a store with inputs and outputs: <b>accumulation</b> (precipitation falling as snow) and <b>ablation</b> (melt, which goes into the soil and rivers). The difference is what remains stored. The balance residual corresponds to sublimation, rain-on-snow and model adjustments.</p>
+  <h2>How much snow has fallen and how much has melted</h2>
+  <p class="intro-clima">Snow works like a tank: water goes in when it snows and comes out when it melts (into the soil and rivers). What remains is the difference. The figures come from the ERA5-Land model: they show the pace of the season (for example, if it snowed a lot and melted straight away), not the exact volume.</p>
   <div class="estat">
-    <div class="xifra"><span class="etiqueta">Accumulation (snowfall)</span><span class="valor" id="b-acu">–</span><span class="detall" id="b-acu-d"></span></div>
-    <div class="xifra"><span class="etiqueta">Ablation (melt)</span><span class="valor" id="b-abl">–</span><span class="detall" id="b-abl-d"></span></div>
-    <div class="xifra"><span class="etiqueta">Stored (latest value)</span><span class="valor" id="b-emm">–</span><span class="detall" id="b-emm-d"></span></div>
-    <div class="xifra"><span class="etiqueta">Melt rate (7 days)</span><span class="valor" id="b-taxa">–</span><span class="detall" id="b-taxa-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Snowfall (as water)</span><span class="valor" id="b-acu">–</span><span class="detall" id="b-acu-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Already melted</span><span class="valor" id="b-abl">–</span><span class="detall" id="b-abl-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Still in the snow</span><span class="valor" id="b-emm">–</span><span class="detall" id="b-emm-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Melt rate (last 7 days)</span><span class="valor" id="b-taxa">–</span><span class="detall" id="b-taxa-d"></span></div>
   </div>
   <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-balanc">Cumulative accumulation, ablation and storage</h3><div class="ajuda" id="aj-balanc" hidden><p><b>What it shows.</b> Since 1 October, how much snow has fallen (accumulation), how much has melted (ablation) and how much is left (stored), all as water.</p><p><b>How to read it.</b> Accumulation and ablation can only go up. The difference between them is roughly the snow that remains (in green). When the orange line climbs fast, the thaw is on.</p><p><b>Caveat.</b> These are ERA5-Land model data. The balance doesn't close exactly: sublimation and rain on snow are not included.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-fusio">More in the glossary →</a></p></div></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-balanc">Snow fallen, melted and remaining</h3><div class="ajuda" id="aj-balanc" hidden><p><b>What it shows.</b> Since 1 October, how much snow has fallen (accumulation), how much has melted (ablation) and how much is left (stored), all as water.</p><p><b>How to read it.</b> Snowfall (blue) and melt (orange) can only go up. The difference between them is roughly the snow that remains (green). When the orange line climbs quickly, it is thaw season.</p><p><b>Caveat.</b> These are ERA5-Land model data. The balance doesn't close exactly: sublimation and rain on snow are not included.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-fusio">More in the glossary →</a></p></div></div>
       <div class="lloc lloc-alt"><canvas id="g-balanc"></canvas></div>
-      <p class="nota-grafic">Cumulative curves since 1 October. Cumulative ablation is, as a first approximation, the meltwater the snow has already released to the river network.</p></div>
+      <p class="nota-grafic">Cumulative totals since 1 October. Melted snow is roughly the water the snow has already released to rivers and soil.</p></div>
   </div>
 </section>
 
 <section class="dades revela" id="conques">
-  <h2>Distribution by basin</h2>
-  <p class="intro-clima">Snow reserve of each zone of the Catalan Pyrenees above 1,000 m and the main river that collects its melt. The Val d'Aran drains to the Garonne (Atlantic side); the Noguera rivers and the Segre to the Ebro; the Ter and the Llobregat are Catalonia's internal basins.</p>
+  <h2>Where the water is: by zone and river</h2>
+  <p class="intro-clima">The water stored in the snow of each zone of the Catalan Pyrenees (above 1,000 m) and the river that collects its melt. The Val d'Aran drains to the Garonne (Atlantic side); the Nogueras and the Segre to the Ebro; the Ter and the Llobregat are internal Catalan basins.</p>
   <div class="grafics">
-    <div class="grafic"><h3>SWE anomaly by zone</h3><div class="m-mapa-lloc" id="c-mapa"></div>
+    <div class="grafic"><h3>Each zone compared with usual</h3><div class="m-mapa-lloc" id="c-mapa"></div>
       <div class="bpa-escala" id="c-escala"></div></div>
     <div class="grafic"><h3>Contribution of each zone to the total volume</h3><div id="c-barres" class="m-comp"><p class="carregant">Loading…</p></div></div>
   </div>
   <div class="taula-wrap" style="margin-top:14px"><table class="taula" id="c-taula">
-    <thead><tr><th>Zone</th><th class="n">SWE</th><th class="n">Volume</th><th class="n c-alta" hidden title="Sentinel-2 + ERA5-Land + XEMA stations">High resolution</th><th class="n">% of normal</th><th class="n" id="c-th-max">Last season's peak</th><th class="n">Area &gt; 1,000 m</th><th>Main river</th><th>Drainage</th></tr></thead>
+    <thead><tr><th>Zone</th><th class="n" title="ERA5-Land model">Water (model)</th><th class="n" title="ERA5-Land model">Volume (model)</th><th class="n c-alta" hidden title="Sentinel-2 + Meteocat stations">Volume (best estimate)</th><th class="n" title="Relative to the 2000–2025 mean for the same day (ERA5-Land model)">vs. usual</th><th class="n" id="c-th-max">Last season's peak</th><th class="n">Area &gt; 1,000 m</th><th>Main river (side)</th></tr></thead>
     <tbody></tbody></table></div>
   <div class="grafics" id="c-franges-g" hidden>
     <div class="grafic ample"><div class="cap-grafic"><h3 id="t-franges">Where the water is: volume by elevation band</h3></div>
@@ -152,42 +167,54 @@
 </section>
 
 <section class="dades revela" id="historic">
-  <h2>2000–present series</h2>
-  <p class="intro-clima">Annual maximum of the snow reserve (peak SWE) for each season and melt calendar: from the day of the peak until the model has no snow left in the zone.</p>
+  <h2>Years with a lot and little snow (2000–now)</h2>
+  <p class="intro-clima">The most water the snow held each winter and when it melted, from the day of the maximum until none is left. ERA5-Land model: compare years with each other.</p>
   <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-pic">Peak SWE per season</h3></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-pic">Maximum water in the snow each winter</h3></div>
       <div class="lloc lloc-alt"><canvas id="g-pic"></canvas></div>
       <p class="nota-grafic" id="n-pic"></p></div>
-    <div class="grafic ample"><div class="cap-grafic"><h3>Melt period: from the peak until the snow disappears</h3></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>When it melts: from the maximum until no snow is left</h3></div>
       <div class="lloc lloc-alt"><canvas id="g-fusio"></canvas></div>
-      <p class="nota-grafic">Each bar runs from the day of maximum SWE to the day the zone's SWE reaches zero. The mean melt rate is that of the period between these two days.</p></div>
+      <p class="nota-grafic">Each bar runs from the day the snow held the most water to the day the model has none left in the zone. The lower it is, the later it melted.</p></div>
   </div>
   <div class="records" id="h-records"></div>
+  <p class="peu">Records according to the ERA5-Land model. Some winters, like 2024–25, may come out too low: we explain why in <a href="en/hidrologia.html#metode">How it is computed</a>.</p>
 </section>
 
 <section class="dades revela" id="embassaments">
   <h2>Snow and reservoirs</h2>
   <p class="intro-clima">Snow acts as a natural reservoir that regulates river flow: it holds back winter precipitation and releases it in spring. Here the snow reserve of the whole Catalan Pyrenees is compared with the reservoirs.</p>
   <div class="grafics">
-    <div class="grafic ample"><h3>Water in the snow (hm³) and headwater reservoirs (% full), last 15 months</h3><div class="lloc"><canvas id="w-graf"></canvas></div>
-      <p class="peu">La Baells, La Llosa del Cavall, Sant Ponç, Sau and Susqueda reservoirs (Catalan Water Agency, daily open data). Water in the snow: ERA5-Land above 1,000 m.</p></div>
+    <div class="grafic ample"><h3>Water in the snow according to the model (hm³) and headwater reservoirs (% full), last 15 months</h3><div class="lloc"><canvas id="w-graf"></canvas></div>
+      <p class="peu">La Baells, La Llosa del Cavall, Sant Ponç, Sau and Susqueda reservoirs (Catalan Water Agency, daily open data). Water in the snow: ERA5-Land model above 1,000 m (it underestimates the volume; it shows when it rises and falls).</p></div>
     <div class="grafic ample"><h3>How many reservoirs would today's snow fill?</h3><div id="w-comp" class="m-comp"><p class="carregant">Loading…</p></div>
-      <p class="peu">Total capacity of each reservoir. Those on the Segre and the Noguera rivers (Ebro basin) do not publish open data that can be read from the browser, so we show their capacity.</p></div>
+      <p class="peu">Snow: best estimate (satellite + stations). Reservoirs: total capacity. Those on the Segre and the Nogueras (Ebro basin) do not publish open data accessible from the browser, so we show their capacity.</p></div>
   </div>
 </section>
 
 <section class="dades revela" id="metode">
-  <h2>Method and limitations</h2>
+  <h2>How it is computed and how far you can trust it</h2>
+  <div class="taula-wrap"><table class="taula fonts-taula">
+    <thead><tr><th>Source</th><th>What it is used for here</th><th>Detail</th><th>Since</th><th>Reliability</th></tr></thead>
+    <tbody>
+      <tr><td><span class="t-lila">Best estimate</span><br><small>Sentinel-2 + Meteocat stations</small></td><td>How much water there is (volume)</td><td>50 m, weekly</td><td>2021–22</td><td>The real volume is inside the band 8 times out of 10 (≈ −30 % / +30 %)</td></tr>
+      <tr><td><span class="t-blau">ERA5-Land model</span><br><small>Copernicus / ECMWF</small></td><td>Whether it is a lot or a little compared with other years; pace of snowfall and melt</td><td>9 km, daily, about 5 days' delay</td><td>2000–01</td><td>Underestimates the volume; valid as a relative index</td></tr>
+      <tr><td>Reservoirs<br><small>ACA, open data</small></td><td>Comparing snow with stored reservoir water</td><td>Daily</td><td>–</td><td>Official data</td></tr>
+    </tbody></table></div>
+  <p class="intro-clima">The two snow sources do not always agree on which years are richest. In 2024–25, for example, the model gives the poorest winter in the series and the best estimate the second richest since 2021. When they disagree, trust the best estimate more, because it starts from observed snow and measured depths.</p>
+  <details class="m-detalls">
+    <summary>Technical details of the calculation</summary>
   <div class="m-metode">
     <p><b>Source.</b> Daily SWE, snowfall and melt from the <a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land" target="_blank" rel="noopener">ERA5-Land</a> reanalysis (Copernicus/ECMWF, ≈ 9 km), aggregated by zone with Google Earth Engine over pixels above 1,000 m only (SRTM). Recalculated every week; ERA5-Land lags about 5 days behind.</p>
     <p><b>Volume.</b> V (hm³) = SWE (mm) × A (km²) / 1,000, where A is the area of the zone above 1,000 m. 1 mm of SWE over 1 km² is 1,000 m³.</p>
     <p><b>Climatology.</b> Daily mean, 10th and 90th percentiles, minimum and maximum of the complete seasons 2000–01 to 2025–26. The anomaly is the current volume divided by the mean for the same day.</p>
     <p><b>Limitations.</b> With 9 km cells the relief is heavily smoothed: ridges and high ground, where there is more snow, carry little weight, and ERA5-Land tends to underestimate absolute SWE in the Pyrenees. The values should be read mainly as a relative index (comparing years and zones) rather than an exact volume. Melt is not the same as river flow: part of it infiltrates, evaporates or reaches the rivers weeks later.</p>
-    <p id="m-alta-p" hidden><b>High-resolution estimate.</b> With 9 km cells, ERA5-Land gives 85 % less snow depth at the XEMA stations than is measured there. That is why the volume is also computed at 50 m resolution: snow is located with the site's Sentinel-2 mask (latest clear observation of each pixel over the previous 7 days; pixels hidden by clouds take the snow fraction of the same zone, elevation band and aspect) and depth comes from the XEMA automatic stations: the mean of the stations above 2,100 m with snow, which below 1,900 m is reduced by the factor observed at the low stations (≈ 0.35) and varies linearly between 1,900 and 2,200 m. Readings above 4 m, which come from stuck sensors, are discarded, as are depth jumps not justified by precipitation (ERA5-Land at the station). Density follows the alpine snow model of Sturm et al. (2010), by depth and date. It is computed once a week since the 2021–22 season: before that, many station depth readings fail the filter and too few remain. The uncertainty band (80 %) comes from the cross-validation and includes ±15 % for density, which the stations do not measure. The stations are on flat sites between 1,000 and 2,550 m: wind-scoured ridges, drifts and the highest terrain are not represented. Correcting ERA5-Land with elevation was also tried, but in validation it did not beat the station mean.</p>
+    <p id="m-alta-p" hidden><b>Best estimate (high resolution).</b> With 9 km cells, ERA5-Land gives 85 % less snow depth at the XEMA stations than is measured there. That is why the volume is also computed at 50 m resolution: snow is located with the site's Sentinel-2 mask (latest clear observation of each pixel over the previous 7 days; pixels hidden by clouds take the snow fraction of the same zone, elevation band and aspect) and depth comes from the XEMA automatic stations: the mean of the stations above 2,100 m with snow, which below 1,900 m is reduced by the factor observed at the low stations (≈ 0.4) and varies linearly between 1,900 and 2,200 m. Readings above 4 m, which come from stuck sensors, are discarded, as are depth jumps not justified by precipitation (ERA5-Land at the station). Density follows the alpine snow model of Sturm et al. (2010), by depth and date. It is computed once a week since the 2021–22 season: before that, many station depth readings fail the filter and too few remain. The uncertainty band (80 %) comes from the cross-validation and includes ±15 % for density, which the stations do not measure. The stations are on flat sites between 1,000 and 2,550 m: wind-scoured ridges, drifts and the highest terrain are not represented. Correcting ERA5-Land with elevation was also tried, but in validation it did not beat the station mean.</p>
     <p id="m-alta-v" hidden></p>
     <p><b>Reservoirs.</b> Daily volume of the reservoirs in Catalonia's internal basins (<a href="https://analisi.transparenciacatalunya.cat/d/gn9e-3qhr" target="_blank" rel="noopener">ACA, open data</a>). Capacities of the Ebro basin reservoirs according to the CHE.</p>
-    <p>More details on how everything is calculated in <a href="en/com-funciona.html">How it works</a>, and the long-term trend in <a href="en/clima.html#aigua">Climate and trends</a>.</p>
   </div>
+  </details>
+  <p class="peu">More on how everything is computed in <a href="en/com-funciona.html">How it works</a>, the comparison with stations in <a href="en/validacio.html">Validation</a> and the long-term trend in <a href="en/clima.html#aigua">Climate and trends</a>.</p>
 </section>
 
 <footer data-dades="dades/swe_alta.json" data-camp="actualitzat">
@@ -200,6 +227,6 @@
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="hidrologia.js?v=6"></script>
+<script src="hidrologia.js?v=7"></script>
 </body>
 </html>
