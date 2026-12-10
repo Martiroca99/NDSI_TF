@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=1a9980cd"></script>
+  <script src="i18n/es.js?v=c137bc3e"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cómo funciona · La nieve en cifras</title>
@@ -157,17 +157,17 @@
   <div class="taula-wrap"><table class="taula taula-estat">
     <thead><tr><th>Dato</th><th>Estado</th><th>Base</th><th>Validación</th></tr></thead>
     <tbody>
-      <tr><td class="ajusta">Mapa y superficie nevada (Sentinel-2)</td><td><span class="estat-ok">Validado</span></td><td class="ajusta">Índice NDSI (Dozier 1989; Hall et al. 1995) y umbrales de Theia (Gascoin et al. 2019)</td><td class="ajusta">18 estaciones XEMA, 2016–2026: 87 % de acierto, kappa 0,74 (<a href="es/validacio.html">validación</a>)</td></tr>
+      <tr><td class="ajusta">Mapa y superficie nevada (Sentinel-2)</td><td><span class="estat-ok">Validado</span></td><td class="ajusta">Índice NDSI (Dozier 1989; Hall et al. 1995, 2002) y umbrales de Theia (Gascoin et al. 2019)</td><td class="ajusta">18 estaciones XEMA, 2016–2026: 87 % de acierto, kappa 0,74 (<a href="es/validacio.html">validación</a>)</td></tr>
       <tr><td class="ajusta">% de lo habitual, % por altitud y orientación</td><td><span class="estat-ok">Validado</span></td><td class="ajusta">Cálculo directo sobre el mapa de nieve; «habitual» = media de las temporadas Sentinel-2 desde 2017</td><td class="ajusta">Hereda la validación del mapa</td></tr>
       <tr><td class="ajusta">Series desde 2000 (MODIS)</td><td><span class="estat-ok">Validado</span></td><td class="ajusta">Producto MOD10A1 de la NASA</td><td class="ajusta">Mismas estaciones: 86,6 % de acierto, kappa 0,73</td></tr>
-      <tr><td class="ajusta">Cota de nieve (50 %)</td><td>Método publicado</td><td class="ajusta">Cota regional de nieve (Krajčí et al. 2014), con un ajuste logístico</td><td class="ajusta">Aún no comparada con observaciones directas</td></tr>
+      <tr><td class="ajusta">Cota de nieve (50 %)</td><td>Método publicado</td><td class="ajusta">Cota regional de nieve (Krajčí et al. 2014), con un ajuste logístico</td><td class="ajusta">Coincide con el método de Krajčí: 29 m de diferencia media en 195 días. Aún no comparada con observaciones directas</td></tr>
       <tr><td class="ajusta">Agua en la nieve, nieve caída y fundida (ERA5-Land)</td><td>Fuente externa</td><td class="ajusta">Reanálisis del ECMWF (Muñoz-Sabater et al. 2021)</td><td class="ajusta">Se queda corto en la montaña: solo sirve para comparar años</td></tr>
       <tr><td class="ajusta">Isoterma de 0 °C</td><td>Método estándar</td><td class="ajusta">Gradiente de temperatura con la altitud, estaciones XEMA</td><td class="ajusta">Aún no comparada con sondeos</td></tr>
       <tr><td class="ajusta">Peligro de aludes y espesor de nieve en las estaciones</td><td>Fuente oficial</td><td class="ajusta">ICGC y Meteocat</td><td class="ajusta">La de cada organismo</td></tr>
       <tr><td class="ajusta">Pendientes del planificador</td><td>Método estándar</td><td class="ajusta">Relieve Copernicus de 30 m; 30° como umbral de terreno de aludes (McClung y Schaerer, <i>The Avalanche Handbook</i>)</td><td class="ajusta">Un relieve de 30 m suaviza las pendientes: la real puede ser más fuerte</td></tr>
       <tr><td class="ajusta">Agua en la nieve (Sentinel-2 + estaciones)</td><td><span class="beta">BETA</span></td><td class="ajusta">Densidad de la nieve de Sturm et al. (2010) y espesor de las estaciones XEMA</td><td class="ajusta">Hecha: aún no acierta el volumen de cada zona. Por eso solo se da su orden de magnitud</td></tr>
       <tr><td class="ajusta">Cuándo se fundirá la nieve</td><td><span class="beta">BETA</span></td><td class="ajusta">Mediana de las primaveras vistas por Sentinel-2 desde 2017 (pocas temporadas)</td><td class="ajusta">Pendiente de comparar con el fin de la nieve en las estaciones</td></tr>
-      <tr><td class="ajusta">Cota de nieve prevista y nieve nueva</td><td><span class="beta">BETA</span></td><td class="ajusta">Isoterma de 0 °C prevista (Open-Meteo) menos 300 m; 1 mm de precipitación = 1 cm de nieve</td><td class="ajusta">Pendiente de comparar con la nieve vista al día siguiente</td></tr>
+      <tr><td class="ajusta">Cota de nieve prevista y nieve nueva</td><td><span class="beta">BETA</span></td><td class="ajusta">Isoterma de 0 °C prevista (Open-Meteo) menos 300 m, dentro del rango de 150–460 m medido por White et al. (2010) en EE. UU.; 1 mm de precipitación = 1 cm de nieve</td><td class="ajusta">Pendiente de comparar con la nieve vista al día siguiente</td></tr>
       <tr><td class="ajusta">Simulador de cota</td><td><span class="beta">BETA</span></td><td class="ajusta">Simulación con el relieve: no es una medida ni una previsión</td><td class="ajusta">No se aplica</td></tr>
     </tbody></table></div>
   <p class="peu">Las referencias completas y el detalle de cada umbral están en la <a href="docs/nota-tecnica-metode.pdf" target="_blank" rel="noopener">nota técnica del método (PDF)</a>.</p>
