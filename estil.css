@@ -971,3 +971,34 @@ h2 .boto-ajuda { width: 22px; height: 22px; margin-left: 10px; font-size: 13px; 
 /* Validació: la tercera targeta de «Com s'ha fet» ocupa tota l'amplada en lloc de quedar sola en una graella de dues */
 .targetes-v > .targeta:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .m-bpa a, p.carregant a { color: var(--neu); }
+
+/* A la muntanya: Planifica la sortida (ruta.js) */
+.ruta-entrada { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+.ruta-deixa { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 2px dashed var(--targeta-vora); border-radius: 12px; cursor: pointer; background: var(--targeta-a); transition: border-color .2s, background .2s; }
+.ruta-deixa:hover, .ruta-deixa.sobre, .ruta-deixa:focus-within { border-color: var(--neu); }
+.ruta-deixa input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.ruta-deixa .ic { font-size: 1.3rem; }
+.ruta-deixa span:last-child { color: var(--suau); font-size: .88rem; }
+#ruta-dibuixa[aria-pressed="true"] { background: var(--neu); color: #fff; border-color: var(--neu); }
+.ruta-dibuix-barra { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; background: var(--targeta-a); font-size: .92rem; }
+.ruta-dibuix-barra span { flex: 1 1 14em; }
+.ruta-primari:not(:disabled) { background: var(--neu); color: #fff; border-color: var(--neu); }
+.ruta-estat { margin: 6px 0 10px; font-weight: 600; color: var(--suau); }
+.ruta-mapa { height: 460px; border-radius: 12px; overflow: hidden; border: 1px solid var(--targeta-vora); }
+.ruta-mapa.dibuixant, .ruta-mapa.dibuixant .leaflet-container { cursor: crosshair; }
+@media (max-width: 700px) { .ruta-mapa { height: 360px; } }
+.ruta-pendents { image-rendering: pixelated; }
+.ruta-calca { display: grid; place-items: center; background: #fff; border: 2px solid var(--neu); border-radius: 50%; font-size: 15px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+#ruta-res .estat { margin-top: 10px; }
+.ruta-llegenda { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: .82rem; color: var(--suau); }
+.ruta-llegenda i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+.ruta-llegenda i.fr { height: 10px; background: rgba(225,40,40,.25); }
+.ruta-trams h4 { margin: 0 0 8px; font-size: 1rem; }
+.ruta-trams ol { margin: 0; padding-left: 1.3em; font-size: .9rem; }
+.ruta-trams li { margin: 4px 0; }
+.ruta-trams li.amb-neu .ruta-et { color: #e11d48; font-weight: 600; }
+.ruta-trams .ruta-et { color: var(--suau); }
+.ruta-ok { margin: 0; font-weight: 600; color: #16a34a; }
+.ruta-bpa { display: flex; flex-direction: column; gap: 10px; }
+.ruta-bpa-z { display: flex; gap: 10px; align-items: center; font-size: .9rem; }
+.ruta-bpa-z .num { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; font-weight: 700; font-size: 1.1rem; }
