@@ -79,3 +79,39 @@
     }).catch(function () { window.prompt('RSS', u); });
   });
 })();
+
+// Avisa'm al mòbil (ntfy): un tema per idioma i la llista dels últims avisos (dades/avisos.json)
+(function () {
+  'use strict';
+  var LANG = (document.documentElement.lang || 'ca').slice(0, 2);
+  if (['ca', 'es', 'en'].indexOf(LANG) < 0) { LANG = 'ca'; }
+  var LOC = { ca: 'ca-ES', es: 'es-ES', en: 'en-GB' }[LANG];
+  var M = { ca: { cap: 'Encara no s\'ha enviat cap avís.', copiat: 'Copiat' }, es: { cap: 'Aún no se ha enviado ningún aviso.', copiat: 'Copiado' }, en: { cap: 'No alerts have been sent yet.', copiat: 'Copied' } }[LANG];
+  var llista = document.getElementById('av-darrers');
+  if (!llista) { return; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function posaTema(base) {
+    var tema = base + '-' + LANG;
+    Array.prototype.forEach.call(document.querySelectorAll('.av-tema'), function (el) { el.textContent = tema; });
+    document.getElementById('av-web').href = 'https://ntfy.sh/' + tema;
+    return tema;
+  }
+  var tema = posaTema('neu-en-xifres');
+  document.getElementById('av-copia').addEventListener('click', function () {
+    var b = this, t = b.textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(tema) : Promise.reject()).then(function () {
+      b.textContent = M.copiat; setTimeout(function () { b.textContent = t; }, 1800);
+    }).catch(function () {});
+  });
+  fetch('dades/avisos.json').then(function (r) { return r.json(); }).then(function (d) {
+    if (d.tema) { tema = posaTema(d.tema); }
+    var v = d.darrers || [];
+    llista.innerHTML = v.length ? v.map(function (a) {
+      var dia = new Date(a.data).toLocaleDateString(LOC, { day: 'numeric', month: 'long', year: 'numeric' });
+      var t = (a.titol && (a.titol[LANG] || a.titol.ca)) || '';
+      var u = (a.click && (a.click[LANG] || a.click.ca)) || '#';
+      return '<li><a href="' + esc(u) + '"><span class="cr-arxiu-data">' + esc(dia) + '</span> ' + esc(t) + '</a></li>';
+    }).join('') : '<li class="carregant">' + M.cap + '</li>';
+    llista.setAttribute('translate', 'no');
+  }).catch(function () { llista.innerHTML = '<li class="carregant">' + M.cap + '</li>'; });
+})();

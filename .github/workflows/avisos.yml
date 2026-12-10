@@ -1,0 +1,56 @@
+name: Avisos al mòbil (ntfy)
+
+# Comprova si hi ha una nevada a la vista, si puja el perill d'allaus o si hi ha crònica nova,
+# i ho publica als canals de ntfy neu-en-xifres-ca / -es / -en. Sense Earth Engine.
+on:
+  schedule:
+    - cron: '17 6 * * *'       # cada dia a les 06:17 UTC (07:17 a Catalunya a l'hivern; el BPA surt cap a les 7)
+    - cron: '17 16 * * *'      # i a les 16:17 UTC, per a la previsió de la tarda
+  workflow_run:
+    workflows: ['Actualitza el mantell nival']   # crònica nova després de l'actualització setmanal
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      prova:
+        description: "Prova: només ensenya què enviaria (sí/no)"
+        required: false
+        default: 'no'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: avisos
+  cancel-in-progress: false
+
+jobs:
+  avisos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Comprova i envia els avisos
+        env:
+          PROVA: ${{ github.event.inputs.prova }}
+        run: |
+          git config user.name "actualitzacio-neu[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$PROVA" = "sí" ] || [ "$PROVA" = "si" ]; then python scripts/avisos.py --prova; exit 0; fi
+          # s'envia un sol cop; si el push falla es torna a provar només de desar l'estat (així no es repeteix cap avís)
+          python scripts/avisos.py
+          cp dades/avisos.json /tmp/avisos.json
+          for intent in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp /tmp/avisos.json dades/avisos.json
+            git add dades/avisos.json
+            if git diff --cached --quiet; then echo "Cap canvi."; exit 0; fi
+            git commit -q -m "Avisos ($(date -u +%Y-%m-%d))"
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Hi ha hagut canvis al repositori: es torna a provar."
+          done
+          exit 1

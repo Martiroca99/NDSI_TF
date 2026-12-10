@@ -1051,3 +1051,14 @@ h2 .boto-ajuda { width: 22px; height: 22px; margin-left: 10px; font-size: 13px; 
 .cr-rss { display: flex; flex-wrap: wrap; gap: .5rem; }
 .cr-rss a.m-comparteix { text-decoration: none; }
 @media (max-width: 600px) { .cr-article { padding: 1rem; } .cr-titol { font-size: 1.3rem; } .cr-arxiu-data { display: block; min-width: 0; } .cr-lloc { height: 200px; } }
+
+/* ---------- Avisa'm al mòbil (cronica.html#avisos) ---------- */
+.av-tipus { padding-left: 1.1rem; line-height: 1.55; }
+.av-tipus li { margin: .3rem 0; }
+.av-passos { padding-left: 1.3rem; line-height: 1.7; }
+.av-passos a { color: var(--neu); }
+.av-tema { white-space: nowrap; font-size: .95rem; padding: 2px 7px; border-radius: 6px; background: var(--targeta-a); border: 1px solid var(--targeta-vora); }
+.av-copia { margin-left: .3rem; padding: 3px 10px; font-size: .8rem; }
+.av-darrers .carregant { padding: .5rem .2rem; color: var(--suau); }
+.m-mes-avis { font-size: .92rem; margin: .4rem 0 0; }
+.m-mes-avis a { color: var(--neu); font-weight: 600; }
