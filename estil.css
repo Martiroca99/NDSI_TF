@@ -1194,3 +1194,23 @@ html[data-tema="fosc"] .t-lila { color: #b69cff; }
 .rosa-nival .rn-escala { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: .75rem; color: var(--suau); }
 .rosa-nival .rn-escala i { width: 90px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, rgba(29,78,216,.06), #1d4ed8); }
 [data-tema="fosc"] .rosa-nival .rn-cel { fill: #3b82f6; }
+
+/* Etiqueta BETA: estimacions encara no validades (enllaça a com-funciona.html#estat-validacio) */
+.beta { display: inline-block; vertical-align: middle; margin-left: 4px; padding: 0 6px; border: 1px solid #d97706; border-radius: 999px; background: rgba(245, 158, 11, .12); color: #b45309; font-size: .62rem; font-weight: 700; line-height: 1.5; letter-spacing: .06em; text-decoration: none; white-space: nowrap; }
+a.beta:hover { background: rgba(245, 158, 11, .25); }
+:root[data-tema="fosc"] .beta { color: #fbbf24; border-color: #f59e0b; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="clar"]) .beta { color: #fbbf24; border-color: #f59e0b; } }
+.xifra .etiqueta .beta { margin-left: 2px; }
+.estat-ok { color: #15803d; font-weight: 600; white-space: nowrap; }
+:root[data-tema="fosc"] .estat-ok { color: #4ade80; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="clar"]) .estat-ok { color: #4ade80; } }
+.taula-estat td { vertical-align: top; }
+.taula-estat tbody tr { cursor: default; }
+.taula-estat tbody tr:hover { background: none; }
+@media (max-width: 640px) {
+  .taula-estat thead { display: none; }
+  .taula-estat tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 9px 12px; border-bottom: 1px solid var(--vora); }
+  .taula-estat td { border: 0; padding: 0; min-width: 0 !important; }
+  .taula-estat td:nth-child(1) { font-weight: 600; }
+  .taula-estat td:nth-child(3), .taula-estat td:nth-child(4) { grid-column: 1 / -1; font-size: .84rem; color: var(--suau); }
+}

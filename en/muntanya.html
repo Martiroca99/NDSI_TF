@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=676dc3a6"></script>
+  <script src="i18n/en.js?v=92cbc1ec"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>In the mountains · Snow in Numbers</title>
@@ -34,7 +34,7 @@
   <meta name="apple-mobile-web-app-title" content="Snow in Numbers">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=36">
+  <link rel="stylesheet" href="estil.css?v=37">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/muntanya.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/muntanya.html">
@@ -227,7 +227,7 @@
 </section>
 
 <section class="dades revela" id="cota-prev">
-  <h2>The snow line over the next 7 days</h2>
+  <h2>The snow line over the next 7 days <a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a></h2>
   <p class="intro-clima">How the snow line will rise or fall and how much new snow may fall in each zone of the Catalan Pyrenees over the week, according to the weather model. The snow line is estimated about 300 m below the 0 °C isotherm, and it only matters when there is precipitation.</p>
   <div class="barra m-tria-atles">
     <label>Zone: <select id="cp-zona"></select></label>
@@ -244,7 +244,7 @@
 </section>
 
 <section class="dades revela" id="simulador">
-  <h2>Snow line simulator</h2><div class="ajuda" id="aj-sim" hidden><p><b>What it shows.</b> How far the snow would reach if it snowed down to the level you choose: all terrain above that altitude is painted as snow-covered, and below you get the area and the % of the zone.</p><p><b>Shady and sunny slopes.</b> On north-facing slopes snow usually reaches lower, and on south-facing slopes it lasts less. The second control lowers the snow line on north faces and raises it on south faces.</p><p><b>Note.</b> It is a geometric simulation based on terrain (30 m elevation model): it ignores forest, wind and melt. To see the real snow, turn on “Today's real snow”.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-cota-de-neu">More in the glossary →</a></p></div>
+  <h2>Snow line simulator <a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a></h2><div class="ajuda" id="aj-sim" hidden><p><b>What it shows.</b> How far the snow would reach if it snowed down to the level you choose: all terrain above that altitude is painted as snow-covered, and below you get the area and the % of the zone.</p><p><b>Shady and sunny slopes.</b> On north-facing slopes snow usually reaches lower, and on south-facing slopes it lasts less. The second control lowers the snow line on north faces and raises it on south faces.</p><p><b>Note.</b> It is a geometric simulation based on terrain (30 m elevation model): it ignores forest, wind and melt. To see the real snow, turn on “Today's real snow”.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-cota-de-neu">More in the glossary →</a></p></div>
   <p class="intro-clima">What if it snowed down to 1,500 m? Move the snow line and see how far the snow would reach across the Catalan Pyrenees or in each snow-climate zone, with the area that would turn white. You can start from the snow line the satellite saw today or from the forecast for the coming days.</p>
   <div class="barra m-tria-atles sim-barra">
     <label>Zone: <select id="sim-zona"></select></label>
@@ -271,7 +271,7 @@
 </section>
 
 <section class="dades revela" id="fusio">
-  <h2>When will the snow melt?</h2><div class="ajuda" id="aj-fusio" hidden><p><b>What it shows.</b> The spring day on which each altitude band usually stops being snow-covered: when less than half of its ground is under snow.</p><p><b>How it is calculated.</b> From every cloud-free Sentinel-2 image since 2017, by zone, aspect and 100 m band. The typical date is the median over the seasons; the range is what happens in most years (20th to 80th percentile).</p><p><b>Note.</b> These are dates for the whole band: in a shady hollow or a snow patch, snow lasts longer. The images end in late May, and above a certain altitude the snow is still there.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari">More in the glossary →</a></p></div>
+  <h2>When will the snow melt? <a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a></h2><div class="ajuda" id="aj-fusio" hidden><p><b>What it shows.</b> The spring day on which each altitude band usually stops being snow-covered: when less than half of its ground is under snow.</p><p><b>How it is calculated.</b> From every cloud-free Sentinel-2 image since 2017, by zone, aspect and 100 m band. The typical date is the median over the seasons; the range is what happens in most years (20th to 80th percentile).</p><p><b>Note.</b> These are dates for the whole band: in a shady hollow or a snow patch, snow lasts longer. The images end in late May, and above a certain altitude the snow is still there.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari">More in the glossary →</a></p></div>
   <p class="intro-clima">How long will there be snow on your mountain? Pick the zone, aspect and altitude and see when the snow usually disappears, based on every spring the Sentinel-2 satellite has seen. As the winter goes on, we will also tell you whether this season is running early or late.</p>
   <div class="barra m-tria-atles">
     <label>Zone: <select id="fu-zona"></select></label>

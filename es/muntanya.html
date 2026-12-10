@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=f86f106c"></script>
+  <script src="i18n/es.js?v=1a9980cd"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>En la montaña · La nieve en cifras</title>
@@ -34,7 +34,7 @@
   <meta name="apple-mobile-web-app-title" content="Nieve en cifras">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=36">
+  <link rel="stylesheet" href="estil.css?v=37">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/muntanya.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/muntanya.html">
@@ -227,7 +227,7 @@
 </section>
 
 <section class="dades revela" id="cota-prev">
-  <h2>La cota de nieve, los próximos 7 días</h2>
+  <h2>La cota de nieve, los próximos 7 días <a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></h2>
   <p class="intro-clima">Cómo subirá o bajará la cota de nieve y cuánta nieve nueva puede caer en cada zona del Pirineo catalán durante la semana, según el modelo meteorológico. La cota de nieve se estima unos 300 m por debajo de la isoterma de 0 °C, y solo cuenta cuando hay precipitación.</p>
   <div class="barra m-tria-atles">
     <label>Zona: <select id="cp-zona"></select></label>
@@ -244,7 +244,7 @@
 </section>
 
 <section class="dades revela" id="simulador">
-  <h2>Simulador de cota de nieve</h2><div class="ajuda" id="aj-sim" hidden><p><b>Qué muestra.</b> Hasta dónde llegaría la nieve si nevara hasta la cota que elijas: todo el terreno por encima de esa altitud queda pintado como nevado, y debajo tienes la superficie y el % de la zona.</p><p><b>Umbría y solana.</b> En las laderas orientadas al norte la nieve suele bajar más, y en las orientadas al sur aguanta menos. Con el segundo control haces que la cota sea más baja en las umbrías y más alta en las solanas.</p><p><b>Ojo.</b> Es una simulación geométrica a partir del relieve (modelo de elevaciones de 30 m): no tiene en cuenta el bosque, el viento ni la fusión. Para ver la nieve real, activa «Nieve real de hoy».</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari-cota-de-neu">Más en el glosario →</a></p></div>
+  <h2>Simulador de cota de nieve <a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></h2><div class="ajuda" id="aj-sim" hidden><p><b>Qué muestra.</b> Hasta dónde llegaría la nieve si nevara hasta la cota que elijas: todo el terreno por encima de esa altitud queda pintado como nevado, y debajo tienes la superficie y el % de la zona.</p><p><b>Umbría y solana.</b> En las laderas orientadas al norte la nieve suele bajar más, y en las orientadas al sur aguanta menos. Con el segundo control haces que la cota sea más baja en las umbrías y más alta en las solanas.</p><p><b>Ojo.</b> Es una simulación geométrica a partir del relieve (modelo de elevaciones de 30 m): no tiene en cuenta el bosque, el viento ni la fusión. Para ver la nieve real, activa «Nieve real de hoy».</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari-cota-de-neu">Más en el glosario →</a></p></div>
   <p class="intro-clima">¿Qué pasaría si nevara hasta 1.500 m? Mueve la cota y mira hasta dónde llegaría la nieve en todo el Pirineo catalán o en cada zona nivoclimática, con la superficie que quedaría blanca. Puedes partir de la cota que ha visto el satélite hoy o de la cota prevista para los próximos días.</p>
   <div class="barra m-tria-atles sim-barra">
     <label>Zona: <select id="sim-zona"></select></label>
@@ -271,7 +271,7 @@
 </section>
 
 <section class="dades revela" id="fusio">
-  <h2>¿Cuándo se fundirá la nieve?</h2><div class="ajuda" id="aj-fusio" hidden><p><b>Qué muestra.</b> El día de primavera en que, normalmente, cada franja de altitud deja de estar nevada: cuando pasa a tener menos de la mitad del terreno cubierto de nieve.</p><p><b>Cómo se calcula.</b> Con todas las imágenes Sentinel-2 sin nubes desde 2017, por zona, orientación y franja de 100 m. La fecha típica es la mediana de las temporadas; el intervalo es lo que ocurre la mayoría de años (del 20 % al 80 %).</p><p><b>Ojo.</b> Son fechas de la franja entera: en una hondonada umbría o en un nevero la nieve dura más. Las imágenes terminan a finales de mayo, y por encima de cierta altitud la nieve todavía está.</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari">Más en el glosario →</a></p></div>
+  <h2>¿Cuándo se fundirá la nieve? <a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></h2><div class="ajuda" id="aj-fusio" hidden><p><b>Qué muestra.</b> El día de primavera en que, normalmente, cada franja de altitud deja de estar nevada: cuando pasa a tener menos de la mitad del terreno cubierto de nieve.</p><p><b>Cómo se calcula.</b> Con todas las imágenes Sentinel-2 sin nubes desde 2017, por zona, orientación y franja de 100 m. La fecha típica es la mediana de las temporadas; el intervalo es lo que ocurre la mayoría de años (del 20 % al 80 %).</p><p><b>Ojo.</b> Son fechas de la franja entera: en una hondonada umbría o en un nevero la nieve dura más. Las imágenes terminan a finales de mayo, y por encima de cierta altitud la nieve todavía está.</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari">Más en el glosario →</a></p></div>
   <p class="intro-clima">¿Hasta cuándo habrá nieve en tu montaña? Elige la zona, la orientación y la altitud y mira cuándo suele desaparecer la nieve, según todas las primaveras que ha visto el satélite Sentinel-2. A medida que avance el invierno, te diremos también si esta temporada va adelantada o atrasada.</p>
   <div class="barra m-tria-atles">
     <label>Zona: <select id="fu-zona"></select></label>

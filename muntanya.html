@@ -30,7 +30,7 @@
   <meta name="apple-mobile-web-app-title" content="Neu en xifres">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=36">
+  <link rel="stylesheet" href="estil.css?v=37">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/muntanya.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/muntanya.html">
@@ -223,7 +223,7 @@
 </section>
 
 <section class="dades revela" id="cota-prev">
-  <h2>La cota de neu, els pròxims 7 dies</h2>
+  <h2>La cota de neu, els pròxims 7 dies <a class="beta" href="com-funciona.html#estat-validacio" title="Estimació encara no validada. Mira l'estat de validació de cada dada.">BETA</a></h2>
   <p class="intro-clima">Com pujarà o baixarà la cota de neu i quanta neu nova pot caure a cada zona del Pirineu català durant la setmana, segons el model meteorològic. La cota de neu s'estima uns 300 m per sota de la isoterma de 0 °C, i només compta quan hi ha precipitació.</p>
   <div class="barra m-tria-atles">
     <label>Zona: <select id="cp-zona"></select></label>
@@ -240,7 +240,7 @@
 </section>
 
 <section class="dades revela" id="simulador">
-  <h2>Simulador de cota de neu</h2><div class="ajuda" id="aj-sim" hidden><p><b>Què mostra.</b> Fins on arribaria la neu si nevés fins a la cota que tries: tot el terreny per sobre d'aquesta altitud queda pintat com a nevat, i a sota en tens la superfície i el % de la zona.</p><p><b>Obaga i solana.</b> Als vessants que miren al nord la neu sol baixar més, i als que miren al sud aguanta menys. Amb el segon control fas que la cota sigui més baixa a les obagues i més alta a les solanes.</p><p><b>Compte.</b> És una simulació geomètrica a partir del relleu (model d'elevacions de 30 m): no té en compte el bosc, el vent ni la fusió. Per veure la neu real, activa «Neu real d'avui».</p><p class="ajuda-mes"><a href="com-funciona.html#glossari-cota-de-neu">Més al glossari →</a></p></div>
+  <h2>Simulador de cota de neu <a class="beta" href="com-funciona.html#estat-validacio" title="Estimació encara no validada. Mira l'estat de validació de cada dada.">BETA</a></h2><div class="ajuda" id="aj-sim" hidden><p><b>Què mostra.</b> Fins on arribaria la neu si nevés fins a la cota que tries: tot el terreny per sobre d'aquesta altitud queda pintat com a nevat, i a sota en tens la superfície i el % de la zona.</p><p><b>Obaga i solana.</b> Als vessants que miren al nord la neu sol baixar més, i als que miren al sud aguanta menys. Amb el segon control fas que la cota sigui més baixa a les obagues i més alta a les solanes.</p><p><b>Compte.</b> És una simulació geomètrica a partir del relleu (model d'elevacions de 30 m): no té en compte el bosc, el vent ni la fusió. Per veure la neu real, activa «Neu real d'avui».</p><p class="ajuda-mes"><a href="com-funciona.html#glossari-cota-de-neu">Més al glossari →</a></p></div>
   <p class="intro-clima">Què passaria si nevés fins a 1.500 m? Mou la cota i mira fins on arribaria la neu a tot el Pirineu català o a cada zona nivoclimàtica, amb la superfície que quedaria blanca. Pots partir de la cota que ha vist el satèl·lit avui o de la cota prevista per als pròxims dies.</p>
   <div class="barra m-tria-atles sim-barra">
     <label>Zona: <select id="sim-zona"></select></label>
@@ -267,7 +267,7 @@
 </section>
 
 <section class="dades revela" id="fusio">
-  <h2>Quan es fondrà la neu?</h2><div class="ajuda" id="aj-fusio" hidden><p><b>Què mostra.</b> El dia de primavera en què, normalment, cada franja d'altitud deixa d'estar nevada: quan passa a tenir menys de la meitat del terreny cobert de neu.</p><p><b>Com es calcula.</b> Amb totes les imatges Sentinel-2 sense núvols des del 2017, per zona, orientació i franja de 100 m. La data típica és la mediana de les temporades; l'interval és el que passa la majoria d'anys (del 20 % al 80 %).</p><p><b>Compte.</b> Són dates de la franja sencera: en un clot ombrívol o en una congesta la neu hi dura més. Les imatges s'acaben a finals de maig, i per sobre de certa altitud la neu encara hi és.</p><p class="ajuda-mes"><a href="com-funciona.html#glossari">Més al glossari →</a></p></div>
+  <h2>Quan es fondrà la neu? <a class="beta" href="com-funciona.html#estat-validacio" title="Estimació encara no validada. Mira l'estat de validació de cada dada.">BETA</a></h2><div class="ajuda" id="aj-fusio" hidden><p><b>Què mostra.</b> El dia de primavera en què, normalment, cada franja d'altitud deixa d'estar nevada: quan passa a tenir menys de la meitat del terreny cobert de neu.</p><p><b>Com es calcula.</b> Amb totes les imatges Sentinel-2 sense núvols des del 2017, per zona, orientació i franja de 100 m. La data típica és la mediana de les temporades; l'interval és el que passa la majoria d'anys (del 20 % al 80 %).</p><p><b>Compte.</b> Són dates de la franja sencera: en un clot ombrívol o en una congesta la neu hi dura més. Les imatges s'acaben a finals de maig, i per sobre de certa altitud la neu encara hi és.</p><p class="ajuda-mes"><a href="com-funciona.html#glossari">Més al glossari →</a></p></div>
   <p class="intro-clima">Fins quan hi haurà neu a la teva muntanya? Tria la zona, l'orientació i l'altitud i mira quan sol desaparèixer la neu, segons totes les primaveres que ha vist el satèl·lit Sentinel-2. A mesura que avanci l'hivern, t'hi direm també si aquesta temporada va avançada o endarrerida.</p>
   <div class="barra m-tria-atles">
     <label>Zona: <select id="fu-zona"></select></label>

@@ -219,7 +219,7 @@
     return { data: ult.data, km2: z.neu_est_ha / 100, pct: z.pct_nevat, r: r, temp: Number(actualT.slice(0, 4)),
              rang: anys.length ? anys[0].slice(0, 4) + '–' + anys[anys.length - 1].slice(-4) : '' };
   }
-  // Aigua a la neu: estimació experimental (Sentinel-2 + estacions), la mateixa xifra que Hidrologia
+  // Aigua a la neu: estimació BETA (Sentinel-2 + estacions), la mateixa xifra que Hidrologia
   // Volum experimental: només l'ordre de magnitud (una xifra significativa), la mateixa regla que hidrologia.js (fmtAprox)
   function fmtAprox(v) {
     if (v < 10) { return num(Math.max(1, Math.round(v))); }
@@ -258,9 +258,9 @@
     var pcE = null;
     if (iw >= 0) { var mw = climaDia(clS && clS.mitjana, dataIdx(t, iw)); if (mw && mw >= 5) { pcE = Math.round(100 * ez.swe[iw] / mw); } }
     if (aa) {
-      // Estimació experimental (Sentinel-2 + estacions): la mateixa xifra i el mateix arrodoniment que Hidrologia
+      // Estimació BETA (Sentinel-2 + estacions): la mateixa xifra i el mateix arrodoniment que Hidrologia
       document.getElementById('k-swe').innerHTML = (aa.hm3 < 0.5 ? '0' : '≈ ' + fmtAprox(aa.hm3)) + '<span class="unitat">hm³</span>';
-      document.getElementById('k-swe-d').textContent = 'Estimació experimental (Sentinel-2 + estacions), ' + dataCurta(aa.data) + ' · només l\'ordre de magnitud';
+      document.getElementById('k-swe-d').textContent = 'Estimació BETA (Sentinel-2 + estacions), ' + dataCurta(aa.data) + ' · només l\'ordre de magnitud';
     } else if (enCurs && iw >= 0) {
       var dw = dataIdx(t, iw);
       document.getElementById('k-swe').innerHTML = num(ez.swe[iw] * area / 1000) + '<span class="unitat">hm³</span>';
@@ -336,7 +336,7 @@
       var d = dataIdx(t, ultimDiaGrafic(t, iw)), v = ez.swe[ultimDiaGrafic(t, iw)], m = cl && climaDia(cl.mitjana, d);
       // La quantitat d'ara és la millor estimació (Sentinel-2 + estacions, com a Hidrologia); el model ERA5-Land
       // d'aquest gràfic només serveix per comparar amb 2000–2025
-      txt = (aa && aa.hm3 >= 0.5 ? 'Ara: de l\'ordre de ' + fmtAprox(aa.hm3) + ' hm³ d\'aigua a la neu (estimació experimental, Sentinel-2 + estacions, ' + dataCurta(aa.data) + '). ' : '') +
+      txt = (aa && aa.hm3 >= 0.5 ? 'Ara: de l\'ordre de ' + fmtAprox(aa.hm3) + ' hm³ d\'aigua a la neu (estimació BETA, Sentinel-2 + estacions, ' + dataCurta(aa.data) + '). ' : '') +
             'El gràfic és el model ERA5-Land, que sol quedar-se curt però permet comparar amb el 2000–2025' +
             (m && m >= 5 ? ': el ' + dataLlarga(d) + ' hi havia un ' + num(100 * v / m) + ' % de l\'aigua normal per aquella data.' : '.') + ' 1 hm³ = mil milions de litres.';
     }
