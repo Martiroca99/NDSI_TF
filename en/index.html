@@ -67,11 +67,14 @@
   if (intern || vista) { return; }
   // En tornar enrere amb el navegador (pàgina restaurada de la memòria cau) no ha de tornar a sortir
   window.addEventListener('pageshow', function (e) { if (e.persisted) { p.hidden = true; } });
-  // Versió petita de la imatge (molt més lleugera al mòbil); si encara no existeix, la gran
+  // Imatge de fons a la mida de la pantalla (vertical al mòbil, 2000 o 3000 px a l'ordinador) perquè es vegi nítida;
+  // si encara no existeix, el mapa de sempre
+  var dpr = Math.min(window.devicePixelRatio || 1, 3), vw = innerWidth * dpr, vh = innerHeight * dpr;
+  var fitxer = vw < vh * 0.8 ? 'portada_alta' : (Math.max(vw, vh * 1.74) > 2300 ? 'portada_gran' : 'portada_ampla');
   var fons = new Image();
   fons.onload = function () { p.style.backgroundImage = 'url(' + fons.src + ')'; };
   fons.onerror = function () { p.style.backgroundImage = 'url(dades/mapa_neu.jpg)'; };
-  fons.src = 'dades/mapa_neu_petit.jpg';
+  fons.src = 'dades/' + fitxer + '.webp';
   p.hidden = false;
   var tanca = function () { p.classList.add('fora'); setTimeout(function () { p.hidden = true; }, 700); };
   p.addEventListener('click', tanca);

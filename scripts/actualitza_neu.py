@@ -27,6 +27,9 @@ import urllib.request
 
 import ee
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from portada import fes_portada  # noqa: E402
+
 try:                    # per aprimar les imatges (opcional: sense Pillow es desen tal com arriben)
     from PIL import Image
 except ImportError:     # pragma: no cover
@@ -511,6 +514,8 @@ def mapes_neu(c, data, mapa_vell):
     try:
         mapa['limits'], parts = amb_reintents(lambda: capes_mapa(c, data), 'capes del mapa interactiu', intents=3)
         mapa['capes'] = {'rgb': 'dades/mapa_rgb.jpg', 'neu': 'dades/mapa_neu_capa.png', 'neu_parts': parts}
+        if os.path.exists(os.path.join(ARREL, 'dades', 'zones.geojson')):
+            fes_portada(mapa['limits'])      # fons nítid de la portada, en local a partir de les capes
     except Exception as e:
         print('No s\'han pogut fer les capes del mapa interactiu: %s' % e)
     try:
