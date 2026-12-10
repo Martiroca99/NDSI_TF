@@ -11,13 +11,14 @@ Escriu:
 Sentinel-2 sempre per davant (com a tot el web):
   - superfície nevada, cota i «respecte a l'habitual»: Sentinel-2 (dades/serie.json), el mateix càlcul que la portada
     (index.html pintaComparacio) i la targeta per a xarxes (xarxes/targeta.py);
-  - aigua a la neu: la millor estimació (Sentinel-2 + estacions, dades/swe_alta.json), la mateixa xifra que hidrologia.html;
-  - MODIS i ERA5-Land (dades/clima/) només com a context històric 2000–2025, i dit així: posició entre els 25 hiverns
-    (MODIS) i % del normal de l'aigua (ERA5-Land, com la targeta «És molt o poc?» d'hidrologia);
+  - aigua a la neu: estimació experimental (Sentinel-2 + estacions, dades/swe_alta.json), només l'ordre de magnitud
+    (fmt_aprox), la mateixa xifra que hidrologia.html; sense % d'ERA5-Land (no validat, mètode en revisió);
+  - MODIS (dades/clima/) només com a context històric 2000–2025: posició entre els 25 hiverns;
   - fusió (dades/fusio.json).
 """
 import datetime as dt
 import json
+import math
 import os
 import sys
 from xml.sax.saxutils import escape
@@ -29,7 +30,6 @@ VISIBLE_MIN = 90      # % visible perquè una imatge Sentinel-2 compti (les ennu
 DIES_MIN = 5          # la imatge de comparació ha de ser com a mínim 5 dies més antiga
 CANVI = 50            # km²: per sota, la setmana es considera estable
 MIN_NORMAL = 5        # % nevat habitual mínim per comparar amb l'habitual (a la tardor és massa soroll)
-MIN_MITJANA_SWE = 5   # mm: com MIN_MITJANA d'hidrologia.js (per sota, el % del normal no diu res)
 
 MESOS = {
     'ca': ['de gener', 'de febrer', 'de març', "d'abril", 'de maig', 'de juny', 'de juliol', "d'agost", 'de setembre', "d'octubre", 'de novembre', 'de desembre'],
@@ -127,14 +127,13 @@ def interpolada_s2(dies, a0):
     return out
 
 
-def fmt_v(v, l):
-    """Volum arrodonit com a hidrologia.html (fmtV): dues xifres significatives."""
-    if v >= 100:
-        return nf(round(v / 10) * 10, l)
-    if v >= 10:
-        return nf(v, l)
-    t = '%.1f' % v
-    return t if l == 'en' else t.replace('.', ',')
+def fmt_aprox(v, l):
+    """Volum experimental: només l'ordre de magnitud (una xifra significativa), la mateixa regla que
+    hidrologia.js, clima.js i butlleti.html (fmtAprox)."""
+    if v < 10:
+        return nf(max(1, round(v)), l)
+    p = 10 ** math.floor(math.log10(v))
+    return nf(round(v / p) * p, l)
 
 
 def llegeix(*cami):
@@ -260,10 +259,8 @@ T = {
         'modis': ' Amb la perspectiva més llarga dels hiverns des del 2000 (satèl·lit MODIS, de menys detall), és la {0} temporada amb més neu en aquesta data, de {1}.',
         'molt_mes': 'molta més neu que de costum', 'mes': 'més neu que de costum', 'normal': 'una quantitat normal', 'menys': 'menys neu que de costum', 'molt_menys': 'molta menys neu que de costum',
         'aviat': 'Encara és massa aviat per comparar amb l\'habitual: a la tardor la neu va i ve.',
-        'aigua': 'La neu guarda uns {0} hm³ d\'aigua ({1} mm de mitjana), probablement entre {2} i {3} hm³: és la millor estimació, feta amb Sentinel-2 i les estacions de neu ({4}).',
+        'aigua': 'L\'aigua guardada a la neu és de l\'ordre de {0} hm³ ({1}). És una estimació experimental, feta amb Sentinel-2 i les estacions de neu, que encara no s\'ha pogut validar.',
         'aigua_cap': 'Encara gairebé no hi ha aigua guardada a la neu (estimació del {0} amb Sentinel-2 i les estacions).',
-        'aigua_model': 'Encara no hi ha estimació de l\'aigua amb satèl·lit; el model ERA5-Land, que sol quedar-se curt, en calcula unes {0} hm³ ({1}).',
-        'era5': ' Per saber si és molt o poc cal la sèrie llarga del model ERA5-Land (2000–2025): hi ha {0} % de l\'aigua habitual per aquestes dates.',
         'fusio_ok': ' Amb la neu acumulada fins ara, el model de fusió (MODIS i ERA5-Land, 2000–2025) apunta a {0}.', 'fusio_hora': '{0} dies abans del normal', 'fusio_tard': '{0} dies més tard del normal', 'fusio_normal': 'dates normals',
         'rang': ['1a', '2a', '3a', '4a', '5a', '6a', '7a', '8a', '9a', '10a'], 'rang_n': '{0}a',
     },
@@ -281,10 +278,8 @@ T = {
         'modis': ' Con la perspectiva más larga de los inviernos desde 2000 (satélite MODIS, de menos detalle), es la {0} temporada con más nieve en esta fecha, de {1}.',
         'molt_mes': 'mucha más nieve de lo habitual', 'mes': 'más nieve de lo habitual', 'normal': 'una cantidad normal', 'menys': 'menos nieve de lo habitual', 'molt_menys': 'mucha menos nieve de lo habitual',
         'aviat': 'Aún es demasiado pronto para comparar con lo habitual: en otoño la nieve va y viene.',
-        'aigua': 'La nieve guarda unos {0} hm³ de agua ({1} mm de media), probablemente entre {2} y {3} hm³: es la mejor estimación, hecha con Sentinel-2 y las estaciones de nieve ({4}).',
+        'aigua': 'El agua guardada en la nieve es del orden de {0} hm³ ({1}). Es una estimación experimental, hecha con Sentinel-2 y las estaciones de nieve, que aún no se ha podido validar.',
         'aigua_cap': 'Aún casi no hay agua guardada en la nieve (estimación del {0} con Sentinel-2 y las estaciones).',
-        'aigua_model': 'Aún no hay estimación del agua con satélite; el modelo ERA5-Land, que suele quedarse corto, calcula unos {0} hm³ ({1}).',
-        'era5': ' Para saber si es mucha o poca hace falta la serie larga del modelo ERA5-Land (2000–2025): hay el {0} % del agua habitual en estas fechas.',
         'fusio_ok': ' Con la nieve acumulada hasta ahora, el modelo de fusión (MODIS y ERA5-Land, 2000–2025) apunta a {0}.', 'fusio_hora': '{0} días antes de lo normal', 'fusio_tard': '{0} días más tarde de lo normal', 'fusio_normal': 'fechas normales',
         'rang': ['1.ª', '2.ª', '3.ª', '4.ª', '5.ª', '6.ª', '7.ª', '8.ª', '9.ª', '10.ª'], 'rang_n': '{0}.ª',
     },
@@ -302,10 +297,8 @@ T = {
         'modis': ' Over the longer view of the winters since 2000 (MODIS satellite, less detailed), it is the {0} snowiest season on this date, out of {1}.',
         'molt_mes': 'much more snow than usual', 'mes': 'more snow than usual', 'normal': 'about the usual amount', 'menys': 'less snow than usual', 'molt_menys': 'much less snow than usual',
         'aviat': 'It is still too early to compare with the usual: in autumn snow comes and goes.',
-        'aigua': 'The snow holds about {0} hm³ of water ({1} mm on average), probably between {2} and {3} hm³: this is the best estimate, made with Sentinel-2 and the snow stations ({4}).',
+        'aigua': 'The water stored in the snow is of the order of {0} hm³ ({1}). This is an experimental estimate, made with Sentinel-2 and the snow stations, that has not yet been validated.',
         'aigua_cap': 'There is still hardly any water stored in the snow (estimate of {0} with Sentinel-2 and the stations).',
-        'aigua_model': 'There is no satellite estimate of the water yet; the ERA5-Land model, which tends to fall short, puts it at about {0} hm³ ({1}).',
-        'era5': ' To tell whether that is a lot or a little takes the long record of the ERA5-Land model (2000–2025): there is {0} % of the usual water for the date.',
         'fusio_ok': ' With the snow accumulated so far, the melt model (MODIS and ERA5-Land, 2000–2025) points to {0}.', 'fusio_hora': '{0} days earlier than normal', 'fusio_tard': '{0} days later than normal', 'fusio_normal': 'normal dates',
         'rang': ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th'], 'rang_n': '{0}th',
     },
@@ -424,11 +417,9 @@ def cronica(D, dilluns, darrera):
             if a['hm3'] < 0.5:
                 t4 = f(L['aigua_cap'], data_txt(a['dia'], l))
             else:
-                t4 = f(L['aigua'], fmt_v(a['hm3'], l), mm_txt(a['mm'], l), fmt_v(a['lo'], l), fmt_v(a['hi'], l), data_txt(a['dia'], l))
-        elif s and s['mm'] >= 1:
-            t4 = f(L['aigua_model'], fmt_v(s['hm3'], l), data_txt(s['dia'], l))
-        if t4 and s and s['normal'] and s['normal'] >= MIN_MITJANA_SWE and (not a or a['hm3'] >= 0.5):
-            t4 += f(L['era5'], el_pc(str(round(100 * s['mm'] / s['normal'])), l))
+                t4 = f(L['aigua'], fmt_aprox(a['hm3'], l), data_txt(a['dia'], l))
+        # Sense estimació amb satèl·lit no es dona cap volum: ERA5-Land es queda molt curt i no s'ha validat.
+        # Tampoc el % d'ERA5-Land: «molt o poc» ja ho diu la superfície nevada de Sentinel-2 (paràgraf anterior)
         if t4:
             if 'fusio' in x:
                 d = x['fusio']
