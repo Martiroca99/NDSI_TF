@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=0fd14ec2"></script>
+  <script src="i18n/en.js?v=0c915745"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>In the mountains · Snow in Numbers</title>
@@ -67,6 +67,7 @@
         <a href="en/muntanya.html#fitxa" class="nav-lloc" hidden>The card</a>
         <a href="en/muntanya.html#previsio" class="nav-lloc" hidden>Forecast</a>
         <a href="en/muntanya.html#allaus">Avalanches</a>
+        <a href="en/muntanya.html#ruta">Plan your outing</a>
         <a href="en/muntanya.html#avui">Where there is snow today</a>
         <a href="en/muntanya.html#cota-prev">Snow line forecast</a>
         <a href="en/muntanya.html#simulador">Simulator</a>
@@ -168,6 +169,36 @@
   </div>
 </section>
 
+<section class="dades revela" id="ruta">
+  <h2>Plan your outing</h2><div class="ajuda" id="aj-ruta" hidden><p><b>What it does.</b> With your track (GPX) or a route drawn on the map, it checks where there is snow in the latest satellite image, where continuous snow begins, the elevation gain and where you cross terrain of 30° or more, which is where most avalanches release.</p><p><b>How to read it.</b> The route is drawn blue where there is snow, light blue where it is patchy and brown where there is none. Red dots mark stretches of 30° or more with snow. The «Slopes» layer shows steep terrain all around.</p><p><b>Careful.</b> The snow is from the latest cloud-free image, which may be a few days old. The terrain model is 30 m. It does not replace the avalanche bulletin or your own judgement in the mountains.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-cota-de-neu">More in the glossary →</a></p></div>
+  <p class="intro-clima">Upload the track of your outing (GPX) or draw it on the map. We'll tell you how many kilometres are on snow, at what elevation continuous snow begins (where you'll put on skis or crampons), the elevation gain and which stretches cross slopes of 30° or more, with today's avalanche danger in each zone. The file never leaves your device.</p>
+  <div class="ruta-entrada">
+    <label class="ruta-deixa" id="ruta-deixa"><input type="file" id="ruta-fitxer" accept=".gpx,.kml,application/gpx+xml,application/vnd.google-earth.kml+xml"><span class="ic" aria-hidden="true">📂</span><b>Upload a GPX</b><span>or drag it here</span></label>
+    <button type="button" class="m-comparteix" id="ruta-dibuixa" aria-pressed="false">✏️ Draw it on the map</button>
+    <button type="button" class="m-comparteix" id="ruta-exemple">Try an example (Núria – Puigmal)</button>
+  </div>
+  <div class="ruta-dibuix-barra" id="ruta-dibuix-barra" hidden><span>Tap the map to add points along the way.</span><button type="button" class="m-comparteix" id="ruta-desfes" disabled>↶ Undo</button><button type="button" class="m-comparteix ruta-primari" id="ruta-calcula" disabled>Analyse the route</button></div>
+  <p class="carregant" id="ruta-carrega">Loading terrain…</p>
+  <p class="ruta-estat" id="ruta-estat" hidden></p>
+  <div class="ruta-mapa" id="ruta-mapa"></div>
+  <div id="ruta-res" hidden>
+    <h3 class="m-h3" id="ruta-nom"></h3>
+    <div class="estat">
+      <div class="xifra"><span class="etiqueta">Distance</span><span class="valor" id="ruta-dist">–</span><span class="detall" id="ruta-dist-d"></span></div>
+      <div class="xifra"><span class="etiqueta">On snow</span><span class="valor" id="ruta-neu">–</span><span class="detall" id="ruta-neu-d"></span></div>
+      <div class="xifra"><span class="etiqueta">Continuous snow from</span><span class="valor" id="ruta-calca">–</span><span class="detall" id="ruta-calca-d"></span></div>
+      <div class="xifra"><span class="etiqueta">Avalanche terrain</span><span class="valor" id="ruta-dret">–</span><span class="detall" id="ruta-dret-d"></span></div>
+    </div>
+    <div class="grafics">
+      <div class="grafic ample"><h3>Route profile</h3><div class="lloc"><canvas id="ruta-perfil" role="img" aria-label="Elevation profile of the route, coloured by snow"></canvas></div>
+        <div class="ruta-llegenda"><span><i style="background:#1f6feb"></i>snow</span><span><i style="background:#7fb5ff"></i>patches</span><span><i style="background:#b08560"></i>no snow</span><span><i style="background:#e0b84a"></i>cloud</span><span><i style="background:#8a94a6"></i>outside the area</span><span><i class="fr"></i>slope of 30° or more</span></div></div>
+      <div class="grafic"><div id="ruta-trams" class="ruta-trams"></div></div>
+      <div class="grafic"><h3>Avalanche danger on the route</h3><div id="ruta-bpa" class="ruta-bpa"></div></div>
+    </div>
+  </div>
+  <p class="peu">Terrain: Copernicus DEM GLO-30 (© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA). Snow: Sentinel-2 (Copernicus). Avalanche danger: BPA (ICGC). Slopes: yellow 30–35°, orange 35–40°, red 40–45°, purple over 45°. It is an aid to plan your outing: it does not replace the avalanche bulletin or your own judgement in the mountains.</p>
+</section>
+
 <section class="dades revela" id="avui">
   <h2>Where there is snow today</h2>
   <p class="intro-clima">The places with the most snow around them (% of ground snow-covered) according to the latest satellite image. Tap one to see its card.</p>
@@ -236,5 +267,6 @@
 <script src="muntanya.js?v=5"></script>
 <script src="muntanya-seccions.js?v=8"></script>
 <script src="simulador.js?v=1"></script>
+<script src="ruta.js?v=1"></script>
 </body>
 </html>
