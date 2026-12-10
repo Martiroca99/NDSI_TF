@@ -11,6 +11,7 @@ Cada problema és un «error» (cal arreglar-ho) o un «avís» (cal vigilar-ho)
 """
 import datetime as dt
 import json
+import time
 import math
 import os
 import sys
@@ -434,6 +435,24 @@ def main():
             pas()
         except Exception as e:
             error('revisió', f'la comprovació ha petat: {type(e).__name__}: {e}')
+
+    # El web publicat pot fallar un moment sense que hi hagi cap problema real: just després d'un
+    # canvi a main, GitHub Pages tarda uns minuts a publicar (404 de fitxers nous, 503 a mig
+    # desplegament). Si el web o l'app han donat error, esperem i ho tornem a mirar un cop;
+    # només compta el segon resultat.
+    web_app = ('[web] ', '[app] ')
+    if any(e.startswith(web_app) for e in informe['errors']):
+        espera = int(os.environ.get('REVISIO_ESPERA', '240'))
+        print(f'El web o l\'app han donat error: torno a provar d\'aquí a {espera} s')
+        time.sleep(espera)
+        for clau in ('errors', 'avisos', 'ok'):
+            informe[clau] = [x for x in informe[clau] if not x.startswith(web_app)]
+        for pas in (revisa_app, revisa_pagines):
+            try:
+                pas()
+            except Exception as e:
+                error('revisió', f'la comprovació ha petat: {type(e).__name__}: {e}')
+        ok('revisió', 'el web s\'ha tornat a comprovar després d\'un error puntual')
     (ARREL / 'revisio.json').write_text(json.dumps(informe, ensure_ascii=False, indent=1), encoding='utf-8')
 
     linies = [f'# Revisió del web · {informe["data"]}', '']
@@ -450,7 +469,12 @@ def main():
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
             f.write(text + '\n')
-    sys.exit(1 if informe['errors'] else 0)
+    errors = informe['errors']
+    if os.environ.get('REVISIO_PROVA') == 'true':
+        # Prova d'un canvi en una branca: el web publicat és el de main, que aquesta branca no
+        # toca. Només falla si la revisió mateixa peta, per no enviar correus de «run failed» en va.
+        errors = [e for e in errors if e.startswith('[revisió]')]
+    sys.exit(1 if errors else 0)
 
 
 if __name__ == '__main__':
