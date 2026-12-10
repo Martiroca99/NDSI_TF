@@ -1406,5 +1406,19 @@
  "Ja està: els avisos t'arribaran al mòbil, i si en toques un s'obre la pàgina amb el detall.": "That's it: alerts will reach your phone, and tapping one opens the page with the details.",
  "🔔 Rep-los també al navegador": "🔔 Get them in your browser too",
  "Últims avisos": "Latest alerts",
- "🔔 Vols saber quan puja el perill d'allaus o quan ve una nevada? <a href=\"cronica.html#avisos\">Avisa'm al mòbil →</a>": "🔔 Want to know when avalanche danger rises or snow is on the way? <a href=\"cronica.html#avisos\">Alert me on my phone →</a>"
+ "🔔 Vols saber quan puja el perill d'allaus o quan ve una nevada? <a href=\"cronica.html#avisos\">Avisa'm al mòbil →</a>": "🔔 Want to know when avalanche danger rises or snow is on the way? <a href=\"cronica.html#avisos\">Alert me on my phone →</a>",
+ "Clapes de neu": "Patchy snow",
+ "Núvol: avui no es veu": "Cloud: not visible today",
+ "satèl·lit": "satellite",
+ "Pendent 32°": "Slope 32°",
+ "Pla (pendent 2°)": "Flat (slope 2°)",
+ "Terreny de 34° a tocar: pot fer allaus": "34° terrain nearby: avalanche terrain",
+ "Fora del relleu d'alta muntanya (sense altitud)": "Outside the high-mountain terrain model (no altitude)",
+ "Fora del mapa de neu": "Outside the snow map",
+ "A la zona, a aquesta altitud i orientació, hi ha neu al 45 % del terreny": "In this zone, at this altitude and aspect, 45 % of the ground has snow",
+ "A la zona, a aquesta altitud, hi ha neu al 45 % del terreny": "In this zone, at this altitude, 45 % of the ground has snow",
+ "Fitxa de la zona →": "Zone summary →",
+ "Fitxa completa del punt →": "Full card for this point →",
+ "No s'ha pogut calcular": "Could not be calculated",
+ "Arrossega per moure't i fes servir + / − per apropar-te. Toca qualsevol punt per saber-ne l'altitud, el pendent, l'orientació i si avui hi ha neu, i des d'allà obre la fitxa de la zona. Amb el botó de capes (a dalt a la dreta) pots canviar el fons, afegir la imatge del satèl·lit i ajustar-ne la transparència.": "Drag to move around and use + / − to zoom. Tap any point to see its altitude, slope, aspect and whether there is snow today, and open the zone summary from there. With the layers button (top right) you can change the basemap, add the satellite image and adjust its transparency."
 }

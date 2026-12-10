@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=a8f88da4"></script>
+  <script src="i18n/en.js?v=58fe43a4"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snow in Numbers · Snow in the Catalan Pyrenees every week</title>
@@ -37,7 +37,7 @@
   <meta name="apple-mobile-web-app-title" content="Snow in Numbers">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=31">
+  <link rel="stylesheet" href="estil.css?v=32">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/">
@@ -173,7 +173,7 @@
     <a id="mapa-enllac" target="_blank" rel="noopener"><img id="mapa-img" alt="Map of the snow detected in the latest satellite image" loading="lazy"></a>
     <figcaption><b>Snow map · <span id="mapa-data"></span></b>
       <span class="llegenda-mapa"><i class="m-neu"></i> detected snow <span><i class="m-clapes"></i> snow patches</span> <span><i class="m-dubte"></i> cloud / possible snow</span> <span><i class="m-fora"></i> <span id="mapa-fora">outside the study area</span></span></span>
-      <span class="peu-mapa" id="mapa-ajuda" hidden>Drag to move around and use + / − to zoom. Tap a zone to see its summary. With the layers button (top right) you can change the basemap, add the satellite image and adjust its transparency.</span>
+      <span class="peu-mapa" id="mapa-ajuda" hidden>Drag to move around and use + / − to zoom. Tap any point to see its altitude, slope, aspect and whether there is snow today, and open the zone summary from there. With the layers button (top right) you can change the basemap, add the satellite image and adjust its transparency.</span>
       <span class="peu-mapa" id="mapa-peu-estatic">Sentinel-2 true-colour image. Clouds look white or grey but are not counted as snow.</span></figcaption>
   </figure>
   <div class="comp-bloc" id="comp-bloc" hidden>
@@ -382,6 +382,7 @@
 <script src="comu.js?v=16"></script>
 
 <script src="vendor/leaflet/leaflet.js"></script>
+<script src="punt.js?v=1"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script>
@@ -1162,6 +1163,13 @@
     L.control.scale({ imperial: false }).addTo(mapaL);
     mapaL.fitBounds(m.limits);
     mapaL.on('focus click', function () { mapaL.scrollWheelZoom.enable(); });
+    // Toca qualsevol punt: altitud, pendent, orientació i neu d'avui (punt.js). Al mòbil, des d'aquí s'obre la fitxa de la zona.
+    if (window.Punt) {
+      window.Punt.activa(mapaL, { zonaBoto: window.matchMedia('(min-width: 701px)').matches ? null : function (nom) {
+        var sel = document.getElementById('sel-zona');
+        if ([].some.call(sel.options, function (o) { return o.value === nom; })) { fitxaOberta = nom; sel.value = nom; pinta(); vesAFitxa(); }
+      } });
+    }
     mapaL.on('mouseout', function () { mapaL.scrollWheelZoom.disable(); });
     carrega('dades/zones.geojson').then(function (gj) {
       zonesGeo = gj;
@@ -1170,6 +1178,7 @@
         onEachFeature: function (f, capa) {
           capa.bindTooltip(netejaNom(f.properties.nom), { sticky: true });
           capa.on('click', function () {
+            if (!window.matchMedia('(min-width: 701px)').matches && window.Punt) { return; }   // al mòbil, primer la fitxa del punt
             var sel = document.getElementById('sel-zona');
             if ([].some.call(sel.options, function (o) { return o.value === f.properties.nom; })) { fitxaOberta = f.properties.nom; sel.value = f.properties.nom; pinta(); vesAFitxa(); }
           });

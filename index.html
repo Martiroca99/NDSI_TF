@@ -36,7 +36,7 @@
   <meta name="apple-mobile-web-app-title" content="Neu en xifres">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=31">
+  <link rel="stylesheet" href="estil.css?v=32">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/">
@@ -172,7 +172,7 @@
     <a id="mapa-enllac" target="_blank" rel="noopener"><img id="mapa-img" alt="Mapa de la neu detectada a l'última imatge de satèl·lit" loading="lazy"></a>
     <figcaption><b>Mapa de neu · <span id="mapa-data"></span></b>
       <span class="llegenda-mapa"><i class="m-neu"></i> neu detectada <span><i class="m-clapes"></i> clapes de neu</span> <span><i class="m-dubte"></i> núvol / possible neu</span> <span><i class="m-fora"></i> <span id="mapa-fora">fora de l'àmbit</span></span></span>
-      <span class="peu-mapa" id="mapa-ajuda" hidden>Arrossega per moure't i fes servir + / − per apropar-te. Toca una zona per veure'n la fitxa. Amb el botó de capes (a dalt a la dreta) pots canviar el fons, afegir la imatge del satèl·lit i ajustar-ne la transparència.</span>
+      <span class="peu-mapa" id="mapa-ajuda" hidden>Arrossega per moure't i fes servir + / − per apropar-te. Toca qualsevol punt per saber-ne l'altitud, el pendent, l'orientació i si avui hi ha neu, i des d'allà obre la fitxa de la zona. Amb el botó de capes (a dalt a la dreta) pots canviar el fons, afegir la imatge del satèl·lit i ajustar-ne la transparència.</span>
       <span class="peu-mapa" id="mapa-peu-estatic">Imatge Sentinel-2 en color real. Els núvols es veuen blancs o grisos però no es compten com a neu.</span></figcaption>
   </figure>
   <div class="comp-bloc" id="comp-bloc" hidden>
@@ -383,6 +383,7 @@
 <script src="comu.js?v=16"></script>
 
 <script src="vendor/leaflet/leaflet.js"></script>
+<script src="punt.js?v=1"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script>
@@ -1163,6 +1164,13 @@
     L.control.scale({ imperial: false }).addTo(mapaL);
     mapaL.fitBounds(m.limits);
     mapaL.on('focus click', function () { mapaL.scrollWheelZoom.enable(); });
+    // Toca qualsevol punt: altitud, pendent, orientació i neu d'avui (punt.js). Al mòbil, des d'aquí s'obre la fitxa de la zona.
+    if (window.Punt) {
+      window.Punt.activa(mapaL, { zonaBoto: window.matchMedia('(min-width: 701px)').matches ? null : function (nom) {
+        var sel = document.getElementById('sel-zona');
+        if ([].some.call(sel.options, function (o) { return o.value === nom; })) { fitxaOberta = nom; sel.value = nom; pinta(); vesAFitxa(); }
+      } });
+    }
     mapaL.on('mouseout', function () { mapaL.scrollWheelZoom.disable(); });
     carrega('dades/zones.geojson').then(function (gj) {
       zonesGeo = gj;
@@ -1171,6 +1179,7 @@
         onEachFeature: function (f, capa) {
           capa.bindTooltip(netejaNom(f.properties.nom), { sticky: true });
           capa.on('click', function () {
+            if (!window.matchMedia('(min-width: 701px)').matches && window.Punt) { return; }   // al mòbil, primer la fitxa del punt
             var sel = document.getElementById('sel-zona');
             if ([].some.call(sel.options, function (o) { return o.value === f.properties.nom; })) { fitxaOberta = f.properties.nom; sel.value = f.properties.nom; pinta(); vesAFitxa(); }
           });

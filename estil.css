@@ -1062,3 +1062,34 @@ h2 .boto-ajuda { width: 22px; height: 22px; margin-left: 10px; font-size: 13px; 
 .av-darrers .carregant { padding: .5rem .2rem; color: var(--suau); }
 .m-mes-avis { font-size: .92rem; margin: .4rem 0 0; }
 .m-mes-avis a { color: var(--neu); font-weight: 600; }
+
+/* ===== Toca qualsevol cim (punt.js): fitxa ràpida d'un punt del mapa ===== */
+.punt-popup .leaflet-popup-content { margin: .7rem .85rem; min-width: 190px; }
+.punt-pop { font-size: .88rem; line-height: 1.4; }
+.punt-pop > div + div { margin-top: .25rem; }
+.punt-alt b { font-size: 1.25rem; color: var(--xifra); font-variant-numeric: tabular-nums; }
+.punt-rel, .punt-zona, .punt-pct, .punt-neu small { color: var(--suau); }
+.punt-zona { font-size: .8rem; }
+.punt-pend { color: #c2410c; font-weight: 600; }
+[data-tema="fosc"] .punt-pend { color: #fb923c; }
+.punt-neu { font-weight: 600; }
+.punt-ic { display: inline-block; width: 1.1em; text-align: center; }
+.punt-neu.p-neu { color: #1f6feb; }
+.punt-neu.p-clapes { color: #4f8fe0; }
+.punt-neu.p-sense { color: #8a6a4a; }
+.punt-neu.p-nuvol { color: #a07d12; }
+.punt-neu.p-fora { color: var(--suau); font-weight: 400; }
+[data-tema="fosc"] .punt-neu.p-neu { color: #7fb5ff; }
+[data-tema="fosc"] .punt-neu.p-sense { color: #c8a07a; }
+[data-tema="fosc"] .punt-neu.p-nuvol { color: #e0b84a; }
+.punt-extra { border-top: 1px solid var(--vora); padding-top: .3rem; }
+.punt-links { display: flex; flex-direction: column; gap: .2rem; margin-top: .45rem !important; }
+.punt-links a, .punt-zbtn { font: inherit; font-weight: 600; color: var(--neu); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; text-decoration: none; }
+.punt-links a:hover, .punt-zbtn:hover { text-decoration: underline; }
+.punt-carrega { color: var(--suau); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="clar"]) .punt-pend { color: #fb923c; }
+  :root:not([data-tema="clar"]) .punt-neu.p-neu { color: #7fb5ff; }
+  :root:not([data-tema="clar"]) .punt-neu.p-sense { color: #c8a07a; }
+  :root:not([data-tema="clar"]) .punt-neu.p-nuvol { color: #e0b84a; }
+}

@@ -309,6 +309,7 @@
       mapa.capes.addOverlay(capaNeuMapa, 'Neu detectada (' + dataCurta(actual.mapa.data) + ')');
     }
     capaRuta = L.layerGroup().addTo(mapa);
+    if (window.Punt) { window.Punt.activa(mapa, { quan: function () { return !dibuix.actiu; } }); }
     mapa.on('click', function (e) {
       if (!dibuix.actiu) { return; }
       dibuix.punts.push({ lat: e.latlng.lat, lon: e.latlng.lng });
