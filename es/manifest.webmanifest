@@ -54,6 +54,16 @@
    ]
   },
   {
+   "name": "Mis salidas",
+   "url": "./sortida.html",
+   "icons": [
+    {
+     "src": "../img/app/icona-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
    "name": "Clima y tendencias",
    "url": "./clima.html",
    "icons": [

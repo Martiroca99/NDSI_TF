@@ -7,10 +7,15 @@
  *   en segon pla (stale-while-revalidate).
  * - Res d'altres dominis (mapes de fons, XEMA, ICGC, GoatCounter, Earth Engine): no es toca.
  *
+ * - Sortides desades (sortida.js): la memòria cau 'sortides' guarda la pàgina sortida.html, els seus
+ *   fitxers, dades, relleu i el mapa topogràfic de l'ICGC de la zona. No es toca en actualitzar i es
+ *   fa servir sempre com a últim recurs quan no hi ha xarxa (també per a les tessel·les de l'ICGC).
+ *
  * Quan canviïs aquest fitxer, puja VERSIO: en activar-se la versió nova s'esborren les
  * memòries cau antigues i les pàgines obertes passen a la nova sense fer res.
  */
-var VERSIO = 'v1';
+var VERSIO = 'v2';
+var CAU_SORTIDES = 'sortides';   // la gestiona sortida.js; no comença per neu-, així que no s'esborra
 var CAU_ESTATIC = 'neu-estatic-' + VERSIO;
 var CAU_PAGINES = 'neu-pagines-' + VERSIO;
 var CAU_DADES = 'neu-dades-' + VERSIO;
@@ -71,7 +76,7 @@ function xarxaPrimer(req, cau, max, clau, e) {
     return r;
   });
   var desat = function () {
-    return caches.open(cau).then(function (c) { return c.match(clau); });
+    return caches.open(cau).then(function (c) { return c.match(clau); }).then(function (r) { return r || deSortides(clau); });
   };
   // Si la xarxa falla o triga massa, l'última còpia desada (si n'hi ha)
   return new Promise(function (resol, rebutja) {
@@ -91,6 +96,11 @@ function xarxaPrimer(req, cau, max, clau, e) {
       });
     });
   });
+}
+
+// Últim recurs: el que s'ha desat per a una sortida sense cobertura
+function deSortides(clau) {
+  return caches.open(CAU_SORTIDES).then(function (c) { return c.match(clau); }).catch(function () { return undefined; });
 }
 
 function pagina(req, e) {
@@ -120,7 +130,9 @@ function estatic(req, e) {
         if (!immutable) { e.waitUntil(xarxa.catch(function () {})); }
         return desat;
       }
-      return xarxa;
+      return xarxa.catch(function (err) {
+        return deSortides(req.url).then(function (r) { if (r) { return r; } throw err; });
+      });
     });
   });
 }
@@ -129,7 +141,14 @@ self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') { return; }
   var u = new URL(req.url);
-  // Altres dominis (mapes, APIs, comptador, Earth Engine): el navegador fa la seva
+  // Mapa topogràfic de l'ICGC: xarxa i, si no n'hi ha, les tessel·les desades per a una sortida
+  if (u.hostname === 'geoserveis.icgc.cat') {
+    e.respondWith(fetch(req).catch(function (err) {
+      return deSortides(req.url).then(function (r) { if (r) { return r; } throw err; });
+    }));
+    return;
+  }
+  // Altres dominis (APIs, comptador, Earth Engine): el navegador fa la seva
   if (u.origin !== self.location.origin || u.pathname.indexOf(ARREL) !== 0) { return; }
   if (req.headers.has('range')) { return; }
   var cami = u.pathname.slice(ARREL.length);

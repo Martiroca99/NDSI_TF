@@ -1,0 +1,124 @@
+<!-- Pàgina generada automàticament per scripts/idiomes.py a partir de ../sortida.html. No l'editis a mà. -->
+<!DOCTYPE html>
+<html lang="en">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('tema');if(t==='fosc'||t==='clar'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}</script>
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <script src="i18n/en.js?v=c754a067"></script>
+  <script src="i18n/idioma.js?v=2"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My saved trips · La neu en xifres</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="The trips you've saved to check in the mountains with no signal: map, snow, terrain and your GPS position.">
+  <link rel="canonical" href="https://martiroca99.github.io/nivomarti/en/sortida.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Snow in Numbers">
+  <meta property="og:title" content="My saved trips · La neu en xifres">
+  <meta property="og:description" content="Snow-covered area, snow line and aspect in the Catalan Pyrenees, updated every week with Sentinel-2 images.">
+  <meta property="og:url" content="https://martiroca99.github.io/nivomarti/en/sortida.html">
+  <meta property="og:image" content="https://martiroca99.github.io/nivomarti/img/og_en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Snow in Numbers: snow-covered area, comparison with usual and snow line from the latest Sentinel-2 image in the Catalan Pyrenees">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="My saved trips · La neu en xifres">
+  <meta name="twitter:description" content="Snow-covered area, snow line and aspect in the Catalan Pyrenees, updated every week with Sentinel-2 images.">
+  <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og_en.jpg">
+  <meta name="theme-color" content="#12345f">
+  <link rel="manifest" href="en/manifest.webmanifest">
+  <link rel="icon" href="img/app/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="img/app/icona.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Snow in Numbers">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="estil.css?v=33">
+<!-- idiomes:inici (generat per scripts/idiomes.py) -->
+  <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/sortida.html">
+  <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/sortida.html">
+  <link rel="alternate" hreflang="en" href="https://martiroca99.github.io/nivomarti/en/sortida.html">
+  <link rel="alternate" hreflang="x-default" href="https://martiroca99.github.io/nivomarti/sortida.html">
+  <style>.idiomes{position:absolute;top:0;right:0;z-index:3;display:flex;gap:2px;font-size:.82rem;font-weight:600}.idiomes a{color:#fff;text-decoration:none;padding:3px 7px;border-radius:6px;opacity:.75;letter-spacing:.03em}.idiomes a:hover{opacity:1;background:rgba(255,255,255,.15)}.idiomes a[aria-current]{opacity:1;background:rgba(255,255,255,.22)}header .contingut{padding-right:0}@media(max-width:600px){.idiomes{font-size:.75rem}}</style>
+  <!-- idiomes:fi -->
+</head>
+<body>
+
+<header>
+  <canvas id="neu-cau" aria-hidden="true"></canvas>
+  <div class="contingut">
+    <!-- idiomes:selector --><div class="idiomes" role="navigation" aria-label="Idioma · Language"><a href="sortida.html" hreflang="ca" lang="ca" title="Català">CA</a><a href="es/sortida.html" hreflang="es" lang="es" title="Español">ES</a><a href="en/sortida.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a></div><!-- /idiomes:selector -->
+        <h1>My saved trips</h1>
+    <p class="subtitol">The place cards and routes you've saved, ready to use in the mountains with no signal</p>
+    <p class="tecnic">ICGC topographic map · Sentinel-2 snow · 30 m terrain · your phone's GPS</p>
+    <nav>
+      <div class="pagines" aria-label="Site pages">
+        <a class="pag" href="en/">Snow in Numbers</a>
+        <a class="pag" href="en/clima.html">Climate and trends</a>
+        <a class="pag" href="en/muntanya.html">In the mountains</a>
+        <a class="pag" href="en/hidrologia.html">Snow hydrology</a>
+        <a class="pag" href="en/cronica.html">Chronicle</a>
+        <a class="pag" href="en/com-funciona.html">How it works</a>
+        <a class="pag" href="en/validacio.html">Validation</a>
+        <a class="pag" href="en/sobre.html">About</a>
+      </div>
+      <div class="seccions"><span class="et-seccions">On this page:</span>
+        <a href="en/sortida.html#sortides">Saved trips</a>
+        <a href="en/sortida.html#com">How it works</a>
+      </div>
+    </nav>
+  </div>
+<svg class="muntanyes" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<clipPath id="clip-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath>
+<clipPath id="clip-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath>
+</defs>
+<path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z" fill="#a9c3e3" fill-opacity="0.55"/><clipPath id="ombra-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath><path d="M90 82 L160 104 L98 149Z M260 48 L340 96 L270 141Z M430 70 L520 108 L441 153Z M620 38 L720 94 L632 139Z M820 64 L900 100 L830 145Z M1010 42 L1100 88 L1021 133Z M1190 58 L1290 104 L1202 149Z" fill="#0c2a52" fill-opacity="0.22" clip-path="url(#ombra-far)"/>
+<path d="M1440 0 L0 0 L0 75 L22 71 L44 79 L66 72 L88 77 L110 70 L132 73 L154 69 L176 72 L198 69 L220 73 L242 71 L264 76 L286 67 L308 73 L330 71 L352 78 L374 66 L396 78 L418 70 L440 82 L462 72 L484 81 L506 70 L528 73 L550 71 L572 75 L594 67 L616 74 L638 69 L660 78 L682 70 L704 77 L726 72 L748 73 L770 71 L792 79 L814 69 L836 75 L858 68 L880 77 L902 70 L924 80 L946 68 L968 74 L990 69 L1012 77 L1034 67 L1056 79 L1078 70 L1100 82 L1122 71 L1144 76 L1166 67 L1188 74 L1210 69 L1232 72 L1254 68 L1276 80 L1298 69 L1320 81 L1342 70 L1364 79 L1386 68 L1408 78 L1430 69 L1440 72Z" fill="#ffffff" fill-opacity="0.7" clip-path="url(#clip-far)"/>
+<path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z" fill="#4f78ab" fill-opacity="0.9"/><clipPath id="ombra-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath><path d="M70 128 L150 150 L80 195Z M240 96 L300 126 L247 171Z M380 110 L470 146 L391 191Z M560 92 L640 132 L570 177Z M740 104 L830 146 L751 191Z M930 86 L1020 130 L941 175Z M1120 100 L1210 142 L1131 187Z M1300 98 L1380 132 L1310 177Z" fill="#0a2244" fill-opacity="0.3" clip-path="url(#ombra-mid)"/>
+<path d="M1440 0 L0 0 L0 130 L22 116 L44 127 L66 118 L88 123 L110 118 L132 128 L154 116 L176 130 L198 120 L220 126 L242 118 L264 122 L286 119 L308 124 L330 121 L352 123 L374 117 L396 123 L418 121 L440 126 L462 117 L484 123 L506 119 L528 127 L550 117 L572 130 L594 117 L616 125 L638 120 L660 126 L682 117 L704 132 L726 121 L748 124 L770 121 L792 124 L814 119 L836 128 L858 120 L880 122 L902 119 L924 126 L946 119 L968 132 L990 118 L1012 127 L1034 118 L1056 129 L1078 122 L1100 131 L1122 117 L1144 131 L1166 117 L1188 126 L1210 120 L1232 123 L1254 118 L1276 123 L1298 122 L1320 124 L1342 121 L1364 125 L1386 122 L1408 122 L1430 121 L1440 122Z" fill="#ffffff" fill-opacity="0.85" clip-path="url(#clip-mid)"/>
+<path d="M0 220 L0 176 L110 150 L200 176 L320 140 L420 180 L540 152 L650 184 L780 146 L900 182 L1010 156 L1130 186 L1250 150 L1360 178 L1440 160 L1440 220Z" class="primer-pla" fill="#ecf3fa" fill-opacity="1"/>
+</svg>
+</header>
+
+<main>
+  <p class="s-xarxa" id="s-xarxa" aria-live="polite"></p>
+  <h2 id="sortides">Saved trips</h2>
+  <ul class="s-llista" id="s-llista"></ul>
+  <p class="s-buit" id="s-buit" hidden>You haven't saved any trips yet. Go to <a href="en/muntanya.html">In the mountains</a>, open a place card or analyse a route in <a href="en/muntanya.html#ruta">Plan your outing</a>, and tap «📥 Save for use with no signal».</p>
+  <p class="s-buit" id="s-nocau" hidden>This browser can't save pages for offline use.</p>
+
+  <section class="dades" id="s-detall" hidden>
+    <h2 id="s-nom">–</h2>
+    <p class="s-meta" id="s-meta"></p>
+    <p class="s-atencio">These are the data from when you saved it. Before setting off, if you have signal, check the day's avalanche bulletin.</p>
+    <div class="s-gps-barra"><button type="button" class="m-comparteix ruta-primari" id="s-onsoc" aria-pressed="false">📍 Where am I</button><div class="s-gps" id="s-gps" aria-live="polite"></div></div>
+    <div class="s-mapa" id="s-mapa"></div>
+    <p class="peu">Tap any point on the map to see its altitude, slope and snow. In blue, the snow the satellite saw; the route is coloured by snow and red dots are stretches of 30° or more with snow.</p>
+    <div id="s-xifres"></div>
+    <div class="grafics" id="s-extra"></div>
+  </section>
+
+  <h2 id="com">How it works</h2>
+  <ol class="av-passos">
+    <li>While online, in <a href="en/muntanya.html">In the mountains</a>, open a place card or analyse your route and tap «📥 Save for use with no signal». It downloads the topographic map of the area, the snow, the terrain and the figures at that moment (a few MB).</li>
+    <li>In the mountains, with no signal, open this page. It works best with <b>the app installed</b> (the «Install the app» button at the bottom of the page).</li>
+    <li>Tap «📍 Where am I»: your phone's GPS doesn't need signal. You'll see where you are on the route, how far is left, the slope and whether there's snow underfoot.</li>
+  </ol>
+  <p class="peu">Everything is stored only on your device. Up to 8 trips are kept; saving a new one deletes the oldest. It's an aid: always carry a map, compass or your own GPS and check the avalanche bulletin.</p>
+</main>
+
+<footer>
+  <a href="en/sobre.html" rel="author">Martí Roca Camps</a> · <span id="any"></span> · <a href="en/">Snow in Numbers</a> · <a href="en/clima.html">Climate and trends</a> · <a href="en/muntanya.html">In the mountains</a> · <a href="en/com-funciona.html">How it works</a>
+  <p class="peu-llicencia">Data and maps licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en" rel="license noopener" target="_blank">CC BY-NC 4.0</a> · Sources: Copernicus Sentinel-2 (ESA), NASA MODIS, ECMWF ERA5-Land · <a href="en/sobre.html#citar">How to cite</a></p>
+  <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
+</footer>
+
+<script src="comu.js?v=16"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="punt.js?v=1"></script>
+<script src="sortida.js?v=1"></script>
+</body>
+</html>

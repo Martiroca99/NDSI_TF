@@ -333,6 +333,7 @@
     if (on) { dibuix.punts = []; pintaDibuix(); $('ruta-res').hidden = true; if (capaPend) { mapa.removeLayer(capaPend); capaPend = null; } }
   }
 
+  window.rutaMuntanya = function () { return ruta; };   // per desar-la (sortida.js)
   function estat(t) { $('ruta-estat').textContent = t || ''; $('ruta-estat').hidden = !t; }
 
   function processa(nom, punts) {

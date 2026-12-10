@@ -1093,3 +1093,39 @@ h2 .boto-ajuda { width: 22px; height: 22px; margin-left: 10px; font-size: 13px; 
   :root:not([data-tema="clar"]) .punt-neu.p-sense { color: #c8a07a; }
   :root:not([data-tema="clar"]) .punt-neu.p-nuvol { color: #e0b84a; }
 }
+
+/* ===== Mode sortida sense cobertura (sortida.js, sortida.html) ===== */
+.sortida-desa { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; margin: .2rem 0 .8rem; }
+.sortida-llista { font-weight: 600; font-size: .9rem; }
+.sortida-avis { margin: -.3rem 0 .9rem; font-size: .9rem; color: var(--suau); }
+.s-xarxa { display: inline-block; margin: 0 0 .6rem; padding: .2rem .7rem; border-radius: 999px; font-size: .82rem; font-weight: 600; background: rgba(22,163,74,.12); color: #15803d; }
+.s-xarxa.fora { background: rgba(224,184,74,.18); color: #8a6a0a; }
+.s-llista { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .5rem; }
+.s-llista li { display: flex; align-items: stretch; gap: .4rem; }
+.s-obre { flex: 1; display: flex; align-items: center; gap: .75rem; text-align: left; font: inherit; color: var(--text); background: var(--targeta-b); border: 1px solid var(--targeta-vora); border-radius: 12px; padding: .7rem .9rem; cursor: pointer; }
+.s-obre:hover { border-color: var(--neu); }
+.s-obre b { display: block; }
+.s-obre small { color: var(--suau); }
+.s-ic { font-size: 1.5rem; }
+.s-esborra { font: inherit; color: var(--suau); background: none; border: 1px solid var(--targeta-vora); border-radius: 12px; padding: 0 .8rem; cursor: pointer; }
+.s-esborra:hover { color: #c2410c; border-color: #c2410c; }
+.s-buit { color: var(--suau); }
+.s-meta { color: var(--suau); margin: -.4rem 0 .4rem; font-size: .92rem; }
+.s-atencio { font-size: .88rem; color: #8a6a0a; background: rgba(224,184,74,.14); border-radius: 10px; padding: .45rem .7rem; }
+.s-gps-barra { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem 1rem; margin: .6rem 0; }
+.s-gps { font-size: .92rem; }
+.s-gps p { margin: 0 0 .15rem; }
+.s-gps small, .s-relleu { color: var(--suau); }
+.s-fora, .s-dret { color: #c2410c; font-weight: 600; }
+.s-mapa { height: 62vh; min-height: 340px; border-radius: 12px; border: 1px solid var(--targeta-vora); overflow: hidden; }
+.s-sub { color: var(--suau); margin: .8rem 0 .3rem; }
+.s-veredicte { display: flex; align-items: center; gap: 1rem; margin: .4rem 0 .6rem; }
+.s-veredicte > b { font-size: 2rem; color: var(--xifra); min-width: 4.5rem; white-space: nowrap; }
+[data-tema="fosc"] .s-xarxa { color: #4ade80; }
+[data-tema="fosc"] .s-xarxa.fora, [data-tema="fosc"] .s-atencio { color: #f3dc9b; }
+[data-tema="fosc"] .s-fora, [data-tema="fosc"] .s-dret { color: #fb923c; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="clar"]) .s-xarxa { color: #4ade80; }
+  :root:not([data-tema="clar"]) .s-xarxa.fora, :root:not([data-tema="clar"]) .s-atencio { color: #f3dc9b; }
+  :root:not([data-tema="clar"]) .s-fora, :root:not([data-tema="clar"]) .s-dret { color: #fb923c; }
+}
