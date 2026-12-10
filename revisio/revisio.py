@@ -3,6 +3,8 @@
 Comprova tot el que pot fallar i deixa un informe a revisio.json i al resum del workflow:
   1. Workflows de GitHub Actions (últimes execucions).
   2. Dades (dades/*.json): frescor, marques d'exemple, NaN, valors absurds, forats.
+     Coherència: les xifres d'avui són iguals a tots els fitxers (portada, widget, targeta), dins de rangs
+     físics; una sola versió del mètode; taula de paràmetres igual al codi; BETA on toca (ca, es, en).
   3. Mapa de neu (dades/mapa_neu_capa.png): existeix, és recent i té sentit (neu vs núvol/possible neu).
   4. Fonts externes: XEMA (Socrata), InfoGruixNEU, BPA, Projecte 4 Estacions, teselles ICGC/OpenTopoMap.
   5. Pàgines publicades: es carreguen sense errors de JavaScript (ordinador i mòbil) i els gràfics es dibuixen.
@@ -223,6 +225,108 @@ def revisa_dades():
     return act
 
 
+# ---------------------------------------------------------------- 2b. Coherència i rigor
+# Pàgines que han de dur l'etiqueta BETA (estimacions no validades), amb el mínim d'etiquetes a l'HTML
+BETA_MIN = {'muntanya.html': 3, 'hidrologia.html': 5, 'cronica.html': 1, 'com-funciona.html': 4}
+AREA_KM2 = 3741.5           # tota l'àrea d'estudi (dades/swe_alta.json arees_km2)
+REF_KM2 = {}
+
+
+def revisa_coherencia():
+    """Una sola veritat: les xifres d'avui són les mateixes a tots els fitxers, dins de rangs físics,
+    la versió del mètode és la mateixa a tot arreu, i les estimacions no validades porten BETA."""
+    import re
+    try:
+        act = llegeix_json('dades/actual.json')
+        avui = llegeix_json('dades/avui.json')
+        serie = llegeix_json('dades/serie.json')
+    except Exception as e:
+        error('coherència', f'no es poden llegir les dades d\'avui: {e}')
+        return
+    probl = []
+    ultim = serie['dies'][-1]['data'] if serie.get('dies') else None
+    if avui.get('data') != act.get('data'):
+        probl.append(f'avui.json (widget i targeta) és del {avui.get("data")} però actual.json és del {act.get("data")}')
+    if ultim and ultim != act.get('data'):
+        probl.append(f'l\'última imatge de serie.json ({ultim}) no és la d\'actual.json ({act.get("data")})')
+    for nom, z in act.get('zones', {}).items():
+        a = (avui.get('zones') or {}).get(nom)
+        if not a:
+            probl.append(f'avui.json no té la zona «{nom}»')
+            continue
+        km2 = round(z['neu_est_ha'] / 100) if z.get('neu_est_ha') is not None else None
+        if a.get('km2') != km2:
+            probl.append(f'«{nom}»: avui.json diu {a.get("km2")} km² i actual.json {km2} km²')
+        if a.get('cota') != z.get('cota'):
+            probl.append(f'«{nom}»: avui.json diu cota {a.get("cota")} m i actual.json {z.get("cota")} m')
+        if km2 is not None and not (0 <= km2 <= AREA_KM2):
+            probl.append(f'«{nom}»: {km2} km² fora de rang (0–{AREA_KM2:.0f})')
+        if z.get('cota') is not None and not (1000 <= z['cota'] <= 3200):
+            probl.append(f'«{nom}»: cota {z["cota"]} m fora de rang (1.000–3.200 m)')
+    h = avui.get('habitual')
+    if h is not None and not (0 <= h <= 500):
+        probl.append(f'% de l\'habitual fora de rang: {h}')
+    # Les dades derivades han d'anar amb l'última imatge
+    try:
+        fusio = llegeix_json('dades/fusio.json')
+        perfils = llegeix_json('dades/perfils.json')
+        if fusio.get('actualitzat') != max(perfils.get('dies', {'': 0})):
+            avis('coherència', f'fusio.json és del {fusio.get("actualitzat")} però l\'últim perfil és del {max(perfils.get("dies", {"": 0}))}')
+    except Exception as e:
+        avis('coherència', f'no es pot comprovar fusio.json: {e}')
+    try:
+        tl = llegeix_json('dades/timelapse/index.json')
+        darrer = max((x['d'] for v in tl.get('temporades', {}).values() for x in v), default=None)
+        if darrer and act.get('data') and darrer < act['data']:
+            avis('coherència', f'el timelapse acaba el {darrer} i l\'última imatge és del {act["data"]}')
+    except Exception as e:
+        avis('coherència', f'no es pot comprovar el timelapse: {e}')
+    val = None
+    try:
+        val = llegeix_json('dades/validacio.json')
+        g = val['s2']['global']
+        if not (0 <= g['kappa'] <= 1 and 0 <= g['exactitud'] <= 1):
+            probl.append('validacio.json: kappa o exactitud fora de rang')
+    except Exception as e:
+        avis('coherència', f'no es pot comprovar validacio.json: {e}')
+    # Versió del mètode: la mateixa a totes les pàgines en català
+    versions = {}
+    for f in sorted(ARREL.glob('*.html')):
+        for v in re.findall(r'mètode v(\d+\.\d+)', f.read_text(encoding='utf-8')):
+            versions.setdefault(v, []).append(f.name)
+    if len(versions) > 1:
+        probl.append('la versió del mètode no és la mateixa a tot arreu: ' + '; '.join(f'v{v} a {", ".join(sorted(set(p)))}' for v, p in versions.items()))
+    # Taula de paràmetres generada des del codi (si existeix)
+    gen = ARREL / 'qualitat' / 'parametres.py'
+    if gen.exists():
+        import subprocess
+        r = subprocess.run([sys.executable, str(gen), '--comprova'], capture_output=True, text=True, cwd=ARREL)
+        if r.returncode != 0:
+            probl.append('la taula de paràmetres de com-funciona.html no coincideix amb el codi (python qualitat/parametres.py)')
+    for x in probl:
+        error('coherència', x)
+    if not probl:
+        ok('coherència', f'xifres d\'avui ({act.get("data")}) iguals a actual.json, avui.json i serie.json, dins de rang; versió del mètode única')
+
+
+def revisa_beta():
+    """Les estimacions no validades han de dur BETA en els tres idiomes (HTML publicat)."""
+    falta = []
+    for pag, minim in BETA_MIN.items():
+        for idi in ('', 'es/', 'en/'):
+            try:
+                _, _, cos = baixa(WEB + idi + pag)
+                n = cos.decode('utf-8', 'replace').count('class="beta"')
+                if n < minim:
+                    falta.append(f'{idi}{pag}: {n} etiquetes BETA (n\'hi hauria d\'haver almenys {minim})')
+            except Exception as e:
+                avis('beta', f'{idi}{pag} no es pot llegir: {e}')
+    for x in falta:
+        error('beta', x)
+    if not falta:
+        ok('beta', f'etiquetes BETA presents a {len(BETA_MIN)} pàgines en català, castellà i anglès')
+
+
 # ---------------------------------------------------------------- 3. Mapa
 
 def revisa_mapa(act):
@@ -329,6 +433,10 @@ def revisa_fonts():
 
 def revisa_pagines():
     try:
+        REF_KM2['tot'] = llegeix_json('dades/avui.json')['zones']["Tota l'àrea"]['km2']
+    except Exception:
+        pass
+    try:
         from playwright.sync_api import sync_playwright
     except ImportError:
         avis('web', 'Playwright no instal·lat: no es revisen les pàgines')
@@ -369,6 +477,12 @@ def revisa_pagines():
                         return {id: c.id || c.parentElement.id || '', visible: r.width > 0 && r.height > 0 &&
                                 getComputedStyle(c).display !== 'none' && c.offsetParent !== null, pintat};
                     })''')
+                    # Una sola veritat: la superfície d'avui de la portada és la mateixa en els tres idiomes
+                    if pag in ('', 'es/', 'en/') and REF_KM2.get('tot') is not None:
+                        txt = pg.evaluate("(document.getElementById('e-sup') || {}).textContent || ''")
+                        xifres = ''.join(ch for ch in txt.split('km')[0] if ch in '0123456789')
+                        if xifres != str(REF_KM2['tot']):
+                            error('web', f'{pag or "index.html"} ({perfil}): la portada diu «{txt.strip()}» i avui.json {REF_KM2["tot"]} km²')
                     buits = [c['id'] for c in canvas if c['visible'] and not c['pintat']]
                     desbordat = pg.evaluate('document.documentElement.scrollWidth > window.innerWidth + 2')
                     detalls[f'{perfil} {pag or "index.html"}'] = {'canvas': len(canvas), 'buits': buits,
@@ -430,7 +544,7 @@ def main():
 
     def dades():
         act['d'] = revisa_dades()
-    for pas in (revisa_workflows, dades, lambda: revisa_mapa(act.get('d')), revisa_fonts, revisa_app, revisa_pagines):
+    for pas in (revisa_workflows, dades, revisa_coherencia, lambda: revisa_mapa(act.get('d')), revisa_fonts, revisa_app, revisa_beta, revisa_pagines):
         try:
             pas()
         except Exception as e:
@@ -440,14 +554,14 @@ def main():
     # canvi a main, GitHub Pages tarda uns minuts a publicar (404 de fitxers nous, 503 a mig
     # desplegament). Si el web o l'app han donat error, esperem i ho tornem a mirar un cop;
     # només compta el segon resultat.
-    web_app = ('[web] ', '[app] ')
+    web_app = ('[web] ', '[app] ', '[beta] ')
     if any(e.startswith(web_app) for e in informe['errors']):
         espera = int(os.environ.get('REVISIO_ESPERA', '240'))
         print(f'El web o l\'app han donat error: torno a provar d\'aquí a {espera} s')
         time.sleep(espera)
         for clau in ('errors', 'avisos', 'ok'):
             informe[clau] = [x for x in informe[clau] if not x.startswith(web_app)]
-        for pas in (revisa_app, revisa_pagines):
+        for pas in (revisa_app, revisa_beta, revisa_pagines):
             try:
                 pas()
             except Exception as e:
