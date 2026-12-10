@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=47f42f13"></script>
+  <script src="i18n/es.js?v=b3aeac36"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cómo funciona · La nieve en cifras</title>
@@ -15,7 +15,7 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="La nieve en cifras">
   <meta property="og:title" content="Cómo funciona · La nieve en cifras">
-  <meta property="og:description" content="Superficie nevada, cota de nieve y orientación en el Pirineo de Cataluña, actualizadas cada semana con imágenes Sentinel-2.">
+  <meta property="og:description" content="Superficie nevada, cota de nieve y orientación en el Pirineo de Cataluña, actualizadas cada día con las imágenes Sentinel-2 nuevas.">
   <meta property="og:url" content="https://martiroca99.github.io/nivomarti/es/com-funciona.html">
   <meta property="og:image" content="https://martiroca99.github.io/nivomarti/img/og_es.jpg">
   <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="La nieve en cifras: superficie nevada, comparación con lo habitual y cota de nieve de la última imagen Sentinel-2 en el Pirineo de Cataluña">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cómo funciona · La nieve en cifras">
-  <meta name="twitter:description" content="Superficie nevada, cota de nieve y orientación en el Pirineo de Cataluña, actualizadas cada semana con imágenes Sentinel-2.">
+  <meta name="twitter:description" content="Superficie nevada, cota de nieve y orientación en el Pirineo de Cataluña, actualizadas cada día con las imágenes Sentinel-2 nuevas.">
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og_es.jpg">
   <meta name="theme-color" content="#12345f">
   <link rel="manifest" href="es/manifest.webmanifest">
@@ -33,7 +33,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Nieve en cifras">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="estil.css?v=35">
+  <link rel="stylesheet" href="estil.css?v=36">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/com-funciona.html">
@@ -88,7 +88,7 @@
 <main>
 
   <h2 id="resum">En 5 pasos</h2>
-  <p>Cada semana, un programa automático descarga las imágenes de satélite de los últimos días, busca la nieve y saca las cifras que ves en la página principal. Así es como lo hace:</p>
+  <p>Cada día, un programa automático mira si hay imágenes de satélite nuevas, busca la nieve y saca las cifras que ves en la página principal. Así es como lo hace:</p>
   <ol class="passos-simples revela">
     <li><strong>El satélite hace la foto</strong><span>Los satélites europeos Sentinel-2 fotografían el Pirineo cada 5 días, con un detalle de 10 a 20 metros. Ven la luz visible y también el infrarrojo, que el ojo humano no ve.</span></li>
     <li><strong>Se quitan las nubes</strong><span>Las nubes y sus sombras se parecen mucho a la nieve. Un modelo de Google (Cloud Score+) marca qué píxeles están despejados y cuáles no, y los tapados no se cuentan. Solo se usan los días con al menos la mitad del área visible.</span></li>
@@ -187,6 +187,8 @@
     <li><a class="boto-csv" href="dades/validacio_parelles.csv" download>Parejas satélite-estación</a> <span>Todas las comparaciones de la <a href="es/validacio.html">validación</a> con el espesor de nieve de la XEMA.</span></li>
   </ul>
   <p class="nota-grafic">Si usas estos datos, cita la web y las fuentes originales de la lista de abajo. Los valores de la temporada en curso son provisionales.</p>
+  <p id="widget"><b>Las cifras de hoy en tu web.</b> Diarios, estaciones y refugios pueden insertar una tarjeta pequeña que se actualiza sola. Copia este código y cambia <code>zona</code> (tot, aran, ribagorcana, pallaresa, perafita, cadi, ter, prepirineu) e <code>idioma</code> (ca, es, en):</p>
+  <pre class="codi-widget" style="background:var(--targeta-a);border:1px solid var(--targeta-vora);border-radius:8px;padding:10px 12px;font-size:.8rem;white-space:pre-wrap;word-break:break-all"><code style="background:none;padding:0;border:0;font-size:inherit">&lt;iframe src="https://martiroca99.github.io/nivomarti/widget.html?zona=tot&amp;idioma=es" width="100%" height="150" style="border:0;max-width:480px" loading="lazy" title="La nieve en cifras"&gt;&lt;/iframe&gt;</code></pre>
 
   <h2 id="glossari">Glosario</h2>
   <p>Los términos técnicos que aparecen en la web, explicados en pocas palabras. Cada término tiene su enlace, por ejemplo <code>com-funciona.html#glossari-ndsi</code>.</p>

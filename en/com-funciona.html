@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=cb4abe71"></script>
+  <script src="i18n/en.js?v=e4665e1d"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How it works · Snow in Numbers</title>
@@ -15,7 +15,7 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Snow in Numbers">
   <meta property="og:title" content="How it works · Snow in Numbers">
-  <meta property="og:description" content="Snow-covered area, snow line and aspect in the Catalan Pyrenees, updated every week with Sentinel-2 images.">
+  <meta property="og:description" content="Snow-covered area, snow line and aspect in the Catalan Pyrenees, updated every day with new Sentinel-2 images.">
   <meta property="og:url" content="https://martiroca99.github.io/nivomarti/en/com-funciona.html">
   <meta property="og:image" content="https://martiroca99.github.io/nivomarti/img/og_en.jpg">
   <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="Snow in Numbers: snow-covered area, comparison with usual and snow line from the latest Sentinel-2 image in the Catalan Pyrenees">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How it works · Snow in Numbers">
-  <meta name="twitter:description" content="Snow-covered area, snow line and aspect in the Catalan Pyrenees, updated every week with Sentinel-2 images.">
+  <meta name="twitter:description" content="Snow-covered area, snow line and aspect in the Catalan Pyrenees, updated every day with new Sentinel-2 images.">
   <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og_en.jpg">
   <meta name="theme-color" content="#12345f">
   <link rel="manifest" href="en/manifest.webmanifest">
@@ -33,7 +33,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Snow in Numbers">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="estil.css?v=35">
+  <link rel="stylesheet" href="estil.css?v=36">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/com-funciona.html">
@@ -88,7 +88,7 @@
 <main>
 
   <h2 id="resum">In 5 steps</h2>
-  <p>Every week an automatic program downloads the satellite images from the last few days, looks for snow and works out the numbers you see on the main page. This is how it does it:</p>
+  <p>Every day an automatic program checks for new satellite images, looks for snow and works out the numbers you see on the main page. This is how it does it:</p>
   <ol class="passos-simples revela">
     <li><strong>The satellite takes the picture</strong><span>The European Sentinel-2 satellites photograph the Pyrenees every 5 days, with 10 to 20 metre detail. They see visible light and also infrared, which the human eye cannot see.</span></li>
     <li><strong>Clouds are removed</strong><span>Clouds and their shadows look a lot like snow. A Google model (Cloud Score+) marks which pixels are clear and which are not, and covered ones are not counted. Only days with at least half of the area visible are used.</span></li>
@@ -187,6 +187,8 @@
     <li><a class="boto-csv" href="dades/validacio_parelles.csv" download>Satellite-station pairs</a> <span>All the <a href="en/validacio.html">validation</a> comparisons against XEMA snow depth.</span></li>
   </ul>
   <p class="nota-grafic">If you use these data, please cite the site and the original sources listed below. Values for the current season are provisional.</p>
+  <p id="widget"><b>Today's figures on your website.</b> Newspapers, ski resorts and mountain huts can embed a small card that updates itself. Copy this code and change <code>zona</code> (tot, aran, ribagorcana, pallaresa, perafita, cadi, ter, prepirineu) and <code>idioma</code> (ca, es, en):</p>
+  <pre class="codi-widget" style="background:var(--targeta-a);border:1px solid var(--targeta-vora);border-radius:8px;padding:10px 12px;font-size:.8rem;white-space:pre-wrap;word-break:break-all"><code style="background:none;padding:0;border:0;font-size:inherit">&lt;iframe src="https://martiroca99.github.io/nivomarti/widget.html?zona=tot&amp;idioma=en" width="100%" height="150" style="border:0;max-width:480px" loading="lazy" title="Snow in Numbers"&gt;&lt;/iframe&gt;</code></pre>
 
   <h2 id="glossari">Glossary</h2>
   <p>The technical terms used on the site, explained in a few words. Each term has its own link, for example <code>com-funciona.html#glossari-ndsi</code>.</p>

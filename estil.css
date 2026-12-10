@@ -1178,3 +1178,19 @@ html[data-tema="fosc"] .t-lila { color: #b69cff; }
 .fonts-taula td, .fonts-taula th { white-space: normal; }
 .fonts-taula tbody tr { cursor: default; }
 .taula td.ajusta small { color: var(--suau); }
+
+/* Rosa nival (muntanya.html · Allaus): % nevat per orientació i altitud */
+.rosa-nival h4 { margin: 4px 0 6px; font-size: .92rem; }
+.rosa-nival .rn-cos { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.rosa-nival svg { width: 210px; height: 210px; flex: none; }
+.rosa-nival .rn-cel { fill: #1d4ed8; stroke: var(--targeta-b); stroke-width: 1.2; }
+.rosa-nival .rn-num { font-size: 8.5px; font-weight: 600; text-anchor: middle; fill: var(--text); pointer-events: none; }
+.rosa-nival .rn-num.rn-clar { fill: #fff; }
+.rosa-nival .rn-buit { fill: transparent; stroke: var(--targeta-vora, #d8dee8); stroke-width: 1; stroke-dasharray: 2 2; }
+.rosa-nival .rn-lletra { font-size: 13px; font-weight: 700; text-anchor: middle; fill: var(--suau, #5b6475); }
+.rosa-nival .rn-info { flex: 1; min-width: 160px; font-size: .86rem; }
+.rosa-nival .rn-info p { margin: 0 0 4px; }
+.rosa-nival .rn-cotes { display: grid; grid-template-columns: repeat(2, auto); gap: 2px 12px; justify-content: start; }
+.rosa-nival .rn-escala { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: .75rem; color: var(--suau); }
+.rosa-nival .rn-escala i { width: 90px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, rgba(29,78,216,.06), #1d4ed8); }
+[data-tema="fosc"] .rosa-nival .rn-cel { fill: #3b82f6; }

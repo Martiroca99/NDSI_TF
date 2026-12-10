@@ -58,15 +58,70 @@
   }
   function zonaBpa(nom, z) {
     $('al-zona-t').textContent = nom;
-    if (!z) { $('al-zona').innerHTML = '<p class="carregant">Sense dades del butlletí per a aquesta zona.</p>'; return; }
+    if (!z) { $('al-zona').innerHTML = '<p class="carregant">Sense dades del butlletí per a aquesta zona.</p><div class="rosa-nival" data-zona="' + esc(nom) + '"></div>'; rosaNival(nom); return; }
     var g = Number(z.grau_perill_primari) || 0, g2 = Number(z.grau_perill_secundari) || 0;
     var probs = (z.problems || []).slice().sort(function (a, b) { return (a.priority || 9) - (b.priority || 9); }).map(function (p) { return '<span>' + esc(p.tipus_situacio) + '</span>'; }).join('');
     var txt = [['Perill', z.perill_text], ['Estat del mantell', z.text_estat_mantell], ['Distribució', z.text_distribucio], ['Tendència', z.text_tendencia], ['', z.nota_text]]
       .filter(function (t) { return t[1] && String(t[1]).trim(); }).map(function (t) { return '<p>' + (t[0] ? '<b>' + t[0] + ':</b> ' : '') + esc(String(t[1]).trim()) + '</p>'; }).join('');
     $('al-zona').innerHTML = '<div class="bpa-grau">' + (g ? '<div class="num g' + g + '" style="' + (g < 5 ? 'background:' + GRAUS[g][1] : '') + '">' + g + '</div>' : '<div class="num g0">–</div>') +
       '<div class="nom">' + (g ? GRAUS[g][0] : 'Sense grau') + '<span class="sub">' + (g ? (g2 && g2 !== g ? 'Grau secundari: ' + g2 + ' (' + GRAUS[g2][0].toLowerCase() + ')' : '') : 'Nota informativa (poca neu)') + '</span></div></div>' +
-      (probs ? '<div class="bpa-problemes">' + probs + '</div>' : '') + (txt ? '<div class="m-bpa-text">' + txt + '</div>' : '') +
+      (probs ? '<div class="bpa-problemes">' + probs + '</div>' : '') + '<div class="rosa-nival" data-zona="' + esc(nom) + '"></div>' + (txt ? '<div class="m-bpa-text">' + txt + '</div>' : '') +
       '<p class="peu"><a href="https://bpa.icgc.cat/" target="_blank" rel="noopener">Butlletí complet a bpa.icgc.cat →</a></p>';
+    rosaNival(nom);
+  }
+
+  // Rosa nival: % de terreny nevat per orientació i franja d'altitud de l'última imatge Sentinel-2,
+  // dibuixada com la rosa d'orientacions del butlletí d'allaus (a fora, el terreny baix; al centre, els cims).
+  // Mateixes dades que la portada i la fitxa (dades/actual.json · perfil), sense Earth Engine.
+  var RN_FRANGES = [[1500, 1800], [1800, 2100], [2100, 2400], [2400, 2700], [2700, 3200]];
+  var RN_ORIENT = ['N', 'E', 'S', 'O'];
+  var RN_LANG = (document.documentElement.lang || 'ca').slice(0, 2);
+  var RN_T = {
+    ca: { loc: 'ca-ES', lletra: { N: 'N', E: 'E', S: 'S', O: 'O' }, nom: { N: 'Nord', E: 'Est', S: 'Sud', O: 'Oest' }, titol: 'On hi ha neu, per orientació i altitud', nevat: '{0} % nevat', sense: 'sense terreny',
+      peu: 'Sentinel-2, {0}. A fora, el terreny més baix ({1}); al centre, el més alt (més de {2} m). Com la rosa del butlletí d\'allaus, però amb la neu que veu el satèl·lit.', cota: 'Neu continuada (més de la meitat del terreny) a partir de:', nomes: 'no arriba al 50 %' },
+    es: { loc: 'es-ES', lletra: { N: 'N', E: 'E', S: 'S', O: 'O' }, nom: { N: 'Norte', E: 'Este', S: 'Sur', O: 'Oeste' }, titol: 'Dónde hay nieve, por orientación y altitud', nevat: '{0} % nevado', sense: 'sin terreno',
+      peu: 'Sentinel-2, {0}. Fuera, el terreno más bajo ({1}); en el centro, el más alto (más de {2} m). Como la rosa del boletín de aludes, pero con la nieve que ve el satélite.', cota: 'Nieve continua (más de la mitad del terreno) a partir de:', nomes: 'no llega al 50 %' },
+    en: { loc: 'en-GB', lletra: { N: 'N', E: 'E', S: 'S', O: 'W' }, nom: { N: 'North', E: 'East', S: 'South', O: 'West' }, titol: 'Where the snow is, by aspect and elevation', nevat: '{0} % snow-covered', sense: 'no terrain',
+      peu: 'Sentinel-2, {0}. Outside, the lowest terrain ({1}); in the centre, the highest (above {2} m). Like the avalanche bulletin rose, but with the snow the satellite sees.', cota: 'Continuous snow (more than half the ground) from:', nomes: 'below 50 %' }
+  };
+  var rnDades = null;
+  function rnFw(t) { var a = arguments; return t.replace(/\{(\d)\}/g, function (m, i) { return a[Number(i) + 1]; }); }
+  function rnData(iso, T) { var d = new Date(iso + 'T12:00:00'); return d.toLocaleDateString(T.loc, { day: 'numeric', month: 'short', year: 'numeric' }); }
+  function rnMitjana(perfil, or, a, b) {
+    var v = [];
+    perfil.franges.forEach(function (f, i) { var lo = Number(f.split('-')[0]); if (lo >= a && lo < b && perfil[or] && perfil[or][i] != null) { v.push(perfil[or][i]); } });
+    return v.length ? v.reduce(function (x, y) { return x + y; }, 0) / v.length : null;
+  }
+  function rnSector(cx, cy, r1, r2, a1, a2) {
+    function p(r, a) { return (cx + r * Math.cos(a)).toFixed(1) + ' ' + (cy + r * Math.sin(a)).toFixed(1); }
+    return 'M' + p(r2, a1) + 'A' + r2 + ' ' + r2 + ' 0 0 1 ' + p(r2, a2) + 'L' + p(r1, a2) + 'A' + r1 + ' ' + r1 + ' 0 0 0 ' + p(r1, a1) + 'Z';
+  }
+  function rosaNival(nom) {
+    if (!rnDades) { rnDades = json('dades/actual.json').catch(function () { return null; }); }
+    rnDades.then(function (act) {
+      var el = document.querySelector('.rosa-nival[data-zona="' + nom.replace(/"/g, '\\"') + '"]');
+      var z = act && act.zones && act.zones[nom];
+      if (!el || !z || !z.perfil) { return; }
+      var T = RN_T[RN_LANG] || RN_T.ca, cx = 110, cy = 110, r0 = 16, w = 17, svg = '';
+      var nfl = function (x) { return Number(x).toLocaleString(T.loc); };
+      RN_ORIENT.forEach(function (or, k) {
+        var mig = -Math.PI / 2 + k * Math.PI / 2, a1 = mig - Math.PI / 4, a2 = mig + Math.PI / 4;
+        RN_FRANGES.forEach(function (fr, j) {
+          var v = rnMitjana(z.perfil, or, fr[0], fr[1]);
+          var r2 = r0 + (RN_FRANGES.length - j) * w, r1 = r2 - w;
+          var txt = T.nom[or] + ', ' + (j === RN_FRANGES.length - 1 ? '> ' + nfl(fr[0]) : nfl(fr[0]) + '–' + nfl(fr[1])) + ' m: ' + (v == null ? T.sense : rnFw(T.nevat, Math.round(v)));
+          svg += '<path d="' + rnSector(cx, cy, r1, r2, a1, a2) + '" class="' + (v == null ? 'rn-buit' : 'rn-cel') + '"' + (v == null ? '' : ' style="fill-opacity:' + (0.06 + 0.94 * v / 100).toFixed(2) + '"') + '><title>' + esc(txt) + '</title></path>';
+          if (v != null) { var rm = (r1 + r2) / 2; svg += '<text x="' + (cx + rm * Math.cos(mig)).toFixed(1) + '" y="' + (cy + rm * Math.sin(mig) + 3).toFixed(1) + '" class="rn-num' + (v >= 55 ? ' rn-clar' : '') + '">' + Math.round(v) + '</text>'; }
+        });
+        var rl = r0 + RN_FRANGES.length * w + 10;
+        svg += '<text x="' + (cx + rl * Math.cos(mig)).toFixed(1) + '" y="' + (cy + rl * Math.sin(mig) + 4).toFixed(1) + '" class="rn-lletra">' + T.lletra[or] + '</text>';
+      });
+      var cotes = RN_ORIENT.map(function (or) { var c = z.orient && z.orient[or]; return '<span><b>' + T.lletra[or] + '</b> ' + (c && c.cota ? nfl(c.cota) + ' m' : T.nomes) + '</span>'; }).join('');
+      var escala = '<div class="rn-escala"><span>0 %</span><i></i><span>100 %</span></div>';
+      el.innerHTML = '<h4>' + T.titol + '</h4><div class="rn-cos"><svg viewBox="-6 -6 232 232" role="img" aria-label="' + esc(T.titol) + '">' + svg + '</svg>' +
+        '<div class="rn-info"><p>' + T.cota + '</p><div class="rn-cotes">' + cotes + '</div>' + escala + '</div></div>' +
+        '<p class="peu">' + rnFw(T.peu, rnData(act.data, T), '1.500–1.800 m'.replace(/\./g, T.loc === 'en-GB' ? ',' : '.'), nfl(2700)) + '</p>';
+    });
   }
   function gruixXema() {
     var desde = new Date(Date.now() - 10 * 86400000).toISOString().slice(0, 19);
