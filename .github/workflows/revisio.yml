@@ -45,6 +45,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PYTHONUNBUFFERED: '1'
+          # En una branca, el «push» només prova que la revisió funciona (el web publicat és el de main)
+          REVISIO_PROVA: ${{ github.event_name == 'push' && github.ref_name != 'main' }}
         run: python revisio/revisio.py
 
       - name: Desa l'informe
