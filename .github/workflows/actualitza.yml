@@ -2,7 +2,7 @@ name: Actualitza el mantell nival
 
 on:
   schedule:
-    - cron: '0 6 * * 1'        # cada dilluns a les 06:00 UTC (07:00 a Catalunya a l'hivern)
+    - cron: '7 6 * * 1'        # cada dilluns a les 06:07 UTC (07:07 a Catalunya a l'hivern; minut no rodó perquè GitHub no se'l salti)
   push:                        # també quan es canvia l'script o aquest fitxer
     branches: [main]
     paths:

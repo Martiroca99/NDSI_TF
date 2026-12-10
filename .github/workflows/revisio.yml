@@ -2,7 +2,7 @@ name: Revisió diària del web
 
 on:
   schedule:
-    - cron: '30 5 * * *'       # cada dia a les 05:30 UTC (06:30 a Catalunya a l'hivern)
+    - cron: '41 5 * * *'       # cada dia a les 05:41 UTC (06:41 a Catalunya a l'hivern; minut no rodó)
   push:
     paths:
       - 'revisio/**'
@@ -14,8 +14,10 @@ permissions:
   actions: read
 
 concurrency:
-  group: revisio-web
-  cancel-in-progress: true
+  # Un grup per branca, i només els «push» es cancel·len entre ells: així una prova en una
+  # branca ja no mata l'execució programada de main (el 9 de desembre va passar això).
+  group: revisio-web-${{ github.ref_name }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   revisio:
