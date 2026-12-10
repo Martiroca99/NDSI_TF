@@ -54,6 +54,7 @@ jobs:
             else
               python scripts/actualitza_neu.py
             fi
+            python scripts/fusio.py || echo "::warning::No s'ha pogut calcular dades/fusio.json"
             python scripts/cronica.py || echo "::warning::No s'ha pogut escriure la crònica setmanal"
             git add cronica.xml
             git add dades/

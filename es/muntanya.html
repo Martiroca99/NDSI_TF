@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=49e762c4"></script>
+  <script src="i18n/es.js?v=7dd76884"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>En la montaña · La nieve en cifras</title>
@@ -34,7 +34,7 @@
   <meta name="apple-mobile-web-app-title" content="Nieve en cifras">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=29">
+  <link rel="stylesheet" href="estil.css?v=30">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/muntanya.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/muntanya.html">
@@ -72,6 +72,7 @@
         <a href="es/muntanya.html#avui">Dónde hay nieve hoy</a>
         <a href="es/muntanya.html#cota-prev">Cota prevista</a>
         <a href="es/muntanya.html#simulador">Simulador</a>
+        <a href="es/muntanya.html#fusio">Cuándo se funde</a>
         <a href="es/hidrologia.html">Nieve y agua →</a>
       </div>
     </nav>
@@ -125,6 +126,7 @@
     <div>
       <p class="m-frase" id="f-frase">–</p>
       <p class="m-explica" id="f-explica"></p>
+      <p class="m-explica m-fusio" id="f-fusio" hidden></p>
     </div>
   </div>
 
@@ -251,6 +253,25 @@
   <p class="peu">Relieve: Copernicus DEM GLO-30 (© DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, proporcionado bajo COPERNICUS por la Unión Europea y la ESA). Umbría = laderas orientadas entre el noroeste y el noreste; solana = entre el sureste y el suroeste; los terrenos llanos y las laderas este y oeste usan la cota elegida.</p>
 </section>
 
+<section class="dades revela" id="fusio">
+  <h2>¿Cuándo se fundirá la nieve?</h2><div class="ajuda" id="aj-fusio" hidden><p><b>Qué muestra.</b> El día de primavera en que, normalmente, cada franja de altitud deja de estar nevada: cuando pasa a tener menos de la mitad del terreno cubierto de nieve.</p><p><b>Cómo se calcula.</b> Con todas las imágenes Sentinel-2 sin nubes desde 2017, por zona, orientación y franja de 100 m. La fecha típica es la mediana de las temporadas; el intervalo es lo que ocurre la mayoría de años (del 20 % al 80 %).</p><p><b>Ojo.</b> Son fechas de la franja entera: en una hondonada umbría o en un nevero la nieve dura más. Las imágenes terminan a finales de mayo, y por encima de cierta altitud la nieve todavía está.</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari">Más en el glosario →</a></p></div>
+  <p class="intro-clima">¿Hasta cuándo habrá nieve en tu montaña? Elige la zona, la orientación y la altitud y mira cuándo suele desaparecer la nieve, según todas las primaveras que ha visto el satélite Sentinel-2. A medida que avance el invierno, te diremos también si esta temporada va adelantada o atrasada.</p>
+  <div class="barra m-tria-atles">
+    <label>Zona: <select id="fu-zona"></select></label>
+    <label>Orientación: <select id="fu-or"></select></label>
+    <label>Altitud: <select id="fu-alt"></select></label>
+  </div>
+  <p class="fu-frase" id="fu-frase"><span class="carregant">Cargando…</span></p>
+  <p class="fu-est" id="fu-est"></p>
+  <div class="grafics">
+    <div class="grafic ample"><h3>Fecha típica del fin de la nieve por altitud</h3><div class="lloc fu-lloc"><canvas id="fu-graf"></canvas></div>
+      <p class="peu">Cada línea es una orientación: cuanto más arriba, más tarde se funde la nieve, y en las umbrías (norte) aguanta más que en las solanas (sur). La sombra es el intervalo habitual de la orientación elegida, y el punto grande es la franja elegida.</p></div>
+  </div>
+  <h3 class="m-h3">Año a año, en la franja elegida</h3>
+  <div class="fu-anys" id="fu-anys"></div>
+  <p class="peu">«Sin manto»: aquel invierno la franja no llegó a tener más de la mitad del terreno nevado. «Aún nevado en mayo»: la nieve estaba en la última imagen de la temporada. La estimación de esta temporada usa la nieve acumulada de ERA5-Land (Copernicus) y la superficie nevada de MODIS (NASA) desde 2000, y solo se muestra cuando la relación entre ambas es suficientemente fuerte.</p>
+</section>
+
 <main>
   <p class="peu m-credits">Fuentes: nieve de Sentinel-2 (Copernicus) procesada con Google Earth Engine; espesor y viento de la XEMA (Meteocat, datos abiertos); peligro de aludes del BPA (ICGC); webcams del Projecte 4 Estacions (CC BY-NC-SA); previsión y altitudes de Open-Meteo; superficie nevada MODIS (NASA); mapas base del ICGC. Las coordenadas de los lugares son aproximadas. Esta página no sustituye al boletín de aludes ni a tu criterio en la montaña.</p>
 </main>
@@ -265,9 +286,10 @@
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="muntanya.js?v=5"></script>
+<script src="muntanya.js?v=6"></script>
 <script src="muntanya-seccions.js?v=8"></script>
 <script src="simulador.js?v=1"></script>
 <script src="ruta.js?v=1"></script>
+<script src="fusio.js?v=1"></script>
 </body>
 </html>
