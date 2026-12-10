@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=9fca863a"></script>
+  <script src="i18n/es.js?v=bfeedc14"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>En la montaña · La nieve en cifras</title>
@@ -34,7 +34,7 @@
   <meta name="apple-mobile-web-app-title" content="Nieve en cifras">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=25">
+  <link rel="stylesheet" href="estil.css?v=26">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/muntanya.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/muntanya.html">
@@ -64,13 +64,12 @@
       </div>
       <div class="seccions"><span class="et-seccions">En esta página:</span>
         <a href="es/muntanya.html#tria">Elige un lugar</a>
-        <a href="es/muntanya.html#fitxa">La ficha</a>
-        <a href="es/muntanya.html#previsio">Previsión</a>
+        <a href="es/muntanya.html#fitxa" class="nav-lloc" hidden>La ficha</a>
+        <a href="es/muntanya.html#previsio" class="nav-lloc" hidden>Previsión</a>
+        <a href="es/muntanya.html#allaus">Aludes</a>
         <a href="es/muntanya.html#avui">Dónde hay nieve hoy</a>
         <a href="es/muntanya.html#cota-prev">Cota prevista</a>
         <a href="es/muntanya.html#simulador">Simulador</a>
-        <a href="es/muntanya.html#atles">Atlas</a>
-        <a href="es/muntanya.html#allaus">Aludes</a>
         <a href="es/hidrologia.html">Nieve y agua →</a>
       </div>
     </nav>
@@ -102,7 +101,7 @@
     </div>
   </div>
   <div class="m-mapa-tria" id="m-mapa"></div>
-  <p class="peu">El color de cada punto es la probabilidad de encontrar nieve según la última imagen Sentinel-2 (<span id="m-data-sat">–</span>). Toca donde quieras del mapa para hacer la ficha de ese punto exacto.</p>
+  <p class="peu">El color de cada punto es la nieve que el satélite ve alrededor del lugar (% de terreno nevado) en la última imagen Sentinel-2 (<span id="m-data-sat">–</span>). Toca donde quieras del mapa para hacer la ficha de ese punto exacto.</p>
 </section>
 
 <section class="dades revela visible" id="fitxa" hidden>
@@ -156,10 +155,24 @@
   <p class="peu">Previsión: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (modelos ECMWF, ICON, AROME…, ajustados a la altitud del lugar). Es orientativa: antes de salir, consulta el <a href="https://www.meteo.cat/" target="_blank" rel="noopener">Meteocat</a> y el <a href="https://bpa.icgc.cat/" target="_blank" rel="noopener">BPA</a>.</p>
 </section>
 
+<section class="dades revela" id="allaus">
+  <h2>Aludes y condiciones</h2>
+  <p class="intro-clima">El peligro de aludes de hoy por zonas (Boletín de Peligro de Aludes del ICGC) y cómo ha evolucionado el espesor de nieve en las estaciones automáticas de alta montaña los últimos 10 días.</p>
+  <p class="peu" id="al-dates"></p>
+  <div class="grafics">
+    <div class="grafic"><h3>Peligro de aludes por zona</h3><div class="m-mapa-lloc" id="al-mapa"></div>
+      <div class="bpa-escala"><span><i style="background:#ccff66"></i>1 Débil</span><span><i style="background:#ffff00"></i>2 Limitado</span><span><i style="background:#ff9900"></i>3 Notable</span><span><i style="background:#ff0000"></i>4 Fuerte</span><span><i style="background:#000"></i>5 Muy fuerte</span><span><i style="background:#cfd6e0"></i>Sin grado</span></div></div>
+    <div class="grafic"><h3 id="al-zona-t">Toca una zona del mapa</h3><div id="al-zona" class="m-bpa"><p class="carregant">Cargando el boletín…</p></div></div>
+    <div class="grafic ample"><h3>Espesor de nieve en los últimos 10 días (estaciones XEMA ≥ 1.800 m)</h3><div class="lloc"><canvas id="al-gruix"></canvas></div>
+      <p class="peu">Datos abiertos de la XEMA (Meteocat), cada 30 minutos. Toca la leyenda para ocultar o mostrar estaciones.</p></div>
+  </div>
+</section>
+
 <section class="dades revela" id="avui">
   <h2>Dónde hay nieve hoy</h2>
-  <p class="intro-clima">Todos los lugares ordenados por la probabilidad de encontrar nieve según la última imagen del satélite. Toca uno para ver su ficha.</p>
+  <p class="intro-clima">Los lugares con más nieve alrededor (% de terreno nevado) según la última imagen del satélite. Toca uno para ver su ficha.</p>
   <div class="m-ranquing" id="r-llista"><p class="carregant">Cargando…</p></div>
+  <p class="m-mes"><button type="button" class="m-comparteix" id="r-mes" hidden>Mostrarlos todos</button></p>
 </section>
 
 <section class="dades revela" id="cota-prev">
@@ -206,40 +219,6 @@
   <p class="peu">Relieve: Copernicus DEM GLO-30 (© DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, proporcionado bajo COPERNICUS por la Unión Europea y la ESA). Umbría = laderas orientadas entre el noroeste y el noreste; solana = entre el sureste y el suroeste; los terrenos llanos y las laderas este y oeste usan la cota elegida.</p>
 </section>
 
-<section class="dades revela" id="atles">
-  <h2>Atlas de la nieve</h2><div class="ajuda" id="aj-atles" hidden><p><b>Qué muestra.</b> Todas las temporadas desde 2000 de un vistazo: cada fila es una temporada y cada columna un día, del 1 de octubre al 31 de julio.</p><p><b>Cómo leerlo.</b> Cuanto más azul, más superficie nevada. En vertical, ves si una fecha suele tener nieve; en horizontal, cómo fue una temporada.</p><p><b>Ojo.</b> Son datos MODIS (píxeles de 500 m) por encima de 1.000 m: las zonas pequeñas o muy boscosas salen con menos nieve de la que hay.</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari-modis">Más en el glosario →</a></p></div>
-  <p class="intro-clima">Cada fila es una temporada y cada columna un día, del 1 de octubre al 31 de julio: cuanto más azul, más superficie nevada (satélites MODIS, desde 2000). Debajo, el calendario típico: la probabilidad de que, en cada semana del año, la zona tenga más de un cuarto del terreno nevado.</p>
-  <div class="barra m-tria-atles">
-    <label>Zona: <select id="a-zona"></select></label>
-    <label>Orientación: <select id="a-or"><option value="total">Todas</option><option value="N">Norte</option><option value="E">Este</option><option value="S">Sur</option><option value="O">Oeste</option></select></label>
-  </div>
-  <div class="m-atles-cont"><canvas id="a-mapa" class="m-atles" height="300" role="img" aria-label="Superficie nevada por día y temporada desde 2000"></canvas><div class="m-atles-tip" id="a-tip" hidden></div></div>
-  <div class="m-atles-llegenda"><span>Superficie nevada:</span><span>0 %</span><i class="m-atles-grad" id="a-grad"></i><span>80 % o más</span><span class="m-atles-nd"><i></i>Sin datos</span></div>
-  <p class="m-atles-info">Pasa por encima del gráfico (o tócalo) para ver el valor de cada día. La marca naranja indica hasta dónde llegan los datos de la temporada en curso.</p>
-  <h3 class="m-h3">Calendario típico: probabilidad de encontrar nieve (2000–2025)</h3>
-  <div class="m-setmanes" id="a-setmanes"><p class="carregant">Cargando…</p></div>
-  <p class="peu">Probabilidad = % de temporadas en que, esa semana, más de un cuarto de la zona estaba nevado. Datos: MODIS MOD10A1/MYD10A1 (500 m), por encima de 1.000 m.</p>
-</section>
-
-<section class="dades revela" id="allaus">
-  <h2>Aludes y condiciones</h2>
-  <p class="intro-clima">El peligro de aludes de hoy por zonas (Boletín de Peligro de Aludes del ICGC) y cómo ha evolucionado el espesor de nieve en las estaciones automáticas de alta montaña los últimos 10 días.</p>
-  <p class="peu" id="al-dates"></p>
-  <div class="grafics">
-    <div class="grafic"><h3>Peligro de aludes por zona</h3><div class="m-mapa-lloc" id="al-mapa"></div>
-      <div class="bpa-escala"><span><i style="background:#ccff66"></i>1 Débil</span><span><i style="background:#ffff00"></i>2 Limitado</span><span><i style="background:#ff9900"></i>3 Notable</span><span><i style="background:#ff0000"></i>4 Fuerte</span><span><i style="background:#000"></i>5 Muy fuerte</span><span><i style="background:#cfd6e0"></i>Sin grado</span></div></div>
-    <div class="grafic"><h3 id="al-zona-t">Toca una zona del mapa</h3><div id="al-zona" class="m-bpa"><p class="carregant">Cargando el boletín…</p></div></div>
-    <div class="grafic ample"><h3>Espesor de nieve en los últimos 10 días (estaciones XEMA ≥ 1.800 m)</h3><div class="lloc"><canvas id="al-gruix"></canvas></div>
-      <p class="peu">Datos abiertos de la XEMA (Meteocat), cada 30 minutos. Toca la leyenda para ocultar o mostrar estaciones.</p></div>
-  </div>
-</section>
-
-<section class="dades revela" id="aigua">
-  <h2>Nieve y agua</h2>
-  <p class="intro-clima">Cuánta agua guarda la nieve del Pirineo, cómo evoluciona respecto a los últimos 25 años, cuánta se ha fundido y cómo se compara con los embalses: ahora tiene una página propia.</p>
-  <p><a class="m-comparteix" href="es/hidrologia.html">💧 Abrir la página de Hidrología nival →</a></p>
-</section>
-
 <main>
   <p class="peu m-credits">Fuentes: nieve de Sentinel-2 (Copernicus) procesada con Google Earth Engine; espesor y viento de la XEMA (Meteocat, datos abiertos); peligro de aludes del BPA (ICGC); webcams del Projecte 4 Estacions (CC BY-NC-SA); previsión y altitudes de Open-Meteo; superficie nevada MODIS (NASA); mapas base del ICGC. Las coordenadas de los lugares son aproximadas. Esta página no sustituye al boletín de aludes ni a tu criterio en la montaña.</p>
 </main>
@@ -250,12 +229,12 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=15"></script>
+<script src="comu.js?v=16"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="muntanya.js?v=4"></script>
-<script src="muntanya-seccions.js?v=6"></script>
+<script src="muntanya.js?v=5"></script>
+<script src="muntanya-seccions.js?v=7"></script>
 <script src="simulador.js?v=1"></script>
 </body>
 </html>

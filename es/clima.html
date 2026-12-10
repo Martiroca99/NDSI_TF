@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=9fca863a"></script>
+  <script src="i18n/es.js?v=bfeedc14"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clima y tendencias · La nieve en cifras</title>
@@ -33,7 +33,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Nieve en cifras">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="estil.css?v=25">
+  <link rel="stylesheet" href="estil.css?v=26">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/clima.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/clima.html">
@@ -64,6 +64,7 @@
       <div class="seccions"><span class="et-seccions">En esta página:</span>
         <a href="es/clima.html#historia">Desde 2000</a>
         <a href="es/clima.html#context">La temporada</a>
+        <a href="es/clima.html#atles">Atlas</a>
         <a href="es/clima.html#aigua">Agua en la nieve</a>
         <a href="es/clima.html#isoterma">Isoterma 0 °C</a>
         <a href="es/clima.html#fusio">Fusión y albedo</a>
@@ -118,6 +119,21 @@
       <div class="lloc lloc-alt"><canvas id="g-sca"></canvas></div>
       <p class="nota-grafic" id="t-sca"></p></div>
   </div>
+</section>
+
+<section class="dades revela" id="atles">
+  <h2>Atlas de la nieve</h2><div class="ajuda" id="aj-atles" hidden><p><b>Qué muestra.</b> Todas las temporadas desde 2000 de un vistazo: cada fila es una temporada y cada columna un día, del 1 de octubre al 31 de julio.</p><p><b>Cómo leerlo.</b> Cuanto más azul, más superficie nevada. En vertical, ves si una fecha suele tener nieve; en horizontal, cómo fue una temporada.</p><p><b>Ojo.</b> Son datos MODIS (píxeles de 500 m) por encima de 1.000 m: las zonas pequeñas o muy boscosas salen con menos nieve de la que hay.</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari-modis">Más en el glosario →</a></p></div>
+  <p class="intro-clima">Cada fila es una temporada y cada columna un día, del 1 de octubre al 31 de julio: cuanto más azul, más superficie nevada (satélites MODIS, desde 2000). Debajo, el calendario típico: la probabilidad de que, en cada semana del año, la zona tenga más de un cuarto del terreno nevado.</p>
+  <div class="barra m-tria-atles">
+    <label>Zona: <select id="a-zona"></select></label>
+    <label>Orientación: <select id="a-or"><option value="total">Todas</option><option value="N">Norte</option><option value="E">Este</option><option value="S">Sur</option><option value="O">Oeste</option></select></label>
+  </div>
+  <div class="m-atles-cont"><canvas id="a-mapa" class="m-atles" height="300" role="img" aria-label="Superficie nevada por día y temporada desde 2000"></canvas><div class="m-atles-tip" id="a-tip" hidden></div></div>
+  <div class="m-atles-llegenda"><span>Superficie nevada:</span><span>0 %</span><i class="m-atles-grad" id="a-grad"></i><span>80 % o más</span><span class="m-atles-nd"><i></i>Sin datos</span></div>
+  <p class="m-atles-info">Pasa por encima del gráfico (o tócalo) para ver el valor de cada día. La marca naranja indica hasta dónde llegan los datos de la temporada en curso.</p>
+  <h3 class="m-h3">Calendario típico: probabilidad de encontrar nieve (2000–2025)</h3>
+  <div class="m-setmanes" id="a-setmanes"><p class="carregant">Cargando…</p></div>
+  <p class="peu">Probabilidad = % de temporadas en que, esa semana, más de un cuarto de la zona estaba nevado. Datos: MODIS MOD10A1/MYD10A1 (500 m), por encima de 1.000 m.</p>
 </section>
 
 <section class="dades revela" id="aigua">
@@ -191,9 +207,10 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=15"></script>
+<script src="comu.js?v=16"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="clima.js?v=6"></script>
+<script src="atles.js?v=1"></script>
 </body>
 </html>

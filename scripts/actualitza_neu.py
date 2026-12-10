@@ -485,13 +485,37 @@ def zones_geojson(c):
     print('Desat dades/zones.geojson (%d zones).' % len(feats))
 
 
-def mapes_neu(c, data, mapa_vell):
+ANTERIOR_MIN_VISIBLE = 90     # % de l'àrea visible perquè una imatge serveixi d'"abans" (si no, hi surten sobretot núvols)
+ANTERIOR_MIN_DIES = 5         # si la candidata és més recent que això i ja n'hi ha una de bona, es conserva la que hi ha
+ANTERIOR_MAX_DIES = 21        # ... sempre que aquesta no tingui més de 3 setmanes
+
+
+def tria_anterior(data, mapa_vell, visibles):
+    """Decideix si el mapa vell passa a ser l'"abans" del comparador (True) o es conserva l'anterior que hi havia (False)."""
+    if not mapa_vell or not mapa_vell.get('data') or mapa_vell['data'] == data:
+        return False
+    ant = mapa_vell.get('anterior')
+    if not ant or not ant.get('data'):
+        return True
+    dies = lambda a, b: (dt.date.fromisoformat(b) - dt.date.fromisoformat(a)).days
+    vell_clar = visibles.get(mapa_vell['data'], 0) >= ANTERIOR_MIN_VISIBLE
+    ant_clar = visibles.get(ant['data'], 0) >= ANTERIOR_MIN_VISIBLE
+    ant_valid = ant_clar and dies(ant['data'], data) <= ANTERIOR_MAX_DIES
+    if not vell_clar and ant_valid:
+        return False
+    if dies(mapa_vell['data'], data) < ANTERIOR_MIN_DIES and ant_valid:
+        return False
+    return True
+
+
+def mapes_neu(c, data, mapa_vell, visibles=None):
     """Mapa de tota l'àrea i un d'ampliat per a cada zona. Si un falla, es conserva l'anterior."""
     vell = mapa_vell if mapa_vell and mapa_vell.get('data') == data else {}
     mapa = {'fitxer': 'dades/mapa_neu.jpg', 'data': data, 'm': VERSIO_MAPA, 'mm': VERSIO_MASCARA,
             'zones': dict(vell.get('zones') or {})}
-    # La imatge anterior es guarda per al comparador "abans / ara"
-    if mapa_vell and mapa_vell.get('data') and mapa_vell['data'] != data:
+    # La imatge anterior es guarda per al comparador "abans / ara": només si era prou clara i
+    # prou separada en el temps; si no, es conserva la que ja hi havia
+    if tria_anterior(data, mapa_vell, visibles or {}):
         try:
             ext = os.path.splitext(mapa_vell['fitxer'])[1]
             ant = {'fitxer': 'dades/mapa_anterior' + ext, 'data': mapa_vell['data'], 'zones': {}}
@@ -807,7 +831,7 @@ def main():
                 or not mapa_vell.get('capes') or mapa_vell.get('m') != VERSIO_MAPA
                 or mapa_vell.get('mm') != VERSIO_MASCARA            # la regla de neu ha canviat: el mapa també
                 or not os.path.exists(F_MAPA)):
-            actual['mapa'] = mapes_neu(c, actual['data'], mapa_vell)
+            actual['mapa'] = mapes_neu(c, actual['data'], mapa_vell, {k: r.get('visible', 0) for k, r in registres.items()})
         if not actual.get('mapa'):
             actual.pop('mapa', None)
         actual['actualitzat'] = ara

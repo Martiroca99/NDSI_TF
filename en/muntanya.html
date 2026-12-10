@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=e3cd84e9"></script>
+  <script src="i18n/en.js?v=ad7bdbb0"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>In the mountains · Snow in Numbers</title>
@@ -34,7 +34,7 @@
   <meta name="apple-mobile-web-app-title" content="Snow in Numbers">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=25">
+  <link rel="stylesheet" href="estil.css?v=26">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/muntanya.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/muntanya.html">
@@ -64,13 +64,12 @@
       </div>
       <div class="seccions"><span class="et-seccions">On this page:</span>
         <a href="en/muntanya.html#tria">Pick a place</a>
-        <a href="en/muntanya.html#fitxa">The card</a>
-        <a href="en/muntanya.html#previsio">Forecast</a>
+        <a href="en/muntanya.html#fitxa" class="nav-lloc" hidden>The card</a>
+        <a href="en/muntanya.html#previsio" class="nav-lloc" hidden>Forecast</a>
+        <a href="en/muntanya.html#allaus">Avalanches</a>
         <a href="en/muntanya.html#avui">Where there is snow today</a>
         <a href="en/muntanya.html#cota-prev">Snow line forecast</a>
         <a href="en/muntanya.html#simulador">Simulator</a>
-        <a href="en/muntanya.html#atles">Atlas</a>
-        <a href="en/muntanya.html#allaus">Avalanches</a>
         <a href="en/hidrologia.html">Snow and water →</a>
       </div>
     </nav>
@@ -102,7 +101,7 @@
     </div>
   </div>
   <div class="m-mapa-tria" id="m-mapa"></div>
-  <p class="peu">The colour of each point is the probability of finding snow there according to the latest Sentinel-2 image (<span id="m-data-sat">–</span>). Tap anywhere on the map to get the card for that exact point.</p>
+  <p class="peu">The colour of each point is the snow the satellite sees around the place (% of ground snow-covered) in the latest Sentinel-2 image (<span id="m-data-sat">–</span>). Tap anywhere on the map to get the card for that exact point.</p>
 </section>
 
 <section class="dades revela visible" id="fitxa" hidden>
@@ -156,10 +155,24 @@
   <p class="peu">Forecast: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (ECMWF, ICON, AROME… models, adjusted to the place's altitude). It is only a guide: before you go, check <a href="https://www.meteo.cat/" target="_blank" rel="noopener">Meteocat</a> and the <a href="https://bpa.icgc.cat/" target="_blank" rel="noopener">BPA</a>.</p>
 </section>
 
+<section class="dades revela" id="allaus">
+  <h2>Avalanches and conditions</h2>
+  <p class="intro-clima">Today's avalanche danger by zone (ICGC Avalanche Danger Bulletin) and how snow depth has changed at the high-mountain automatic stations over the last 10 days.</p>
+  <p class="peu" id="al-dates"></p>
+  <div class="grafics">
+    <div class="grafic"><h3>Avalanche danger by zone</h3><div class="m-mapa-lloc" id="al-mapa"></div>
+      <div class="bpa-escala"><span><i style="background:#ccff66"></i>1 Low</span><span><i style="background:#ffff00"></i>2 Moderate</span><span><i style="background:#ff9900"></i>3 Considerable</span><span><i style="background:#ff0000"></i>4 High</span><span><i style="background:#000"></i>5 Very high</span><span><i style="background:#cfd6e0"></i>No rating</span></div></div>
+    <div class="grafic"><h3 id="al-zona-t">Tap a zone on the map</h3><div id="al-zona" class="m-bpa"><p class="carregant">Loading the bulletin…</p></div></div>
+    <div class="grafic ample"><h3>Snow depth over the last 10 days (XEMA stations ≥ 1,800 m)</h3><div class="lloc"><canvas id="al-gruix"></canvas></div>
+      <p class="peu">XEMA open data (Meteocat), every 30 minutes. Tap the legend to hide or show stations.</p></div>
+  </div>
+</section>
+
 <section class="dades revela" id="avui">
   <h2>Where there is snow today</h2>
-  <p class="intro-clima">All places sorted by the probability of finding snow according to the latest satellite image. Tap one to see its card.</p>
+  <p class="intro-clima">The places with the most snow around them (% of ground snow-covered) according to the latest satellite image. Tap one to see its card.</p>
   <div class="m-ranquing" id="r-llista"><p class="carregant">Loading…</p></div>
+  <p class="m-mes"><button type="button" class="m-comparteix" id="r-mes" hidden>Show all</button></p>
 </section>
 
 <section class="dades revela" id="cota-prev">
@@ -206,40 +219,6 @@
   <p class="peu">Terrain: Copernicus DEM GLO-30 (© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA). North faces = slopes facing between north-west and north-east; south faces = between south-east and south-west; flat ground and east/west slopes use the chosen snow line.</p>
 </section>
 
-<section class="dades revela" id="atles">
-  <h2>Snow atlas</h2><div class="ajuda" id="aj-atles" hidden><p><b>What it shows.</b> Every season since 2000 at a glance: each row is a season and each column a day, from 1 October to 31 July.</p><p><b>How to read it.</b> The bluer, the more snow cover. Read down a column to see whether a date usually has snow; along a row, to see how a season went.</p><p><b>Caveat.</b> These are MODIS data (500 m pixels) above 1,000 m: small or heavily forested zones show less snow than there really is.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-modis">More in the glossary →</a></p></div>
-  <p class="intro-clima">Each row is a season and each column a day, from 1 October to 31 July: the bluer, the larger the snow-covered area (MODIS satellites, since 2000). Below, the typical calendar: the probability that, in each week of the year, more than a quarter of the zone is snow-covered.</p>
-  <div class="barra m-tria-atles">
-    <label>Zone: <select id="a-zona"></select></label>
-    <label>Aspect: <select id="a-or"><option value="total">All</option><option value="N">North</option><option value="E">East</option><option value="S">South</option><option value="O">West</option></select></label>
-  </div>
-  <div class="m-atles-cont"><canvas id="a-mapa" class="m-atles" height="300" role="img" aria-label="Snow-covered area per day and season since 2000"></canvas><div class="m-atles-tip" id="a-tip" hidden></div></div>
-  <div class="m-atles-llegenda"><span>Snow-covered area:</span><span>0 %</span><i class="m-atles-grad" id="a-grad"></i><span>80 % or more</span><span class="m-atles-nd"><i></i>No data</span></div>
-  <p class="m-atles-info">Hover over the chart (or tap it) to see each day's value. The orange mark shows how far the current season's data go.</p>
-  <h3 class="m-h3">Typical calendar: probability of finding snow (2000–2025)</h3>
-  <div class="m-setmanes" id="a-setmanes"><p class="carregant">Loading…</p></div>
-  <p class="peu">Probability = % of seasons in which, that week, more than a quarter of the zone was snow-covered. Data: MODIS MOD10A1/MYD10A1 (500 m), above 1,000 m.</p>
-</section>
-
-<section class="dades revela" id="allaus">
-  <h2>Avalanches and conditions</h2>
-  <p class="intro-clima">Today's avalanche danger by zone (ICGC Avalanche Danger Bulletin) and how snow depth has changed at the high-mountain automatic stations over the last 10 days.</p>
-  <p class="peu" id="al-dates"></p>
-  <div class="grafics">
-    <div class="grafic"><h3>Avalanche danger by zone</h3><div class="m-mapa-lloc" id="al-mapa"></div>
-      <div class="bpa-escala"><span><i style="background:#ccff66"></i>1 Low</span><span><i style="background:#ffff00"></i>2 Moderate</span><span><i style="background:#ff9900"></i>3 Considerable</span><span><i style="background:#ff0000"></i>4 High</span><span><i style="background:#000"></i>5 Very high</span><span><i style="background:#cfd6e0"></i>No rating</span></div></div>
-    <div class="grafic"><h3 id="al-zona-t">Tap a zone on the map</h3><div id="al-zona" class="m-bpa"><p class="carregant">Loading the bulletin…</p></div></div>
-    <div class="grafic ample"><h3>Snow depth over the last 10 days (XEMA stations ≥ 1,800 m)</h3><div class="lloc"><canvas id="al-gruix"></canvas></div>
-      <p class="peu">XEMA open data (Meteocat), every 30 minutes. Tap the legend to hide or show stations.</p></div>
-  </div>
-</section>
-
-<section class="dades revela" id="aigua">
-  <h2>Snow and water</h2>
-  <p class="intro-clima">How much water the Pyrenean snow holds, how it compares with the last 25 years, how much has melted and how it compares with the reservoirs: it now has its own page.</p>
-  <p><a class="m-comparteix" href="en/hidrologia.html">💧 Open the Snow hydrology page →</a></p>
-</section>
-
 <main>
   <p class="peu m-credits">Sources: Sentinel-2 snow (Copernicus) processed with Google Earth Engine; depth and wind from XEMA (Meteocat, open data); avalanche danger from the BPA (ICGC); webcams from Projecte 4 Estacions (CC BY-NC-SA); forecast and altitudes from Open-Meteo; MODIS snow cover (NASA); ICGC basemaps. Place coordinates are approximate. This page does not replace the avalanche bulletin or your own judgement in the mountains.</p>
 </main>
@@ -250,12 +229,12 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=15"></script>
+<script src="comu.js?v=16"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="muntanya.js?v=4"></script>
-<script src="muntanya-seccions.js?v=6"></script>
+<script src="muntanya.js?v=5"></script>
+<script src="muntanya-seccions.js?v=7"></script>
 <script src="simulador.js?v=1"></script>
 </body>
 </html>

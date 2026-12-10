@@ -364,6 +364,7 @@ header .primer-pla { fill: var(--terra); }
 .taula th, .taula td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--vora); white-space: nowrap; }
 .taula th { background: var(--targeta-a); color: var(--suau); font-weight: 600; font-size: .82rem; position: sticky; top: 0; }
 .taula td.n, .taula th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.taula td.ajusta { white-space: normal; min-width: 9em; }   /* textos llargs (riu, vessant): fan salt de línia en lloc de tallar la taula */
 .taula tbody tr { cursor: pointer; }
 .taula tbody tr:hover, .taula tbody tr.triada { background: var(--targeta-a); }
 .taula tbody tr.triada td:first-child { box-shadow: inset 3px 0 0 var(--neu); }
@@ -959,3 +960,14 @@ h2 .boto-ajuda { width: 22px; height: 22px; margin-left: 10px; font-size: 13px; 
 .sim-hipso svg { display: block; width: 100%; height: 190px; }
 .m-dia .m-simula { display: inline-block; margin-top: 4px; font-size: .8rem; font-weight: 600; color: var(--neu); text-decoration: none; }
 .m-dia .m-simula:hover { text-decoration: underline; }
+
+/* A la muntanya: botó «Mostra'ls tots» de la llista de llocs */
+.m-mes { text-align: center; margin: 12px 0 0; }
+
+/* Targetes amb títol enllaçat (Sobre el projecte): mateix color que la resta de títols, amb fletxa */
+.targeta h3 a { color: inherit; text-decoration: none; }
+.targeta h3 a::after { content: " →"; color: var(--neu); }
+.targeta h3 a:hover, .targeta h3 a:focus-visible { color: var(--neu); text-decoration: underline; text-underline-offset: 3px; }
+/* Validació: la tercera targeta de «Com s'ha fet» ocupa tota l'amplada en lloc de quedar sola en una graella de dues */
+.targetes-v > .targeta:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.m-bpa a, p.carregant a { color: var(--neu); }

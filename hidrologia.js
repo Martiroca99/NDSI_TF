@@ -7,6 +7,8 @@
   var ATR_ICGC = '© <a href="https://www.icgc.cat/" target="_blank" rel="noopener">ICGC</a>';
   var MESOS = ['gen.', 'febr.', 'març', 'abr.', 'maig', 'juny', 'jul.', 'ag.', 'set.', 'oct.', 'nov.', 'des.'];
   var TOT = "Tota l'àrea";
+  // Per sota d'aquesta mitjana (mm d'aigua) el «% del normal» és soroll: es mostra «–»
+  var MIN_MITJANA = 5;
   var RIUS = {
     'Aran - Franja Nord de la Pallaresa': ['Garona i capçalera de la Noguera Pallaresa', 'Atlàntic / Ebre'],
     'Ribagorçana - Vall Fosca': ['Noguera Ribagorçana i Flamisell', 'Ebre'],
@@ -137,11 +139,11 @@
       $('k-vol-d').textContent = nomZona(E.zona) + ' · ' + s.data.getDate() + ' ' + MESOS[s.data.getMonth()] + ' ' + s.data.getFullYear();
       $('k-mm').innerHTML = nf(s.swe, s.swe < 10 ? 1 : 0) + '<span class="unitat">mm</span>';
       $('k-mm-d').textContent = 'Sobre ' + nf(area()) + ' km² per sobre de ' + nf(1000) + ' m · 1 mm = 1 l/m²';
-      if (s.mitjana > 0.05) {
+      if (s.mitjana >= MIN_MITJANA) {
         var pc = Math.round(100 * s.swe / s.mitjana);
         $('k-anom').textContent = pc + ' %';
         $('k-anom-d').textContent = posicio(s) + ' · mitjana ' + nf(s.mitjana * area() / 1000) + ' hm³';
-      } else { $('k-anom').textContent = '–'; $('k-anom-d').textContent = 'En aquesta data normalment encara no hi ha neu'; }
+      } else { $('k-anom').textContent = '–'; $('k-anom-d').textContent = s.mitjana > 0.05 ? 'Massa aviat per comparar: en aquesta data normalment hi ha molt poca neu' : 'En aquesta data normalment encara no hi ha neu'; }
       var a = ultimAlta(E.actual);
       if (a) {
         var cv = a.x.conv, fb = E.alta.factor_baix, fa = E.alta.factor_alt, dd = new Date(a.d + 'T00:00:00'), d = E.unitat === 'mm' ? 1 : 0;
@@ -232,7 +234,7 @@
       var s = estat(t, z), ind = E.r.indicadors[String(E.actual - 1)] && E.r.indicadors[String(E.actual - 1)][z];
       var swe = s ? s.swe : 0, mit = s ? s.mitjana : null;
       var a = ultimAlta(E.actual, z);
-      return { z: z, swe: swe, vol: swe * area(z) / 1000, pc: mit > 0.05 ? Math.round(100 * swe / mit) : null, pic: ind && ind.swe_max_hm3, alta: a ? a.mm * a.x.area / 1000 : null };
+      return { z: z, swe: swe, vol: swe * area(z) / 1000, pc: mit >= MIN_MITJANA ? Math.round(100 * swe / mit) : null, pic: ind && ind.swe_max_hm3, alta: a ? a.mm * a.x.area / 1000 : null };
     });
   }
   function pintaConques() {
@@ -242,7 +244,7 @@
         return '<tr data-z="' + esc(r.z) + '"' + (r.z === E.zona ? ' class="triada"' : '') + '><td>' + esc(r.z) + '</td>' +
           '<td class="n">' + nf(r.swe, r.swe < 10 ? 1 : 0) + ' mm</td><td class="n">' + nf(r.vol, r.vol < 10 ? 1 : 0) + ' hm³</td>' + (E.alta ? '<td class="n c-alta">' + (r.alta == null ? '–' : nf(r.alta, r.alta < 10 ? 1 : 0) + ' hm³') + '</td>' : '') +
           '<td class="n"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:' + colorAnom(r.pc) + '"></i>' + (r.pc == null ? '–' : r.pc + ' %') + '</td><td class="n">' + (r.pic ? nf(r.pic) + ' hm³' : '–') + '</td>' +
-          '<td class="n">' + nf(area(r.z)) + ' km²</td><td>' + esc(RIUS[r.z] ? RIUS[r.z][0] : '') + '</td><td>' + esc(RIUS[r.z] ? RIUS[r.z][1] : '') + '</td></tr>';
+          '<td class="n">' + nf(area(r.z)) + ' km²</td><td class="ajusta">' + esc(RIUS[r.z] ? RIUS[r.z][0] : '') + '</td><td class="ajusta">' + esc(RIUS[r.z] ? RIUS[r.z][1] : '') + '</td></tr>';
       }).join('');
       $('c-taula').querySelectorAll('tbody tr').forEach(function (tr) { tr.addEventListener('click', function () { triaZona(tr.getAttribute('data-z')); }); });
       var ord = f.slice().sort(function (a, b) { return b.vol - a.vol; }), max = ord.length ? Math.max(ord[0].vol, 0.001) : 1;
@@ -267,8 +269,20 @@
     $('c-franges-g').hidden = false;
     $('t-franges').textContent = 'On és l\'aigua: volum per franja de cota · Tot el Pirineu català · ' + dd.getDate() + ' ' + MESOS[dd.getMonth()] + ' ' + dd.getFullYear();
     // Si encara no hi ha repartiment d'aquesta temporada, es diu clarament que és d'una altra
-    var antiga = Number(tAny) !== E.actual;
+    var antiga = Number(tAny) !== E.actual, lloc = $('g-franges').parentNode;
     if (antiga) { $('t-franges').appendChild(document.createTextNode(' (temporada ' + nomTemp(Number(tAny)) + ')')); }
+    // A principi de temporada no es mostra d'entrada un gràfic d'una altra temporada: es pot obrir amb un botó
+    lloc.hidden = antiga && !E.frAntiga;
+    if (lloc.hidden) {
+      $('t-franges').textContent = 'On és l\'aigua: volum per franja de cota';
+      $('n-franges').textContent = 'Aquesta temporada encara no hi ha cap estimació d\'alta resolució per franja de cota. ';
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'm-comparteix';
+      b.textContent = 'Mostra la de la temporada ' + nomTemp(Number(tAny));
+      b.addEventListener('click', function () { E.frAntiga = true; pintaFranges(); });
+      $('n-franges').appendChild(b);
+      return;
+    }
     graf('g-franges', {
       type: 'bar', data: { labels: et, datasets: [
         { label: 'Alta resolució (Sentinel-2 + estacions)', data: cl.map(function (c) { return t.franges[c].hm3; }), backgroundColor: LILA, borderRadius: 3 },
