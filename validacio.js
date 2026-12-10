@@ -225,6 +225,63 @@
       $('v-errors').textContent = '–';
     });
 
+  // ---------- altres productes (dades/validacio_productes.json, qualitat/valida_productes.py)
+  var BETA = '<a class="beta" href="com-funciona.html#estat-validacio" title="Estimació encara no validada. Mira l\'estat de validació de cada dada.">BETA</a>';
+  function productes(p) {
+    var f = [], ce = p.cota_estacions || {}, fi = ce.fiable, rb = ce.r2_baix, ini = ce.inici_20;
+    var fu = p.fusio || {}, fm = fu.metode, fc = fu.creuada, ri = p.regla_isoterma, cp = p.cota_prevista, hab = (p.habitual || {})["Tota l'àrea"], er = p.erhin;
+    function fila(prod, res, prova, conc, beta) {
+      f.push('<tr><td class="ajusta">' + esc(prod) + (beta ? ' ' + BETA : '') + '</td><td><b>' + esc(res) + '</b></td><td class="ajusta">' + esc(prova) + '</td><td class="ajusta">' + esc(conc) + '</td></tr>');
+    }
+    if (fi) {
+      fila('Cota de neu (50 %)', num(fi.encert) + ' % d\'encert',
+        num(fi.n) + ' parelles estació–dia: l\'estació hauria de tenir neu si és per sobre de la cota de la seva zona i no tenir-ne si és per sota. Quan no passa, l\'estació és a ' + num(fi.mal_classificades_mediana_m) + ' m de la cota (mediana).',
+        'Validada. És una cota regional (on la meitat del terreny és nevat): a les estacions, en llocs plans on la neu s\'acumula, la neu arriba uns ' + num(Math.abs(fi.neu_50pct_m)) + ' m més avall.');
+    }
+    if (rb && fi) {
+      fila('Cota de neu: ajust mínim (R² ≥ 0,7)', num(rb.mal_classificades_mediana_m) + ' m',
+        num(rb.n) + ' parelles amb R² inferior a 0,7: quan l\'estació no coincideix, és a ' + num(rb.mal_classificades_mediana_m) + ' m de la cota, davant de ' + num(fi.mal_classificades_mediana_m) + ' m quan l\'ajust és bo.',
+        'Justifica no donar la cota quan l\'ajust és dolent. Poques parelles.');
+    }
+    if (ini) {
+      fila('Cota on comença la neu (20 %)', num(ini.encert) + ' % d\'encert',
+        num(ini.n) + ' parelles dels dies sense cota del 50 % fiable.', 'Serveix com a orientació quan el mantell és discontinu.');
+    }
+    if (fm) {
+      fila('Quan es fondrà la neu: el mètode', num(Math.abs(fm.mediana)) + ' dies',
+        num(fm.n) + ' casos (estació i temporada): el dia que l\'estació es queda sense neu, comparat amb el dia que la seva franja de 100 m baixa del 50 % nevat.',
+        'A les estacions la neu dura més que a la franja (de mediana, ' + num(Math.abs(fm.mediana)) + ' dies): la data del web és quan la meitat del terreny ja no té neu.', true);
+    }
+    if (fc) {
+      fila('Quan es fondrà la neu: la data típica', '±' + num(fc.eam) + ' dies',
+        'Validació creuada: la data de cada temporada es compara amb la típica de les altres (' + num(fc.n) + ' casos).',
+        'Només el ' + num(fc.dins_p20_p80) + ' % de les dates cau dins la franja que es mostra (hauria de ser el 60 %): és una orientació, no una previsió.', true);
+    }
+    if (ri && ri.n) {
+      fila('Cota de neu prevista: isoterma − 300 m', num(Math.abs(ri.mediana)) + ' m ' + (ri.mediana < 0 ? 'per sobre' : 'per sota'),
+        num(ri.n) + ' nevades: la cota que Sentinel-2 veu just després, comparada amb la isoterma de 0 °C observada (estacions XEMA) els dies de nevada.',
+        'Al Pirineu no es confirma la regla dels 300 m: de mediana, la cota queda ' + num(Math.abs(ri.mediana)) + ' m ' + (ri.mediana < 0 ? 'per sobre' : 'per sota') + ' de la isoterma, i varia molt (±' + num(ri.eam) + ' m). Una part ve de la fusió entre la nevada i la imatge.', true);
+    }
+    if (cp && cp.n) {
+      fila('Cota de neu prevista: la previsió', num(cp.eam) + ' m d\'error',
+        num(cp.n) + ' nevades: la cota prevista (Open-Meteo, isoterma − 300 m) comparada amb la que Sentinel-2 veu després.',
+        'L\'error és gran i la previsió sol donar la cota massa baixa (' + num(Math.abs(cp.mediana)) + ' m de mediana): només com a orientació.', true);
+    }
+    if (er && er.n) {
+      fila('Aigua a la neu contra la CHE (ERHIN)', 'r = ' + num(er.r, 2),
+        num(er.n) + ' setmanes des del 2022: el nostre volum a Aran, Ribagorçana, Pallaresa i Perafita (' + num(er.area_nostra_km2) + ' km²) comparat amb la reserva de neu del model ASTER de la CHE a les conques del Garona, la Noguera Ribagorçana, la Noguera Pallaresa i el Segre (' + num(er.area_che_km2) + ' km²).',
+        'Segueix bé com puja i baixa la neu, però les xifres no coincideixen: en total la nostra és el ' + num(100 * er.mediana_ratio) + ' % de la de la CHE i, per km², el ' + num(100 * er.mediana_ratio_per_km2) + ' % (medianes), amb molta diferència d\'una setmana a l\'altra. Per això només en donem l\'ordre de magnitud.', true);
+    }
+    if (hab) {
+      fila('% de l\'habitual: «dins del que és habitual»', num(hab.tercil_baix_pct) + '–' + num(hab.tercil_alt_pct) + ' %',
+        'Terciles de les altres temporades Sentinel-2 a la mateixa data (mediana de la temporada, tota l\'àrea).',
+        'Els llindars del web, 85 % i 115 %, hi són a prop.');
+    }
+    $('t-productes').querySelector('tbody').innerHTML = f.join('') || '<tr><td colspan="4">–</td></tr>';
+  }
+  fetch('dades/validacio_productes.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
+    .then(productes).catch(function () { $('t-productes').querySelector('tbody').innerHTML = '<tr><td colspan="4">–</td></tr>'; });
+
   // Torna a dibuixar els gràfics si canvia el tema clar/fosc
   new MutationObserver(tot).observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema'] });
 })();

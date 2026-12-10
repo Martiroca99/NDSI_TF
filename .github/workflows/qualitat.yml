@@ -1,8 +1,9 @@
 name: Qualitat dels productes
 
 # Validació dels productes derivats sense Earth Engine (dates de fusió, cota de neu, cota prevista,
-# aigua a la neu contra la CHE/ERHIN). Baixa les referències externes (qualitat/referencies.py)
-# i recalcula dades/validacio_productes.json (qualitat/valida_productes.py).
+# aigua a la neu contra la CHE/ERHIN). Baixa les referències externes (qualitat/referencies.py,
+# qualitat/erhin.py) i recalcula dades/validacio_productes.json (qualitat/valida_productes.py).
+# La taula de paràmetres de com-funciona.html la comprova la revisió diària (qualitat/parametres.py).
 on:
   schedule:
     - cron: '29 9 2 * *'        # el dia 2 de cada mes a les 09:29 UTC (després de la validació del dia 1)
@@ -32,6 +33,8 @@ jobs:
       - name: Referències externes
         run: python qualitat/referencies.py
         continue-on-error: true
+      - name: Parts de neu de la CHE (ERHIN)
+        run: python qualitat/erhin.py
       - name: Validació
         run: python qualitat/valida_productes.py
       - name: Desa

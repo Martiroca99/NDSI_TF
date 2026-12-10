@@ -115,6 +115,7 @@ nav .et-seccions { opacity: .7; font-size: .82rem; }
 .avanc-clima .ic { font-size: 1.8rem; grid-row: 1 / span 2; }
 .avanc-clima b { font-size: 1.08rem; }
 .avanc-clima span.sub { grid-column: 2; font-size: .9rem; opacity: .88; }
+.avanc-clima span.avanc-r { font-size: .8rem; opacity: .8; margin-top: 2px; }
 .avanc-clima .fl { grid-column: 3; grid-row: 1 / span 2; font-size: 1.6rem; transition: transform .2s; }
 .avanc-clima:hover .fl { transform: translateX(4px); }
 /* Per sota de l'habitual: ambre (dèficit); per sobre: blau verdós */
@@ -1214,3 +1215,18 @@ a.beta:hover { background: rgba(245, 158, 11, .25); }
   .taula-estat td:nth-child(1) { font-weight: 600; }
   .taula-estat td:nth-child(3), .taula-estat td:nth-child(4) { grid-column: 1 / -1; font-size: .84rem; color: var(--suau); }
 }
+/* Taula de paràmetres generada des del codi (com-funciona.html#parametres) */
+details.parametres { margin: 14px 0 6px; border: 1px solid var(--vora); border-radius: 10px; padding: 8px 12px; }
+details.parametres > summary { cursor: pointer; font-weight: 600; color: var(--neu); }
+details.parametres[open] > summary { margin-bottom: 6px; }
+.taula-par tr.grup th { text-align: left; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--suau); padding-top: 12px; background: none; }
+.taula-par td:nth-child(2) { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .taula-par tr.grup { display: block; padding: 10px 12px 2px; border: 0; }
+  .taula-par td:nth-child(2), .taula-par td:nth-child(3) { grid-column: 1 / -1; }
+  .taula-par td:nth-child(2) { font-size: .86rem; color: var(--text); }
+  .taula-par td:nth-child(4) { grid-row: 1; grid-column: 2; font-size: .8rem; color: inherit; }
+}
+/* Procedència de les xifres principals: font, versió del mètode i validació (una línia petita) */
+.procedencia { margin: 6px 2px 0; font-size: .76rem; color: var(--suau); line-height: 1.45; }
+.procedencia a { color: inherit; text-decoration: underline; text-decoration-color: rgba(127, 127, 127, .5); }

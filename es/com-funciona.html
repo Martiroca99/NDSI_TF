@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=c137bc3e"></script>
+  <script src="i18n/es.js?v=86483400"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cómo funciona · La nieve en cifras</title>
@@ -33,7 +33,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Nieve en cifras">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="estil.css?v=37">
+  <link rel="stylesheet" href="estil.css?v=38">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/com-funciona.html">
@@ -160,17 +160,74 @@
       <tr><td class="ajusta">Mapa y superficie nevada (Sentinel-2)</td><td><span class="estat-ok">Validado</span></td><td class="ajusta">Índice NDSI (Dozier 1989; Hall et al. 1995, 2002) y umbrales de Theia (Gascoin et al. 2019)</td><td class="ajusta">18 estaciones XEMA, 2016–2026: 87 % de acierto, kappa 0,74 (<a href="es/validacio.html">validación</a>)</td></tr>
       <tr><td class="ajusta">% de lo habitual, % por altitud y orientación</td><td><span class="estat-ok">Validado</span></td><td class="ajusta">Cálculo directo sobre el mapa de nieve; «habitual» = media de las temporadas Sentinel-2 desde 2017</td><td class="ajusta">Hereda la validación del mapa</td></tr>
       <tr><td class="ajusta">Series desde 2000 (MODIS)</td><td><span class="estat-ok">Validado</span></td><td class="ajusta">Producto MOD10A1 de la NASA</td><td class="ajusta">Mismas estaciones: 86,6 % de acierto, kappa 0,73</td></tr>
-      <tr><td class="ajusta">Cota de nieve (50 %)</td><td>Método publicado</td><td class="ajusta">Cota regional de nieve (Krajčí et al. 2014), con un ajuste logístico</td><td class="ajusta">Coincide con el método de Krajčí: 29 m de diferencia media en 195 días. Aún no comparada con observaciones directas</td></tr>
+      <tr><td class="ajusta">Cota de nieve (50 %)</td><td><span class="estat-ok">Validado</span></td><td class="ajusta">Cota regional de nieve (Krajčí et al. 2014), con un ajuste logístico</td><td class="ajusta">Coincide con el método de Krajčí (29 m de diferencia media en 195 días). Con las estaciones XEMA, 86 % de acierto; cuando falla, la estación está a unos 175 m de la cota. Marca dónde la mitad del terreno está nevado: en las estaciones a menudo hay nieve unos 250 m más abajo</td></tr>
       <tr><td class="ajusta">Agua en la nieve, nieve caída y fundida (ERA5-Land)</td><td>Fuente externa</td><td class="ajusta">Reanálisis del ECMWF (Muñoz-Sabater et al. 2021)</td><td class="ajusta">Se queda corto en la montaña: solo sirve para comparar años</td></tr>
       <tr><td class="ajusta">Isoterma de 0 °C</td><td>Método estándar</td><td class="ajusta">Gradiente de temperatura con la altitud, estaciones XEMA</td><td class="ajusta">Aún no comparada con sondeos</td></tr>
       <tr><td class="ajusta">Peligro de aludes y espesor de nieve en las estaciones</td><td>Fuente oficial</td><td class="ajusta">ICGC y Meteocat</td><td class="ajusta">La de cada organismo</td></tr>
       <tr><td class="ajusta">Pendientes del planificador</td><td>Método estándar</td><td class="ajusta">Relieve Copernicus de 30 m; 30° como umbral de terreno de aludes (McClung y Schaerer, <i>The Avalanche Handbook</i>)</td><td class="ajusta">Un relieve de 30 m suaviza las pendientes: la real puede ser más fuerte</td></tr>
-      <tr><td class="ajusta">Agua en la nieve (Sentinel-2 + estaciones)</td><td><span class="beta">BETA</span></td><td class="ajusta">Densidad de la nieve de Sturm et al. (2010) y espesor de las estaciones XEMA</td><td class="ajusta">Hecha: aún no acierta el volumen de cada zona. Por eso solo se da su orden de magnitud</td></tr>
-      <tr><td class="ajusta">Cuándo se fundirá la nieve</td><td><span class="beta">BETA</span></td><td class="ajusta">Mediana de las primaveras vistas por Sentinel-2 desde 2017 (pocas temporadas)</td><td class="ajusta">Pendiente de comparar con el fin de la nieve en las estaciones</td></tr>
-      <tr><td class="ajusta">Cota de nieve prevista y nieve nueva</td><td><span class="beta">BETA</span></td><td class="ajusta">Isoterma de 0 °C prevista (Open-Meteo) menos 300 m, dentro del rango de 150–460 m medido por White et al. (2010) en EE. UU.; 1 mm de precipitación = 1 cm de nieve</td><td class="ajusta">Pendiente de comparar con la nieve vista al día siguiente</td></tr>
+      <tr><td class="ajusta">Agua en la nieve (Sentinel-2 + estaciones)</td><td><span class="beta">BETA</span></td><td class="ajusta">Densidad de la nieve de Sturm et al. (2010) y espesor de las estaciones XEMA</td><td class="ajusta">Hecha: no acierta el volumen de cada zona. Comparada con la CHE (programa ERHIN, 101 semanas), sigue bien cómo sube y baja (r = 0,93). Las zonas no son las mismas cuencas: en total da un 54 % del volumen de la CHE, y por km², un 90 %. Por eso solo se da el orden de magnitud</td></tr>
+      <tr><td class="ajusta">Cuándo se fundirá la nieve</td><td><span class="beta">BETA</span></td><td class="ajusta">Mediana de las primaveras vistas por Sentinel-2 desde 2017 (pocas temporadas)</td><td class="ajusta">Hecha: en las estaciones la nieve dura unos 19 días más que en la franja (mediana, 67 casos), y de una temporada a otra la fecha real se aleja de media 20 días de la típica</td></tr>
+      <tr><td class="ajusta">Cota de nieve prevista y nieve nueva</td><td><span class="beta">BETA</span></td><td class="ajusta">Isoterma de 0 °C prevista (Open-Meteo) menos 300 m, dentro del rango de 150–460 m medido por White et al. (2010) en EE. UU.; 1 mm de precipitación = 1 cm de nieve</td><td class="ajusta">Hecha con 82 nevadas: la previsión se equivoca de media unos 400 m y suele dar la cota demasiado baja. Con la isoterma observada, los 300 m tampoco se confirman en el Pirineo</td></tr>
       <tr><td class="ajusta">Simulador de cota</td><td><span class="beta">BETA</span></td><td class="ajusta">Simulación con el relieve: no es una medida ni una previsión</td><td class="ajusta">No se aplica</td></tr>
     </tbody></table></div>
   <p class="peu">Las referencias completas y el detalle de cada umbral están en la <a href="docs/nota-tecnica-metode.pdf" target="_blank" rel="noopener">nota técnica del método (PDF)</a>.</p>
+  <!-- parametres:inici -->
+<details class="parametres" id="parametres"><summary>Todos los parámetros del método, uno a uno</summary>
+  <p class="peu">Tabla generada automáticamente a partir del código de la web (qualitat/parametres.py): los valores son exactamente los que se usan. «Validación propia» quiere decir comparado por nosotros con medidas independientes (estaciones XEMA).</p>
+  <div class="taula-wrap"><table class="taula taula-estat taula-par">
+    <thead><tr><th>Parámetro</th><th>Valor</th><th>Justificación</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr class="grup"><th colspan="4">Detección de nieve (Sentinel-2)</th></tr>
+      <tr><td class="ajusta">Índice de nieve</td><td class="ajusta">NDSI = (B3 − B11) / (B3 + B11)</td><td class="ajusta">Dozier (1989); Hall et al. (1995)</td><td>Publicado</td></tr>
+      <tr><td class="ajusta">Umbral NDSI general</td><td class="ajusta">NDSI ≥ 0,5</td><td class="ajusta">Hall et al. (2002) y Gascoin et al. (2019) usan 0,4. Con los pares satélite–estación, 0,4 y 0,5 dan el mismo resultado (kappa 0,747 y 0,748 en las temporadas de prueba)</td><td><span class="estat-ok">Validación propia</span></td></tr>
+      <tr><td class="ajusta">Umbral NDSI en el bosque</td><td class="ajusta">NDSI ≥ 0,4</td><td class="ajusta">Klein et al. (1998); Gascoin et al. (2019). Elegido con 2016–21 y comprobado con 2021–27</td><td><span class="estat-ok">Validación propia</span></td></tr>
+      <tr><td class="ajusta">Reflectancia mínima en el infrarrojo cercano</td><td class="ajusta">B8 &gt; 0,11</td><td class="ajusta">Hall et al. (2002): banda 2 de MODIS ≥ 11 %</td><td>Publicado</td></tr>
+      <tr><td class="ajusta">Nieve mezclada con roca</td><td class="ajusta">NDSI ≥ 0,4 y B4 &gt; 0,2</td><td class="ajusta">Pasada 1 de Theia (Gascoin et al. 2019). Temporadas de prueba: kappa 0,743 → 0,748</td><td>Publicado</td></tr>
+      <tr><td class="ajusta">Nieve en sombra</td><td class="ajusta">NDSI ≥ 0,6, B8 &gt; 0,04, B3 &gt; 0,03</td><td class="ajusta">Temporadas de prueba: sin la regla, la kappa baja de 0,748 a 0,734</td><td><span class="estat-ok">Validación propia</span></td></tr>
+      <tr><td class="ajusta">Nieve en sombra profunda</td><td class="ajusta">NDSI ≥ 0,88, B11 ≤ 0,006, B3 ≥ 0,04</td><td class="ajusta">Elegido con 2016–21, comprobado con 2021–27: kappa 0,72 → 0,75, ninguna falsa alarma nueva</td><td><span class="estat-ok">Validación propia</span></td></tr>
+      <tr><td class="ajusta">Nieve que el filtro de nubes marca como nube</td><td class="ajusta">NDSI ≥ 0,6, B3 &gt; 0,15, B11 &lt; 0,15</td><td class="ajusta">Las nubes son brillantes en el infrarrojo de onda corta y la nieve no (Dozier 1989). Valores sin prueba separada. Incluido en la validación global (87,2 % de acierto, kappa 0,74)</td><td><span class="estat-ok">Validado</span></td></tr>
+      <tr><td class="ajusta">Nubes</td><td class="ajusta">Cloud Score+ &lt; 0,6</td><td class="ajusta">Pasquarella et al. (2023); Google recomienda de 0,50 a 0,65</td><td>Publicado</td></tr>
+      <tr><td class="ajusta">Bosque</td><td class="ajusta">ESA WorldCover 2021, clase 10</td><td class="ajusta">Zanaga et al. (2022)</td><td>Fuente oficial</td></tr>
+      <tr><td class="ajusta">Manchas de nieve (solo en el mapa, no cuentan)</td><td class="ajusta">NDSI ≥ 0,1, B3 ≥ 0,2, B4 &gt; 0,2</td><td class="ajusta">En las estaciones, el 41 % de estos píxeles tienen nieve, frente a un 10 % en el resto</td><td><span class="estat-ok">Validación propia</span></td></tr>
+      <tr><td class="ajusta">Día válido</td><td class="ajusta">≥ 50 % del área visible</td><td class="ajusta">Cada cifra dice qué parte del área era visible</td><td>Valor elegido, sin prueba propia</td></tr>
+      <tr><td class="ajusta">Superficie bajo nubes</td><td class="ajusta">La parte tapada de cada franja se comporta como la parte vista</td><td class="ajusta">Hipótesis sin prueba propia: la cifra la lleva aparte (km² vistos y estimados)</td><td><a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></td></tr>
+      <tr><td class="ajusta">Resolución del cálculo de las cifras</td><td class="ajusta">30 m</td><td class="ajusta">El mapa se dibuja a 20 m</td><td>Convención</td></tr>
+      <tr class="grup"><th colspan="4">Cota de nieve</th></tr>
+      <tr><td class="ajusta">Cota de nieve</td><td class="ajusta">Altitud donde el % nevado vale 50 %</td><td class="ajusta">Krajčí et al. (2014). Ajuste logístico: 29 m de diferencia media con su método en 195 días</td><td>Publicado</td></tr>
+      <tr><td class="ajusta">Comparación con las estaciones</td><td class="ajusta">Estación por encima de la cota = nieve</td><td class="ajusta">1.918 pares: 86 % de acierto; cuando falla, la estación está a 175 m de la cota (mediana)</td><td><span class="estat-ok">Validación propia</span></td></tr>
+      <tr><td class="ajusta">Franjas que cuentan en el ajuste</td><td class="ajusta">≥ 5 ha observadas, franjas de 100 m</td><td class="ajusta">Convención</td><td>Convención</td></tr>
+      <tr><td class="ajusta">Calidad mínima para dar la cota</td><td class="ajusta">≥ 2 % nevado y R² ≥ 0,7</td><td class="ajusta">Con R² &lt; 0,7 los errores de cota son mucho mayores: 882 m de mediana frente a 175 m (62 pares)</td><td><span class="estat-ok">Validación propia</span></td></tr>
+      <tr><td class="ajusta">Cota donde empieza la nieve (cuando no hay cota del 50 %)</td><td class="ajusta">Primera franja con ≥ 20 % nevado</td><td class="ajusta">396 pares: 81,6 % de acierto en las estaciones</td><td><span class="estat-ok">Validación propia</span></td></tr>
+      <tr><td class="ajusta">Orientaciones</td><td class="ajusta">N, E, S, O de 90°; llano si la pendiente &lt; 5°</td><td class="ajusta">Convención habitual</td><td>Convención</td></tr>
+      <tr class="grup"><th colspan="4">% de lo habitual</th></tr>
+      <tr><td class="ajusta">Referencia</td><td class="ajusta">Media de las otras temporadas Sentinel-2 (desde 2017) en la misma fecha</td><td class="ajusta">9 temporadas: es lo habitual de los últimos años, no una normal climática de 30 años</td><td><span class="estat-ok">Validado</span></td></tr>
+      <tr><td class="ajusta">«Dentro de lo habitual»</td><td class="ajusta">Entre el 85 % y el 115 %</td><td class="ajusta">Los terciles de las temporadas en la misma fecha caen, de mediana, en el 81 % y el 110 %</td><td><span class="estat-ok">Validación propia</span></td></tr>
+      <tr><td class="ajusta">«Muy por debajo / muy por encima» (crónica)</td><td class="ajusta">Por debajo del 50 % o por encima del 150 %</td><td class="ajusta">La temporada más pobre y la más rica en la misma fecha quedan, de mediana, en el 51 % y el 167 %</td><td><span class="estat-ok">Validación propia</span></td></tr>
+      <tr class="grup"><th colspan="4">Crónica semanal</th></tr>
+      <tr><td class="ajusta">«Semana estable»</td><td class="ajusta">Cambio &lt; 50 km²</td><td class="ajusta">Entre imágenes seguidas sin nevada ni fusión, la superficie varía 68 km² de mediana (18 pares): un cambio menor puede ser ruido</td><td>Valor elegido, sin prueba propia</td></tr>
+      <tr class="grup"><th colspan="4">Clima (MODIS, ERA5-Land, estaciones)</th></tr>
+      <tr><td class="ajusta">Nieve MODIS</td><td class="ajusta">NDSI_Snow_Cover ≥ 40</td><td class="ajusta">Hall et al. (2002). Validación con las estaciones: 86,6 % de acierto, kappa 0,73</td><td><span class="estat-ok">Validado</span></td></tr>
+      <tr><td class="ajusta">Día MODIS válido</td><td class="ajusta">≥ 50 % sin nubes</td><td class="ajusta">Los días que la cumplen se parecen más a Sentinel-2 (error cuadrático de 8,6 a 7,1 puntos)</td><td>Valor elegido, sin prueba propia</td></tr>
+      <tr><td class="ajusta">Albedo de la nieve</td><td class="ajusta">Solo píxeles con NDSI ≥ 0,7</td><td class="ajusta">Filtro nuestro para quitar bosque y manchas, sin prueba separada</td><td><a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></td></tr>
+      <tr><td class="ajusta">Isoterma de 0 °C</td><td class="ajusta">Recta temperatura–altitud, estaciones XEMA ≥ 900 m</td><td class="ajusta">Gradiente lineal, método estándar. Sin comparar con sondeos</td><td>Publicado</td></tr>
+      <tr><td class="ajusta">Agua en la nieve, nieve caída y fusión</td><td class="ajusta">ERA5-Land, celdas de 9 km</td><td class="ajusta">Muñoz-Sabater et al. (2021). Se queda corto en la montaña: solo para comparar años</td><td>Fuente oficial</td></tr>
+      <tr class="grup"><th colspan="4">Cuándo se fundirá la nieve</th></tr>
+      <tr><td class="ajusta">Fecha de fusión de una franja</td><td class="ajusta">Cuando baja del 50 % nevado en primavera</td><td class="ajusta">En las estaciones XEMA la nieve dura más: 19 días de mediana (67 casos). Validación cruzada: error medio de 20 días; solo el 45 % de las fechas cae dentro de la franja que se muestra</td><td><a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></td></tr>
+      <tr><td class="ajusta">Estimación de la temporada</td><td class="ajusta">Se muestra si r ≥ 0,4</td><td class="ajusta">Valor elegido</td><td><a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></td></tr>
+      <tr class="grup"><th colspan="4">Cota de nieve prevista</th></tr>
+      <tr><td class="ajusta">Cota de nieve</td><td class="ajusta">Isoterma de 0 °C prevista − 300 m</td><td class="ajusta">White et al. (2002, 2010) miden de 150 a 460 m en EE. UU. En el Pirineo no se confirma: después de nevar, la cota de Sentinel-2 queda de mediana 85 m por encima de la isoterma observada, con una dispersión de ±356 m (150 casos). La previsión (Open-Meteo) se equivoca de media 395 m y da la cota 186 m demasiado baja (mediana, 82 casos)</td><td><a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></td></tr>
+      <tr><td class="ajusta">Nieve nueva</td><td class="ajusta">1 mm de precipitación = 1 cm de nieve</td><td class="ajusta">Relación 10:1 habitual; la densidad de la nieve nueva va de 10 a 257 kg/m³ (Judson y Doesken 2000)</td><td><a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></td></tr>
+      <tr class="grup"><th colspan="4">Avisos en el móvil</th></tr>
+      <tr><td class="ajusta">Aviso de nevada</td><td class="ajusta">≥ 15 cm a 2.000 m en 72 h</td><td class="ajusta">Valor elegido, con la nieve nueva de arriba</td><td><a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></td></tr>
+      <tr><td class="ajusta">Aviso de aludes</td><td class="ajusta">Peligro ≥ 3 (notable)</td><td class="ajusta">Escala europea de peligro de aludes (EAWS), boletín del ICGC</td><td>Fuente oficial</td></tr>
+      <tr class="grup"><th colspan="4">En la montaña</th></tr>
+      <tr><td class="ajusta">Terreno de aludes</td><td class="ajusta">Pendiente ≥ 30° con relieve de 30 m</td><td class="ajusta">Hace falta una pendiente de unos 30° para que salga un alud de placa (Schweizer et al. 2021). Un relieve de 30 m suaviza las pendientes</td><td>Publicado</td></tr>
+      <tr class="grup"><th colspan="4">Agua en la nieve (hidrología)</th></tr>
+      <tr><td class="ajusta">Densidad de la nieve</td><td class="ajusta">Modelo alpino</td><td class="ajusta">Sturm et al. (2010)</td><td>Publicado</td></tr>
+      <tr><td class="ajusta">Espesor fuera de las estaciones</td><td class="ajusta">Factor de altitud con estaciones ≥ 2.100 m</td><td class="ajusta">Ajuste nuestro sin habilidad espacial demostrada. Frente a la CHE (ERHIN, 101 semanas) sigue la evolución (r = 0,93); en cuencas distintas, da el 54 % de su volumen total y el 90 % por km² (medianas). Por eso solo se da el orden de magnitud</td><td><a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></td></tr>
+    </tbody></table></div>
+</details>
+<!-- parametres:fi -->
 
   <h2 id="limitacions">Limitaciones</h2>
   <p>¿Qué tan acertada es la detección de nieve comparada con el espesor medido en las estaciones meteorológicas? Lo explicamos en la página de <a href="es/validacio.html">validación</a>.</p>

@@ -66,7 +66,7 @@ def resum(v):
     return {'n': len(v), 'biaix': round(st.mean(v), 1), 'mediana': round(st.median(v), 1),
             'eam': round(st.mean(abs(x) for x in v), 1),
             'eqm': round(math.sqrt(st.mean(x * x for x in v)), 1),
-            'p10': q(0.1), 'p25': q(0.25), 'p75': q(0.75), 'p90': q(0.9)}
+            'p10': round(q(0.1), 1), 'p25': round(q(0.25), 1), 'p75': round(q(0.75), 1), 'p90': round(q(0.9), 1)}
 
 
 # ---------- Geometria: estació -> zona
@@ -202,37 +202,59 @@ def logistica(xs, ys):
 
 def valida_cota(est):
     serie = llegeix('serie.json')
-    cota = {(d['data'], z): v.get('cota') for d in serie['dies'] for z, v in d['zones'].items()}
-    xs, ys, enc, n = [], [], 0, 0
-    files = []
+    perfils = llegeix('perfils.json')
+    franges = perfils['franges']
+    info = {(d['data'], z): v for d in serie['dies'] for z, v in d['zones'].items()}
+
+    def inici(data, z):        # com iniciNeu() d'index.html: primera franja amb >= 20 % nevat (per sota de 3.100 m)
+        llista = ((perfils['dies'].get(data) or {}).get(z) or [None])[0]
+        for i, v in enumerate(llista or []):
+            if int(franges[i].split('-')[0]) >= 3100:
+                break
+            if v is not None and v >= 20:
+                return int(franges[i].split('-')[0])
+        return None
+
+    grups = {'fiable': [], 'r2_baix': [], 'inici_20': []}
     for f in sorted(os.listdir(D('validacio'))):
         if not f.startswith('temporada_'):
             continue
         t = llegeix('validacio', f)
-        camps = t['camps_s2'] if isinstance(t['camps_s2'], list) else None
         for fila in t['s2']:
             codi, data, g = fila[0], fila[1], fila[2]
             e = est.get(codi)
             if g is None or not e or not e.get('zona'):
                 continue
-            c = cota.get((data, e['zona']))
-            if c is None:
+            v = info.get((data, e['zona']))
+            if not v:
                 continue
-            d = e['alt'] - c
             neu = 1 if g >= LLINDAR_CM else 0
-            xs.append(d); ys.append(neu)
-            n += 1
-            if (d >= 0) == bool(neu):
-                enc += 1
-            files.append((d, neu))
-    x0, s = logistica(xs, ys)
-    q = math.log(3)           # 25 % i 75 %
-    # Error de la cota en metres: per a cada parella mal classificada, a quina distància de la cota era
-    mal = sorted(abs(d) for d, nn in files if (d >= 0) != bool(nn))
-    return {'n': n, 'encert': round(100 * enc / n, 1) if n else None,
-            'biaix_m': round(x0), 'dispersio_m': round(s * q),
-            'mal_classificades_mediana_m': round(st.median(mal)) if mal else None,
-            'nota': 'biaix_m > 0: a les estacions la neu comença més amunt que la cota del satèl·lit'}
+            c = v.get('cota')
+            fiable = c is not None and (v.get('pct_nevat') or 0) >= 2 and (v.get('r2') is None or v['r2'] >= 0.7)
+            if c is not None and fiable:
+                grups['fiable'].append((e['alt'] - c, neu))
+            elif c is not None:
+                grups['r2_baix'].append((e['alt'] - c, neu))
+            if not fiable:
+                ci = inici(data, e['zona'])
+                if ci is not None:
+                    grups['inici_20'].append((e['alt'] - ci, neu))
+    out = {}
+    for k, files in grups.items():
+        if not files:
+            continue
+        xs, ys = [d for d, _ in files], [n for _, n in files]
+        enc = sum(1 for d, n in files if (d >= 0) == bool(n))
+        mal = sorted(abs(d) for d, n in files if (d >= 0) != bool(n))
+        r = {'n': len(files), 'encert': round(100 * enc / len(files), 1),
+             'mal_classificades_mediana_m': round(st.median(mal)) if mal else None}
+        if len(files) >= 50:
+            x0, s = logistica(xs, ys)
+            r.update(neu_50pct_m=x0, transicio_25_75_m=round(2 * s * math.log(3)))
+        out[k] = r
+    out['nota'] = ('d = altitud de l\'estació − cota de la seva zona. neu_50pct_m: valor de d on la meitat de '
+                   'les estacions tenen neu (negatiu: les estacions tenen neu per sota de la cota del satèl·lit).')
+    return out
 
 
 # ---------- 3. Regla isoterma − 300 m
@@ -260,20 +282,116 @@ def valida_regla():
                 if ca is None or cb is None or cb > ca - 100:
                     continue
                 neu = (c['era5'].get(z) or {}).get('neu') or []
-                pes, suma, lag = 0.0, 0.0, None
+                pes, suma, lag, dies_neu = 0.0, 0.0, None, []
                 for k in range(1, 4):
                     i = (db - dt.timedelta(days=k) - ini).days
                     if 0 <= i < len(neu) and i < len(iso) and neu[i] and neu[i] >= 2 and iso[i] is not None:
                         pes += neu[i]; suma += neu[i] * iso[i]
                         lag = k if lag is None else lag
+                        dies_neu.append(k)
                 if pes < 2:
                     continue
                 m = suma / pes - cb
                 marges.append(m)
                 per_lag.setdefault(lag, []).append(m)
-                casos.append({'data': b['data'], 'zona': z, 'cota': cb, 'isoterma': round(suma / pes), 'dies': lag})
+                casos.append({'data': b['data'], 'zona': z, 'cota': cb, 'isoterma': round(suma / pes), 'dies': lag, 'dies_neu': dies_neu})
     r = resum(marges) or {}
     return dict(r, regla_m=MARGE_REGLA, per_dies={str(k): resum(v) for k, v in sorted(per_lag.items())}, casos=casos)
+
+
+# ---------- 3b. Cota prevista (Open-Meteo, isoterma − 300 m) contra la cota vista per Sentinel-2
+def valida_previsio(casos):
+    """Per a cada cas de valida_regla(): la cota prevista com la calcula el web (mínim, a les hores amb
+    precipitació ≥ 0,1 mm, de la isoterma de 0 °C − 300 m, als dies de nevada) contra la cota de Sentinel-2.
+    Les previsions són les de l'API de previsions històriques d'Open-Meteo (primeres hores de cada passada
+    del model): és l'error mínim que es pot esperar, a més termini serà més gran."""
+    om = {}
+    dir_om = os.path.join(ARREL, 'qualitat', 'openmeteo')
+    if not os.path.isdir(dir_om):
+        return None
+    for f in os.listdir(dir_om):
+        with open(os.path.join(dir_om, f), encoding='utf-8') as fh:
+            d = json.load(fh)
+        for z, v in d['zones'].items():
+            o = om.setdefault(z, {})
+            for t, iso, pr in zip(v['time'], v['iso'], v['pr']):
+                if iso is not None and pr is not None:
+                    o.setdefault(t[:10], []).append((iso, pr))
+    errs = []
+    for c in casos:
+        o = om.get(c['zona'])
+        if not o:
+            continue
+        db = dt.date.fromisoformat(c['data'])
+        cotes = []
+        for k in c.get('dies_neu', []):
+            dia = (db - dt.timedelta(days=k)).isoformat()
+            cotes += [iso - MARGE_REGLA for iso, pr in o.get(dia, []) if pr >= 0.1]
+        if not cotes:
+            continue
+        errs.append(min(cotes) - c['cota'])
+    r = resum(errs)
+    return dict(r, font='Open-Meteo, API de previsions històriques') if r else None
+
+
+# ---------- 6. Aigua a la neu contra els parts de neu de la CHE (ERHIN, model ASTER)
+NOSTRES = ['Aran - Franja Nord de la Pallaresa', 'Ribagorçana - Vall Fosca', 'Pallaresa', 'Perafita - Puigpedrós']
+CHE = ['12', '13', '14', '15', '17']        # Garona (Bossòst + Torán), N. Ribagorzana, N. Pallaresa, Segre (sense Valira: Andorra)
+# Superfície de cada conca (km²), de la taula dels informes ERHIN (columna «Superficie»)
+AREA_CHE = {'12': 475.7, '13': 108.4, '14': 566.6, '15': 2064.3, '17': 1239.6}
+
+
+def valida_erhin():
+    f = os.path.join(ARREL, 'qualitat', 'erhin', 'erhin.json')
+    if not os.path.exists(f):
+        return None
+    with open(f, encoding='utf-8') as fh:
+        erhin = json.load(fh)['dies']
+    nostres = {}
+    for fi in sorted(os.listdir(D('swe_alta'))):
+        if not fi.startswith('temporada_'):
+            continue
+        t = llegeix('swe_alta', fi)
+        for data, v in t['dies'].items():
+            z = v.get('zones') or {}
+            if all(n in z and z[n].get('hm3') is not None for n in NOSTRES):
+                nostres[data] = sum(z[n]['hm3'] for n in NOSTRES)
+    dates = sorted(nostres)
+    files = []
+    for data, v in sorted(erhin.items()):
+        if not all(k in v for k in CHE):
+            continue
+        che = sum(v[k] for k in CHE)
+        d = dt.date.fromisoformat(data)
+        abans = [x for x in dates if x <= data]
+        despres = [x for x in dates if x >= data]
+        if not abans or not despres:
+            continue
+        a, b = abans[-1], despres[0]
+        da, db = dt.date.fromisoformat(a), dt.date.fromisoformat(b)
+        if (db - da).days > 8:
+            continue
+        w = 0 if a == b else (d - da).days / (db - da).days
+        nos = nostres[a] + w * (nostres[b] - nostres[a])
+        files.append({'data': data, 'nostre_hm3': round(nos, 1), 'che_hm3': round(che, 1)})
+    valides = [x for x in files if x['che_hm3'] >= 10]
+    if not valides:
+        return None
+    rat = sorted(x['nostre_hm3'] / x['che_hm3'] for x in valides)
+    q = lambda p: rat[min(len(rat) - 1, int(round(p * (len(rat) - 1))))]
+    xs, ys = [x['che_hm3'] for x in valides], [x['nostre_hm3'] for x in valides]
+    mx, my = st.mean(xs), st.mean(ys)
+    sxy = sum((a - mx) * (b - my) for a, b in zip(xs, ys))
+    r = sxy / math.sqrt(sum((a - mx) ** 2 for a in xs) * sum((b - my) ** 2 for b in ys))
+    area_nostra = sum(llegeix('swe_alta.json')['arees_km2'][z] for z in NOSTRES)
+    area_che = sum(AREA_CHE[k] for k in CHE)
+    return {'n': len(valides), 'area_nostra_km2': round(area_nostra), 'area_che_km2': round(area_che),
+            'mediana_ratio_per_km2': round(st.median(rat) * area_che / area_nostra, 2),
+            'mediana_ratio': round(st.median(rat), 2),
+            'ratio_per_mes': {m: round(st.median(x['nostre_hm3'] / x['che_hm3'] for x in valides if x['data'][5:7] == m), 2)
+                              for m in sorted(set(x['data'][5:7] for x in valides))}, 'p25_ratio': round(q(0.25), 2), 'p75_ratio': round(q(0.75), 2),
+            'r': round(r, 2), 'nostres_zones': NOSTRES, 'punts_che': CHE, 'setmanes': files,
+            'font': 'CHE, parts de neu setmanals (programa ERHIN del MITECO, model ASTER)'}
 
 
 # ---------- 4. Dispersió del % de l'habitual
@@ -365,13 +483,17 @@ def main():
            'fusio': valida_fusio(est, gruix),
            'cota_estacions': valida_cota(est),
            'regla_isoterma': valida_regla(),
+           'erhin': valida_erhin(),
            'habitual': dispersio_habitual(),
            'soroll_superficie': soroll_superficie()}
+    out['cota_prevista'] = valida_previsio(out['regla_isoterma'].get('casos', []))
     with open(D('validacio_productes.json'), 'w', encoding='utf-8') as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)
     sense = dict(out)
     sense['fusio'] = {k: v for k, v in out['fusio'].items() if k != 'estacions'}
     sense['regla_isoterma'] = {k: v for k, v in out['regla_isoterma'].items() if k != 'casos'}
+    sense['erhin'] = {k: v for k, v in (out['erhin'] or {}).items() if k != 'setmanes'}
+    sense.pop('estacions', None)
     print(json.dumps(sense, ensure_ascii=False, indent=1))
 
 

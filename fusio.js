@@ -21,7 +21,7 @@
       estOk: '<b>Aquesta temporada</b>, amb la neu acumulada fins al {0} (ERA5-Land), la fusió a la zona apunta a <b>{1}</b> (± {2} dies, r = {3}).',
       hora: '{0} dies abans del normal', tard: '{0} dies més tard del normal', normal: 'les dates normals', estNo: 'Encara no hi ha prou dades d\'aquesta temporada per fer cap estimació.',
       fitxa: 'Quan es fon? A la seva altitud i orientació, la neu sol desaparèixer cap al <b>{0}</b> (entre el {1} i el {2}).', fitxaDesp: 'Quan es fon? A la seva altitud i orientació la neu sol aguantar més enllà de finals de maig.',
-      fitxaCap: 'Quan es fon? A la seva altitud la neu no sol fer un mantell continu: va i ve amb cada nevada.', fitxaMes: 'Més detall →', graf: 'Fi de la neu (data típica)', alt: 'Altitud', any: 'Temporada', mai: 'sense mantell', viu: 'encara nevat al maig', fran: 'Franja triada' },
+      fitxaCap: 'Quan es fon? A la seva altitud la neu no sol fer un mantell continu: va i ve amb cada nevada.', fitxaMes: 'Més detall →', graf: 'Fi de la neu (data típica)', alt: 'Altitud', any: 'Temporada', mai: 'sense mantell', viu: 'encara nevat al maig', fran: 'Franja triada', beta: 'Estimació encara no validada. Mira l\'estat de validació de cada dada.' },
     es: { loc: 'es-ES', or: { total: 'todas las orientaciones', N: 'norte', E: 'este', S: 'sur', O: 'oeste' }, orCurt: { total: 'Todas', N: 'Norte', E: 'Este', S: 'Sur', O: 'Oeste' },
       zonaTot: 'todo el Pirineo catalán', a: 'A {0} m, {1}, en {2}:', vessants: 'en las vertientes {0}', totes: 'en todas las orientaciones',
       sol: 'la nieve suele desaparecer hacia el <b>{0}</b>', entre: ' (la mayoría de años, entre el {0} y el {1})', anys: 'Calculado con {0} temporadas de Sentinel-2 (de la {1} a la {2}).',
@@ -31,7 +31,7 @@
       estOk: '<b>Esta temporada</b>, con la nieve acumulada hasta el {0} (ERA5-Land), la fusión en la zona apunta a <b>{1}</b> (± {2} días, r = {3}).',
       hora: '{0} días antes de lo normal', tard: '{0} días más tarde de lo normal', normal: 'las fechas normales', estNo: 'Aún no hay suficientes datos de esta temporada para hacer una estimación.',
       fitxa: '¿Cuándo se funde? A su altitud y orientación, la nieve suele desaparecer hacia el <b>{0}</b> (entre el {1} y el {2}).', fitxaDesp: '¿Cuándo se funde? A su altitud y orientación la nieve suele aguantar más allá de finales de mayo.',
-      fitxaCap: '¿Cuándo se funde? A su altitud la nieve no suele formar un manto continuo: va y viene con cada nevada.', fitxaMes: 'Más detalle →', graf: 'Fin de la nieve (fecha típica)', alt: 'Altitud', any: 'Temporada', mai: 'sin manto', viu: 'aún nevado en mayo', fran: 'Franja elegida' },
+      fitxaCap: '¿Cuándo se funde? A su altitud la nieve no suele formar un manto continuo: va y viene con cada nevada.', fitxaMes: 'Más detalle →', graf: 'Fin de la nieve (fecha típica)', alt: 'Altitud', any: 'Temporada', mai: 'sin manto', viu: 'aún nevado en mayo', fran: 'Franja elegida', beta: 'Estimación aún no validada. Mira el estado de validación de cada dato.' },
     en: { loc: 'en-GB', or: { total: 'all aspects', N: 'north', E: 'east', S: 'south', O: 'west' }, orCurt: { total: 'All', N: 'North', E: 'East', S: 'South', O: 'West' },
       zonaTot: 'the whole Catalan Pyrenees', a: 'At {0} m, {1}, in {2}:', vessants: 'on {0}-facing slopes', totes: 'on all aspects',
       sol: 'snow usually disappears around <b>{0}</b>', entre: ' (in most years, between {0} and {1})', anys: 'Based on {0} Sentinel-2 seasons ({1} to {2}).',
@@ -41,7 +41,7 @@
       estOk: '<b>This season</b>, with the snow accumulated up to {0} (ERA5-Land), melt in this zone points to <b>{1}</b> (± {2} days, r = {3}).',
       hora: '{0} days earlier than normal', tard: '{0} days later than normal', normal: 'normal dates', estNo: 'There is not enough data from this season yet to make an estimate.',
       fitxa: 'When does it melt? At its altitude and aspect, snow usually disappears around <b>{0}</b> (between {1} and {2}).', fitxaDesp: 'When does it melt? At its altitude and aspect snow usually lasts beyond late May.',
-      fitxaCap: 'When does it melt? At its altitude snow does not usually form a continuous snowpack: it comes and goes with each snowfall.', fitxaMes: 'More details →', graf: 'End of snow (typical date)', alt: 'Altitude', any: 'Season', mai: 'no snowpack', viu: 'still snowy in May', fran: 'Selected band' }
+      fitxaCap: 'When does it melt? At its altitude snow does not usually form a continuous snowpack: it comes and goes with each snowfall.', fitxaMes: 'More details →', graf: 'End of snow (typical date)', alt: 'Altitude', any: 'Season', mai: 'no snowpack', viu: 'still snowy in May', fran: 'Selected band', beta: 'Estimate not yet validated. See the validation status of each figure.' }
   };
   var L = T[LANG] || T.ca;
   function f(t) { var a = arguments; return t.replace(/\{(\d)\}/g, function (m, k) { return a[Number(k) + 1]; }); }
@@ -89,7 +89,7 @@
       else if (typeof t === 'number') { html = f(L.fitxa, data(t), data(r.baixa[i]), data(r.alta[i])); }
       else if (r.n[i] >= 4) { html = L.fitxaCap; }
       else { return; }
-      el.innerHTML = '<span translate="no">' + html + '</span> <a href="#fusio" data-fz="' + esc(D.zones[zona] ? zona : TOT) + '" data-fo="' + o + '" data-fa="' + i + '">' + L.fitxaMes + '</a>';
+      el.innerHTML = '<span translate="no">' + html + '</span> <a class="beta" href="com-funciona.html#estat-validacio" title="' + esc(L.beta) + '">BETA</a> <a href="#fusio" data-fz="' + esc(D.zones[zona] ? zona : TOT) + '" data-fo="' + o + '" data-fa="' + i + '">' + L.fitxaMes + '</a>';
       el.querySelector('a').addEventListener('click', function () { tria(this.getAttribute('data-fz'), this.getAttribute('data-fo'), +this.getAttribute('data-fa')); });
       el.hidden = false;
     }).catch(function () {});
