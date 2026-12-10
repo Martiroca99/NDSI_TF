@@ -244,6 +244,7 @@
     ll.av = ll.av || avalua(ll);
     var av = ll.av, z = av.zona;
     $('fitxa').hidden = false; $('previsio').hidden = false;
+    document.querySelectorAll('.nav-lloc').forEach(function (a) { a.hidden = false; });
     $('f-tipus').textContent = TIPUS[ll.tipus];
     $('f-nom').textContent = ll.nom;
     var sub = [nf(ll.alt) + ' m' + (ll.sensealt ? ' (no s\'ha pogut obtenir l\'altitud)' : '')];
@@ -465,11 +466,21 @@
   // ---------- Rànquing ----------
   function ranquing() {
     var l = LLOCS.filter(function (x) { return x.av.pct != null; }).sort(function (a, b) { return b.av.pct - a.av.pct || b.alt - a.alt; });
+    var VISIBLES = 12;
     $('r-llista').innerHTML = l.map(function (x, k) {
-      return '<button type="button" class="m-fila" data-id="' + x.id + '"><span class="m-pos">' + (k + 1) + '</span>' +
+      return '<button type="button" class="m-fila" data-id="' + x.id + '"' + (k >= VISIBLES ? ' hidden' : '') + '><span class="m-pos">' + (k + 1) + '</span>' +
         '<span class="m-nom">' + esc(x.nom) + '<small>' + TIPUS[x.tipus] + ' · ' + nf(x.alt) + ' m</small></span>' +
         '<span class="m-barra"><i style="width:' + x.av.pct + '%;background:' + color(x.av.pct) + '"></i></span><span class="m-val">' + x.av.pct + ' %</span></button>';
     }).join('');
+    var mes = $('r-mes');
+    if (mes) {
+      mes.hidden = l.length <= VISIBLES;
+      mes.textContent = 'Mostra\'ls tots (' + l.length + ')';
+      mes.onclick = function () {
+        Array.prototype.forEach.call($('r-llista').querySelectorAll('.m-fila[hidden]'), function (b) { b.hidden = false; });
+        mes.hidden = true;
+      };
+    }
     Array.prototype.forEach.call($('r-llista').querySelectorAll('.m-fila'), function (b) {
       b.addEventListener('click', function () { mostra(perId(b.getAttribute('data-id'))); });
     });

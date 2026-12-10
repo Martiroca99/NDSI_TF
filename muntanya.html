@@ -30,7 +30,7 @@
   <meta name="apple-mobile-web-app-title" content="Neu en xifres">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=25">
+  <link rel="stylesheet" href="estil.css?v=26">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/muntanya.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/muntanya.html">
@@ -60,13 +60,12 @@
       </div>
       <div class="seccions"><span class="et-seccions">En aquesta pàgina:</span>
         <a href="#tria">Tria un lloc</a>
-        <a href="#fitxa">La fitxa</a>
-        <a href="#previsio">Previsió</a>
+        <a href="#fitxa" class="nav-lloc" hidden>La fitxa</a>
+        <a href="#previsio" class="nav-lloc" hidden>Previsió</a>
+        <a href="#allaus">Allaus</a>
         <a href="#avui">On hi ha neu avui</a>
         <a href="#cota-prev">Cota prevista</a>
         <a href="#simulador">Simulador</a>
-        <a href="#atles">Atles</a>
-        <a href="#allaus">Allaus</a>
         <a href="hidrologia.html">Neu i aigua →</a>
       </div>
     </nav>
@@ -98,7 +97,7 @@
     </div>
   </div>
   <div class="m-mapa-tria" id="m-mapa"></div>
-  <p class="peu">El color de cada punt és la probabilitat de trobar-hi neu segons l'última imatge Sentinel-2 (<span id="m-data-sat">–</span>). Toca on vulguis del mapa per fer la fitxa d'aquell punt exacte.</p>
+  <p class="peu">El color de cada punt és la neu que el satèl·lit veu al voltant del lloc (% de terreny nevat) a l'última imatge Sentinel-2 (<span id="m-data-sat">–</span>). Toca on vulguis del mapa per fer la fitxa d'aquell punt exacte.</p>
 </section>
 
 <section class="dades revela visible" id="fitxa" hidden>
@@ -152,10 +151,24 @@
   <p class="peu">Previsió: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (models ECMWF, ICON, AROME…, ajustats a l'altitud del lloc). És orientativa: abans de sortir, consulta el <a href="https://www.meteo.cat/" target="_blank" rel="noopener">Meteocat</a> i el <a href="https://bpa.icgc.cat/" target="_blank" rel="noopener">BPA</a>.</p>
 </section>
 
+<section class="dades revela" id="allaus">
+  <h2>Allaus i condicions</h2>
+  <p class="intro-clima">El perill d'allaus d'avui per zones (Butlletí de Perill d'Allaus de l'ICGC) i com ha evolucionat el gruix de neu a les estacions automàtiques d'alta muntanya els últims 10 dies.</p>
+  <p class="peu" id="al-dates"></p>
+  <div class="grafics">
+    <div class="grafic"><h3>Perill d'allaus per zona</h3><div class="m-mapa-lloc" id="al-mapa"></div>
+      <div class="bpa-escala"><span><i style="background:#ccff66"></i>1 Feble</span><span><i style="background:#ffff00"></i>2 Moderat</span><span><i style="background:#ff9900"></i>3 Marcat</span><span><i style="background:#ff0000"></i>4 Fort</span><span><i style="background:#000"></i>5 Molt fort</span><span><i style="background:#cfd6e0"></i>Sense grau</span></div></div>
+    <div class="grafic"><h3 id="al-zona-t">Toca una zona del mapa</h3><div id="al-zona" class="m-bpa"><p class="carregant">Carregant el butlletí…</p></div></div>
+    <div class="grafic ample"><h3>Gruix de neu als últims 10 dies (estacions XEMA ≥ 1.800 m)</h3><div class="lloc"><canvas id="al-gruix"></canvas></div>
+      <p class="peu">Dades obertes de la XEMA (Meteocat), cada 30 minuts. Toca la llegenda per amagar o mostrar estacions.</p></div>
+  </div>
+</section>
+
 <section class="dades revela" id="avui">
   <h2>On hi ha neu avui</h2>
-  <p class="intro-clima">Tots els llocs ordenats per la probabilitat de trobar-hi neu segons l'última imatge del satèl·lit. Toca'n un per veure'n la fitxa.</p>
+  <p class="intro-clima">Els llocs amb més neu al voltant (% de terreny nevat) segons l'última imatge del satèl·lit. Toca'n un per veure'n la fitxa.</p>
   <div class="m-ranquing" id="r-llista"><p class="carregant">Carregant…</p></div>
+  <p class="m-mes"><button type="button" class="m-comparteix" id="r-mes" hidden>Mostra'ls tots</button></p>
 </section>
 
 <section class="dades revela" id="cota-prev">
@@ -202,40 +215,6 @@
   <p class="peu">Relleu: Copernicus DEM GLO-30 (© DLR e.V. 2010-2014 i © Airbus Defence and Space GmbH 2014-2018, proporcionat sota COPERNICUS per la Unió Europea i l'ESA). Obaga = vessants orientats entre el nord-oest i el nord-est; solana = entre el sud-est i el sud-oest; els terrenys plans i els vessants est i oest fan servir la cota triada.</p>
 </section>
 
-<section class="dades revela" id="atles">
-  <h2>Atles de la neu</h2><div class="ajuda" id="aj-atles" hidden><p><b>Què mostra.</b> Totes les temporades des del 2000 d'un cop d'ull: cada fila és una temporada i cada columna un dia, de l'1 d'octubre al 31 de juliol.</p><p><b>Com llegir-lo.</b> Com més blau, més superfície nevada. En vertical, veus si una data sol tenir neu; en horitzontal, com va anar una temporada.</p><p><b>Compte.</b> Són dades MODIS (píxels de 500 m) per sobre de 1.000 m: les zones petites o molt boscoses surten amb menys neu de la que hi ha.</p><p class="ajuda-mes"><a href="com-funciona.html#glossari-modis">Més al glossari →</a></p></div>
-  <p class="intro-clima">Cada fila és una temporada i cada columna un dia, de l'1 d'octubre al 31 de juliol: com més blau, més superfície nevada (satèl·lits MODIS, des del 2000). A sota, el calendari típic: la probabilitat que, en cada setmana de l'any, la zona tingui més d'un quart del terreny nevat.</p>
-  <div class="barra m-tria-atles">
-    <label>Zona: <select id="a-zona"></select></label>
-    <label>Orientació: <select id="a-or"><option value="total">Totes</option><option value="N">Nord</option><option value="E">Est</option><option value="S">Sud</option><option value="O">Oest</option></select></label>
-  </div>
-  <div class="m-atles-cont"><canvas id="a-mapa" class="m-atles" height="300" role="img" aria-label="Superfície nevada per dia i temporada des del 2000"></canvas><div class="m-atles-tip" id="a-tip" hidden></div></div>
-  <div class="m-atles-llegenda"><span>Superfície nevada:</span><span>0 %</span><i class="m-atles-grad" id="a-grad"></i><span>80 % o més</span><span class="m-atles-nd"><i></i>Sense dades</span></div>
-  <p class="m-atles-info">Passa per sobre del gràfic (o toca'l) per veure el valor de cada dia. La marca taronja indica fins on arriben les dades de la temporada en curs.</p>
-  <h3 class="m-h3">Calendari típic: probabilitat de trobar-hi neu (2000–2025)</h3>
-  <div class="m-setmanes" id="a-setmanes"><p class="carregant">Carregant…</p></div>
-  <p class="peu">Probabilitat = % de temporades en què, aquella setmana, més d'un quart de la zona estava nevat. Dades: MODIS MOD10A1/MYD10A1 (500 m), per sobre de 1.000 m.</p>
-</section>
-
-<section class="dades revela" id="allaus">
-  <h2>Allaus i condicions</h2>
-  <p class="intro-clima">El perill d'allaus d'avui per zones (Butlletí de Perill d'Allaus de l'ICGC) i com ha evolucionat el gruix de neu a les estacions automàtiques d'alta muntanya els últims 10 dies.</p>
-  <p class="peu" id="al-dates"></p>
-  <div class="grafics">
-    <div class="grafic"><h3>Perill d'allaus per zona</h3><div class="m-mapa-lloc" id="al-mapa"></div>
-      <div class="bpa-escala"><span><i style="background:#ccff66"></i>1 Feble</span><span><i style="background:#ffff00"></i>2 Moderat</span><span><i style="background:#ff9900"></i>3 Marcat</span><span><i style="background:#ff0000"></i>4 Fort</span><span><i style="background:#000"></i>5 Molt fort</span><span><i style="background:#cfd6e0"></i>Sense grau</span></div></div>
-    <div class="grafic"><h3 id="al-zona-t">Toca una zona del mapa</h3><div id="al-zona" class="m-bpa"><p class="carregant">Carregant el butlletí…</p></div></div>
-    <div class="grafic ample"><h3>Gruix de neu als últims 10 dies (estacions XEMA ≥ 1.800 m)</h3><div class="lloc"><canvas id="al-gruix"></canvas></div>
-      <p class="peu">Dades obertes de la XEMA (Meteocat), cada 30 minuts. Toca la llegenda per amagar o mostrar estacions.</p></div>
-  </div>
-</section>
-
-<section class="dades revela" id="aigua">
-  <h2>Neu i aigua</h2>
-  <p class="intro-clima">Quanta aigua guarda la neu del Pirineu, com evoluciona respecte als últims 25 anys, quant se n'ha fos i com es compara amb els embassaments: ara té una pàgina pròpia.</p>
-  <p><a class="m-comparteix" href="hidrologia.html">💧 Obre la pàgina d'Hidrologia nival →</a></p>
-</section>
-
 <main>
   <p class="peu m-credits">Fonts: neu de Sentinel-2 (Copernicus) processada amb Google Earth Engine; gruix i vent de la XEMA (Meteocat, dades obertes); perill d'allaus del BPA (ICGC); webcams del Projecte 4 Estacions (CC BY-NC-SA); previsió i altituds d'Open-Meteo; superfície nevada MODIS (NASA); mapes base de l'ICGC. Les coordenades dels llocs són aproximades. Aquesta pàgina no substitueix el butlletí d'allaus ni el teu criteri a la muntanya.</p>
 </main>
@@ -246,12 +225,12 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=15"></script>
+<script src="comu.js?v=16"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="muntanya.js?v=4"></script>
-<script src="muntanya-seccions.js?v=6"></script>
+<script src="muntanya.js?v=5"></script>
+<script src="muntanya-seccions.js?v=7"></script>
 <script src="simulador.js?v=1"></script>
 </body>
 </html>

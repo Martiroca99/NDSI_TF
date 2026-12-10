@@ -529,8 +529,17 @@ window.netejaGruix = function (punts, op) {
     }
   } catch (e) { avisOk = false; }
 
+  // No tapa la primera pantalla (cercadors, xifres): espera que la persona hagi fet scroll i no estigui escrivint
   function mostra() {
     if (!avisOk || caixa || (!peticio && !ios)) { return; }
+    var actiu = document.activeElement;
+    if (window.scrollY < window.innerHeight * 0.8 || (actiu && /^(INPUT|SELECT|TEXTAREA)$/.test(actiu.tagName))) {
+      if (!mostra.espera) {
+        mostra.espera = function () { if (window.scrollY >= window.innerHeight * 0.8) { window.removeEventListener('scroll', mostra.espera); mostra.espera = null; setTimeout(mostra, 1500); } };
+        window.addEventListener('scroll', mostra.espera, { passive: true });
+      }
+      return;
+    }
     caixa = document.createElement('div');
     caixa.className = 'avis-app';
     caixa.setAttribute('role', 'dialog');

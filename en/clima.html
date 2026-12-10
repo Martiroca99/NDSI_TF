@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=e3cd84e9"></script>
+  <script src="i18n/en.js?v=ad7bdbb0"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Climate and trends · Snow in Numbers</title>
@@ -33,7 +33,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Snow in Numbers">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="estil.css?v=25">
+  <link rel="stylesheet" href="estil.css?v=26">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/clima.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/clima.html">
@@ -64,6 +64,7 @@
       <div class="seccions"><span class="et-seccions">On this page:</span>
         <a href="en/clima.html#historia">Since 2000</a>
         <a href="en/clima.html#context">The season</a>
+        <a href="en/clima.html#atles">Atlas</a>
         <a href="en/clima.html#aigua">Water in the snow</a>
         <a href="en/clima.html#isoterma">0 °C isotherm</a>
         <a href="en/clima.html#fusio">Melt and albedo</a>
@@ -118,6 +119,21 @@
       <div class="lloc lloc-alt"><canvas id="g-sca"></canvas></div>
       <p class="nota-grafic" id="t-sca"></p></div>
   </div>
+</section>
+
+<section class="dades revela" id="atles">
+  <h2>Snow atlas</h2><div class="ajuda" id="aj-atles" hidden><p><b>What it shows.</b> Every season since 2000 at a glance: each row is a season and each column a day, from 1 October to 31 July.</p><p><b>How to read it.</b> The bluer, the more snow cover. Read down a column to see whether a date usually has snow; along a row, to see how a season went.</p><p><b>Caveat.</b> These are MODIS data (500 m pixels) above 1,000 m: small or heavily forested zones show less snow than there really is.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-modis">More in the glossary →</a></p></div>
+  <p class="intro-clima">Each row is a season and each column a day, from 1 October to 31 July: the bluer, the larger the snow-covered area (MODIS satellites, since 2000). Below, the typical calendar: the probability that, in each week of the year, more than a quarter of the zone is snow-covered.</p>
+  <div class="barra m-tria-atles">
+    <label>Zone: <select id="a-zona"></select></label>
+    <label>Aspect: <select id="a-or"><option value="total">All</option><option value="N">North</option><option value="E">East</option><option value="S">South</option><option value="O">West</option></select></label>
+  </div>
+  <div class="m-atles-cont"><canvas id="a-mapa" class="m-atles" height="300" role="img" aria-label="Snow-covered area per day and season since 2000"></canvas><div class="m-atles-tip" id="a-tip" hidden></div></div>
+  <div class="m-atles-llegenda"><span>Snow-covered area:</span><span>0 %</span><i class="m-atles-grad" id="a-grad"></i><span>80 % or more</span><span class="m-atles-nd"><i></i>No data</span></div>
+  <p class="m-atles-info">Hover over the chart (or tap it) to see each day's value. The orange mark shows how far the current season's data go.</p>
+  <h3 class="m-h3">Typical calendar: probability of finding snow (2000–2025)</h3>
+  <div class="m-setmanes" id="a-setmanes"><p class="carregant">Loading…</p></div>
+  <p class="peu">Probability = % of seasons in which, that week, more than a quarter of the zone was snow-covered. Data: MODIS MOD10A1/MYD10A1 (500 m), above 1,000 m.</p>
 </section>
 
 <section class="dades revela" id="aigua">
@@ -191,9 +207,10 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=15"></script>
+<script src="comu.js?v=16"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="clima.js?v=6"></script>
+<script src="atles.js?v=1"></script>
 </body>
 </html>
