@@ -1,0 +1,43 @@
+name: Observacions de camp
+
+# Llegeix les observacions aprovades del formulari de Google (CSV publicat, vegeu
+# docs/observacions-google.md) i publica dades/observacions.json i les fotos reduïdes.
+# Sense Earth Engine.
+on:
+  schedule:
+    - cron: '23 */2 * * *'     # cada 2 hores
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: observacions
+  cancel-in-progress: false
+
+jobs:
+  observacions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -q "pillow>=10"
+      - name: Llegeix les observacions aprovades i publica-les
+        run: |
+          git config user.name "actualitzacio-neu[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/observacions.py
+          git add dades/observacions.json dades/observacions
+          if git diff --cached --quiet; then echo "Cap canvi."; exit 0; fi
+          git commit -q -m "Observacions de camp ($(date -u +%Y-%m-%d))"
+          for intent in 1 2 3 4; do
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Hi ha hagut canvis al repositori: es torna a provar."
+            git pull -q --rebase origin main
+          done
+          exit 1

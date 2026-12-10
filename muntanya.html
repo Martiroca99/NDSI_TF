@@ -30,7 +30,7 @@
   <meta name="apple-mobile-web-app-title" content="Neu en xifres">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=33">
+  <link rel="stylesheet" href="estil.css?v=34">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/muntanya.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/muntanya.html">
@@ -65,6 +65,7 @@
         <a href="#previsio" class="nav-lloc" hidden>Previsió</a>
         <a href="#allaus">Allaus</a>
         <a href="#ruta">Planifica la sortida</a>
+        <a href="#camp">Observacions de camp</a>
         <a href="#avui">On hi ha neu avui</a>
         <a href="#cota-prev">Cota prevista</a>
         <a href="#simulador">Simulador</a>
@@ -199,6 +200,21 @@
   <p class="peu">Relleu: Copernicus DEM GLO-30 (© DLR e.V. 2010-2014 i © Airbus Defence and Space GmbH 2014-2018, proporcionat sota COPERNICUS per la Unió Europea i l'ESA). Neu: Sentinel-2 (Copernicus). Perill d'allaus: BPA (ICGC). Pendents: groc 30–35°, taronja 35–40°, vermell 40–45°, lila més de 45°. És una ajuda per preparar la sortida: no substitueix el butlletí d'allaus ni el teu criteri a la muntanya.</p>
 </section>
 
+<section class="dades revela" id="camp">
+  <h2>Observacions de camp</h2>
+  <p class="intro-clima">El satèl·lit passa cada pocs dies i els núvols el deixen cec. Qui és a la muntanya ho veu avui. Si hi has estat, digues on començava la neu i penja'n una foto: un cop revisada, sortirà aquí perquè la vegi qui hi vagi després.</p>
+  <div class="camp-envia" id="camp-envia" hidden>
+    <button type="button" class="m-comparteix ruta-primari" id="camp-gps">📍 Soc on comença la neu</button>
+    <a class="m-comparteix" id="camp-form" href="#" target="_blank" rel="noopener">📷 Obre el formulari</a>
+    <p class="camp-estat" id="camp-estat" aria-live="polite"></p>
+  </div>
+  <p class="camp-aviat" id="camp-aviat">Aviat podràs enviar les teves observacions des d'aquí.</p>
+  <div class="camp-mapa" id="camp-mapa"></div>
+  <p class="peu">En taronja, les observacions dels últims 7 dies; en gris, les anteriors. Toca el mapa on començava la neu per enviar una observació amb el lloc i l'altitud ja posats.</p>
+  <ul class="camp-llista" id="camp-llista"><li class="carregant">Carregant…</li></ul>
+  <p class="peu">Cada observació la revisa una persona abans de publicar-la. Per pujar la foto, Google et demana iniciar sessió, però la teva adreça no surt enlloc. Les fotos es publiquen reduïdes i sense la ubicació ni les dades del mòbil.</p>
+</section>
+
 <section class="dades revela" id="avui">
   <h2>On hi ha neu avui</h2>
   <p class="intro-clima">Els llocs amb més neu al voltant (% de terreny nevat) segons l'última imatge del satèl·lit. Toca'n un per veure'n la fitxa.</p>
@@ -290,5 +306,6 @@
 <script src="ruta.js?v=3"></script>
 <script src="fusio.js?v=1"></script>
 <script src="sortida.js?v=1"></script>
+<script src="camp.js?v=1"></script>
 </body>
 </html>

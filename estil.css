@@ -1129,3 +1129,23 @@ h2 .boto-ajuda { width: 22px; height: 22px; margin-left: 10px; font-size: 13px; 
   :root:not([data-tema="clar"]) .s-xarxa.fora, :root:not([data-tema="clar"]) .s-atencio { color: #f3dc9b; }
   :root:not([data-tema="clar"]) .s-fora, :root:not([data-tema="clar"]) .s-dret { color: #fb923c; }
 }
+
+/* ===== Observacions de camp (camp.js) ===== */
+.camp-envia { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin: .4rem 0 .8rem; }
+.camp-envia a.m-comparteix { text-decoration: none; }
+.camp-estat { flex-basis: 100%; margin: 0; font-size: .9rem; color: var(--suau); }
+.camp-aviat { color: var(--suau); font-style: italic; }
+.camp-mapa { height: 420px; border-radius: 12px; border: 1px solid var(--targeta-vora); overflow: hidden; }
+.camp-llista { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .6rem; }
+.camp-llista button { width: 100%; display: flex; align-items: center; gap: .7rem; text-align: left; font: inherit; color: var(--text); background: var(--targeta-b); border: 1px solid var(--targeta-vora); border-radius: 12px; padding: .5rem; cursor: pointer; }
+.camp-llista button:hover { border-color: var(--neu); }
+.camp-llista img, .camp-sense-foto { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; flex: none; }
+.camp-sense-foto { display: flex; align-items: center; justify-content: center; font-size: 1.6rem; background: var(--targeta-a); color: var(--neu); }
+.camp-llista small, .camp-buit { color: var(--suau); }
+.camp-pop { font-size: .88rem; line-height: 1.45; }
+.camp-pop q { font-style: italic; color: var(--suau); }
+.camp-foto { display: block; width: 100%; max-height: 180px; object-fit: cover; border-radius: 8px; margin-bottom: .4rem; }
+.camp-boto { font-weight: 600; color: var(--neu); }
+.camp-fitxa { margin: .1rem 0 .8rem; font-size: .92rem; }
+.camp-fitxa a { font-weight: 600; }
+.camp-lloc { color: var(--suau); }

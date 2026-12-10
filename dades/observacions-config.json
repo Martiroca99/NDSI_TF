@@ -1,0 +1,6 @@
+{
+ "_nota": "Configuració de les observacions de camp (formulari de Google). La omple qui crea el formulari: vegeu docs/observacions-google.md",
+ "formulari": "",
+ "camps": {"lloc": "", "lat": "", "lon": "", "cota": ""},
+ "csv": ""
+}
