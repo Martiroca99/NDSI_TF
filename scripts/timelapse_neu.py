@@ -158,7 +158,7 @@ def main():
         idx['vf'] = VERSIO_FONS
     desa_index(idx)
 
-    vells = {f['d']: f for f in idx['temporades'].get(str(any_), [])}
+    vells = {f['d']: f for f in idx['temporades'].get(str(any_), []) if not f.get('ara')}
     fotos, errors = [], 0
     for d in dies:
         data = d.isoformat()
@@ -185,6 +185,11 @@ def main():
     idx['temporades'][str(any_)] = sorted(fotos, key=lambda x: x['d'])
     desa_index(idx)
     print('Fet: %d fotogrames, %d errors.' % (len(fotos), errors))
+    try:                        # torna a afegir el fotograma de la darrera imatge si és posterior a l'últim diumenge
+        import timelapse_ara
+        timelapse_ara.main()
+    except Exception as e:      # opcional: no fa fallar el timelapse
+        print('No s\'ha pogut afegir el fotograma de la darrera imatge: %s' % e)
     return 1 if errors > len(dies) // 2 else 0
 
 

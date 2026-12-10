@@ -1597,5 +1597,7 @@
  "Més baix que 9 anys de cada 10 (per sota del P10) · model ERA5-Land, 2000–2025": "Más bajo que 9 años de cada 10 (por debajo del P10) · modelo ERA5-Land, 2000–2025",
  "Rècord: per sobre del màxim 2000–2025 · model ERA5-Land, 2000–2025": "Récord: por encima del máximo 2000–2025 · modelo ERA5-Land, 2000–2025",
  "Per sota del mínim 2000–2025 · model ERA5-Land, 2000–2025": "Por debajo del mínimo 2000–2025 · modelo ERA5-Land, 2000–2025",
- "62 % del total": "62 % del total"
+ "62 % del total": "62 % del total",
+ "(última imatge)": "(última imagen)",
+ "Cada setmana mostra l'última observació sense núvols de cada punt dels 14 dies anteriors (Sentinel-2). L'últim fotograma és la darrera imatge, la mateixa de la targeta i d'«Abans i ara».": "Cada semana muestra la última observación sin nubes de cada punto de los 14 días anteriores (Sentinel-2). El último fotograma es la última imagen, la misma de la tarjeta y de «Antes y ahora»."
 }

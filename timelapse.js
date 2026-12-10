@@ -38,6 +38,7 @@
     llis.value = i;
     var f = fotos[i], torn = ++demanat;
     el('tl-data').textContent = dataText(f.d, true);
+    el('tl-ara').hidden = !f.ara;     // darrer fotograma: la darrera imatge (la de la targeta i «Abans i ara»)
     el('tl-xifra').textContent = f.neu_ha != null ? '· ' + km2(f.neu_ha) + ' km² amb neu' : '';
     var lent = setTimeout(function () { if (torn === demanat) { el('tl-carrega').hidden = false; } }, 250);
     carrega(f.f).then(function () {
@@ -73,7 +74,7 @@
 
   function triaTemporada(a) {
     atura();
-    fotos = (idx.temporades[a] || []).filter(function (f) { return f.f; });
+    fotos = (idx.temporades[a] || []).filter(function (f) { return f.f && !f.amaga; });
     llis.max = Math.max(0, fotos.length - 1);
     llis.disabled = fotos.length < 2; boto.disabled = fotos.length < 2;
     el('tl-ini').textContent = fotos.length ? dataText(fotos[0].d) : '';
