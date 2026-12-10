@@ -1,6 +1,6 @@
 name: Targeta per a xarxes
 
-# Refà la imatge que surt en compartir el web (img/og*.jpg) amb les xifres de l'última imatge.
+# Refà la imatge que surt en compartir el web (img/og*.jpg) i dades/avui.json (widget) amb les xifres de l'última imatge.
 # Només llegeix dades/actual.json i dades/serie.json: no fa servir Earth Engine.
 on:
   workflow_run:
@@ -45,7 +45,7 @@ jobs:
           for intent in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
             python xarxes/targeta.py
-            git add img/og.jpg img/og_es.jpg img/og_en.jpg
+            git add img/og.jpg img/og_es.jpg img/og_en.jpg dades/avui.json
             if git diff --cached --quiet; then echo "Cap canvi."; exit 0; fi
             git commit -q -m "Targeta per a xarxes actualitzada ($(date -u +%Y-%m-%d))"
             if git push origin HEAD:main; then exit 0; fi
