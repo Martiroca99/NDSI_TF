@@ -76,3 +76,17 @@ jobs:
             echo "::endgroup::"
           done
           [ "$errors" -lt 3 ]
+
+      # La crònica setmanal fa servir MODIS i ERA5-Land: es torna a escriure amb les dades noves (sense Earth Engine)
+      - name: Actualitza la crònica setmanal
+        if: always() && github.ref_name == 'main'
+        run: |
+          for intent in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python scripts/cronica.py
+            git add dades/croniques/ cronica.xml
+            if git diff --cached --quiet; then echo "Cap canvi."; exit 0; fi
+            git commit -q -m "Crònica setmanal actualitzada ($(date -u +%Y-%m-%d))"
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
