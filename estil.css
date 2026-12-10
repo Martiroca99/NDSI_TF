@@ -937,3 +937,25 @@ h2 .boto-ajuda { width: 22px; height: 22px; margin-left: 10px; font-size: 13px; 
   .glossari { grid-template-columns: 1fr; }
   .glossari dd { border-top: 0; padding-top: 2px; }
 }
+
+/* ===== Simulador de cota de neu (muntanya.html#simulador) ===== */
+.sim-barra { gap: 10px 14px; }
+.sim-real { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: .92rem; }
+.m-comparteix:disabled { opacity: .5; cursor: not-allowed; }
+.sim-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; margin: 4px 0 12px; }
+@media (max-width: 700px) { .sim-controls { grid-template-columns: 1fr; } }
+.sim-control { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; font-size: .92rem; color: var(--suau); }
+.sim-control input[type="range"] { width: 100%; accent-color: var(--neu); min-height: 28px; }
+.sim-control output { font-weight: 800; color: var(--xifra); min-width: 6.5em; text-align: right; font-variant-numeric: tabular-nums; }
+.sim-mapa { height: min(64vh, 540px); border-radius: 12px; border: 1px solid var(--targeta-vora); overflow: hidden; cursor: crosshair; }
+.sim-mapa .carregant { padding: 1em; }
+@media (max-width: 600px) { .sim-mapa { height: min(56vh, 380px); } }
+.leaflet-container canvas.sim-capa { max-width: none !important; max-height: none !important; image-rendering: auto; }
+.sim-llegenda { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .85rem; color: var(--suau); margin: 8px 2px 0; }
+.sim-llegenda i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
+.sim-q-sim { background: rgba(31, 111, 235, .84); }
+.sim-mapa.amb-real + .sim-llegenda .sim-q-sim { background: rgba(249, 115, 22, .62); }
+.sim-q-real { background: #1f6feb; }
+.sim-hipso svg { display: block; width: 100%; height: 190px; }
+.m-dia .m-simula { display: inline-block; margin-top: 4px; font-size: .8rem; font-weight: 600; color: var(--neu); text-decoration: none; }
+.m-dia .m-simula:hover { text-decoration: underline; }

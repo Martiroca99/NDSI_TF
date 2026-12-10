@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=02611ab7"></script>
+  <script src="i18n/en.js?v=e3cd84e9"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>In the mountains · Snow in Numbers</title>
@@ -34,7 +34,7 @@
   <meta name="apple-mobile-web-app-title" content="Snow in Numbers">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=24">
+  <link rel="stylesheet" href="estil.css?v=25">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/muntanya.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/muntanya.html">
@@ -68,6 +68,7 @@
         <a href="en/muntanya.html#previsio">Forecast</a>
         <a href="en/muntanya.html#avui">Where there is snow today</a>
         <a href="en/muntanya.html#cota-prev">Snow line forecast</a>
+        <a href="en/muntanya.html#simulador">Simulator</a>
         <a href="en/muntanya.html#atles">Atlas</a>
         <a href="en/muntanya.html#allaus">Avalanches</a>
         <a href="en/hidrologia.html">Snow and water →</a>
@@ -178,6 +179,33 @@
   <p class="peu">In each cell: forecast new snow at the chosen altitude and, below it, the lowest snow line of the day while it rains or snows. Tap a zone to see it on the chart. Forecast from Open-Meteo (best-match model: ECMWF, ICON, AROME…), one representative mountain point per zone; it updates every time you open the page. New snow = precipitation × share falling as snow, with 1 cm of snow per litre.</p>
 </section>
 
+<section class="dades revela" id="simulador">
+  <h2>Snow line simulator</h2><div class="ajuda" id="aj-sim" hidden><p><b>What it shows.</b> How far the snow would reach if it snowed down to the level you choose: all terrain above that altitude is painted as snow-covered, and below you get the area and the % of the zone.</p><p><b>Shady and sunny slopes.</b> On north-facing slopes snow usually reaches lower, and on south-facing slopes it lasts less. The second control lowers the snow line on north faces and raises it on south faces.</p><p><b>Note.</b> It is a geometric simulation based on terrain (30 m elevation model): it ignores forest, wind and melt. To see the real snow, turn on “Today's real snow”.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-cota-de-neu">More in the glossary →</a></p></div>
+  <p class="intro-clima">What if it snowed down to 1,500 m? Move the snow line and see how far the snow would reach across the Catalan Pyrenees or in each snow-climate zone, with the area that would turn white. You can start from the snow line the satellite saw today or from the forecast for the coming days.</p>
+  <div class="barra m-tria-atles sim-barra">
+    <label>Zone: <select id="sim-zona"></select></label>
+    <button type="button" class="m-comparteix" id="sim-avui">📡 Today's snow line</button>
+    <button type="button" class="m-comparteix" id="sim-neva">▶ Make it snow</button>
+    <label class="sim-real"><input type="checkbox" id="sim-real"> Today's real snow</label>
+  </div>
+  <div class="sim-controls">
+    <label class="sim-control"><span>Snow line</span><input type="range" id="sim-cota" min="600" max="3100" step="10" value="1800" aria-describedby="sim-cota-v"><output id="sim-cota-v">1.800 m</output></label>
+    <label class="sim-control"><span>North / south faces</span><input type="range" id="sim-dif" min="0" max="500" step="10" value="0" aria-describedby="sim-dif-v"><output id="sim-dif-v">same</output></label>
+  </div>
+  <div class="sim-mapa" id="sim-mapa"><p class="carregant">Loading terrain…</p></div>
+  <div class="sim-llegenda" id="sim-llegenda"><span><i class="sim-q-sim"></i>Simulated snow</span><span class="sim-ll-real" hidden><i class="sim-q-real"></i>Real snow (Sentinel-2, <span id="sim-data-real">–</span>)</span><span>Tap the map to get the altitude of a point.</span></div>
+  <div class="estat">
+    <div class="xifra"><span class="etiqueta">Snow-covered area</span><span class="valor" id="sim-km">–</span><span class="detall" id="sim-km-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Of the zone, snow-covered</span><span class="valor" id="sim-pct">–</span><span class="detall" id="sim-pct-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Today, according to the satellite</span><span class="valor" id="sim-obs">–</span><span class="detall" id="sim-obs-d"></span></div>
+  </div>
+  <div class="grafics">
+    <div class="grafic ample"><h3>How much terrain lies at each altitude</h3><div class="sim-hipso" id="sim-hipso" role="img" aria-label="Zone area by altitude band, with the snow-covered part in blue"></div>
+      <p class="peu">Each bar is the zone's area in a 100 m altitude band; the blue part is what would be snow-covered with the chosen snow line. The more terrain lies just below the snow line, the more area each metre of lower snow adds.</p></div>
+  </div>
+  <p class="peu">Terrain: Copernicus DEM GLO-30 (© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA). North faces = slopes facing between north-west and north-east; south faces = between south-east and south-west; flat ground and east/west slopes use the chosen snow line.</p>
+</section>
+
 <section class="dades revela" id="atles">
   <h2>Snow atlas</h2><div class="ajuda" id="aj-atles" hidden><p><b>What it shows.</b> Every season since 2000 at a glance: each row is a season and each column a day, from 1 October to 31 July.</p><p><b>How to read it.</b> The bluer, the more snow cover. Read down a column to see whether a date usually has snow; along a row, to see how a season went.</p><p><b>Caveat.</b> These are MODIS data (500 m pixels) above 1,000 m: small or heavily forested zones show less snow than there really is.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-modis">More in the glossary →</a></p></div>
   <p class="intro-clima">Each row is a season and each column a day, from 1 October to 31 July: the bluer, the larger the snow-covered area (MODIS satellites, since 2000). Below, the typical calendar: the probability that, in each week of the year, more than a quarter of the zone is snow-covered.</p>
@@ -227,6 +255,7 @@
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="muntanya.js?v=4"></script>
-<script src="muntanya-seccions.js?v=5"></script>
+<script src="muntanya-seccions.js?v=6"></script>
+<script src="simulador.js?v=1"></script>
 </body>
 </html>

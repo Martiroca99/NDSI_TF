@@ -300,7 +300,8 @@
       return '<div class="m-dia' + (o.neu >= 1 ? ' amb-neu' : '') + '"><span class="m-dia-nom">' + cpNomDia(o.data, k) + '</span>' +
         '<span class="m-neu-nova">' + (o.neu >= 0.5 ? nf(o.neu) + ' cm' : '—') + '</span><span class="m-et">neu nova</span>' +
         (o.cotaMin != null ? '<span class="m-linia"><b>Cota de neu ' + cpArrod(o.cotaMin) + ' m</b></span>' : '<span class="m-linia">Sense precipitació</span>') +
-        (o.isoMin != null ? '<span class="m-linia">0 °C: ' + (cpArrod(o.isoMin) === cpArrod(o.isoMax) ? cpArrod(o.isoMin) : cpArrod(o.isoMin) + '–' + cpArrod(o.isoMax)) + ' m</span>' : '') + '</div>';
+        (o.isoMin != null ? '<span class="m-linia">0 °C: ' + (cpArrod(o.isoMin) === cpArrod(o.isoMax) ? cpArrod(o.isoMin) : cpArrod(o.isoMin) + '–' + cpArrod(o.isoMax)) + ' m</span>' : '') +
+        (o.cotaMin != null && o.neu >= 0.5 && $('simulador') ? '<a class="m-simula" href="#simulador" data-sim-zona="' + esc(zona) + '" data-sim-cota="' + Math.round(o.cotaMin / 10) * 10 + '">Simula-la al mapa ↓</a>' : '') + '</div>';
     }).join('');
     // Gràfic hora a hora
     var h = dz.hourly, s = estil(), f = fosc(), blau = f ? '#5aa2ff' : '#1f6feb';
