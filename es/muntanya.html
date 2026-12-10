@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=b930471b"></script>
+  <script src="i18n/es.js?v=9fca863a"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>En la montaña · La nieve en cifras</title>
@@ -34,7 +34,7 @@
   <meta name="apple-mobile-web-app-title" content="Nieve en cifras">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=24">
+  <link rel="stylesheet" href="estil.css?v=25">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/muntanya.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/muntanya.html">
@@ -68,6 +68,7 @@
         <a href="es/muntanya.html#previsio">Previsión</a>
         <a href="es/muntanya.html#avui">Dónde hay nieve hoy</a>
         <a href="es/muntanya.html#cota-prev">Cota prevista</a>
+        <a href="es/muntanya.html#simulador">Simulador</a>
         <a href="es/muntanya.html#atles">Atlas</a>
         <a href="es/muntanya.html#allaus">Aludes</a>
         <a href="es/hidrologia.html">Nieve y agua →</a>
@@ -178,6 +179,33 @@
   <p class="peu">En cada casilla: nieve nueva prevista a la altitud elegida y, debajo, la cota de nieve más baja del día mientras llueve o nieva. Toca una zona para verla en el gráfico. Previsión de Open-Meteo (modelo de mejor ajuste: ECMWF, ICON, AROME…), un punto de montaña representativo por zona; se actualiza cada vez que abres la página. Nieve nueva = precipitación × parte que cae en forma de nieve, con 1 cm de nieve por cada litro.</p>
 </section>
 
+<section class="dades revela" id="simulador">
+  <h2>Simulador de cota de nieve</h2><div class="ajuda" id="aj-sim" hidden><p><b>Qué muestra.</b> Hasta dónde llegaría la nieve si nevara hasta la cota que elijas: todo el terreno por encima de esa altitud queda pintado como nevado, y debajo tienes la superficie y el % de la zona.</p><p><b>Umbría y solana.</b> En las laderas orientadas al norte la nieve suele bajar más, y en las orientadas al sur aguanta menos. Con el segundo control haces que la cota sea más baja en las umbrías y más alta en las solanas.</p><p><b>Ojo.</b> Es una simulación geométrica a partir del relieve (modelo de elevaciones de 30 m): no tiene en cuenta el bosque, el viento ni la fusión. Para ver la nieve real, activa «Nieve real de hoy».</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari-cota-de-neu">Más en el glosario →</a></p></div>
+  <p class="intro-clima">¿Qué pasaría si nevara hasta 1.500 m? Mueve la cota y mira hasta dónde llegaría la nieve en todo el Pirineo catalán o en cada zona nivoclimática, con la superficie que quedaría blanca. Puedes partir de la cota que ha visto el satélite hoy o de la cota prevista para los próximos días.</p>
+  <div class="barra m-tria-atles sim-barra">
+    <label>Zona: <select id="sim-zona"></select></label>
+    <button type="button" class="m-comparteix" id="sim-avui">📡 Cota de hoy</button>
+    <button type="button" class="m-comparteix" id="sim-neva">▶ Haz nevar</button>
+    <label class="sim-real"><input type="checkbox" id="sim-real"> Nieve real de hoy</label>
+  </div>
+  <div class="sim-controls">
+    <label class="sim-control"><span>Cota de nieve</span><input type="range" id="sim-cota" min="600" max="3100" step="10" value="1800" aria-describedby="sim-cota-v"><output id="sim-cota-v">1.800 m</output></label>
+    <label class="sim-control"><span>Umbría / solana</span><input type="range" id="sim-dif" min="0" max="500" step="10" value="0" aria-describedby="sim-dif-v"><output id="sim-dif-v">igual</output></label>
+  </div>
+  <div class="sim-mapa" id="sim-mapa"><p class="carregant">Cargando el relieve…</p></div>
+  <div class="sim-llegenda" id="sim-llegenda"><span><i class="sim-q-sim"></i>Nieve simulada</span><span class="sim-ll-real" hidden><i class="sim-q-real"></i>Nieve real (Sentinel-2, <span id="sim-data-real">–</span>)</span><span>Toca el mapa para saber la altitud de un punto.</span></div>
+  <div class="estat">
+    <div class="xifra"><span class="etiqueta">Superficie nevada</span><span class="valor" id="sim-km">–</span><span class="detall" id="sim-km-d"></span></div>
+    <div class="xifra"><span class="etiqueta">De la zona, cubierta de nieve</span><span class="valor" id="sim-pct">–</span><span class="detall" id="sim-pct-d"></span></div>
+    <div class="xifra"><span class="etiqueta">Hoy, según el satélite</span><span class="valor" id="sim-obs">–</span><span class="detall" id="sim-obs-d"></span></div>
+  </div>
+  <div class="grafics">
+    <div class="grafic ample"><h3>Cuánto terreno hay a cada altitud</h3><div class="sim-hipso" id="sim-hipso" role="img" aria-label="Superficie de la zona por franja de altitud, con la parte nevada en azul"></div>
+      <p class="peu">Cada barra es la superficie de la zona en una franja de 100 m de altitud; la parte azul es la que quedaría nevada con la cota elegida. Cuanto más terreno hay justo por debajo de la cota, más superficie gana cada metro que baja la nieve.</p></div>
+  </div>
+  <p class="peu">Relieve: Copernicus DEM GLO-30 (© DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, proporcionado bajo COPERNICUS por la Unión Europea y la ESA). Umbría = laderas orientadas entre el noroeste y el noreste; solana = entre el sureste y el suroeste; los terrenos llanos y las laderas este y oeste usan la cota elegida.</p>
+</section>
+
 <section class="dades revela" id="atles">
   <h2>Atlas de la nieve</h2><div class="ajuda" id="aj-atles" hidden><p><b>Qué muestra.</b> Todas las temporadas desde 2000 de un vistazo: cada fila es una temporada y cada columna un día, del 1 de octubre al 31 de julio.</p><p><b>Cómo leerlo.</b> Cuanto más azul, más superficie nevada. En vertical, ves si una fecha suele tener nieve; en horizontal, cómo fue una temporada.</p><p><b>Ojo.</b> Son datos MODIS (píxeles de 500 m) por encima de 1.000 m: las zonas pequeñas o muy boscosas salen con menos nieve de la que hay.</p><p class="ajuda-mes"><a href="es/com-funciona.html#glossari-modis">Más en el glosario →</a></p></div>
   <p class="intro-clima">Cada fila es una temporada y cada columna un día, del 1 de octubre al 31 de julio: cuanto más azul, más superficie nevada (satélites MODIS, desde 2000). Debajo, el calendario típico: la probabilidad de que, en cada semana del año, la zona tenga más de un cuarto del terreno nevado.</p>
@@ -227,6 +255,7 @@
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="muntanya.js?v=4"></script>
-<script src="muntanya-seccions.js?v=5"></script>
+<script src="muntanya-seccions.js?v=6"></script>
+<script src="simulador.js?v=1"></script>
 </body>
 </html>
