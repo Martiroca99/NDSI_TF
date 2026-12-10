@@ -1,0 +1,44 @@
+name: Qualitat dels productes
+
+# Validació dels productes derivats sense Earth Engine (dates de fusió, cota de neu, cota prevista,
+# aigua a la neu contra la CHE/ERHIN). Baixa les referències externes (qualitat/referencies.py)
+# i recalcula dades/validacio_productes.json (qualitat/valida_productes.py).
+on:
+  schedule:
+    - cron: '29 9 2 * *'        # el dia 2 de cada mes a les 09:29 UTC (després de la validació del dia 1)
+  push:
+    paths:
+      - 'qualitat/*.py'
+      - '.github/workflows/qualitat.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: qualitat-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  qualitat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get install -y poppler-utils
+      - name: Referències externes
+        run: python qualitat/referencies.py
+        continue-on-error: true
+      - name: Validació
+        run: python qualitat/valida_productes.py
+      - name: Desa
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add qualitat dades/validacio_productes.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Validació dels productes actualitzada ($(date -u +%F))"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done
