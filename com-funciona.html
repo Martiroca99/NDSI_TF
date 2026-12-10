@@ -125,7 +125,7 @@
       <h3>2 · Detecció de neu</h3>
       <p>Índex de neu de diferència normalitzada:</p>
       <div class="formula">NDSI = (B3 − B11) / (B3 + B11)</div>
-      <p>Un píxel és neu si l'NDSI supera el llindar (0,5 en zones obertes i 0,4 en bosc) i la reflectància a l'infraroig proper (B8) és superior a 0,11, per descartar l'aigua.</p>
+      <p>Un píxel és neu si l'NDSI supera 0,4 i la reflectància a l'infraroig proper (B8) és superior a 0,11, per descartar l'aigua: són els llindars publicats de SNOMAP (Hall et al. 2002).</p>
       <p>A més, es compta com a neu la neu barrejada amb roca (NDSI ≥ 0,4 i vermell B4 &gt; 0,2) i la neu de les obagues ombrejades (NDSI ≥ 0,6, encara que sigui fosca; i a l'ombra profunda, NDSI ≥ 0,88 amb B11 gairebé nul), fora dels llacs. Els píxels que el filtre de núvols marca com a núvol però tenen una signatura clara de neu es consideren vistos. Al mapa, les clapes de neu (píxels brillants amb NDSI ≥ 0,1 que no arriben a neu: neu barrejada amb roca o amb arbres esparsos) surten en blau clar, però no compten a les xifres.</p>
     </div>
     <div class="targeta">
@@ -252,7 +252,7 @@
     <dt id="glossari-bandes">Bandes</dt>
     <dd>Cada un dels «colors» que capta el satèl·lit. Sentinel-2 en té 13; el web en fa servir sobretot la B3 (verd), la B4 (vermell), la B8 (infraroig proper) i la B11 (infraroig d'ona curta).</dd>
     <dt id="glossari-ndsi">NDSI</dt>
-    <dd>Índex de neu de diferència normalitzada (<i>Normalized Difference Snow Index</i>): NDSI = (B3 − B11) / (B3 + B11). La neu és molt brillant en el verd i molt fosca a l'infraroig d'ona curta, i els núvols són brillants en totes dues. Va de −1 a 1; un píxel es considera neu si supera 0,5 en terreny obert o 0,4 en bosc, amb algunes regles més per a l'ombra i la roca (vegeu <a href="#metodologia">el mètode</a>).</dd>
+    <dd>Índex de neu de diferència normalitzada (<i>Normalized Difference Snow Index</i>): NDSI = (B3 − B11) / (B3 + B11). La neu és molt brillant en el verd i molt fosca a l'infraroig d'ona curta, i els núvols són brillants en totes dues. Va de −1 a 1; un píxel es considera neu si supera 0,4, amb algunes regles més per a l'ombra i la roca (vegeu <a href="#metodologia">el mètode</a>).</dd>
     <dt id="glossari-cloud-score">Cloud Score+</dt>
     <dd>Model de Google que dona, per a cada píxel de Sentinel-2, la probabilitat que estigui clar (sense núvols ni ombres de núvol). Els píxels per sota de 0,6 no es fan servir, perquè els núvols es poden confondre amb neu.</dd>
     <dt id="glossari-mde">MDE (model digital d'elevacions)</dt>

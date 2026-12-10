@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=1a9980cd"></script>
+  <script src="i18n/es.js?v=9649fb0b"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cómo funciona · La nieve en cifras</title>
@@ -129,7 +129,7 @@
       <h3>2 · Detección de nieve</h3>
       <p>Índice de nieve de diferencia normalizada:</p>
       <div class="formula">NDSI = (B3 − B11) / (B3 + B11)</div>
-      <p>Un píxel es nieve si el NDSI supera el umbral (0,5 en zonas abiertas y 0,4 en bosque) y la reflectancia en el infrarrojo cercano (B8) es superior a 0,11, para descartar el agua.</p>
+      <p>Un píxel es nieve si el NDSI supera 0,4 y la reflectancia en el infrarrojo cercano (B8) es superior a 0,11, para descartar el agua: son los umbrales publicados de SNOMAP (Hall et al. 2002).</p>
       <p>Además, se cuenta como nieve la nieve mezclada con roca (NDSI ≥ 0,4 y rojo B4 &gt; 0,2) y la nieve de las umbrías sombreadas (NDSI ≥ 0,6, aunque sea oscura; y en sombra profunda, NDSI ≥ 0,88 con B11 casi nulo), fuera de los lagos. Los píxeles que el filtro de nubes marca como nube pero tienen una firma clara de nieve se consideran vistos. En el mapa, las manchas de nieve (píxeles brillantes con NDSI ≥ 0,1 que no llegan a nieve: nieve mezclada con roca o con árboles dispersos) salen en azul claro, pero no cuentan en las cifras.</p>
     </div>
     <div class="targeta">
@@ -256,7 +256,7 @@
     <dt id="glossari-bandes">Bandas</dt>
     <dd>Cada uno de los «colores» que capta el satélite. Sentinel-2 tiene 13; la web usa sobre todo la B3 (verde), la B4 (rojo), la B8 (infrarrojo cercano) y la B11 (infrarrojo de onda corta).</dd>
     <dt id="glossari-ndsi">NDSI</dt>
-    <dd>Índice de nieve de diferencia normalizada (<i>Normalized Difference Snow Index</i>): NDSI = (B3 − B11) / (B3 + B11). La nieve es muy brillante en el verde y muy oscura en el infrarrojo de onda corta, y las nubes son brillantes en ambas. Va de −1 a 1; un píxel se considera nieve si supera 0,5 en terreno abierto o 0,4 en bosque, con algunas reglas más para la sombra y la roca (véase <a href="es/com-funciona.html#metodologia">el método</a>).</dd>
+    <dd>Índice de nieve de diferencia normalizada (<i>Normalized Difference Snow Index</i>): NDSI = (B3 − B11) / (B3 + B11). La nieve es muy brillante en el verde y muy oscura en el infrarrojo de onda corta, y las nubes son brillantes en ambas. Va de −1 a 1; un píxel se considera nieve si supera 0,4, con algunas reglas más para la sombra y la roca (véase <a href="es/com-funciona.html#metodologia">el método</a>).</dd>
     <dt id="glossari-cloud-score">Cloud Score+</dt>
     <dd>Modelo de Google que da, para cada píxel de Sentinel-2, la probabilidad de que esté despejado (sin nubes ni sombras de nube). Los píxeles por debajo de 0,6 no se usan, porque las nubes se pueden confundir con nieve.</dd>
     <dt id="glossari-mde">MDE (modelo digital de elevaciones)</dt>

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=92cbc1ec"></script>
+  <script src="i18n/en.js?v=2ede3de3"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How it works · Snow in Numbers</title>
@@ -129,7 +129,7 @@
       <h3>2 · Snow detection</h3>
       <p>Normalised Difference Snow Index:</p>
       <div class="formula">NDSI = (B3 − B11) / (B3 + B11)</div>
-      <p>A pixel is snow if NDSI exceeds the threshold (0.5 in open areas and 0.4 in forest) and near-infrared reflectance (B8) is above 0.11, to rule out water.</p>
+      <p>A pixel is snow if the NDSI exceeds 0.4 and the near-infrared reflectance (B8) is above 0.11, to rule out water: these are the published SNOMAP thresholds (Hall et al. 2002).</p>
       <p>Snow mixed with rock (NDSI ≥ 0.4 and red B4 &gt; 0.2) and snow on shaded north-facing slopes (NDSI ≥ 0.6, even if dark; and in deep shade, NDSI ≥ 0.88 with almost zero B11) also count as snow, outside lakes. Pixels that the cloud filter flags as cloud but have a clear snow signature are treated as seen. On the map, snow patches (bright pixels with NDSI ≥ 0.1 that fall short of snow: snow mixed with rock or with sparse trees) are shown in light blue, but they do not count in the numbers.</p>
     </div>
     <div class="targeta">
@@ -256,7 +256,7 @@
     <dt id="glossari-bandes">Bands</dt>
     <dd>Each of the 'colours' the satellite records. Sentinel-2 has 13; the site mainly uses B3 (green), B4 (red), B8 (near infrared) and B11 (shortwave infrared).</dd>
     <dt id="glossari-ndsi">NDSI</dt>
-    <dd><i>Normalized Difference Snow Index</i>: NDSI = (B3 − B11) / (B3 + B11). Snow is very bright in green and very dark in shortwave infrared, while clouds are bright in both. It ranges from −1 to 1; a pixel counts as snow above 0.5 in open ground or 0.4 in forest, with a few extra rules for shade and rock (see <a href="en/com-funciona.html#metodologia">the method</a>).</dd>
+    <dd><i>Normalized Difference Snow Index</i>: NDSI = (B3 − B11) / (B3 + B11). Snow is very bright in green and very dark in shortwave infrared, while clouds are bright in both. It ranges from −1 to 1; a pixel counts as snow above 0.4, with a few extra rules for shade and rock (see <a href="en/com-funciona.html#metodologia">the method</a>).</dd>
     <dt id="glossari-cloud-score">Cloud Score+</dt>
     <dd>A Google model that gives, for each Sentinel-2 pixel, the probability that it is clear (no clouds or cloud shadows). Pixels below 0.6 are not used, because clouds can be mistaken for snow.</dd>
     <dt id="glossari-mde">DEM (digital elevation model)</dt>

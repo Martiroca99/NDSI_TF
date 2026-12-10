@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=92cbc1ec"></script>
+  <script src="i18n/en.js?v=2ede3de3"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Validation · Snow in Numbers</title>
@@ -146,9 +146,9 @@
     <div class="grafic"><h3>Sensitivity to the depth threshold</h3>
       <div class="lloc"><canvas id="g-llindar"></canvas></div>
       <p class="nota-grafic">Kappa depending on how many centimetres are needed to say there is snow on the ground. If the result does not depend much on the chosen threshold, the validation is robust.</p></div>
-    <div class="grafic"><h3>Sensitivity to the NDSI threshold</h3><div class="ajuda" id="aj-ndsi" hidden><p><b>What it shows.</b> How agreement with the stations (kappa, detection and false alarm) would change if the snow rule used a different NDSI threshold.</p><p><b>How to read it.</b> If kappa is high and flat around 0.5 (the value used on the site), the threshold is well chosen and the result hardly depends on it. Lowering it detects more snow but gives more false alarms.</p><p><b>Caveat.</b> Only the general rule changes; the shade and rock-mixed snow rules stay the same.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-ndsi">More in the glossary →</a></p></div>
+    <div class="grafic"><h3>Sensitivity to the NDSI threshold</h3><div class="ajuda" id="aj-ndsi" hidden><p><b>What it shows.</b> How agreement with the stations (kappa, detection and false alarm) would change if the snow rule used a different NDSI threshold.</p><p><b>How to read it.</b> If kappa is high and flat around 0.4 (the value used on the site, published by Hall et al. 2002), the threshold is well chosen and the result hardly depends on it. Lowering it detects more snow but gives more false alarms.</p><p><b>Caveat.</b> Only the general rule changes; the shade and rock-mixed snow rules stay the same.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari-ndsi">More in the glossary →</a></p></div>
       <div class="lloc"><canvas id="g-ndsi"></canvas></div>
-      <p class="nota-grafic">How agreement with the stations would change if the snow rule used another NDSI threshold (general rule only, NDSI and near infrared). The website uses 0.5.</p>
+      <p class="nota-grafic">How agreement with the stations would change if the snow rule used another NDSI threshold (general rule only, NDSI and near infrared). The website uses 0.4, the published value.</p>
       <p class="nota-grafic" id="n-ndsi-extra"></p></div>
     <div class="grafic"><h3>By season</h3>
       <div class="lloc"><canvas id="g-temp"></canvas></div>

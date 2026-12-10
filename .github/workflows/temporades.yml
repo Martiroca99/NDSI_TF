@@ -3,7 +3,7 @@ name: Calcula temporades anteriors
 # Càlcul de les temporades (1 nov. - 1 juny), inclosa l'actual, de la més recent a la més antiga. Les que ja estan completes se salten.
 # Desa cada temporada en acabar-la. Si s'atura per temps, torna-la a llançar: continua on ho havia deixat.
 # També es recalculen les temporades calculades amb una versió anterior de la màscara de núvols (VERSIO_MASCARA).
-# Des. 2026 (VERSIO_MASCARA 5, neu a l'ombra profunda i en bosc): en fusionar aquest canvi es recalculen totes.
+# Des. 2026 (VERSIO_MASCARA 6, llindar NDSI 0,4 a tot arreu): en fusionar aquest canvi es recalculen totes.
 on:
   push:
     branches: [main]
