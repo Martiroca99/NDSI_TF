@@ -7887,7 +7887,7 @@ Sentinel-2,DG,Núria,1971,2026-11-24,0.0,0,0,,0.272
 Sentinel-2,DG,Núria,1971,2026-11-25,0.2,0,0,,0.018
 Sentinel-2,DG,Núria,1971,2026-11-27,0.2,0,1,1,0.605
 Sentinel-2,DG,Núria,1971,2026-11-30,0.0,0,1,1,0.452
-Sentinel-2,DG,Núria,1971,2026-12-02,3.5,1,1,0,0.363
+Sentinel-2,DG,Núria,1971,2026-12-02,0.0,0,1,0,0.363
 Sentinel-2,DG,Núria,1971,2026-12-04,2.6,1,0,,-0.061
 Sentinel-2,DG,Núria,1971,2026-12-05,4.6,1,0,,0.131
 Sentinel-2,DG,Núria,1971,2026-12-07,1.1,0,1,0,0.187
@@ -7906,7 +7906,7 @@ Sentinel-2,DP,Das - Aeròdrom,1096,2026-11-24,0.0,0,0,,0.068
 Sentinel-2,DP,Das - Aeròdrom,1096,2026-11-25,0.0,0,0,,0.435
 Sentinel-2,DP,Das - Aeròdrom,1096,2026-11-27,0.0,0,1,0,-0.176
 Sentinel-2,DP,Das - Aeròdrom,1096,2026-11-30,0.0,0,1,0,-0.397
-Sentinel-2,DP,Das - Aeròdrom,1096,2026-12-02,1.4,0,1,0,-0.396
+Sentinel-2,DP,Das - Aeròdrom,1096,2026-12-02,0.0,0,1,0,-0.396
 Sentinel-2,DP,Das - Aeròdrom,1096,2026-12-04,0.1,0,0,,-0.142
 Sentinel-2,DP,Das - Aeròdrom,1096,2026-12-05,0.6,0,0,,-0.187
 Sentinel-2,DP,Das - Aeròdrom,1096,2026-12-07,0.2,0,1,0,-0.396
@@ -7979,6 +7979,7 @@ Sentinel-2,Z3,Malniu,2229,2026-11-24,0.0,0,0,,-0.002
 Sentinel-2,Z3,Malniu,2229,2026-11-25,1.0,0,0,,0.366
 Sentinel-2,Z3,Malniu,2229,2026-11-27,1.1,0,1,1,0.559
 Sentinel-2,Z3,Malniu,2229,2026-11-30,0.0,0,1,0,-0.377
+Sentinel-2,Z3,Malniu,2229,2026-12-02,0.0,0,1,0,-0.442
 Sentinel-2,Z3,Malniu,2229,2026-12-04,0.0,0,0,,-0.154
 Sentinel-2,Z3,Malniu,2229,2026-12-07,0.0,0,1,0,-0.032
 Sentinel-2,Z5,Certascan,2398,2026-11-05,5.0,1,0,,0.136
@@ -8028,7 +8029,7 @@ Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-11-24,0.0,0,0,,-0.049
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-11-25,1.8,0,0,,0.422
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-11-27,2.0,1,1,1,0.929
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-11-30,2.0,1,1,1,0.924
-Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-12-02,1.2,0,1,0,0.856
+Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-12-02,2.0,1,1,0,0.856
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-12-04,1.0,0,0,,-0.037
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-12-05,1.1,0,1,0,0.714
 Sentinel-2,Z9,Cadí Nord - Prat d'Aguiló,2145,2026-12-07,12.8,1,1,1,0.933
@@ -8047,7 +8048,7 @@ Sentinel-2,ZB,Salòria,2451,2026-11-24,1.0,0,0,,0.06
 Sentinel-2,ZB,Salòria,2451,2026-11-25,3.4,1,0,,0.34
 Sentinel-2,ZB,Salòria,2451,2026-11-27,4.0,1,1,1,0.813
 Sentinel-2,ZB,Salòria,2451,2026-11-30,2.0,1,1,1,0.872
-Sentinel-2,ZB,Salòria,2451,2026-12-02,1.6,0,1,1,0.848
+Sentinel-2,ZB,Salòria,2451,2026-12-02,2.0,1,1,1,0.848
 Sentinel-2,ZB,Salòria,2451,2026-12-04,0.8,0,1,1,0.583
 Sentinel-2,ZB,Salòria,2451,2026-12-05,0.2,0,0,,0.504
 Sentinel-2,ZB,Salòria,2451,2026-12-07,4.0,1,1,1,0.789
@@ -8066,6 +8067,7 @@ Sentinel-2,ZC,Ulldeter,2413,2026-11-24,0.0,0,0,,0.153
 Sentinel-2,ZC,Ulldeter,2413,2026-11-25,0.0,0,0,,-0.034
 Sentinel-2,ZC,Ulldeter,2413,2026-11-27,0.4,0,1,1,0.578
 Sentinel-2,ZC,Ulldeter,2413,2026-11-30,0.0,0,1,0,-0.041
+Sentinel-2,ZC,Ulldeter,2413,2026-12-02,0.0,0,1,0,0.364
 Sentinel-2,ZC,Ulldeter,2413,2026-12-04,0.0,0,0,,-0.101
 Sentinel-2,ZC,Ulldeter,2413,2026-12-05,0.0,0,0,,0.579
 Sentinel-2,ZC,Ulldeter,2413,2026-12-07,0.9,0,1,1,0.743
@@ -8084,7 +8086,7 @@ Sentinel-2,ZE,el Port del Comte,2288,2026-11-24,0.0,0,0,,0
 Sentinel-2,ZE,el Port del Comte,2288,2026-11-25,1.6,0,0,,0.413
 Sentinel-2,ZE,el Port del Comte,2288,2026-11-27,3.0,1,1,1,0.855
 Sentinel-2,ZE,el Port del Comte,2288,2026-11-30,0.0,0,1,0,0.396
-Sentinel-2,ZE,el Port del Comte,2288,2026-12-02,0.9,0,1,0,-0.386
+Sentinel-2,ZE,el Port del Comte,2288,2026-12-02,0.0,0,1,0,-0.386
 Sentinel-2,ZE,el Port del Comte,2288,2026-12-04,0.2,0,1,0,-0.313
 Sentinel-2,ZE,el Port del Comte,2288,2026-12-05,1.0,0,1,0,-0.256
 Sentinel-2,ZE,el Port del Comte,2288,2026-12-07,13.0,1,1,1,0.84
