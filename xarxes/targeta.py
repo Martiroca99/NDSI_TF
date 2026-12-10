@@ -2,6 +2,8 @@
 
 Genera img/og.jpg (català), img/og_es.jpg i img/og_en.jpg a partir de
 dades/actual.json i dades/serie.json. No fa cap crida a Earth Engine.
+També escriu dades/avui.json (uns pocs kB), les xifres d'avui per al widget incrustable (widget.html):
+les mateixes que la portada, amb el % respecte a l'habitual calculat aquí una sola vegada.
 El fons (cel + muntanyes) és xarxes/fons.png.
 
 Ús: python xarxes/targeta.py
@@ -114,7 +116,7 @@ def pinta(llengua, act, hab, fons):
     dr.text((80, 62), TITOL[llengua], font=font('b', 58), fill=blanc)
     dr.text((82, 140), t['sub'] + ' · ' + t['img'].format(d=data_llarga(act['data'], llengua)), font=font('m', 25), fill=suau)
 
-    caixes = [(num(z['neu_est_ha'], llengua) + ' ha', t['neu'] + (f" · {str(z['pct_nevat']).replace('.', ',') if llengua != 'en' else z['pct_nevat']} %" if z.get('pct_nevat') is not None else ''))]
+    caixes = [(num(z['neu_est_ha'] / 100, llengua) + ' km²', t['neu'] + (f" · {str(z['pct_nevat']).replace('.', ',') if llengua != 'en' else z['pct_nevat']} %" if z.get('pct_nevat') is not None else ''))]
     if hab is not None:
         estat = t['sobre'] if hab >= 115 else t['sota'] if hab <= 85 else t['dins']
         caixes.append((f'{hab} %', f"{t['hab']} · {estat}"))
@@ -144,6 +146,13 @@ def main():
     fons = Image.open(os.path.join(ARREL, 'xarxes', 'fons.png')).convert('RGB')
     for ll, nom in [('ca', 'og.jpg'), ('es', 'og_es.jpg'), ('en', 'og_en.jpg')]:
         pinta(ll, act, hab, fons).save(os.path.join(ARREL, 'img', nom), quality=86, optimize=True, progressive=True)
+    avui = {'data': act['data'], 'actualitzat': act.get('actualitzat'), 'habitual': hab, 'zones': {}}
+    for nom, z in act['zones'].items():
+        avui['zones'][nom] = {'km2': round(z['neu_est_ha'] / 100) if z.get('neu_est_ha') is not None else None,
+                              'pct_nevat': z.get('pct_nevat'),
+                              'cota': z.get('cota') if (z.get('pct_nevat') or 0) >= MIN_PCT_COTA else None}
+    with open(os.path.join(ARREL, 'dades', 'avui.json'), 'w', encoding='utf-8') as fh:
+        json.dump(avui, fh, ensure_ascii=False, separators=(',', ':'))
     print('Targeta feta:', act['data'], 'habitual', hab)
 
 

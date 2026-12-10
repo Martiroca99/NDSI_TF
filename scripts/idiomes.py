@@ -14,7 +14,7 @@ import json, os, re, sys, hashlib, html as htmlmod
 ARREL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = 'https://martiroca99.github.io/nivomarti/'
 IDIOMES = {'es': {'nom': 'Español', 'locale': 'es_ES', 'app': 'Nieve en cifras'}, 'en': {'nom': 'English', 'locale': 'en_GB', 'app': 'Snow in Numbers'}}
-EXCLOSES = re.compile(r'^(google[0-9a-f]+|offline)\.html$')
+EXCLOSES = re.compile(r'^(google[0-9a-f]+|offline|widget)\.html$')
 INLINE = {'a', 'b', 'i', 'strong', 'em', 'span', 'code', 'sub', 'sup', 'br', 'abbr', 'small', 'u', 'mark', 'time', 'kbd', 'q', 's', 'wbr'}
 ATRIBUTS = ('title', 'alt', 'aria-label', 'placeholder')
 META_TEXT = re.compile(r'^(description|og:title|og:description|og:image:alt|og:site_name|twitter:title|twitter:description)$')
