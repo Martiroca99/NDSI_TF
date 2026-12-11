@@ -120,6 +120,7 @@
     var v = E.alta.validacio, m = v.estacions.loso, e = v.era5.loso, md = v.estacions.mitjana_diaria;
     function pc(x) { return (x > 0 ? '+' : '') + Math.round(100 * x) + ' %'; }
     $('m-alta-v').hidden = false;
+    if ($('m-era5-biaix') && e.biaix_rel != null) { $('m-era5-biaix').textContent = Math.round(-100 * e.biaix_rel); }
     $('m-alta-v').innerHTML = '<b>' + esc('Validació amb les estacions') + '.</b> ' + esc('Deixant fora cada estació i predint-la amb les altres') + ' (' + nf(m.n) + ' ' + esc('dies-estació amb neu') + ', ' + E.alta.n_estacions + ' ' + esc('estacions') + '): ' +
       esc('biaix del gruix') + ' ' + pc(m.biaix_rel) + ' (' + esc('ERA5-Land sol') + ': ' + pc(e.biaix_rel) + ') · ' +
       esc('error absolut mitjà') + ' ' + nf(m.mae_cm) + ' cm (' + esc('ERA5-Land sol') + ': ' + nf(e.mae_cm) + ' cm) · ' +
@@ -190,7 +191,8 @@
 
   // =================== RESERVA ===================
   // Xifra arrodonida a dues xifres significatives (no té més precisió)
-  function fmtV(v) { return v >= 100 ? nf(Math.round(v / 10) * 10) : v >= 10 ? nf(v) : nf(v, 1); }
+  function fmtV(v) { return '≈ ' + fmtAprox(v); }   // ordre de magnitud, la mateixa regla que la targeta de dalt (fmtAprox)
+  function fmtZ(v) { return v < 0.5 ? '< 1' : '≈ ' + fmtAprox(v); }   // volum d'una zona (BETA): també només l'ordre de magnitud
   function diaMes(iso) { var d = new Date(iso + 'T00:00:00'); return d.getDate() + ' ' + MESOS[d.getMonth()]; }
   function pintaReserva() {
     temporada(E.actual).then(function (t) {
@@ -215,8 +217,8 @@
       if (s2 && s2.r != null) {
         $('k-anom').textContent = s2.r + ' %';
         $('k-anom-d').textContent = nf(s2.km2) + ' km² nevats el ' + diaMes(s2.data) + ' · superfície habitual de Sentinel-2, ' + s2.rang;
-        c = s2.r < 80 ? 'Hi ha menys neu del que és habitual per a aquesta data: ' + s2.r + ' % de la superfície nevada habitual.'
-          : s2.r > 120 ? 'Hi ha més neu del que és habitual per a aquesta data: ' + s2.r + ' % de la superfície nevada habitual.'
+        c = s2.r <= 85 ? 'Hi ha menys neu del que és habitual per a aquesta data: ' + s2.r + ' % de la superfície nevada habitual.'
+          : s2.r >= 115 ? 'Hi ha més neu del que és habitual per a aquesta data: ' + s2.r + ' % de la superfície nevada habitual.'
           : 'Hi ha una superfície nevada a prop de l\'habitual per a aquesta data (' + s2.r + ' %).';
       } else {
         $('k-anom').textContent = '–';
@@ -305,7 +307,7 @@
       $('b-abl').textContent = fmtU(st.abl); $('b-abl-d').textContent = st.acu > 0 ? (st.abl >= st.acu ? 'Ja s\'ha fos tot el que ha caigut' : Math.round(100 * st.abl / st.acu) + ' % del que ha caigut ja s\'ha fos') : '';
       $('b-emm').textContent = fmtU(st.swe); $('b-emm-d').textContent = 'Diferència no explicada (sublimació, pluja sobre neu, model): ' + fmtU(res);
       $('b-taxa').textContent = st.taxa == null ? '–' : nf(st.taxa, 1) + ' mm/dia';
-      $('b-taxa-d').textContent = st.taxa == null ? '' : '≈ ' + nf(st.taxa * area() / 1000, 1) + ' hm³/dia d\'aigua de fusió · ' + nf(st.taxa * area() / 86.4, 0) + ' m³/s';
+      $('b-taxa-d').textContent = st.taxa == null ? '' : '≈ ' + nf(st.taxa * area() / 1000, 1) + ' hm³/dia d\'aigua de fusió, equivalent a ' + nf(st.taxa * area() / 86.4, 0) + ' m³/s (no és el cabal dels rius)';
     }
     $('t-balanc').textContent = 'Neu caiguda, fosa i que queda (' + uTxt() + ') · ' + nomZona(E.zona) + ' · ' + nomTemp(E.temp);
     graf('g-balanc', {
@@ -338,7 +340,7 @@
       $('c-taula').querySelector('tbody').innerHTML = f.map(function (r) {
         return '<tr data-z="' + esc(r.z) + '"' + (r.z === E.zona ? ' class="triada"' : '') + '><td>' + esc(r.z) + '</td>' +
           // Primer la millor estimació (Sentinel-2 + estacions); després el model ERA5-Land, com a context
-          (E.alta ? '<td class="n c-alta">' + (r.alta == null ? '–' : nf(r.alta, r.alta < 10 ? 1 : 0) + ' hm³') + '</td>' : '') +
+          (E.alta ? '<td class="n c-alta">' + (r.alta == null ? '–' : fmtZ(r.alta) + ' hm³') + '</td>' : '') +
           '<td class="n"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:' + colorAnom(r.pc) + '"></i>' + (r.pc == null ? '–' : r.pc + ' %') + '</td>' +
           '<td class="n">' + nf(r.swe, r.swe < 10 ? 1 : 0) + ' mm</td><td class="n">' + nf(r.vol, r.vol < 10 ? 1 : 0) + ' hm³</td><td class="n">' + (r.pic ? nf(r.pic) + ' hm³' : '–') + '</td>' +
           '<td class="n">' + nf(area(r.z)) + ' km²</td><td class="ajusta">' + esc(RIUS[r.z] ? RIUS[r.z][0] : '') + (RIUS[r.z] ? '<br><small>' + esc(RIUS[r.z][1]) + '</small>' : '') + '</td></tr>';
@@ -346,7 +348,7 @@
       $('c-taula').querySelectorAll('tbody tr').forEach(function (tr) { tr.addEventListener('click', function () { triaZona(tr.getAttribute('data-z')); }); });
       var ord = f.slice().sort(function (a, b) { return b.vb - a.vb; }), max = ord.length ? Math.max(ord[0].vb, 0.001) : 1;
       $('c-barres').innerHTML = ord.map(function (r) {
-        return '<div class="m-comp-fila' + (r.z === E.zona ? ' m-comp-neu' : '') + '"><span>' + esc(r.z) + '</span><span class="m-barra"><i style="width:' + (100 * r.vb / max) + '%;background:' + colorAnom(r.pc) + '"></i></span><b>' + nf(r.vb, r.vb < 10 ? 1 : 0) + ' hm³</b>' +
+        return '<div class="m-comp-fila' + (r.z === E.zona ? ' m-comp-neu' : '') + '"><span>' + esc(r.z) + '</span><span class="m-barra"><i style="width:' + (100 * r.vb / max) + '%;background:' + colorAnom(r.pc) + '"></i></span><b>' + (r.alta != null ? fmtZ(r.vb) : nf(r.vb, r.vb < 10 ? 1 : 0)) + ' hm³</b>' +
           '<small>' + (tot > 0 ? Math.round(100 * r.vb / tot) + ' % del total' : '') + '</small></div>';
       }).join('');
       $('c-escala').innerHTML = ESCALA.map(function (e) { return '<span><i style="background:' + e[1] + '"></i>' + e[2] + '</span>'; }).join('') + '<span><i style="background:#cfd6e0"></i>Sense referència</span>';
@@ -392,7 +394,7 @@
     });
     var tot = cl.reduce(function (a, c) { return a + (t.franges[c].hm3 || 0); }, 0), e5 = cl.reduce(function (a, c) { return a + (t.franges[c].era5_hm3 || 0); }, 0);
     var alts = cl.filter(function (c) { return Number(c) >= 2200; }).reduce(function (a, c) { return a + (t.franges[c].hm3 || 0); }, 0);
-    $('n-franges').textContent = 'Total: ' + nf(tot) + ' hm³ (interval del 80 %: ' + nf(tot * fb) + '–' + nf(tot * fa) + ' hm³), davant de ' + nf(e5) + ' hm³ d\'ERA5-Land a la mateixa àrea. ' +
+    $('n-franges').textContent = 'Total: ' + nf(tot) + ' hm³ (banda d\'error a les estacions, 8 dies de cada 10: ' + nf(tot * fb) + '–' + nf(tot * fa) + ' hm³; el volum no està validat), davant de ' + nf(e5) + ' hm³ d\'ERA5-Land a la mateixa àrea. ' +
       (tot > 0 ? Math.round(100 * alts / tot) + ' % de l\'aigua és per sobre de ' + nf(2200) + ' m.' : '');
     // Frase a part (perquè es tradueixi sola): el gràfic és d'una temporada anterior
     if (antiga) { $('n-franges').insertBefore(document.createTextNode('Aquesta temporada encara no hi ha cap estimació d\'alta resolució: el gràfic mostra l\'última disponible, de la temporada ' + nomTemp(Number(tAny)) + '. '), $('n-franges').firstChild); }

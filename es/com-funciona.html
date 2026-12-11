@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=66947eaa"></script>
+  <script src="i18n/es.js?v=b2f8a416"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cómo funciona · La nieve en cifras</title>
@@ -94,7 +94,7 @@
     <li><strong>El satélite hace la foto</strong><span>Los satélites europeos Sentinel-2 fotografían el Pirineo cada 5 días, con un detalle de 10 a 20 metros. Ven la luz visible y también el infrarrojo, que el ojo humano no ve.</span></li>
     <li><strong>Se quitan las nubes</strong><span>Las nubes y sus sombras se parecen mucho a la nieve. Un modelo de Google (Cloud Score+) marca qué píxeles están despejados y cuáles no, y los tapados no se cuentan. Solo se usan los días con al menos la mitad del área visible.</span></li>
     <li><strong>Se busca la nieve</strong><span>La nieve es muy brillante en luz visible pero muy oscura en el infrarrojo de onda corta. Comparando las dos bandas (el índice NDSI) se puede saber, píxel a píxel, si hay nieve.</span></li>
-    <li><strong>Se reparte por altitudes</strong><span>Con un modelo del terreno de 5 m, el territorio se divide en franjas de 100 m de altitud, por zona nivoclimática, por orientación (N, E, S, O) y en bosque o terreno abierto. Para cada franja se calcula qué % está nevado.</span></li>
+    <li><strong>Se reparte por altitudes</strong><span>Con un modelo del terreno de 5 m (muestreado a 30 m para las cifras diarias), el territorio se divide en franjas de 100 m de altitud, por zona nivoclimática, por orientación (N, E, S, O) y en bosque o terreno abierto. Para cada franja se calcula qué % está nevado.</span></li>
     <li><strong>Se calcula la cota de nieve</strong><span>A medida que se sube, el % nevado aumenta. Se dibuja una curva que se ajusta a estos puntos y la cota de nieve es la altitud donde la curva llega al 50 %: por encima, más de la mitad del terreno es blanco.</span></li>
   </ol>
 
@@ -134,7 +134,7 @@
     </div>
     <div class="targeta">
       <h3>3 · Franjas y estratos</h3>
-      <p>El terreno (MDE de 5 m) se divide en franjas de 100 m entre 1.000 y 3.200 m. Cada franja se subdivide por zona nivoclimática, orientación (N, E, S, O o llano, si la pendiente es inferior a 5°) y cubierta (bosque según ESA WorldCover 2021, o abierto).</p>
+      <p>El terreno (MDE de 5 m, muestreado a 30 m para las cifras diarias) se divide en franjas de 100 m entre 1.000 y 3.200 m. Cada franja se subdivide por zona nivoclimática, orientación (N, E, S, O o llano, si la pendiente es inferior a 5°) y cubierta (bosque según ESA WorldCover 2021, o abierto).</p>
     </div>
     <div class="targeta">
       <h3>4 · Superficie nevada</h3>
@@ -147,8 +147,8 @@
   <div class="formula">%nieve(z) = A / (1 + e<sup>−(z − z₀) / s</sup>)</div>
   <p>La <strong>cota de nieve</strong> es la altitud donde la curva vale el 50 %. Se calcula para el conjunto del área y para cada orientación, con el coeficiente de determinación (R²) como indicador de calidad del ajuste.</p>
 
-  <h3>6 · Validación</h3>
-  <p>Para cada día se compara la nieve detectada con la clase «nieve» de la clasificación de escena (SCL) del producto Sentinel-2 L2A de la ESA, en los píxeles que ambas fuentes consideran válidos. El visor muestra el % de concordancia y las hectáreas de discrepancia en cada sentido.</p>
+  <h3>6 · Comparación con la clasificación de la ESA (visor)</h3>
+  <p>Para cada día se compara la nieve detectada con la clase «nieve» de la clasificación de escena (SCL) del producto Sentinel-2 L2A de la ESA, en los píxeles que ambas fuentes consideran válidos. El visor muestra el % de concordancia y las hectáreas de discrepancia en cada sentido. Es una comprobación de coherencia, no una validación: la SCL también se calcula con el satélite. La validación con medidas independientes es la de las estaciones XEMA (<a href="es/validacio.html">página de validación</a>).</p>
 
   <p class="nota-tecnica"><strong>Nota técnica.</strong> El método completo, las fuentes, las incertidumbres y la comparación entre sensores (Sentinel-2 y MODIS) y con la literatura se describen en la <a href="docs/nota-tecnica-metode.pdf" target="_blank" rel="noopener">nota técnica del método (PDF en catalán)</a>.</p>
 
@@ -157,7 +157,7 @@
   <div class="taula-wrap"><table class="taula taula-estat">
     <thead><tr><th>Dato</th><th>Estado</th><th>Base</th><th>Validación</th></tr></thead>
     <tbody>
-      <tr><td class="ajusta">Mapa y superficie nevada (Sentinel-2)</td><td><span class="estat-ok">Validado</span></td><td class="ajusta">Índice NDSI (Dozier 1989; Hall et al. 1995, 2002) y umbrales de Theia (Gascoin et al. 2019)</td><td class="ajusta">18 estaciones XEMA, 2016–2026: 87 % de acierto, kappa 0,74 (<a href="es/validacio.html">validación</a>)</td></tr>
+      <tr><td class="ajusta">Mapa y superficie nevada (Sentinel-2)</td><td><span class="estat-ok">Validado</span></td><td class="ajusta">Índice NDSI (Dozier 1989; Hall et al. 1995, 2002) y reglas basadas en Theia (Gascoin et al. 2019), con umbral general 0,5 en lugar de 0,4 (ver <a href="es/com-funciona.html#parametres">los parámetros</a>)</td><td class="ajusta">18 estaciones XEMA, 2016–2026: 87 % de acierto, kappa 0,74 (<a href="es/validacio.html">validación</a>)</td></tr>
       <tr><td class="ajusta">% de lo habitual, % por altitud y orientación</td><td><span class="estat-ok">Validado</span></td><td class="ajusta">Cálculo directo sobre el mapa de nieve; «habitual» = media de las temporadas Sentinel-2 desde 2017</td><td class="ajusta">Hereda la validación del mapa</td></tr>
       <tr><td class="ajusta">Series desde 2000 (MODIS)</td><td><span class="estat-ok">Validado</span></td><td class="ajusta">Producto MOD10A1 de la NASA</td><td class="ajusta">Mismas estaciones: 86,6 % de acierto, kappa 0,73</td></tr>
       <tr><td class="ajusta">Cota de nieve (50 %)</td><td><span class="estat-ok">Validado</span></td><td class="ajusta">Cota regional de nieve (Krajčí et al. 2014), con un ajuste logístico</td><td class="ajusta">Coincide con el método de Krajčí (29 m de diferencia media en 195 días). Con las estaciones XEMA, 86 % de acierto; cuando falla, la estación está a unos 175 m de la cota. Marca dónde la mitad del terreno está nevado: en las estaciones a menudo hay nieve unos 250 m más abajo</td></tr>
@@ -185,7 +185,7 @@
       <tr><td class="ajusta">Nieve mezclada con roca</td><td class="ajusta">NDSI ≥ 0,4 y B4 &gt; 0,2</td><td class="ajusta">Pasada 1 de Theia (Gascoin et al. 2019). Temporadas de prueba: kappa 0,743 → 0,748</td><td>Publicado</td></tr>
       <tr><td class="ajusta">Nieve en sombra</td><td class="ajusta">NDSI ≥ 0,6, B8 &gt; 0,04, B3 &gt; 0,03</td><td class="ajusta">Temporadas de prueba: sin la regla, la kappa baja de 0,748 a 0,734</td><td><span class="estat-ok">Validación propia</span></td></tr>
       <tr><td class="ajusta">Nieve en sombra profunda</td><td class="ajusta">NDSI ≥ 0,88, B11 ≤ 0,006, B3 ≥ 0,04</td><td class="ajusta">Elegido con 2016–21, comprobado con 2021–27: kappa 0,72 → 0,75, ninguna falsa alarma nueva</td><td><span class="estat-ok">Validación propia</span></td></tr>
-      <tr><td class="ajusta">Nieve que el filtro de nubes marca como nube</td><td class="ajusta">NDSI ≥ 0,6, B3 &gt; 0,15, B11 &lt; 0,15</td><td class="ajusta">Las nubes son brillantes en el infrarrojo de onda corta y la nieve no (Dozier 1989). Valores sin prueba separada. Incluido en la validación global (87,2 % de acierto, kappa 0,74)</td><td><span class="estat-ok">Validado</span></td></tr>
+      <tr><td class="ajusta">Nieve que el filtro de nubes marca como nube</td><td class="ajusta">NDSI ≥ 0,6, B3 &gt; 0,15, B11 &lt; 0,15</td><td class="ajusta">Las nubes son brillantes en el infrarrojo de onda corta y la nieve no (Dozier 1989). Valores sin prueba separada. Incluido en la validación global (87,2 % de acierto, kappa 0,74)</td><td>Dentro de la validación global</td></tr>
       <tr><td class="ajusta">Nubes</td><td class="ajusta">Cloud Score+ &lt; 0,6</td><td class="ajusta">Pasquarella et al. (2023); Google recomienda de 0,50 a 0,65</td><td>Publicado</td></tr>
       <tr><td class="ajusta">Bosque</td><td class="ajusta">ESA WorldCover 2021, clase 10</td><td class="ajusta">Zanaga et al. (2022)</td><td>Fuente oficial</td></tr>
       <tr><td class="ajusta">Manchas de nieve (solo en el mapa, no cuentan)</td><td class="ajusta">NDSI ≥ 0,1, B3 ≥ 0,2, B4 &gt; 0,2</td><td class="ajusta">En las estaciones, el 41 % de estos píxeles tienen nieve, frente a un 10 % en el resto</td><td><span class="estat-ok">Validación propia</span></td></tr>
@@ -200,7 +200,7 @@
       <tr><td class="ajusta">Cota donde empieza la nieve (cuando no hay cota del 50 %)</td><td class="ajusta">Primera franja con ≥ 20 % nevado</td><td class="ajusta">396 pares: 81,6 % de acierto en las estaciones</td><td><span class="estat-ok">Validación propia</span></td></tr>
       <tr><td class="ajusta">Orientaciones</td><td class="ajusta">N, E, S, O de 90°; llano si la pendiente &lt; 5°</td><td class="ajusta">Convención habitual</td><td>Convención</td></tr>
       <tr class="grup"><th colspan="4">% de lo habitual</th></tr>
-      <tr><td class="ajusta">Referencia</td><td class="ajusta">Media de las otras temporadas Sentinel-2 (desde 2017) en la misma fecha</td><td class="ajusta">9 temporadas: es lo habitual de los últimos años, no una normal climática de 30 años</td><td><span class="estat-ok">Validado</span></td></tr>
+      <tr><td class="ajusta">Referencia</td><td class="ajusta">Media de las otras temporadas Sentinel-2 (desde 2017) en la misma fecha</td><td class="ajusta">9 temporadas: es lo habitual de los últimos años, no una normal climática de 30 años</td><td>Convención</td></tr>
       <tr><td class="ajusta">«Dentro de lo habitual»</td><td class="ajusta">Entre el 85 % y el 115 %</td><td class="ajusta">Los terciles de las temporadas en la misma fecha caen, de mediana, en el 81 % y el 110 %</td><td><span class="estat-ok">Validación propia</span></td></tr>
       <tr><td class="ajusta">«Muy por debajo / muy por encima» (crónica)</td><td class="ajusta">Por debajo del 50 % o por encima del 150 %</td><td class="ajusta">La temporada más pobre y la más rica en la misma fecha quedan, de mediana, en el 51 % y el 167 %</td><td><span class="estat-ok">Validación propia</span></td></tr>
       <tr class="grup"><th colspan="4">Crónica semanal</th></tr>
@@ -261,7 +261,7 @@
     <li><button type="button" class="boto-csv" data-csv="diari" data-select="csv-temporada">Nieve diaria</button>
       <select id="csv-temporada" aria-label="Temporada"><option value="totes">Todas las temporadas</option></select>
       <span>% nevado (MODIS), albedo, agua en la nieve, nieve caída y fusión (ERA5-Land) e isoterma de 0 °C (XEMA), día a día.</span></li>
-    <li><button type="button" class="boto-csv" data-csv="swe">Agua en la nieve por cuenca</button> <span>Estimación semanal de alta resolución desde 2016 (Sentinel-2 + XEMA), con ERA5-Land para comparar.</span></li>
+    <li><button type="button" class="boto-csv" data-csv="swe">Agua en la nieve por cuenca</button> <span>Estimación semanal de alta resolución desde 2016 (Sentinel-2 + XEMA), con ERA5-Land para comparar. Antes de la temporada 2021-22 hay demasiado pocas estaciones con datos limpios: esas temporadas no salen en la web y son menos fiables.</span></li>
     <li><a class="boto-csv" href="dades/validacio_parelles.csv" download>Parejas satélite-estación</a> <span>Todas las comparaciones de la <a href="es/validacio.html">validación</a> con el espesor de nieve de la XEMA.</span></li>
   </ul>
   <p class="nota-grafic">Si usas estos datos, cita la web y las fuentes originales de la lista de abajo. Los valores de la temporada en curso son provisionales.</p>

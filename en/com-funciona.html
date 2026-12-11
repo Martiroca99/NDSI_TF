@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=99f4f0da"></script>
+  <script src="i18n/en.js?v=89a6ec24"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How it works · Snow in Numbers</title>
@@ -94,7 +94,7 @@
     <li><strong>The satellite takes the picture</strong><span>The European Sentinel-2 satellites photograph the Pyrenees every 5 days, with 10 to 20 metre detail. They see visible light and also infrared, which the human eye cannot see.</span></li>
     <li><strong>Clouds are removed</strong><span>Clouds and their shadows look a lot like snow. A Google model (Cloud Score+) marks which pixels are clear and which are not, and covered ones are not counted. Only days with at least half of the area visible are used.</span></li>
     <li><strong>Finding the snow</strong><span>Snow is very bright in visible light but very dark in shortwave infrared. Comparing the two bands (the NDSI index) tells you, pixel by pixel, whether there is snow.</span></li>
-    <li><strong>Splitting by altitude</strong><span>Using a 5 m terrain model, the area is split into 100 m altitude bands, by snow-climate zone, by aspect (N, E, S, W) and into forest or open terrain. For each band the % covered by snow is calculated.</span></li>
+    <li><strong>Splitting by altitude</strong><span>Using a 5 m terrain model (sampled at 30 m for the daily figures), the area is split into 100 m altitude bands, by snow-climate zone, by aspect (N, E, S, W) and into forest or open terrain. For each band the % covered by snow is calculated.</span></li>
     <li><strong>Calculating the snow line</strong><span>As you go up, the snow-covered % increases. A curve is fitted to these points and the snow line is the altitude where the curve reaches 50 %: above it, more than half of the terrain is white.</span></li>
   </ol>
 
@@ -134,7 +134,7 @@
     </div>
     <div class="targeta">
       <h3>3 · Bands and strata</h3>
-      <p>The terrain (5 m DEM) is divided into 100 m bands between 1,000 and 3,200 m. Each band is subdivided by snow-climate zone, aspect (N, E, S, W, or flat if the slope is under 5°) and land cover (forest according to ESA WorldCover 2021, or open).</p>
+      <p>The terrain (5 m DEM, sampled at 30 m for the daily figures) is divided into 100 m bands between 1,000 and 3,200 m. Each band is subdivided by snow-climate zone, aspect (N, E, S, W, or flat if the slope is under 5°) and land cover (forest according to ESA WorldCover 2021, or open).</p>
     </div>
     <div class="targeta">
       <h3>4 · Snow-covered area</h3>
@@ -147,8 +147,8 @@
   <div class="formula">%snow(z) = A / (1 + e<sup>−(z − z₀) / s</sup>)</div>
   <p>The <strong>snow line</strong> is the altitude where the curve reaches 50 %. It is calculated for the whole area and for each aspect, with the coefficient of determination (R²) as an indicator of fit quality.</p>
 
-  <h3>6 · Validation</h3>
-  <p>For each day the detected snow is compared with the "snow" class of the scene classification (SCL) in ESA's Sentinel-2 L2A product, on the pixels both sources consider valid. The viewer shows the % agreement and the hectares of disagreement in each direction.</p>
+  <h3>6 · Comparison with ESA's classification (viewer)</h3>
+  <p>For each day the detected snow is compared with the "snow" class of the scene classification (SCL) in ESA's Sentinel-2 L2A product, on the pixels both sources consider valid. The viewer shows the % agreement and the hectares of disagreement in each direction. This is a consistency check, not a validation: the SCL is also derived from the satellite. The validation against independent measurements is the one with the XEMA stations (<a href="en/validacio.html">validation page</a>).</p>
 
   <p class="nota-tecnica"><strong>Technical note.</strong> The full method, data sources, uncertainties and the comparison between sensors (Sentinel-2 and MODIS) and with the literature are described in the <a href="docs/nota-tecnica-metode.pdf" target="_blank" rel="noopener">technical note on the method (PDF in Catalan)</a>.</p>
 
@@ -157,7 +157,7 @@
   <div class="taula-wrap"><table class="taula taula-estat">
     <thead><tr><th>Figure</th><th>Status</th><th>Basis</th><th>Validation</th></tr></thead>
     <tbody>
-      <tr><td class="ajusta">Snow map and snow-covered area (Sentinel-2)</td><td><span class="estat-ok">Validated</span></td><td class="ajusta">NDSI index (Dozier 1989; Hall et al. 1995, 2002) and Theia thresholds (Gascoin et al. 2019)</td><td class="ajusta">18 XEMA stations, 2016–2026: 87 % accuracy, kappa 0.74 (<a href="en/validacio.html">validation</a>)</td></tr>
+      <tr><td class="ajusta">Snow map and snow-covered area (Sentinel-2)</td><td><span class="estat-ok">Validated</span></td><td class="ajusta">NDSI index (Dozier 1989; Hall et al. 1995, 2002) and rules based on Theia (Gascoin et al. 2019), with a general threshold of 0.5 instead of 0.4 (see <a href="en/com-funciona.html#parametres">the parameters</a>)</td><td class="ajusta">18 XEMA stations, 2016–2026: 87 % accuracy, kappa 0.74 (<a href="en/validacio.html">validation</a>)</td></tr>
       <tr><td class="ajusta">% of usual, % by elevation and aspect</td><td><span class="estat-ok">Validated</span></td><td class="ajusta">Computed directly from the snow map; “usual” = mean of the Sentinel-2 seasons since 2017</td><td class="ajusta">Inherits the map validation</td></tr>
       <tr><td class="ajusta">Series since 2000 (MODIS)</td><td><span class="estat-ok">Validated</span></td><td class="ajusta">NASA MOD10A1 product</td><td class="ajusta">Same stations: 86.6 % accuracy, kappa 0.73</td></tr>
       <tr><td class="ajusta">Snow line (50 %)</td><td><span class="estat-ok">Validated</span></td><td class="ajusta">Regional snowline elevation (Krajčí et al. 2014), with a logistic fit</td><td class="ajusta">Matches Krajčí's method (29 m mean difference over 195 days). Against XEMA stations, 86 % correct; when it fails, the station is about 175 m from the line. It marks where half of the terrain is snow-covered: at the stations there is often snow some 250 m lower</td></tr>
@@ -185,7 +185,7 @@
       <tr><td class="ajusta">Snow mixed with rock</td><td class="ajusta">NDSI ≥ 0.4 and B4 &gt; 0.2</td><td class="ajusta">Theia pass 1 (Gascoin et al. 2019). Test seasons: kappa 0.743 → 0.748</td><td>Published</td></tr>
       <tr><td class="ajusta">Snow in shadow</td><td class="ajusta">NDSI ≥ 0.6, B8 &gt; 0.04, B3 &gt; 0.03</td><td class="ajusta">Test seasons: without the rule, kappa drops from 0.748 to 0.734</td><td><span class="estat-ok">Own validation</span></td></tr>
       <tr><td class="ajusta">Snow in deep shadow</td><td class="ajusta">NDSI ≥ 0.88, B11 ≤ 0.006, B3 ≥ 0.04</td><td class="ajusta">Chosen with 2016–21, checked with 2021–27: kappa 0.72 → 0.75, no new false alarms</td><td><span class="estat-ok">Own validation</span></td></tr>
-      <tr><td class="ajusta">Snow that the cloud filter flags as cloud</td><td class="ajusta">NDSI ≥ 0.6, B3 &gt; 0.15, B11 &lt; 0.15</td><td class="ajusta">Clouds are bright in the shortwave infrared and snow is not (Dozier 1989). Values without a separate test. Included in the overall validation (87.2 % correct, kappa 0.74)</td><td><span class="estat-ok">Validated</span></td></tr>
+      <tr><td class="ajusta">Snow that the cloud filter flags as cloud</td><td class="ajusta">NDSI ≥ 0.6, B3 &gt; 0.15, B11 &lt; 0.15</td><td class="ajusta">Clouds are bright in the shortwave infrared and snow is not (Dozier 1989). Values without a separate test. Included in the overall validation (87.2 % correct, kappa 0.74)</td><td>Within the overall validation</td></tr>
       <tr><td class="ajusta">Cloudy</td><td class="ajusta">Cloud Score+ &lt; 0.6</td><td class="ajusta">Pasquarella et al. (2023); Google recommends 0.50 to 0.65</td><td>Published</td></tr>
       <tr><td class="ajusta">Forest</td><td class="ajusta">ESA WorldCover 2021, class 10</td><td class="ajusta">Zanaga et al. (2022)</td><td>Official source</td></tr>
       <tr><td class="ajusta">Snow patches (map only, not counted)</td><td class="ajusta">NDSI ≥ 0.1, B3 ≥ 0.2, B4 &gt; 0.2</td><td class="ajusta">At the stations, 41 % of these pixels have snow, against 10 % for the rest</td><td><span class="estat-ok">Own validation</span></td></tr>
@@ -200,7 +200,7 @@
       <tr><td class="ajusta">Elevation where snow starts (when there is no 50 % line)</td><td class="ajusta">First band with ≥ 20 % snow cover</td><td class="ajusta">396 pairs: 81.6 % correct at the stations</td><td><span class="estat-ok">Own validation</span></td></tr>
       <tr><td class="ajusta">Aspects</td><td class="ajusta">N, E, S, W of 90°; flat if slope &lt; 5°</td><td class="ajusta">Usual convention</td><td>Convention</td></tr>
       <tr class="grup"><th colspan="4">% of usual</th></tr>
-      <tr><td class="ajusta">Reference</td><td class="ajusta">Mean of the other Sentinel-2 seasons (since 2017) on the same date</td><td class="ajusta">9 seasons: it is the recent usual, not a 30-year climate normal</td><td><span class="estat-ok">Validated</span></td></tr>
+      <tr><td class="ajusta">Reference</td><td class="ajusta">Mean of the other Sentinel-2 seasons (since 2017) on the same date</td><td class="ajusta">9 seasons: it is the recent usual, not a 30-year climate normal</td><td>Convention</td></tr>
       <tr><td class="ajusta">“Within the usual range”</td><td class="ajusta">Between 85 % and 115 %</td><td class="ajusta">The terciles of the seasons on the same date fall, as a median, at 81 % and 110 %</td><td><span class="estat-ok">Own validation</span></td></tr>
       <tr><td class="ajusta">“Well below / well above” (chronicle)</td><td class="ajusta">Below 50 % or above 150 %</td><td class="ajusta">The poorest and the richest season on the same date sit, as a median, at 51 % and 167 %</td><td><span class="estat-ok">Own validation</span></td></tr>
       <tr class="grup"><th colspan="4">Weekly chronicle</th></tr>
@@ -261,7 +261,7 @@
     <li><button type="button" class="boto-csv" data-csv="diari" data-select="csv-temporada">Daily snow</button>
       <select id="csv-temporada" aria-label="Season"><option value="totes">All seasons</option></select>
       <span>% snow-covered (MODIS), albedo, snow water, snowfall and melt (ERA5-Land) and 0 °C freezing level (XEMA), day by day.</span></li>
-    <li><button type="button" class="boto-csv" data-csv="swe">Snow water by basin</button> <span>Weekly high-resolution estimate since 2016 (Sentinel-2 + XEMA), with ERA5-Land for comparison.</span></li>
+    <li><button type="button" class="boto-csv" data-csv="swe">Snow water by basin</button> <span>Weekly high-resolution estimate since 2016 (Sentinel-2 + XEMA), with ERA5-Land for comparison. Before the 2021-22 season too few stations have clean data: those seasons are not shown on the site and are less reliable.</span></li>
     <li><a class="boto-csv" href="dades/validacio_parelles.csv" download>Satellite-station pairs</a> <span>All the <a href="en/validacio.html">validation</a> comparisons against XEMA snow depth.</span></li>
   </ul>
   <p class="nota-grafic">If you use these data, please cite the site and the original sources listed below. Values for the current season are provisional.</p>
