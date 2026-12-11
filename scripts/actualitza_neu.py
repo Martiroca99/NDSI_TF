@@ -491,18 +491,18 @@ ANTERIOR_MAX_DIES = 21        # ... sempre que aquesta no tingui més de 3 setma
 
 
 def tria_anterior(data, mapa_vell, visibles):
-    """Decideix si el mapa vell passa a ser l'"abans" del comparador (True) o es conserva l'anterior que hi havia (False)."""
+    """Decideix si el mapa vell passa a ser l'"abans" del comparador (True) o es conserva l'anterior que hi havia (False).
+    Una imatge amb núvols (< ANTERIOR_MIN_VISIBLE) no fa mai d'"abans", encara que no n'hi hagi cap altra."""
     if not mapa_vell or not mapa_vell.get('data') or mapa_vell['data'] == data:
+        return False
+    if visibles.get(mapa_vell['data'], 0) < ANTERIOR_MIN_VISIBLE:
         return False
     ant = mapa_vell.get('anterior')
     if not ant or not ant.get('data'):
         return True
     dies = lambda a, b: (dt.date.fromisoformat(b) - dt.date.fromisoformat(a)).days
-    vell_clar = visibles.get(mapa_vell['data'], 0) >= ANTERIOR_MIN_VISIBLE
     ant_clar = visibles.get(ant['data'], 0) >= ANTERIOR_MIN_VISIBLE
     ant_valid = ant_clar and dies(ant['data'], data) <= ANTERIOR_MAX_DIES
-    if not vell_clar and ant_valid:
-        return False
     if dies(mapa_vell['data'], data) < ANTERIOR_MIN_DIES and ant_valid:
         return False
     return True
@@ -527,8 +527,9 @@ def mapes_neu(c, data, mapa_vell, visibles=None):
             mapa['anterior'] = ant
         except OSError as e:
             print('No s\'ha pogut guardar la imatge anterior: %s' % e)
-    elif mapa_vell and mapa_vell.get('anterior'):
-        mapa['anterior'] = mapa_vell['anterior']
+    elif mapa_vell and mapa_vell.get('anterior') and \
+            (visibles or {}).get(mapa_vell['anterior'].get('data'), 0) >= ANTERIOR_MIN_VISIBLE:
+        mapa['anterior'] = mapa_vell['anterior']     # l'"abans" que hi havia, només si era un dia clar
     try:
         amb_reintents(lambda: mapa_neu(c, data, mapa['fitxer']), 'mapa de neu', intents=3)
         versio_petita(mapa['fitxer'], 'dades/mapa_neu_petit.jpg')

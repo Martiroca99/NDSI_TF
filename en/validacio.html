@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=1d0351ea"></script>
+  <script src="i18n/en.js?v=6255570e"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Validation · Snow in Numbers</title>
@@ -110,7 +110,7 @@
     <div class="targeta">
       <h3>2 · The satellite: the same calculation as the website</h3>
       <p><b>Sentinel-2</b>: we look at the 20 m pixel containing the station, with exactly the same cloud mask (Cloud Score+) and the same snow rule used by the website figures. Only days when the satellite has a clear view count.</p>
-      <p><b>MODIS Terra</b> (500 m, the one used on the Climate and trends page): snow if NDSI is 0.4 or more.</p>
+      <p><b>MODIS Terra</b> (500 m, the one used on the Climate and trends page): snow if NDSI is 0.4 or more. On this site it is only climate context (<a href="en/validacio.html#s2-modis">why</a>).</p>
     </div>
     <div class="targeta">
       <h3>3 · The metrics</h3>
@@ -132,6 +132,16 @@
     <tbody></tbody>
   </table></div>
   <p class="nota-grafic"><b>Bias</b>: days the satellite says snow divided by days with snow. Above 1 means it overestimates; below 1, that it underestimates. The "same days" rows compare Sentinel-2 and MODIS only on the days and stations both see clearly, so the comparison is fair.</p>
+
+  <h3 id="s2-modis">Why Sentinel-2 and MODIS do not say the same</h3>
+  <p>All of today's figures on this site come from Sentinel-2. MODIS appears only as climate context, because it has an image every day since 2000 (the series in <a href="en/clima.html">Climate and trends</a>). Against the stations both are right on a similar share of days, but they cannot be read the same way:</p>
+  <ul class="v-limits" id="s2-modis-llista">
+    <li><b>They are not the same days.</b> <span id="sm-dies">Calculating…</span></li>
+    <li><b>MODIS misses thin and patchy snow.</b> <span id="sm-clapes">Calculating…</span> A MODIS pixel mixes snow, rock, grass and forest, and the less snow there is inside the pixel, the lower its NDSI (Salomonson and Appel, 2004): with the 0.4 threshold, a partly snow-covered pixel ends up as “no snow” (Hall and Riggs, 2007).</li>
+    <li><b>A MODIS pixel does not fit in one altitude band.</b> <span id="sm-relleu">Calculating…</span></li>
+    <li><b>Each is compared with a different “normal”.</b> The home page compares today's snow with the Sentinel-2 seasons (since 2017); Climate and trends ranks the season among the MODIS ones (since 2000). With different reference periods, the “more or less than usual” of one page and the other may not match.</li>
+  </ul>
+  <p class="nota-grafic"><b>In short:</b> for today's snow, the snow line and aspects, Sentinel-2 is right more often and is the only source with enough detail. MODIS tells whether a season is unusual compared with the last 25 years. Calculation: <a href="https://github.com/Martiroca99/nivomarti/blob/main/qualitat/valida_productes.py" target="_blank" rel="noopener">qualitat/valida_productes.py</a> (section 6), using the pairs in <a href="dades/validacio_parelles.csv" download>validacio_parelles.csv</a> and the site's 30 m terrain model.</p>
 
   <div class="grafics">
     <div class="grafic"><h3>By station elevation</h3>
@@ -212,6 +222,8 @@
     <li>Code: <a href="https://github.com/Martiroca99/nivomarti/blob/main/validacio/valida_neu.py" target="_blank" rel="noopener">validacio/valida_neu.py</a> (the whole process is reproducible).</li>
     <li>Snow depth: <a href="https://analisi.transparenciacatalunya.cat/d/nzvn-apee" target="_blank" rel="noopener">XEMA, Catalan Meteorological Service</a> (open data, variable 38).</li>
     <li>Gascoin, S. et al. (2019). Theia Snow collection: high-resolution operational snow cover maps from Sentinel-2 and Landsat-8 data. <i>Earth System Science Data</i>, 11, 493–514. <a href="https://doi.org/10.5194/essd-11-493-2019" target="_blank" rel="noopener">doi:10.5194/essd-11-493-2019</a>. Similar validation method in the Pyrenees and the Alps: 94 % accuracy and kappa of 0.83.</li>
+    <li>Salomonson, V. V. and Appel, I. (2004). Estimating fractional snow cover from MODIS using the normalized difference snow index. <i>Remote Sensing of Environment</i>, 89, 351–360. <a href="https://doi.org/10.1016/j.rse.2003.10.016" target="_blank" rel="noopener">doi:10.1016/j.rse.2003.10.016</a>. Relationship between MODIS NDSI and the fraction of the pixel covered by snow.</li>
+    <li>Hall, D. K. and Riggs, G. A. (2007). Accuracy assessment of the MODIS snow products. <i>Hydrological Processes</i>, 21, 1534–1547. <a href="https://doi.org/10.1002/hyp.6715" target="_blank" rel="noopener">doi:10.1002/hyp.6715</a>. MODIS errors concentrated in thin or patchy snow and in forest.</li>
     <li>Gascoin, S. et al. (2015). A snow cover climatology for the Pyrenees from MODIS snow products. <i>Hydrology and Earth System Sciences</i>, 19, 2337–2351. <a href="https://doi.org/10.5194/hess-19-2337-2015" target="_blank" rel="noopener">doi:10.5194/hess-19-2337-2015</a>. MODIS validation with Pyrenean stations (kappa between 0.74 and 0.92).</li>
   </ul>
 
@@ -227,6 +239,6 @@
 
 <script src="comu.js?v=16"></script>
 <script src="vendor/chart.umd.js"></script>
-<script src="validacio.js?v=2"></script>
+<script src="validacio.js?v=3"></script>
 </body>
 </html>

@@ -1024,7 +1024,9 @@
   // Comparador "abans i ara": imatge anterior vs. l'última (de la zona triada si n'hi ha)
   function pintaAbansAra(m, zona) {
     var bloc = document.getElementById('comp-bloc'), ant = m.anterior;
-    if (!ant || !ant.fitxer) { bloc.hidden = true; return; }
+    // Només dies amb bona visibilitat: si l'«abans» tenia núvols (< 90 % de l'àrea visible), no es mostra
+    var diaAnt = ant && ((serie || {}).dies || []).filter(function (d) { return d.data === ant.data; })[0];
+    if (!ant || !ant.fitxer || !diaAnt || (diaAnt.visible || 0) < 90) { bloc.hidden = true; return; }
     var perZona = (ant.zones || {})[zona] && (m.zones || {})[zona];
     var fa = (perZona ? ant.zones[zona] : ant.fitxer) + '?v=' + encodeURIComponent(ant.data);
     var fn = (perZona ? m.zones[zona] : m.fitxer) + '?v=' + encodeURIComponent(m.data);

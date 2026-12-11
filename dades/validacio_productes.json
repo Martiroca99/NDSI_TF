@@ -1,5 +1,5 @@
 {
- "versio": 1,
+ "versio": 2,
  "generat": "2026-12-11T04:55Z",
  "estacions": {
   "CU": {
@@ -3080,5 +3080,66 @@
   "p75": 35.0,
   "p90": 430.0,
   "font": "Open-Meteo, API de previsions històriques"
+ },
+ "s2_modis": {
+  "mcnemar": {
+   "s2_encerta": 146,
+   "modis_encerta": 86,
+   "chi2": 15.0,
+   "p": 0.00011
+  },
+  "n_comuns": 3157,
+  "per_gruix": [
+   {
+    "de_cm": 2,
+    "a_cm": 10,
+    "n": 314,
+    "deteccio_s2": 0.608,
+    "deteccio_modis": 0.525
+   },
+   {
+    "de_cm": 10,
+    "a_cm": 30,
+    "n": 311,
+    "deteccio_s2": 0.884,
+    "deteccio_modis": 0.785
+   },
+   {
+    "de_cm": 30,
+    "a_cm": 60,
+    "n": 289,
+    "deteccio_s2": 0.952,
+    "deteccio_modis": 0.903
+   },
+   {
+    "de_cm": 60,
+    "a_cm": null,
+    "n": 890,
+    "deteccio_s2": 0.964,
+    "deteccio_modis": 0.928
+   }
+  ],
+  "nomes_s2": {
+   "n": 189,
+   "amb_neu_estacio": 129,
+   "ndsi_modis_quartils": [
+    0.16,
+    0.26,
+    0.33
+   ]
+  },
+  "nomes_modis": {
+   "n": 43,
+   "amb_neu_estacio": 26
+  },
+  "desnivell_pixel_modis": {
+   "n_cel_les": 10971,
+   "mida_m": 500,
+   "alt_min": 1500,
+   "mediana_m": 257,
+   "p25_m": 199,
+   "p75_m": 321,
+   "mes_de_100m": 0.982
+  }
  }
 }
