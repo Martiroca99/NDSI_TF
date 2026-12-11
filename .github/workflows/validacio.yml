@@ -7,7 +7,8 @@ name: Validació amb estacions
 on:
   schedule:
     - cron: '13 8 1 * *'        # el dia 1 de cada mes a les 08:13 UTC
-  push:
+  push:                        # només a main: les branques de prova no gasten quota d'Earth Engine
+    branches: [main]            # (per provar en una branca, llança-ho a mà amb workflow_dispatch)
     paths:
       - 'validacio/**'
       - '.github/workflows/validacio.yml'

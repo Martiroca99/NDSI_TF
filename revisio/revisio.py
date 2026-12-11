@@ -15,6 +15,7 @@ import datetime as dt
 import json
 import time
 import math
+import re
 import os
 import sys
 import urllib.parse
@@ -449,6 +450,9 @@ def revisa_pagines():
         for perfil, opcions in [('ordinador', {'viewport': {'width': 1440, 'height': 900}}),
                                 ('mòbil', {**p.devices['Pixel 7']})]:
             ctx = nav.new_context(**opcions)
+            # El visor de Google Earth Engine (iframe de la portada) calcula en directe i gasta quota del projecte:
+            # la revisió no l'obre (ja es comprova a part que l'adreça respon, a «fonts»).
+            ctx.route(re.compile(r'https://[^/]*earthengine\.(app|googleapis\.com)/'), lambda r: r.abort())
             for pag in pagines:
                 url = WEB + pag
                 pg = ctx.new_page()
