@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=875fe013"></script>
+  <script src="i18n/es.js?v=1327279f"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La nieve en cifras · Nieve en el Pirineo de Cataluña cada día</title>
@@ -37,7 +37,7 @@
   <meta name="apple-mobile-web-app-title" content="Nieve en cifras">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=38">
+  <link rel="stylesheet" href="estil.css?v=39">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/">
@@ -242,13 +242,22 @@
     <a href="https://eemartiroca.projects.earthengine.app/view/ndsitf" target="_blank" rel="noopener">Abrir el visor ↗</a>
   </div>
   <div class="marc">
-    <!-- ⚠ Substitueix aquesta URL per la de la teva Earth Engine App -->
-    <iframe
-      src="https://eemartiroca.projects.earthengine.app/view/ndsitf"
-      title="Visor del manto nival (Google Earth Engine)"
-      loading="lazy"
-      allow="fullscreen"></iframe>
+    <!-- El visor calcula en directe a Earth Engine (gasta quota del projecte): només es carrega quan es demana -->
+    <div class="visor-facana" id="visor-facana">
+      <button type="button" id="visor-carrega">▶ Carga el visor interactivo</button>
+      <p>Explora cualquier día con imagen Sentinel-2 desde 2015. Se calcula en directo en Google Earth Engine y puede tardar unos segundos.</p>
+    </div>
   </div>
+  <script>
+  document.getElementById('visor-carrega').addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://eemartiroca.projects.earthengine.app/view/ndsitf';
+    f.title = 'Visor del mantell nival (Google Earth Engine)';
+    f.allow = 'fullscreen';
+    var facana = document.getElementById('visor-facana');
+    facana.parentNode.replaceChild(f, facana);
+  });
+  </script>
   <p class="peu-visor">
     El visor calcula los resultados en directo en Google Earth Engine: la primera carga puede tardar unos segundos. <a href="https://eemartiroca.projects.earthengine.app/view/ndsitf" target="_blank" rel="noopener">Ábrelo a pantalla completa ↗</a>
   </p>
