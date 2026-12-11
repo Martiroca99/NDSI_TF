@@ -705,10 +705,15 @@ def ajusta_cota(p):
             s *= 1.1
         A += 2.5
 
+    # La corba no pot posar la cota per sobre del terreny observat: si la franja més alta amb dades no arriba
+    # al 50 %, la cota del 50 % seria una extrapolació (p. ex. 3.050 m en una zona que no passa de 2.910 m)
+    sostre = max(b['cotaMin'] + PAS for b in p if b['obs'] >= MIN_HA_AJUST)
     sw = sum(w for _, _, w in punts)
     mitja = sum(w * y for _, y, w in punts) / sw
     sst = sum(w * (y - mitja) ** 2 for _, y, w in punts)
     z50 = (millor['z0'] - millor['s'] * math.log(millor['A'] / 50 - 1)) if millor['A'] > 50 else None
+    if z50 is not None and z50 > sostre:
+        z50 = None                       # «el % nevat no arriba al 50 %»
     return {'z50': z50, 'r2': 1 - millor['e'] / sst if sst > 0 else None}
 
 

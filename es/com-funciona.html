@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=b2f8a416"></script>
+  <script src="i18n/es.js?v=da8ea1a8"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cómo funciona · La nieve en cifras</title>
@@ -145,7 +145,7 @@
   <h3>5 · Cota de nieve</h3>
   <p>El porcentaje nevado de cada franja se ajusta a una curva logística ponderada por la superficie observada (solo franjas con al menos 5 ha observadas):</p>
   <div class="formula">%nieve(z) = A / (1 + e<sup>−(z − z₀) / s</sup>)</div>
-  <p>La <strong>cota de nieve</strong> es la altitud donde la curva vale el 50 %. Se calcula para el conjunto del área y para cada orientación, con el coeficiente de determinación (R²) como indicador de calidad del ajuste.</p>
+  <p>La <strong>cota de nieve</strong> es la altitud donde la curva vale el 50 %. Se calcula para el conjunto del área y para cada orientación, con el coeficiente de determinación (R²) como indicador de calidad del ajuste. La curva no se extrapola por encima del terreno: si ni la franja más alta con terreno observado llega al 50 % nevado, no se da cota del 50 %.</p>
 
   <h3>6 · Comparación con la clasificación de la ESA (visor)</h3>
   <p>Para cada día se compara la nieve detectada con la clase «nieve» de la clasificación de escena (SCL) del producto Sentinel-2 L2A de la ESA, en los píxeles que ambas fuentes consideran válidos. El visor muestra el % de concordancia y las hectáreas de discrepancia en cada sentido. Es una comprobación de coherencia, no una validación: la SCL también se calcula con el satélite. La validación con medidas independientes es la de las estaciones XEMA (<a href="es/validacio.html">página de validación</a>).</p>
@@ -201,7 +201,7 @@
       <tr><td class="ajusta">Orientaciones</td><td class="ajusta">N, E, S, O de 90°; llano si la pendiente &lt; 5°</td><td class="ajusta">Convención habitual</td><td>Convención</td></tr>
       <tr class="grup"><th colspan="4">% de lo habitual</th></tr>
       <tr><td class="ajusta">Referencia</td><td class="ajusta">Media de las otras temporadas Sentinel-2 (desde 2017) en la misma fecha</td><td class="ajusta">9 temporadas: es lo habitual de los últimos años, no una normal climática de 30 años</td><td>Convención</td></tr>
-      <tr><td class="ajusta">«Dentro de lo habitual»</td><td class="ajusta">Entre el 85 % y el 115 %</td><td class="ajusta">Los terciles de las temporadas en la misma fecha caen, de mediana, en el 81 % y el 110 %</td><td><span class="estat-ok">Validación propia</span></td></tr>
+      <tr><td class="ajusta">«Dentro de lo habitual»</td><td class="ajusta">Dentro del tercio central de las demás temporadas en la misma fecha (85–115 % si hay menos de 5)</td><td class="ajusta">Como los boletines climáticos, que clasifican por terciles o percentiles de los años de referencia y no por un % fijo: aquí los terciles caen, de mediana, en el 81 % y el 110 %</td><td>Convención</td></tr>
       <tr><td class="ajusta">«Muy por debajo / muy por encima» (crónica)</td><td class="ajusta">Por debajo del 50 % o por encima del 150 %</td><td class="ajusta">La temporada más pobre y la más rica en la misma fecha quedan, de mediana, en el 51 % y el 167 %</td><td><span class="estat-ok">Validación propia</span></td></tr>
       <tr class="grup"><th colspan="4">Crónica semanal</th></tr>
       <tr><td class="ajusta">«Semana estable»</td><td class="ajusta">Cambio &lt; 100 km²</td><td class="ajusta">Entre imágenes seguidas sin nevada ni fusión, la superficie varía 68 km² de mediana y 104 km² en el percentil 80 (18 pares): un cambio menor puede ser ruido</td><td><span class="estat-ok">Validación propia</span></td></tr>
