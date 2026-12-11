@@ -90,8 +90,12 @@ def respecte_habitual(serie, data):
     for k in range(len(meva) - 1, -1, -1):
         v = [s[k] for s in altres if s[k] is not None]
         if meva[k] is not None and len(v) >= 3 and sum(v):
-            return round(100 * meva[k] / (sum(v) / len(v)))
-    return None
+            mitj = sum(v) / len(v)
+            vk = sorted(v)       # terç central de les altres temporades (index.html, tercilsPct)
+            terc = ([round(100 * vk[int((len(vk) - 1) / 3 + 0.5)] / mitj), round(100 * vk[int(2 * (len(vk) - 1) / 3 + 0.5)] / mitj)]
+                    if len(vk) >= 5 else None)
+            return round(100 * meva[k] / mitj), terc
+    return None, None
 
 
 def num(n, llengua):
@@ -106,7 +110,7 @@ def data_llarga(d, llengua):
     return f'{dt.day} {MESOS[llengua][dt.month - 1]} de {dt.year}'
 
 
-def pinta(llengua, act, hab, fons):
+def pinta(llengua, act, hab, terc, fons):
     t = TXT[llengua]
     im = fons.copy()
     dr = ImageDraw.Draw(im)
@@ -118,7 +122,8 @@ def pinta(llengua, act, hab, fons):
 
     caixes = [(num(z['neu_est_ha'] / 100, llengua) + ' km²', t['neu'] + (f" · {str(z['pct_nevat']).replace('.', ',') if llengua != 'en' else z['pct_nevat']} %" if z.get('pct_nevat') is not None else ''))]
     if hab is not None:
-        estat = t['sobre'] if hab >= 115 else t['sota'] if hab <= 85 else t['dins']
+        lo, hi = terc if terc else (85, 115)     # la mateixa regla que la portada (judiciHabitual)
+        estat = t['sobre'] if hab > hi else t['sota'] if hab < lo else t['dins']
         caixes.append((f'{hab} %', f"{t['hab']} · {estat}"))
     if z.get('pct_nevat') is not None and z['pct_nevat'] >= MIN_PCT_COTA:
         caixes.append((num(z['cota'], llengua) + ' m' if z.get('cota') else z.get('cota_text', '–'), t['cota']))
@@ -142,10 +147,10 @@ def main():
     serie = json.load(open(os.path.join(ARREL, 'dades', 'serie.json'), encoding='utf-8'))
     # Com la portada (dinsTemporada): només 1 de novembre – 1 de juny, perquè el % sigui exactament el mateix
     serie['dies'] = [d for d in serie['dies'] if int(d['data'][5:7]) >= 11 or int(d['data'][5:7]) <= 5 or d['data'][5:10] == '06-01']
-    hab = respecte_habitual(serie, act['data'])
+    hab, terc = respecte_habitual(serie, act['data'])
     fons = Image.open(os.path.join(ARREL, 'xarxes', 'fons.png')).convert('RGB')
     for ll, nom in [('ca', 'og.jpg'), ('es', 'og_es.jpg'), ('en', 'og_en.jpg')]:
-        pinta(ll, act, hab, fons).save(os.path.join(ARREL, 'img', nom), quality=86, optimize=True, progressive=True)
+        pinta(ll, act, hab, terc, fons).save(os.path.join(ARREL, 'img', nom), quality=86, optimize=True, progressive=True)
     avui = {'data': act['data'], 'actualitzat': act.get('actualitzat'), 'habitual': hab, 'zones': {}}
     for nom, z in act['zones'].items():
         avui['zones'][nom] = {'km2': round(z['neu_est_ha'] / 100) if z.get('neu_est_ha') is not None else None,

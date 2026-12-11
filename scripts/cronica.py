@@ -218,7 +218,7 @@ class Dades:
             if meva[k] is not None and len(v) >= 3 and sum(v):
                 mitj = sum(v) / len(v)
                 return {'dia': (dt.date(actual, 11, 1) + dt.timedelta(days=k * PAS_S2)).isoformat(), 'km2': meva[k], 'mitjana': mitj,
-                        'pct': round(100 * meva[k] / mitj), 'des_de': min(anys), 'fins_a': max(anys) + 1}
+                        'pct': round(100 * meva[k] / mitj), 'terc': tercils_pct(v, mitj), 'des_de': min(anys), 'fins_a': max(anys) + 1}
         return None
 
     def aigua(self, dia_m):
@@ -319,9 +319,23 @@ def rang(n, l):
     return f(T[l]['rang_n'], n)
 
 
-def judici(pc):
-    """Mateixos llindars que la portada: ≥ 115 % per sobre, ≤ 85 % per sota."""
-    return 'molt_mes' if pc >= 150 else 'mes' if pc >= 115 else 'normal' if pc > 85 else 'menys' if pc > 50 else 'molt_menys'
+def tercils_pct(v, mitj):
+    """Terç central de les altres temporades a la mateixa data, en % de la mitjana (index.html, tercilsPct)."""
+    vk = sorted(x for x in v if x is not None)
+    if len(vk) < 5 or not mitj:
+        return None
+    return [round(100 * vk[js_round((len(vk) - 1) / 3)] / mitj), round(100 * vk[js_round(2 * (len(vk) - 1) / 3)] / mitj)]
+
+
+def js_round(x):
+    return int(math.floor(x + 0.5))
+
+
+def judici(pc, terc=None):
+    """La mateixa regla que la portada (index.html, judiciHabitual): molt per sota ≤ 50 %, molt per sobre ≥ 150 %;
+    per sota / per sobre = fora del terç central de les altres temporades (85–115 % si encara no n'hi ha prou)."""
+    lo, hi = terc if terc else (85, 115)
+    return 'molt_menys' if pc <= 50 else 'molt_mes' if pc >= 150 else 'menys' if pc < lo else 'mes' if pc > hi else 'normal'
 
 
 def cronica(D, dilluns, darrera):
@@ -405,7 +419,7 @@ def cronica(D, dilluns, darrera):
             p.append(t2 + L['punt'])
         # 3. Respecte a l'habitual: Sentinel-2 (la xifra de la portada); MODIS només per situar-ho entre els 25 hiverns
         if h and area and 100 * h['mitjana'] / area >= MIN_NORMAL:
-            t3 = f(L['hab'], '%d–%d' % (h['des_de'], h['fins_a']), data_txt(h['dia'], l), el_pc(str(h['pct']), l), L[judici(h['pct'])])
+            t3 = f(L['hab'], '%d–%d' % (h['des_de'], h['fins_a']), data_txt(h['dia'], l), el_pc(str(h['pct']), l), L[judici(h['pct'], h.get('terc'))])
             if m and m['normal'] >= MIN_NORMAL:
                 t3 += f(L['modis'], rang(m['rang'], l), m['n'])
             p.append(t3)

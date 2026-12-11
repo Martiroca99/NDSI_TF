@@ -84,13 +84,21 @@
     dies.forEach(function (d) { var t = tempS2(d.data); if (t !== actualT && anys.indexOf(t) < 0) { anys.push(t); } });
     anys.sort();
     var altres = anys.map(function (t) { return interpS2(dies, zona, t); }).filter(Boolean);
-    var meva = interpS2(dies, zona, actualT) || [], r = null;
+    var meva = interpS2(dies, zona, actualT) || [], r = null, terc = null;
     for (var k = meva.length - 1; k >= 0 && r == null; k--) {
       var v = altres.map(function (x) { return x[k]; }).filter(function (x) { return x != null; });
-      if (meva[k] != null && v.length >= 3) { var mj = v.reduce(function (a, b) { return a + b; }, 0) / v.length; if (mj) { r = Math.round(100 * meva[k] / mj); } }
+      if (meva[k] != null && v.length >= 3) {
+        var mj = v.reduce(function (a, b) { return a + b; }, 0) / v.length;
+        if (mj) {
+          r = Math.round(100 * meva[k] / mj);
+          // Terç central de les altres temporades (la franja «normal» de la portada, index.html tercilsPct)
+          var vk = v.slice().sort(function (a, b) { return a - b; });
+          terc = vk.length >= 5 ? [Math.round(100 * vk[Math.round((vk.length - 1) / 3)] / mj), Math.round(100 * vk[Math.round(2 * (vk.length - 1) / 3)] / mj)] : null;
+        }
+      }
     }
     var z = ult.zones[zona];
-    return { data: ult.data, km2: z.neu_est_ha / 100, pct: z.pct_nevat, r: r,
+    return { data: ult.data, km2: z.neu_est_ha / 100, pct: z.pct_nevat, r: r, terc: terc,
              rang: anys.length ? anys[0].slice(0, 4) + '–' + anys[anys.length - 1].slice(-4) : '' };
   }
   function alta(a, z) {
@@ -217,8 +225,9 @@
       if (s2 && s2.r != null) {
         $('k-anom').textContent = s2.r + ' %';
         $('k-anom-d').textContent = nf(s2.km2) + ' km² nevats el ' + diaMes(s2.data) + ' · superfície habitual de Sentinel-2, ' + s2.rang;
-        c = s2.r <= 85 ? 'Hi ha menys neu del que és habitual per a aquesta data: ' + s2.r + ' % de la superfície nevada habitual.'
-          : s2.r >= 115 ? 'Hi ha més neu del que és habitual per a aquesta data: ' + s2.r + ' % de la superfície nevada habitual.'
+        var lo = s2.terc ? s2.terc[0] : 85, hi = s2.terc ? s2.terc[1] : 115;   // mateixa regla que la portada (judiciHabitual)
+        c = s2.r < lo ? 'Hi ha menys neu del que és habitual per a aquesta data: ' + s2.r + ' % de la superfície nevada habitual.'
+          : s2.r > hi ? 'Hi ha més neu del que és habitual per a aquesta data: ' + s2.r + ' % de la superfície nevada habitual.'
           : 'Hi ha una superfície nevada a prop de l\'habitual per a aquesta data (' + s2.r + ' %).';
       } else {
         $('k-anom').textContent = '–';
