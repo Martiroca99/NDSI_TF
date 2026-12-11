@@ -453,7 +453,7 @@
       var tx = m.data ? (Math.abs(Math.round(perDecada)) + ' dies ' + (perDecada < 0 ? 'abans' : 'més tard'))
                       : (num(Math.abs(perDecada), m.dec || (Math.abs(perDecada) < 10 ? 1 : 0)) + ' ' + m.unitat + (perDecada < 0 ? ' menys' : ' més'));
       frases.push('Tendència: ' + tx + ' per dècada (' + completes[0].a + '–' + (completes[completes.length - 1].a + 1) + ').',
-                  clar ? 'És una tendència clara (estadísticament significativa).' : 'Les diferències entre anys són més grans que la tendència: encara no és estadísticament clara.',
+                  clar ? 'És una tendència clara: estadísticament significativa (prova de Mann-Kendall, 95 %).' : 'Les diferències entre anys són més grans que la tendència: encara no és estadísticament clara.',
                   m.calor ? 'Barres: en blau, per sota de la línia de tendència (més fred); en taronja, per sobre.' : 'Barres: en blau, per sobre de la línia de tendència; en taronja, per sota.',
                   'La franja de colors de sota compara cada temporada amb la mitjana.');
     }
@@ -530,12 +530,12 @@
       var alts = hivern.filter(function (p) { return p.y >= 2500; }).length;
       var mI = mitjana(pIso.map(function (p) { return p.y; }));
       txt.push('Isoterma mitjana d\'aquesta temporada: ' + num(mI) + ' m.');
-      if (hivern.length) { txt.push('De desembre a febrer, ' + alts + ' dies amb l\'isoterma per sobre dels ' + num(2500) + ' m (pluja o fusió fins i tot als cims).'); }
+      if (hivern.length) { txt.push('De desembre a febrer, ' + alts + (alts === 1 ? ' dia' : ' dies') + ' amb l\'isoterma per sobre dels ' + num(2500) + ' m (pluja o fusió fins a l\'alta muntanya).'); }
       if (cota.length) {
         var mC = mitjana(cota.map(function (p) { return p.y; }));
         txt.push('La cota de neu ha estat de mitjana ' + num(mC) + ' m.');
       }
-      if (t.xema.estacions) { txt.push('Calculada amb ' + t.xema.estacions.length + ' estacions XEMA (' + t.xema.estacions[0][2] + '–' + t.xema.estacions[t.xema.estacions.length - 1][2] + ' m).'); }
+      if (t.xema.estacions) { txt.push('Calculada amb ' + t.xema.estacions.length + ' estacions XEMA (' + num(t.xema.estacions[0][2]) + '–' + num(t.xema.estacions[t.xema.estacions.length - 1][2]) + ' m).'); }
     } else if (!cota.length) {
       document.getElementById('iso-buit-t').textContent = 'Encara no hi ha dades de les estacions per a aquesta temporada.';
     }
@@ -555,12 +555,13 @@
     var ind = resum.indicadors[t.temporada] || {};
     document.getElementById('f-files').innerHTML = resum.zones.map(function (z) {
       var r = ind[z] || {};
-      var dc = function (d) { return d ? dataCurta(d) : '–'; };
+      var dc = function (d) { return d ? dataCurta(d) + (t.complet ? '' : '*') : '–'; };   // temporada en curs: dates provisionals
       return '<tr data-z="' + z.replace(/"/g, '&quot;') + '"' + (z === zona ? ' class="triada"' : '') + '><td>' + netejaNom(z) + '</td>' +
         '<td class="n">' + dc(r.data_max) + '</td><td class="n">' + dc(r.data_swe_max) + '</td><td class="n">' + dc(r.fusio) + '</td>' +
         '<td class="n">' + (r.vel_fusio_km2_dia != null ? num(r.vel_fusio_km2_dia, r.vel_fusio_km2_dia < 10 ? 1 : 0) + ' km²/dia' : '–') + '</td>' +
         '<td class="n">' + (r.fusio_mm_dia != null ? num(r.fusio_mm_dia, 1) + ' mm/dia' : '–') + '</td><td class="n">' + dc(r.fi_neu_swe) + '</td></tr>';
     }).join('');
+    document.getElementById('f-prov').hidden = !!t.complet;
     var mz = t.modis.zones[zona] || {}, cl = (resum.clima[zona] || {}).albedo, sets = [];
     if (cl) { sets.push({ label: 'Mitjana ' + periode(), data: puntsClima(t.temporada, cl.mitjana), borderColor: c.gris, borderDash: [6, 4], borderWidth: 1.6, order: 2 }); }
     sets.push({ label: 'Temporada ' + nomTemp(t.temporada), data: punts(t, mz.albedo), borderColor: c.neu, backgroundColor: c.neu, borderWidth: 2.4, order: 1 });

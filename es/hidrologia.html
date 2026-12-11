@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=66947eaa"></script>
+  <script src="i18n/es.js?v=b2f8a416"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hidrología nival · La nieve en cifras</title>
@@ -150,12 +150,12 @@
   <h2>Dónde está el agua: por zonas y ríos</h2>
   <p class="intro-clima">El agua guardada en la nieve de cada zona del Pirineo catalán (por encima de 1.000 m) y el río que recoge su fusión. La Val d'Aran drena hacia el Garona (vertiente atlántica); las Nogueras y el Segre hacia el Ebro; el Ter y el Llobregat son cuencas internas de Cataluña.</p>
   <div class="grafics">
-    <div class="grafic"><h3>Cada zona comparada con lo habitual</h3><div class="m-mapa-lloc" id="c-mapa"></div>
+    <div class="grafic"><h3>Cada zona comparada con lo habitual (modelo ERA5-Land)</h3><div class="m-mapa-lloc" id="c-mapa"></div>
       <div class="bpa-escala" id="c-escala"></div></div>
     <div class="grafic"><h3>Contribución de cada zona al volumen total <a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></h3><div id="c-barres" class="m-comp"><p class="carregant">Cargando…</p></div></div>
   </div>
   <div class="taula-wrap" style="margin-top:14px"><table class="taula" id="c-taula">
-    <thead><tr><th>Zona</th><th class="n c-alta" hidden title="Sentinel-2 + estaciones de Meteocat">Volumen (mejor estimación)</th><th class="n" title="Respecto a la media 2000–2025 del mismo día (modelo ERA5-Land)">vs. habitual</th><th class="n" title="Modelo ERA5-Land">Agua (modelo)</th><th class="n" title="Modelo ERA5-Land">Volumen (modelo)</th><th class="n" id="c-th-max">Pico temporada pasada</th><th class="n">Área &gt; 1.000 m</th><th>Río principal (vertiente)</th></tr></thead>
+    <thead><tr><th>Zona</th><th class="n c-alta" hidden title="Sentinel-2 + estaciones de Meteocat">Volumen (mejor estimación)</th><th class="n" title="Respecto a la media 2000–2025 del mismo día (modelo ERA5-Land)">Modelo vs. habitual</th><th class="n" title="Modelo ERA5-Land">Agua (modelo)</th><th class="n" title="Modelo ERA5-Land">Volumen (modelo)</th><th class="n" id="c-th-max">Pico temporada pasada</th><th class="n">Área &gt; 1.000 m</th><th>Río principal (vertiente)</th></tr></thead>
     <tbody></tbody></table></div>
   <div class="grafics" id="c-franges-g" hidden>
     <div class="grafic ample"><div class="cap-grafic"><h3><span id="t-franges">Dónde está el agua: volumen por franja de altitud</span> <a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></h3></div>
@@ -196,11 +196,11 @@
   <div class="taula-wrap"><table class="taula fonts-taula">
     <thead><tr><th>Fuente</th><th>Para qué sirve aquí</th><th>Detalle</th><th>Desde</th><th>Fiabilidad</th></tr></thead>
     <tbody>
-      <tr><td><span class="t-lila">Mejor estimación</span><br><small>Sentinel-2 + estaciones de Meteocat</small></td><td>Cuánta agua hay (volumen)</td><td>50 m, semanal</td><td>2021–22</td><td>El volumen real está dentro de la franja 8 de cada 10 veces (≈ −30 % / +30 %)</td></tr>
+      <tr><td><span class="t-lila">Mejor estimación</span><br><small>Sentinel-2 + estaciones de Meteocat</small></td><td>Cuánta agua hay (volumen)</td><td>50 m, semanal</td><td>2021–22</td><td>En las estaciones, el error de la media diaria es ≈ −30 % / +30 % (8 días de cada 10). El volumen de cada zona no está validado: comparado con la CHE (ERHIN), da el 54 % del suyo</td></tr>
       <tr><td><span class="t-blau">Modelo ERA5-Land</span><br><small>Copernicus / ECMWF</small></td><td>Si es mucho o poco respecto a otros años; ritmo de nevadas y fusión</td><td>9 km, diario, unos 5 días de retraso</td><td>2000–01</td><td>Se queda corto de volumen; válido como índice relativo</td></tr>
       <tr><td>Embalses<br><small>ACA, datos abiertos</small></td><td>Comparar la nieve con el agua embalsada</td><td>Diario</td><td>–</td><td>Dato oficial</td></tr>
     </tbody></table></div>
-  <p class="intro-clima">Las dos fuentes de nieve no siempre coinciden en qué años son más ricos. En 2024–25, por ejemplo, el modelo da el invierno más pobre de la serie y la mejor estimación, el segundo más rico desde 2021. Cuando discrepan, es más fiable la mejor estimación, porque parte de nieve vista y espesores medidos.</p>
+  <p class="intro-clima">Las dos fuentes de nieve no siempre coinciden en qué años son más ricos. En 2024–25, por ejemplo, el modelo da el invierno más pobre de la serie y la mejor estimación, el segundo más rico desde 2021. Cuando discrepan, ninguna de las dos es una medida: la mejor estimación parte de nieve vista y espesores medidos, pero en lugares llanos, y la referencia independiente son los partes de nieve de la CHE (programa ERHIN).</p>
   <details class="m-detalls">
     <summary>Detalles técnicos del cálculo</summary>
   <div class="m-metode">
@@ -208,7 +208,7 @@
     <p><b>Volumen.</b> V (hm³) = SWE (mm) × A (km²) / 1.000, donde A es la superficie de la zona por encima de 1.000 m. 1 mm de SWE sobre 1 km² son 1.000 m³.</p>
     <p><b>Climatología.</b> Media, percentiles 10 y 90, mínimo y máximo diarios de las temporadas completas 2000–01 a 2025–26. La anomalía es el volumen actual dividido por la media del mismo día.</p>
     <p><b>Limitaciones.</b> Con celdas de 9 km el relieve queda muy suavizado: las crestas y las cotas altas, donde hay más nieve, pesan poco, y ERA5-Land tiende a subestimar el SWE absoluto en el Pirineo. Los valores deben leerse sobre todo como un índice relativo (comparación entre años y zonas) más que como un volumen exacto. La fusión no equivale directamente a caudal: una parte se infiltra, se evapora o llega a los ríos semanas después.</p>
-    <p id="m-alta-p" hidden><b>Mejor estimación (alta resolución).</b> Con celdas de 9 km, ERA5-Land da en las estaciones de la XEMA un 85 % menos de espesor de nieve del que se mide en ellas. Por eso también se calcula el volumen a 50 m de resolución: la nieve se localiza con la máscara de Sentinel-2 de la web (última observación clara de cada píxel de los 7 días anteriores; los píxeles tapados por nubes toman la fracción nevada de la misma zona, franja de altitud y orientación) y el espesor sale de las estaciones automáticas de la XEMA: la media de las estaciones de más de 2.100 m con nieve, que por debajo de 1.900 m se reduce al factor que se observa en las estaciones bajas (≈ 0,4) y entre 1.900 y 2.200 m varía linealmente. Se descartan las lecturas de más de 4 m, que corresponden a sensores atascados, y los saltos de espesor que no justifica la precipitación (ERA5-Land en el punto de la estación). La densidad sigue el modelo de nieve alpina de Sturm et al. (2010), según el espesor y la fecha. Se calcula una vez por semana desde la temporada 2021–22: antes, muchas lecturas de espesor de las estaciones no pasan el filtro y quedan demasiado pocas. La banda de incertidumbre (80 %) sale de la validación cruzada e incluye un ±15 % por la densidad, que las estaciones no miden. Las estaciones están en lugares llanos entre 1.000 y 2.550 m: las crestas barridas por el viento, las acumulaciones y las cotas más altas no están representadas. También se probó a corregir ERA5-Land con la altitud, pero en la validación no mejoraba la media de las estaciones.</p>
+    <p id="m-alta-p" hidden><b>Mejor estimación (alta resolución).</b> Con celdas de 9 km, ERA5-Land da en las estaciones de la XEMA un <span id="m-era5-biaix">72</span> % menos de espesor de nieve del que se mide en ellas. Por eso también se calcula el volumen a 50 m de resolución: la nieve se localiza con la máscara de Sentinel-2 de la web (última observación clara de cada píxel de los 7 días anteriores; los píxeles tapados por nubes toman la fracción nevada de la misma zona, franja de altitud y orientación) y el espesor sale de las estaciones automáticas de la XEMA: la media de las estaciones de más de 2.100 m con nieve, que por debajo de 1.900 m se reduce al factor que se observa en las estaciones bajas (≈ 0,4) y entre 1.900 y 2.200 m varía linealmente. Se descartan las lecturas de más de 4 m, que corresponden a sensores atascados, y los saltos de espesor que no justifica la precipitación (ERA5-Land en el punto de la estación). La densidad sigue el modelo de nieve alpina de Sturm et al. (2010), según el espesor y la fecha. Se calcula una vez por semana desde la temporada 2021–22: antes, muchas lecturas de espesor de las estaciones no pasan el filtro y quedan demasiado pocas. La banda de incertidumbre (80 %) sale de la validación cruzada e incluye un ±15 % por la densidad, que las estaciones no miden. Las estaciones están en lugares llanos entre 1.000 y 2.550 m: las crestas barridas por el viento, las acumulaciones y las cotas más altas no están representadas. También se probó a corregir ERA5-Land con la altitud, pero en la validación no mejoraba la media de las estaciones.</p>
     <p id="m-alta-v" hidden></p>
     <p><b>Embalses.</b> Volumen diario de los embalses de las cuencas internas (<a href="https://analisi.transparenciacatalunya.cat/d/gn9e-3qhr" target="_blank" rel="noopener">ACA, datos abiertos</a>). Capacidades de los de la cuenca del Ebro según la CHE.</p>
   </div>
@@ -226,6 +226,6 @@
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="hidrologia.js?v=10"></script>
+<script src="hidrologia.js?v=11"></script>
 </body>
 </html>

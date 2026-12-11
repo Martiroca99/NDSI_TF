@@ -72,7 +72,7 @@ def dades(f):
 
 BETA = '<a class="beta" href="com-funciona.html#estat-validacio" title="Estimació encara no validada. Mira l\'estat de validació de cada dada.">BETA</a>'
 ESTATS = {'ok': '<span class="estat-ok">Validat</span>', 'propi': '<span class="estat-ok">Validació pròpia</span>',
-          'pub': 'Publicat', 'oficial': 'Font oficial', 'conv': 'Convenció', 'triat': 'Valor triat, sense prova pròpia', 'beta': BETA}
+          'pub': 'Publicat', 'oficial': 'Font oficial', 'conv': 'Convenció', 'triat': 'Valor triat, sense prova pròpia', 'glob': 'Dins la validació global', 'beta': BETA}
 
 
 def files():
@@ -106,7 +106,7 @@ def files():
         ('Detecció de neu (Sentinel-2)', 'Neu barrejada amb roca', 'NDSI ≥ %s i B4 > %s' % (n(barr['ndsi']), n(barr['vermell'])), A, 'Passada 1 de Theia (Gascoin et al. 2019). Temporades de prova: kappa 0,743 → 0,748', 'pub'),
         ('Detecció de neu (Sentinel-2)', 'Neu a l\'ombra', 'NDSI ≥ %s, B8 > %s, B3 > %s' % (n(ombra['ndsi']), n(ombra['nir']), n(ombra['verd'])), A, 'Temporades de prova: sense la regla, la kappa baixa de 0,748 a 0,734', 'propi'),
         ('Detecció de neu (Sentinel-2)', 'Neu a l\'ombra profunda', 'NDSI ≥ %s, B11 ≤ %s, B3 ≥ %s' % (n(prof['ndsi']), n(prof['swir_max']), n(prof['verd'])), A, 'Triat amb 2016–21, comprovat amb 2021–27: kappa 0,72 → 0,75, cap falsa alarma nova', 'propi'),
-        ('Detecció de neu (Sentinel-2)', 'Neu que el filtre de núvols marca com a núvol', 'NDSI ≥ %s, B3 > %s, B11 < %s' % (n(resc['ndsi']), n(resc['verd']), n(resc['swir_max'])), A, 'Els núvols són brillants a l\'infraroig d\'ona curta i la neu no (Dozier 1989). Valors sense prova separada. ' + glob, 'ok'),
+        ('Detecció de neu (Sentinel-2)', 'Neu que el filtre de núvols marca com a núvol', 'NDSI ≥ %s, B3 > %s, B11 < %s' % (n(resc['ndsi']), n(resc['verd']), n(resc['swir_max'])), A, 'Els núvols són brillants a l\'infraroig d\'ona curta i la neu no (Dozier 1989). Valors sense prova separada. ' + glob, 'glob'),
         ('Detecció de neu (Sentinel-2)', 'Núvols', 'Cloud Score+ < ' + n(par['nuvols']), A, 'Pasquarella et al. (2023); Google recomana de 0,50 a 0,65', 'pub'),
         ('Detecció de neu (Sentinel-2)', 'Bosc', 'ESA WorldCover 2021, classe 10', A, 'Zanaga et al. (2022)', 'oficial'),
         ('Detecció de neu (Sentinel-2)', 'Clapes de neu (només al mapa, no compten)', 'NDSI ≥ %s, B3 ≥ %s, B4 > %s' % (n(clap['ndsi']), n(clap['verd']), n(clap['vermell'])), A, 'A les estacions, 41 % d\'aquests píxels tenen neu, davant d\'un 10 % a la resta', 'propi'),
@@ -122,7 +122,7 @@ def files():
         ('Cota de neu', 'Cota on comença la neu (quan no hi ha cota del 50 %)', 'Primera franja amb ≥ %s %% nevat' % js('index.html', 'LLINDAR_INICI'), 'index.html',
          ('%s parelles: %s %% d\'encert a les estacions' % (n(ini['n']), n(ini['encert']))) if ini else 'Valor triat', 'propi'),
         ('Cota de neu', 'Orientacions', 'N, E, S, O de 90°; pla si el pendent < %s°' % py(A, 'PENDENT_PLA'), A, 'Convenció habitual', 'conv'),
-        ('% de l\'habitual', 'Referència', 'Mitjana de les altres temporades Sentinel-2 (des del 2017) a la mateixa data', 'index.html', '9 temporades: és l\'habitual dels últims anys, no una normal climàtica de 30 anys', 'ok'),
+        ('% de l\'habitual', 'Referència', 'Mitjana de les altres temporades Sentinel-2 (des del 2017) a la mateixa data', 'index.html', '9 temporades: és l\'habitual dels últims anys, no una normal climàtica de 30 anys', 'conv'),
         ('% de l\'habitual', '«Dins del que és habitual»', 'Entre el 85 % i el 115 %', 'index.html',
          ('Els terciles de les temporades a la mateixa data cauen, de mediana, al %s %% i al %s %%' % (hab.get('tercil_baix_pct'), hab.get('tercil_alt_pct'))) if hab else 'Valors triats', 'propi'),
         ('% de l\'habitual', '«Molt per sota / molt per sobre» (crònica)', 'Per sota del 50 % o per sobre del 150 %', 'scripts/cronica.py',

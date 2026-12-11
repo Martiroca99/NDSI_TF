@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=99f4f0da"></script>
+  <script src="i18n/en.js?v=89a6ec24"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snow in Numbers · Snow in the Catalan Pyrenees every day</title>
@@ -1461,7 +1461,7 @@
       (canvi < 0 ? '' : '+') + canvi + ' % en ' + (a1 - a0) + ' anys)';
     document.getElementById('tend-text').textContent = 'Cada barra és una temporada (de l\'1 d\'octubre al 31 de juliol): els dies que, de mitjana, un punt del Pirineu català ha estat nevat, segons el satèl·lit MODIS. ' +
       'La línia discontínua és la tendència: en blau, les temporades que queden per sobre de la línia; en taronja, les que queden per sota. ' +
-      (Math.abs(tr.z) >= 1.96 ? 'La tendència és estadísticament significativa.' : 'Els anys varien molt i la tendència encara no és estadísticament clara.');
+      (Math.abs(tr.z) >= 1.96 ? 'La tendència és estadísticament significativa (prova de Mann-Kendall, 95 %).' : 'Els anys varien molt i la tendència encara no és estadísticament clara.');
     var sets = [
       { type: 'bar', label: 'Dies de neu', data: files.map(function (x) { return x.v; }), borderRadius: 3, order: 2,
         backgroundColor: files.map(function (x) { return !x.complet ? gris + '88' : (x.v >= tr.a + tr.b * x.a ? fred : calid) + 'c0'; }) },
@@ -1490,6 +1490,6 @@
 </script>
 <script src="observacio.js?v=4"></script>
 <script src="timelapse.js?v=3" defer></script>
-<script src="resposta.js?v=1" defer></script>
+<script src="resposta.js?v=2" defer></script>
 </body>
 </html>

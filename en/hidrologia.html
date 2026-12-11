@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=99f4f0da"></script>
+  <script src="i18n/en.js?v=89a6ec24"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snow hydrology · Snow in Numbers</title>
@@ -150,12 +150,12 @@
   <h2>Where the water is: by zone and river</h2>
   <p class="intro-clima">The water stored in the snow of each zone of the Catalan Pyrenees (above 1,000 m) and the river that collects its melt. The Val d'Aran drains to the Garonne (Atlantic side); the Nogueras and the Segre to the Ebro; the Ter and the Llobregat are internal Catalan basins.</p>
   <div class="grafics">
-    <div class="grafic"><h3>Each zone compared with usual</h3><div class="m-mapa-lloc" id="c-mapa"></div>
+    <div class="grafic"><h3>Each zone compared with usual (ERA5-Land model)</h3><div class="m-mapa-lloc" id="c-mapa"></div>
       <div class="bpa-escala" id="c-escala"></div></div>
     <div class="grafic"><h3>Contribution of each zone to the total volume <a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a></h3><div id="c-barres" class="m-comp"><p class="carregant">Loading…</p></div></div>
   </div>
   <div class="taula-wrap" style="margin-top:14px"><table class="taula" id="c-taula">
-    <thead><tr><th>Zone</th><th class="n c-alta" hidden title="Sentinel-2 + Meteocat stations">Volume (best estimate)</th><th class="n" title="Relative to the 2000–2025 mean for the same day (ERA5-Land model)">vs. usual</th><th class="n" title="ERA5-Land model">Water (model)</th><th class="n" title="ERA5-Land model">Volume (model)</th><th class="n" id="c-th-max">Last season's peak</th><th class="n">Area &gt; 1,000 m</th><th>Main river (side)</th></tr></thead>
+    <thead><tr><th>Zone</th><th class="n c-alta" hidden title="Sentinel-2 + Meteocat stations">Volume (best estimate)</th><th class="n" title="Relative to the 2000–2025 mean for the same day (ERA5-Land model)">Model vs. usual</th><th class="n" title="ERA5-Land model">Water (model)</th><th class="n" title="ERA5-Land model">Volume (model)</th><th class="n" id="c-th-max">Last season's peak</th><th class="n">Area &gt; 1,000 m</th><th>Main river (side)</th></tr></thead>
     <tbody></tbody></table></div>
   <div class="grafics" id="c-franges-g" hidden>
     <div class="grafic ample"><div class="cap-grafic"><h3><span id="t-franges">Where the water is: volume by elevation band</span> <a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a></h3></div>
@@ -196,11 +196,11 @@
   <div class="taula-wrap"><table class="taula fonts-taula">
     <thead><tr><th>Source</th><th>What it is used for here</th><th>Detail</th><th>Since</th><th>Reliability</th></tr></thead>
     <tbody>
-      <tr><td><span class="t-lila">Best estimate</span><br><small>Sentinel-2 + Meteocat stations</small></td><td>How much water there is (volume)</td><td>50 m, weekly</td><td>2021–22</td><td>The real volume is inside the band 8 times out of 10 (≈ −30 % / +30 %)</td></tr>
+      <tr><td><span class="t-lila">Best estimate</span><br><small>Sentinel-2 + Meteocat stations</small></td><td>How much water there is (volume)</td><td>50 m, weekly</td><td>2021–22</td><td>At the stations, the error of the daily mean is ≈ −30 % / +30 % (8 days out of 10). The volume of each zone is not validated: compared with the CHE (ERHIN), it gives 54 % of theirs</td></tr>
       <tr><td><span class="t-blau">ERA5-Land model</span><br><small>Copernicus / ECMWF</small></td><td>Whether it is a lot or a little compared with other years; pace of snowfall and melt</td><td>9 km, daily, about 5 days' delay</td><td>2000–01</td><td>Underestimates the volume; valid as a relative index</td></tr>
       <tr><td>Reservoirs<br><small>ACA, open data</small></td><td>Comparing snow with stored reservoir water</td><td>Daily</td><td>–</td><td>Official data</td></tr>
     </tbody></table></div>
-  <p class="intro-clima">The two snow sources do not always agree on which years are richest. In 2024–25, for example, the model gives the poorest winter in the series and the best estimate the second richest since 2021. When they disagree, trust the best estimate more, because it starts from observed snow and measured depths.</p>
+  <p class="intro-clima">The two snow sources do not always agree on which years are richest. In 2024–25, for example, the model gives the poorest winter in the series and the best estimate the second richest since 2021. When they disagree, neither is a measurement: the best estimate starts from observed snow and measured depths, but on flat sites, and the independent reference is the CHE snow reports (ERHIN programme).</p>
   <details class="m-detalls">
     <summary>Technical details of the calculation</summary>
   <div class="m-metode">
@@ -208,7 +208,7 @@
     <p><b>Volume.</b> V (hm³) = SWE (mm) × A (km²) / 1,000, where A is the area of the zone above 1,000 m. 1 mm of SWE over 1 km² is 1,000 m³.</p>
     <p><b>Climatology.</b> Daily mean, 10th and 90th percentiles, minimum and maximum of the complete seasons 2000–01 to 2025–26. The anomaly is the current volume divided by the mean for the same day.</p>
     <p><b>Limitations.</b> With 9 km cells the relief is heavily smoothed: ridges and high ground, where there is more snow, carry little weight, and ERA5-Land tends to underestimate absolute SWE in the Pyrenees. The values should be read mainly as a relative index (comparing years and zones) rather than an exact volume. Melt is not the same as river flow: part of it infiltrates, evaporates or reaches the rivers weeks later.</p>
-    <p id="m-alta-p" hidden><b>Best estimate (high resolution).</b> With 9 km cells, ERA5-Land gives 85 % less snow depth at the XEMA stations than is measured there. That is why the volume is also computed at 50 m resolution: snow is located with the site's Sentinel-2 mask (latest clear observation of each pixel over the previous 7 days; pixels hidden by clouds take the snow fraction of the same zone, elevation band and aspect) and depth comes from the XEMA automatic stations: the mean of the stations above 2,100 m with snow, which below 1,900 m is reduced by the factor observed at the low stations (≈ 0.4) and varies linearly between 1,900 and 2,200 m. Readings above 4 m, which come from stuck sensors, are discarded, as are depth jumps not justified by precipitation (ERA5-Land at the station). Density follows the alpine snow model of Sturm et al. (2010), by depth and date. It is computed once a week since the 2021–22 season: before that, many station depth readings fail the filter and too few remain. The uncertainty band (80 %) comes from the cross-validation and includes ±15 % for density, which the stations do not measure. The stations are on flat sites between 1,000 and 2,550 m: wind-scoured ridges, drifts and the highest terrain are not represented. Correcting ERA5-Land with elevation was also tried, but in validation it did not beat the station mean.</p>
+    <p id="m-alta-p" hidden><b>Best estimate (high resolution).</b> With 9 km cells, ERA5-Land gives <span id="m-era5-biaix">72</span> % less snow depth at the XEMA stations than is measured there. That is why the volume is also computed at 50 m resolution: snow is located with the site's Sentinel-2 mask (latest clear observation of each pixel over the previous 7 days; pixels hidden by clouds take the snow fraction of the same zone, elevation band and aspect) and depth comes from the XEMA automatic stations: the mean of the stations above 2,100 m with snow, which below 1,900 m is reduced by the factor observed at the low stations (≈ 0.4) and varies linearly between 1,900 and 2,200 m. Readings above 4 m, which come from stuck sensors, are discarded, as are depth jumps not justified by precipitation (ERA5-Land at the station). Density follows the alpine snow model of Sturm et al. (2010), by depth and date. It is computed once a week since the 2021–22 season: before that, many station depth readings fail the filter and too few remain. The uncertainty band (80 %) comes from the cross-validation and includes ±15 % for density, which the stations do not measure. The stations are on flat sites between 1,000 and 2,550 m: wind-scoured ridges, drifts and the highest terrain are not represented. Correcting ERA5-Land with elevation was also tried, but in validation it did not beat the station mean.</p>
     <p id="m-alta-v" hidden></p>
     <p><b>Reservoirs.</b> Daily volume of the reservoirs in Catalonia's internal basins (<a href="https://analisi.transparenciacatalunya.cat/d/gn9e-3qhr" target="_blank" rel="noopener">ACA, open data</a>). Capacities of the Ebro basin reservoirs according to the CHE.</p>
   </div>
@@ -226,6 +226,6 @@
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="hidrologia.js?v=10"></script>
+<script src="hidrologia.js?v=11"></script>
 </body>
 </html>
