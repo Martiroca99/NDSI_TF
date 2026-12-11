@@ -106,7 +106,7 @@
     <div class="targeta">
       <h3>2 · El satèl·lit: el mateix càlcul del web</h3>
       <p><b>Sentinel-2</b>: es mira el píxel de 20 m on hi ha l'estació, amb exactament la mateixa màscara de núvols (Cloud Score+) i la mateixa regla de neu que fan servir les xifres del web. Només compten els dies que el satèl·lit hi veu clar.</p>
-      <p><b>MODIS Terra</b> (500 m, el de la pàgina Clima i tendències): neu si l'NDSI és de 0,4 o més.</p>
+      <p><b>MODIS Terra</b> (500 m, el de la pàgina Clima i tendències): neu si l'NDSI és de 0,4 o més. Al web només serveix de context climàtic (<a href="#s2-modis">per què</a>).</p>
     </div>
     <div class="targeta">
       <h3>3 · Les mètriques</h3>
@@ -128,6 +128,16 @@
     <tbody></tbody>
   </table></div>
   <p class="nota-grafic"><b>Biaix</b>: dies que el satèl·lit diu neu dividit pels dies que n'hi ha. Més d'1 vol dir que en sobreestima; menys d'1, que en subestima. Les files «mateixos dies» comparen Sentinel-2 i MODIS només els dies i estacions que tots dos veuen clar, perquè la comparació sigui justa.</p>
+
+  <h3 id="s2-modis">Per què Sentinel-2 i MODIS no diuen el mateix</h3>
+  <p>Totes les xifres d'avui del web surten de Sentinel-2. MODIS hi surt només com a context climàtic, perquè té una imatge cada dia des del 2000 (la sèrie de <a href="clima.html">Clima i tendències</a>). Amb les estacions, tots dos encerten un percentatge de dies semblant, però no es poden llegir igual:</p>
+  <ul class="v-limits" id="s2-modis-llista">
+    <li><b>No són els mateixos dies.</b> <span id="sm-dies">Calculant…</span></li>
+    <li><b>MODIS es deixa la neu prima i a clapes.</b> <span id="sm-clapes">Calculant…</span> Un píxel de MODIS barreja neu, roca, herba i bosc, i com menys neu hi ha dins el píxel, més baix és el seu NDSI (Salomonson i Appel, 2004): amb el llindar de 0,4, un píxel nevat només en part queda com a «sense neu» (Hall i Riggs, 2007).</li>
+    <li><b>Un píxel de MODIS no cap en una franja d'altitud.</b> <span id="sm-relleu">Calculant…</span></li>
+    <li><b>Cada un es compara amb un «normal» diferent.</b> La portada compara la neu d'avui amb les temporades de Sentinel-2 (des del 2017); Clima i tendències situa la temporada entre les de MODIS (des del 2000). Amb períodes de referència diferents, el «més o menys que l'habitual» d'una pàgina i de l'altra pot no coincidir.</li>
+  </ul>
+  <p class="nota-grafic"><b>En resum:</b> per a la neu d'avui, la cota i les orientacions, Sentinel-2 encerta més i és l'única font prou detallada. MODIS serveix per saber si una temporada és rara comparada amb els últims 25 anys. Càlcul: <a href="https://github.com/Martiroca99/nivomarti/blob/main/qualitat/valida_productes.py" target="_blank" rel="noopener">qualitat/valida_productes.py</a> (apartat 6), amb les parelles de <a href="dades/validacio_parelles.csv" download>validacio_parelles.csv</a> i el relleu de 30 m del web.</p>
 
   <div class="grafics">
     <div class="grafic"><h3>Per altitud de l'estació</h3>
@@ -208,6 +218,8 @@
     <li>Codi: <a href="https://github.com/Martiroca99/nivomarti/blob/main/validacio/valida_neu.py" target="_blank" rel="noopener">validacio/valida_neu.py</a> (tot el procés és reproduïble).</li>
     <li>Gruix de neu: <a href="https://analisi.transparenciacatalunya.cat/d/nzvn-apee" target="_blank" rel="noopener">XEMA, Servei Meteorològic de Catalunya</a> (dades obertes, variable 38).</li>
     <li>Gascoin, S. et al. (2019). Theia Snow collection: high-resolution operational snow cover maps from Sentinel-2 and Landsat-8 data. <i>Earth System Science Data</i>, 11, 493–514. <a href="https://doi.org/10.5194/essd-11-493-2019" target="_blank" rel="noopener">doi:10.5194/essd-11-493-2019</a>. Mètode de validació semblant al Pirineu i els Alps: exactitud del 94 % i kappa de 0,83.</li>
+    <li>Salomonson, V. V. i Appel, I. (2004). Estimating fractional snow cover from MODIS using the normalized difference snow index. <i>Remote Sensing of Environment</i>, 89, 351–360. <a href="https://doi.org/10.1016/j.rse.2003.10.016" target="_blank" rel="noopener">doi:10.1016/j.rse.2003.10.016</a>. Relació entre l'NDSI de MODIS i la fracció del píxel coberta de neu.</li>
+    <li>Hall, D. K. i Riggs, G. A. (2007). Accuracy assessment of the MODIS snow products. <i>Hydrological Processes</i>, 21, 1534–1547. <a href="https://doi.org/10.1002/hyp.6715" target="_blank" rel="noopener">doi:10.1002/hyp.6715</a>. Errors de MODIS concentrats en la neu prima o a clapes i al bosc.</li>
     <li>Gascoin, S. et al. (2015). A snow cover climatology for the Pyrenees from MODIS snow products. <i>Hydrology and Earth System Sciences</i>, 19, 2337–2351. <a href="https://doi.org/10.5194/hess-19-2337-2015" target="_blank" rel="noopener">doi:10.5194/hess-19-2337-2015</a>. Validació de MODIS amb estacions del Pirineu (kappa entre 0,74 i 0,92).</li>
   </ul>
 
@@ -223,6 +235,6 @@
 
 <script src="comu.js?v=16"></script>
 <script src="vendor/chart.umd.js"></script>
-<script src="validacio.js?v=2"></script>
+<script src="validacio.js?v=3"></script>
 </body>
 </html>

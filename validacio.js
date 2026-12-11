@@ -49,13 +49,15 @@
       ['b', 'Sentinel-2 encerta ' + pct(g.exactitud, 0) + ' dels dies'],
       ['span', '(' + num(g.n) + ' parelles amb ' + num(d.n_estacions) + ' estacions, temporades ' + d.temporades[0] + ' a ' + d.temporades[d.temporades.length - 1] + ').'],
       ['span', 'Kappa ' + num(g.kappa, 2) + ':'], ['span', qualif], ['span', biaix],
-      ['span', 'MODIS, amb píxels de 500 m, encerta ' + pct(m.exactitud, 0) + ' dels dies (kappa ' + num(m.kappa, 2) + ').']
+      ['span', d.comuns && d.comuns.n ? 'Els mateixos dies, MODIS (píxels de 500 m) encerta ' + pct(d.comuns.modis.exactitud, 0) + ' i Sentinel-2, ' + pct(d.comuns.s2.exactitud, 0) + '.' :
+        'MODIS, amb píxels de 500 m, encerta ' + pct(m.exactitud, 0) + ' dels dies (kappa ' + num(m.kappa, 2) + ').'],
+      ['a', 'Per què no diuen el mateix →']
     ];
     var v = $('v-veredicte'); v.textContent = '';
     peces.forEach(function (p, i) {
       if (!p[1]) { return; }
       if (i) { v.appendChild(document.createTextNode(' ')); }
-      var el = document.createElement(p[0]); el.textContent = p[1]; v.appendChild(el);
+      var el = document.createElement(p[0]); el.textContent = p[1]; if (p[0] === 'a') { el.href = '#s2-modis'; } v.appendChild(el);
     });
   }
 
@@ -139,6 +141,15 @@
       plugins: { tooltip: { callbacks: { afterBody: function (it) { var k = t[it[0].dataIndex]; return 'Parelles Sentinel-2: ' + num(d.s2.per_temporada[k].n); } } } } }) });
   }
 
+  // Per què Sentinel-2 i MODIS no diuen el mateix (1): mateixos dies (validacio.json)
+  function s2ModisDies(d) {
+    var c = d.comuns, a = c && c.acord_s2_modis;
+    if (!c || !c.n) { return; }
+    $('sm-dies').textContent = 'MODIS passa cada dia i Sentinel-2 cada 5, per això MODIS té ' + num(d.modis.global.n) + ' parelles i Sentinel-2, ' + num(d.s2.global.n) +
+      '. Comparant només els ' + num(c.n) + ' dies i estacions que tots dos veuen clar, Sentinel-2 encerta el ' + pct(c.s2.exactitud) + ' (kappa ' + num(c.s2.kappa, 2) +
+      ') i MODIS, el ' + pct(c.modis.exactitud) + ' (kappa ' + num(c.modis.kappa, 2) + '). Entre ells coincideixen el ' + pct(a.exactitud, 0) + ' dels dies.';
+  }
+
   function nuvols(d) {
     var v = d.s2.visibilitat, vm = d.modis.visibilitat;
     var frases = [
@@ -201,6 +212,7 @@
   function tot() {
     if (!dades) { return; }
     resum(dades);
+    s2ModisDies(dades);
     matriu('m-s2', 'Sentinel-2', dades.s2.global);
     matriu('m-modis', 'MODIS Terra', dades.modis.global);
     taulaMetriques(dades);
@@ -227,7 +239,31 @@
 
   // ---------- altres productes (dades/validacio_productes.json, qualitat/valida_productes.py)
   var BETA = '<a class="beta" href="com-funciona.html#estat-validacio" title="Estimació encara no validada. Mira l\'estat de validació de cada dada.">BETA</a>';
+  // Per què Sentinel-2 i MODIS no diuen el mateix (2 i 3): gruix, desacords i relleu (validacio_productes.json)
+  function s2ModisProductes(p) {
+    var x = p.s2_modis;
+    if (!x) { $('sm-clapes').textContent = ''; $('sm-relleu').textContent = ''; return; }
+    var g = x.per_gruix || [], prim = g[0], gros = g[g.length - 1], mc = x.mcnemar, q = (x.nomes_s2 || {}).ndsi_modis_quartils;
+    var f = [];
+    if (prim && gros) {
+      f.push('Els mateixos dies, amb menys de ' + prim.a_cm + ' cm de neu a l\'estació, Sentinel-2 la veu el ' + pct(prim.deteccio_s2, 0) + ' dels dies i MODIS, el ' + pct(prim.deteccio_modis, 0) +
+        '; amb més de ' + gros.de_cm + ' cm, el ' + pct(gros.deteccio_s2, 0) + ' i el ' + pct(gros.deteccio_modis, 0) + '.');
+    }
+    if (mc) {
+      f.push('Quan no coincideixen, gairebé sempre és Sentinel-2 qui veu neu (' + num(x.nomes_s2.n) + ' de ' + num(x.nomes_s2.n + x.nomes_modis.n) + ' dies), i l\'estació dona la raó a Sentinel-2 ' +
+        num(mc.s2_encerta) + ' vegades i a MODIS, ' + num(mc.modis_encerta) + (mc.p < 0.05 ? ', una diferència estadísticament significativa (prova de McNemar).' : '.'));
+    }
+    if (q) { f.push('Aquests dies, l\'NDSI de MODIS és intermedi (la meitat dels dies, entre ' + num(q[0], 2) + ' i ' + num(q[2], 2) + ').'); }
+    // Una frase per element: el traductor del navegador només fa servir textos curts
+    var cl = $('sm-clapes'); cl.textContent = '';
+    f.forEach(function (t, i) { if (i) { cl.appendChild(document.createTextNode(' ')); } var e = document.createElement('span'); e.textContent = t; cl.appendChild(e); });
+    var r = x.desnivell_pixel_modis;
+    $('sm-relleu').textContent = r ? 'Un píxel de MODIS fa 500 × 500 m (25 ha). A l\'alta muntanya de l\'àrea d\'estudi (per sobre de ' + num(r.alt_min) + ' m), dins d\'un quadrat d\'aquesta mida hi ha ' +
+      num(r.mediana_m) + ' m de desnivell (mediana de ' + num(r.n_cel_les) + ' quadrats), i en el ' + pct(r.mes_de_100m, 0) + ' dels quadrats, més de 100 m. Per això la cota de neu per franges de 100 m i per orientació només es pot calcular amb Sentinel-2 (píxel de 20 m).' : '';
+  }
+
   function productes(p) {
+    s2ModisProductes(p);
     var f = [], ce = p.cota_estacions || {}, fi = ce.fiable, rb = ce.r2_baix, ini = ce.inici_20;
     var fu = p.fusio || {}, fm = fu.metode, fc = fu.creuada, ri = p.regla_isoterma, cp = p.cota_prevista, hab = (p.habitual || {})["Tota l'àrea"], er = p.erhin;
     function fila(prod, res, prova, conc, beta) {

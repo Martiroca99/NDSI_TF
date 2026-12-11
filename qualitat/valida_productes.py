@@ -27,6 +27,11 @@ Què comprova (cada bloc diu les dades que fa servir i el criteri, perquè es pu
    butlletins climàtics (terciles), en lloc de llindars fixos del 85 % i el 115 %.
 5. Superfície: soroll entre imatges seguides sense nevada ni fusió apreciable, per saber quin
    canvi de km² és real (llindar de «setmana estable» de la crònica).
+6. Per què Sentinel-2 i MODIS no diuen el mateix (validacio.html#s2-modis): a partir de les parelles
+   de dades/validacio_parelles.csv, els dies i estacions que tots dos veuen clar: detecció de cada
+   satèl·lit segons el gruix mesurat, i NDSI de MODIS els dies que Sentinel-2 veu neu i MODIS no.
+   I el desnivell que hi ha dins d'una cel·la de 500 m (la mida d'un píxel de MODIS) a l'alta muntanya
+   de l'àrea d'estudi (mitjana ≥ 1.500 m), amb el relleu de 30 m del web (dades/relleu).
 """
 import datetime as dt
 import json
@@ -40,7 +45,7 @@ ZT = "Tota l'àrea"
 LLINDAR_CM = 2          # com a la validació de la detecció (validacio.json)
 LLINDAR_FRANJA = 50     # com a scripts/fusio.py
 MARGE_REGLA = 300       # el que fan servir muntanya-seccions.js i scripts/avisos.py
-VERSIO = 1
+VERSIO = 2
 
 
 def llegeix(*p):
@@ -476,6 +481,101 @@ def soroll_superficie():
             'p90_km2': round(s[int(0.9 * (len(s) - 1))])}
 
 
+# ---------- 6. Sentinel-2 i MODIS: mateixos dies, gruix i desnivell dins d'un píxel de 500 m
+FRANGES_GRUIX = [(2, 10), (10, 30), (30, 60), (60, None)]
+
+
+def quartils(v):
+    v = sorted(v)
+    q = lambda f: v[min(len(v) - 1, int(round(f * (len(v) - 1))))]
+    return [round(q(.25), 2), round(q(.5), 2), round(q(.75), 2)]
+
+
+def desnivell_pixel_modis(mida_m=500, alt_min=1500):
+    """Desnivell (màx. − mín.) dins de cel·les de ~500 m de costat, només les que són senceres dins les zones
+    i amb altitud mitjana ≥ alt_min. Relleu Copernicus GLO-30 (dades/relleu, altitud = R*256 + G)."""
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        return None
+    idx = llegeix('relleu', 'index.json')
+    W, H, P = idx['ample'], idx['alt'], idx['peca']
+    fila = [None] * H
+    for p in idx['peces']:
+        r, c = map(int, p.split('_'))
+        im = Image.open(D('relleu', 'r_%s.webp' % p)).convert('RGB')
+        w, h = im.size
+        px = im.load()
+        for y in range(h):
+            if fila[r * P + y] is None:
+                fila[r * P + y] = [None] * W
+            f = fila[r * P + y]
+            for x in range(w):
+                R, G, _ = px[x, y]
+                f[c * P + x] = R * 256 + G
+    zones = llegeix('zones.geojson')
+    mask = Image.new('L', (W, H), 0)
+    dib = ImageDraw.Draw(mask)
+    for f in zones['features']:
+        g = f['geometry']
+        for poli in (g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]):
+            dib.polygon([((x - idx['oest']) / idx['pas_lon'], (idx['nord'] - y) / idx['pas_lat']) for x, y, *_ in poli[0]], fill=1)
+    mk = mask.load()
+    m_lat = 111320 * idx['pas_lat']
+    ry = round(mida_m / m_lat)
+    rx = round(mida_m / (m_lat * math.cos(math.radians(idx['nord'] - idx['pas_lat'] * H / 2))))
+    rangs = []
+    for i in range(0, H - ry, ry):
+        for j in range(0, W - rx, rx):
+            if not all(mk[j + a, i + b] for a in (0, rx - 1) for b in (0, ry - 1)):
+                continue
+            v = [fila[i + b][j + a] for b in range(ry) for a in range(rx)]
+            if None in v or not all(mk[j + a, i + b] for b in range(0, ry, 3) for a in range(0, rx, 3)):
+                continue
+            if sum(v) / len(v) < alt_min:
+                continue
+            rangs.append(max(v) - min(v))
+    if not rangs:
+        return None
+    rangs.sort()
+    return {'n_cel_les': len(rangs), 'mida_m': mida_m, 'alt_min': alt_min, 'mediana_m': round(st.median(rangs)),
+            'p25_m': rangs[len(rangs) // 4], 'p75_m': rangs[3 * len(rangs) // 4],
+            'mes_de_100m': round(sum(r > 100 for r in rangs) / len(rangs), 3)}
+
+
+def s2_modis():
+    import csv
+    s2, md = {}, {}
+    with open(D('validacio_parelles.csv'), encoding='utf-8') as fh:
+        for r in csv.DictReader(fh):
+            if r['satel_lit_clar'] != '1' or r['neu_terreny'] == '':
+                continue
+            (s2 if r['sensor'] == 'Sentinel-2' else md)[(r['codi_estacio'], r['data'])] = r
+    comuns = [k for k in s2 if k in md]
+    if not comuns:
+        return None
+    gruix = []
+    for lo, hi in FRANGES_GRUIX:
+        ks = [k for k in comuns if s2[k]['neu_terreny'] == '1' and float(s2[k]['gruix_cm']) >= lo and (hi is None or float(s2[k]['gruix_cm']) < hi)]
+        if ks:
+            gruix.append({'de_cm': lo, 'a_cm': hi, 'n': len(ks),
+                          'deteccio_s2': round(sum(s2[k]['satel_lit_neu'] == '1' for k in ks) / len(ks), 3),
+                          'deteccio_modis': round(sum(md[k]['satel_lit_neu'] == '1' for k in ks) / len(ks), 3)})
+    nomes_s2 = [k for k in comuns if s2[k]['satel_lit_neu'] == '1' and md[k]['satel_lit_neu'] == '0']
+    nomes_m = [k for k in comuns if s2[k]['satel_lit_neu'] == '0' and md[k]['satel_lit_neu'] == '1']
+    ndsi = [float(md[k]['ndsi']) for k in nomes_s2 if md[k]['ndsi'] not in ('', None)]
+    # Prova de McNemar (amb correcció de continuïtat) sobre els dies que no coincideixen: qui té raó segons l'estació
+    a = sum(s2[k]['neu_terreny'] == '1' for k in nomes_s2) + sum(s2[k]['neu_terreny'] == '0' for k in nomes_m)
+    b = len(nomes_s2) + len(nomes_m) - a
+    chi2 = (abs(a - b) - 1) ** 2 / (a + b) if a + b else 0
+    mcnemar = {'s2_encerta': a, 'modis_encerta': b, 'chi2': round(chi2, 1), 'p': float('%.2g' % math.erfc(math.sqrt(chi2 / 2)))}
+    return {'mcnemar': mcnemar,'n_comuns': len(comuns), 'per_gruix': gruix,
+            'nomes_s2': {'n': len(nomes_s2), 'amb_neu_estacio': sum(s2[k]['neu_terreny'] == '1' for k in nomes_s2),
+                         'ndsi_modis_quartils': quartils(ndsi) if ndsi else None},
+            'nomes_modis': {'n': len(nomes_m), 'amb_neu_estacio': sum(s2[k]['neu_terreny'] == '1' for k in nomes_m)},
+            'desnivell_pixel_modis': desnivell_pixel_modis()}
+
+
 def main():
     est, gruix = estacions_i_gruix()
     out = {'versio': VERSIO, 'generat': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
@@ -485,7 +585,8 @@ def main():
            'regla_isoterma': valida_regla(),
            'erhin': valida_erhin(),
            'habitual': dispersio_habitual(),
-           'soroll_superficie': soroll_superficie()}
+           'soroll_superficie': soroll_superficie(),
+           's2_modis': s2_modis()}
     out['cota_prevista'] = valida_previsio(out['regla_isoterma'].get('casos', []))
     with open(D('validacio_productes.json'), 'w', encoding='utf-8') as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)
