@@ -28,7 +28,7 @@ URL = 'https://martiroca99.github.io/nivomarti/'
 TOT = "Tota l'àrea"
 VISIBLE_MIN = 90      # % visible perquè una imatge Sentinel-2 compti (les ennuvolades enganyen)
 DIES_MIN = 5          # la imatge de comparació ha de ser com a mínim 5 dies més antiga
-CANVI = 50            # km²: per sota, la setmana es considera estable
+CANVI = 100           # km²: per sota, la setmana es considera estable (soroll entre imatges: mediana 68, p80 104 km²; dades/validacio_productes.json)
 MIN_NORMAL = 5        # % nevat habitual mínim per comparar amb l'habitual (a la tardor és massa soroll)
 
 MESOS = {
