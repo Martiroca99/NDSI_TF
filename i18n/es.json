@@ -1877,5 +1877,7 @@
  "Els llindars del web, 85 % i 115 %, hi són a prop.": "Los umbrales de la web, 85 % y 115 %, están cerca.",
  "62 parelles amb R² inferior a 0,7: quan l'estació no coincideix, és a 882 m de la cota, davant de 175 m quan l'ajust és bo.": "62 pares con R² inferior a 0,7: cuando la estación no coincide, está a 882 m de la cota, frente a 175 m cuando el ajuste es bueno.",
  "Entre imatges seguides sense nevada ni fusió, la superfície varia 68 km² de mediana i 104 km² al percentil 80 (18 parelles): un canvi més petit pot ser soroll": "Entre imágenes seguidas sin nevada ni fusión, la superficie varía 68 km² de mediana y 104 km² en el percentil 80 (18 pares): un cambio menor puede ser ruido",
- "Canvi &lt; 100 km²": "Cambio &lt; 100 km²"
+ "Canvi &lt; 100 km²": "Cambio &lt; 100 km²",
+ "▶ Carrega el visor interactiu": "▶ Carga el visor interactivo",
+ "Explora qualsevol dia amb imatge Sentinel-2 des del 2015. Es calcula en directe a Google Earth Engine i pot trigar uns segons.": "Explora cualquier día con imagen Sentinel-2 desde 2015. Se calcula en directo en Google Earth Engine y puede tardar unos segundos."
 }
