@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=92cbc1ec"></script>
+  <script src="i18n/en.js?v=c62fa99e"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Validation · Snow in Numbers</title>
@@ -33,7 +33,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Snow in Numbers">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="estil.css?v=37">
+  <link rel="stylesheet" href="estil.css?v=38">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/validacio.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/validacio.html">
@@ -187,11 +187,19 @@
     <li>Stations with a representative sensor and surroundings (Bonaigua, Certascan, Sasseuva, Port del Comte, Lac Redon) have kappas between 0.76 and 0.90.</li>
   </ul>
 
+  <h2 id="productes">Other products on the site</h2>
+  <p>With the same stations and the data the site already stores (without reprocessing images), we also check the figures derived from the snow map. Those that do not come out well enough remain marked <a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a>.</p>
+  <div class="taula-wrap"><table class="taula taula-estat" id="t-productes">
+    <thead><tr><th>Product</th><th>Result</th><th>Test</th><th>What we conclude</th></tr></thead>
+    <tbody><tr><td colspan="4" class="carregant">Loading…</td></tr></tbody>
+  </table></div>
+  <p class="nota-grafic">Calculation: <a href="https://github.com/Martiroca99/nivomarti/blob/main/qualitat/valida_productes.py" target="_blank" rel="noopener">qualitat/valida_productes.py</a> · data: <a href="dades/validacio_productes.json">validacio_productes.json</a>. Recalculated on the 2nd of each month.</p>
+
   <h2 id="limitacions">Limitations</h2>
   <ul class="v-limits">
     <li><b>A point versus a pixel.</b> The sensor measures snow over a few square metres; Sentinel-2 sees 400 m² and MODIS 25 hectares. Around a station snow can vary a lot because of wind, terrain or sun. Some "errors" are real differences between the point and the pixel.</li>
     <li><b>Stations are not just anywhere.</b> They sit on flat, open sites, most between 2,100 and 2,550 m. There are almost none in forest, on steep slopes or above 2,600 m, terrain where detection is harder (forest) or where there is more snow (summits). The results cannot be directly extrapolated to that terrain.</li>
-    <li><b>Snow presence is validated, not the derived figures.</b> The website snow-covered area and snow line come from adding up millions of pixels; here we check the basic building block, whether each pixel is correctly classified. Errors in isolated pixels tend to cancel out in the sums, but a systematic bias does not.</li>
+    <li><b>What is validated is mainly the presence of snow.</b> The site's snow-covered area and snow line come from adding up millions of pixels; here we check the basic piece, whether each pixel is correctly classified (the snow line and the melt dates are checked separately, under <a href="en/validacio.html#productes">Other products</a>). Errors of isolated pixels tend to cancel out in the sums, but a systematic bias does not.</li>
     <li><b>Clear days only.</b> When the satellite sees clouds no comparison is possible. If the cloud mask lets a cloud through as snow, or hides snow as cloud, this is only partly visible (see the clouds section).</li>
     <li><b>The sensor can be wrong too.</b> Ultrasonic depth has 1-2 cm of noise and sometimes gives wrong readings (tall grass, falling snow, rime). Impossible values and windows with jumps of more than 40 cm are discarded, but the XEMA data used are the open published data, not all reviewed.</li>
     <li><b>Few stations.</b> With fewer than 20 stations, a single faulty one can shift the results. That is why they are also shown station by station.</li>
@@ -219,6 +227,6 @@
 
 <script src="comu.js?v=16"></script>
 <script src="vendor/chart.umd.js"></script>
-<script src="validacio.js?v=1"></script>
+<script src="validacio.js?v=2"></script>
 </body>
 </html>

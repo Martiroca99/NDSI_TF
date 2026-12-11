@@ -1,0 +1,3084 @@
+{
+ "versio": 1,
+ "generat": "2026-12-10T22:28Z",
+ "estacions": {
+  "CU": {
+   "nom": "Vielha",
+   "alt": 1002,
+   "zona": "Aran - Franja Nord de la Pallaresa"
+  },
+  "DG": {
+   "nom": "Núria (1.971 m)",
+   "alt": 1971,
+   "zona": "Ter - Freser"
+  },
+  "DP": {
+   "nom": "Das - Aeròdrom",
+   "alt": 1096,
+   "zona": null
+  },
+  "VS": {
+   "nom": "Lac Redon (2.245 m)",
+   "alt": 2245,
+   "zona": "Aran - Franja Nord de la Pallaresa"
+  },
+  "Z1": {
+   "nom": "Bonaigua (2.262 m)",
+   "alt": 2262,
+   "zona": "Aran - Franja Nord de la Pallaresa"
+  },
+  "Z2": {
+   "nom": "Boí (2.537 m)",
+   "alt": 2537,
+   "zona": "Ribagorçana - Vall Fosca"
+  },
+  "Z3": {
+   "nom": "Malniu (2.229 m)",
+   "alt": 2229,
+   "zona": "Perafita - Puigpedrós"
+  },
+  "Z5": {
+   "nom": "Certascan (2.398 m)",
+   "alt": 2398,
+   "zona": "Aran - Franja Nord de la Pallaresa"
+  },
+  "Z6": {
+   "nom": "Sasseuva (2.226 m)",
+   "alt": 2226,
+   "zona": "Aran - Franja Nord de la Pallaresa"
+  },
+  "Z7": {
+   "nom": "Espot (2.519 m)",
+   "alt": 2519,
+   "zona": "Pallaresa"
+  },
+  "Z8": {
+   "nom": "el Port del Comte (2.316 m)",
+   "alt": 2316,
+   "zona": "Prepirineu"
+  },
+  "Z9": {
+   "nom": "Cadí Nord (2.145 m) - Prat d'Aguiló",
+   "alt": 2145,
+   "zona": "Vessant Nord del Cadí - Moixeró"
+  },
+  "ZB": {
+   "nom": "Salòria (2.451 m)",
+   "alt": 2451,
+   "zona": "Pallaresa"
+  },
+  "ZC": {
+   "nom": "Ulldeter (2.413 m)",
+   "alt": 2413,
+   "zona": "Ter - Freser"
+  },
+  "CG": {
+   "nom": "Molló - Fabert",
+   "alt": 1405,
+   "zona": null
+  },
+  "YN": {
+   "nom": "Vielha - Elipòrt",
+   "alt": 1029,
+   "zona": "Aran - Franja Nord de la Pallaresa"
+  },
+  "ZE": {
+   "nom": "el Port del Comte (2.288 m)",
+   "alt": 2288,
+   "zona": "Prepirineu"
+  },
+  "YT": {
+   "nom": "Bonabé (1.691 m)",
+   "alt": 1691,
+   "zona": "Aran - Franja Nord de la Pallaresa"
+  }
+ },
+ "fusio": {
+  "estacions": [
+   {
+    "codi": "CU",
+    "nom": "Vielha",
+    "alt": 1002,
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "temporada": 2017,
+    "estacio": 193,
+    "satel_lit": 140,
+    "diferencia": -53
+   },
+   {
+    "codi": "CU",
+    "nom": "Vielha",
+    "alt": 1002,
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "temporada": 2018,
+    "estacio": 188,
+    "satel_lit": 131,
+    "diferencia": -57
+   },
+   {
+    "codi": "DG",
+    "nom": "Núria (1.971 m)",
+    "alt": 1971,
+    "zona": "Ter - Freser",
+    "temporada": 2018,
+    "estacio": 231,
+    "satel_lit": 128,
+    "diferencia": -103
+   },
+   {
+    "codi": "DG",
+    "nom": "Núria (1.971 m)",
+    "alt": 1971,
+    "zona": "Ter - Freser",
+    "temporada": 2019,
+    "estacio": 211,
+    "satel_lit": 138,
+    "diferencia": -73
+   },
+   {
+    "codi": "DG",
+    "nom": "Núria (1.971 m)",
+    "alt": 1971,
+    "zona": "Ter - Freser",
+    "temporada": 2020,
+    "estacio": 223,
+    "satel_lit": 108,
+    "diferencia": -115
+   },
+   {
+    "codi": "DG",
+    "nom": "Núria (1.971 m)",
+    "alt": 1971,
+    "zona": "Ter - Freser",
+    "temporada": 2022,
+    "estacio": 226,
+    "satel_lit": 158,
+    "diferencia": -68
+   },
+   {
+    "codi": "DG",
+    "nom": "Núria (1.971 m)",
+    "alt": 1971,
+    "zona": "Ter - Freser",
+    "temporada": 2023,
+    "estacio": 241,
+    "satel_lit": 167,
+    "diferencia": -74
+   },
+   {
+    "codi": "DG",
+    "nom": "Núria (1.971 m)",
+    "alt": 1971,
+    "zona": "Ter - Freser",
+    "temporada": 2025,
+    "estacio": 198,
+    "satel_lit": 186,
+    "diferencia": -12
+   },
+   {
+    "codi": "VS",
+    "nom": "Lac Redon (2.245 m)",
+    "alt": 2245,
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "temporada": 2021,
+    "estacio": 237,
+    "satel_lit": 225,
+    "diferencia": -12
+   },
+   {
+    "codi": "VS",
+    "nom": "Lac Redon (2.245 m)",
+    "alt": 2245,
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "temporada": 2022,
+    "estacio": 232,
+    "satel_lit": 205,
+    "diferencia": -27
+   },
+   {
+    "codi": "VS",
+    "nom": "Lac Redon (2.245 m)",
+    "alt": 2245,
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "temporada": 2024,
+    "estacio": 215,
+    "satel_lit": 221,
+    "diferencia": 6
+   },
+   {
+    "codi": "VS",
+    "nom": "Lac Redon (2.245 m)",
+    "alt": 2245,
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "temporada": 2025,
+    "estacio": 233,
+    "satel_lit": 228,
+    "diferencia": -5
+   },
+   {
+    "codi": "Z1",
+    "nom": "Bonaigua (2.262 m)",
+    "alt": 2262,
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "temporada": 2021,
+    "estacio": 237,
+    "satel_lit": 225,
+    "diferencia": -12
+   },
+   {
+    "codi": "Z1",
+    "nom": "Bonaigua (2.262 m)",
+    "alt": 2262,
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "temporada": 2022,
+    "estacio": 235,
+    "satel_lit": 205,
+    "diferencia": -30
+   },
+   {
+    "codi": "Z1",
+    "nom": "Bonaigua (2.262 m)",
+    "alt": 2262,
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "temporada": 2024,
+    "estacio": 228,
+    "satel_lit": 221,
+    "diferencia": -7
+   },
+   {
+    "codi": "Z1",
+    "nom": "Bonaigua (2.262 m)",
+    "alt": 2262,
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "temporada": 2025,
+    "estacio": 236,
+    "satel_lit": 228,
+    "diferencia": -8
+   },
+   {
+    "codi": "Z2",
+    "nom": "Boí (2.537 m)",
+    "alt": 2537,
+    "zona": "Ribagorçana - Vall Fosca",
+    "temporada": 2021,
+    "estacio": 227,
+    "satel_lit": 224,
+    "diferencia": -3
+   },
+   {
+    "codi": "Z2",
+    "nom": "Boí (2.537 m)",
+    "alt": 2537,
+    "zona": "Ribagorçana - Vall Fosca",
+    "temporada": 2022,
+    "estacio": 206,
+    "satel_lit": 187,
+    "diferencia": -19
+   },
+   {
+    "codi": "Z2",
+    "nom": "Boí (2.537 m)",
+    "alt": 2537,
+    "zona": "Ribagorçana - Vall Fosca",
+    "temporada": 2025,
+    "estacio": 235,
+    "satel_lit": 231,
+    "diferencia": -4
+   },
+   {
+    "codi": "Z3",
+    "nom": "Malniu (2.229 m)",
+    "alt": 2229,
+    "zona": "Perafita - Puigpedrós",
+    "temporada": 2018,
+    "estacio": 229,
+    "satel_lit": 164,
+    "diferencia": -65
+   },
+   {
+    "codi": "Z3",
+    "nom": "Malniu (2.229 m)",
+    "alt": 2229,
+    "zona": "Perafita - Puigpedrós",
+    "temporada": 2019,
+    "estacio": 187,
+    "satel_lit": 194,
+    "diferencia": 7
+   },
+   {
+    "codi": "Z3",
+    "nom": "Malniu (2.229 m)",
+    "alt": 2229,
+    "zona": "Perafita - Puigpedrós",
+    "temporada": 2020,
+    "estacio": 216,
+    "satel_lit": 172,
+    "diferencia": -44
+   },
+   {
+    "codi": "Z3",
+    "nom": "Malniu (2.229 m)",
+    "alt": 2229,
+    "zona": "Perafita - Puigpedrós",
+    "temporada": 2021,
+    "estacio": 206,
+    "satel_lit": 207,
+    "diferencia": 1
+   },
+   {
+    "codi": "Z3",
+    "nom": "Malniu (2.229 m)",
+    "alt": 2229,
+    "zona": "Perafita - Puigpedrós",
+    "temporada": 2022,
+    "estacio": 162,
+    "satel_lit": 161,
+    "diferencia": -1
+   },
+   {
+    "codi": "Z3",
+    "nom": "Malniu (2.229 m)",
+    "alt": 2229,
+    "zona": "Perafita - Puigpedrós",
+    "temporada": 2023,
+    "estacio": 217,
+    "satel_lit": 187,
+    "diferencia": -30
+   },
+   {
+    "codi": "Z3",
+    "nom": "Malniu (2.229 m)",
+    "alt": 2229,
+    "zona": "Perafita - Puigpedrós",
+    "temporada": 2024,
+    "estacio": 191,
+    "satel_lit": 198,
+    "diferencia": 7
+   },
+   {
+    "codi": "Z3",
+    "nom": "Malniu (2.229 m)",
+    "alt": 2229,
+    "zona": "Perafita - Puigpedrós",
+    "temporada": 2025,
+    "estacio": 195,
+    "satel_lit": 200,
+    "diferencia": 5
+   },
+   {
+    "codi": "Z5",
+    "nom": "Certascan (2.398 m)",
+    "alt": 2398,
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "temporada": 2021,
+    "estacio": 237,
+    "satel_lit": 228,
+    "diferencia": -9
+   },
+   {
+    "codi": "Z5",
+    "nom": "Certascan (2.398 m)",
+    "alt": 2398,
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "temporada": 2022,
+    "estacio": 236,
+    "satel_lit": 207,
+    "diferencia": -29
+   },
+   {
+    "codi": "Z5",
+    "nom": "Certascan (2.398 m)",
+    "alt": 2398,
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "temporada": 2025,
+    "estacio": 238,
+    "satel_lit": 234,
+    "diferencia": -4
+   },
+   {
+    "codi": "Z6",
+    "nom": "Sasseuva (2.226 m)",
+    "alt": 2226,
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "temporada": 2021,
+    "estacio": 237,
+    "satel_lit": 225,
+    "diferencia": -12
+   },
+   {
+    "codi": "Z6",
+    "nom": "Sasseuva (2.226 m)",
+    "alt": 2226,
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "temporada": 2022,
+    "estacio": 238,
+    "satel_lit": 205,
+    "diferencia": -33
+   },
+   {
+    "codi": "Z6",
+    "nom": "Sasseuva (2.226 m)",
+    "alt": 2226,
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "temporada": 2025,
+    "estacio": 231,
+    "satel_lit": 228,
+    "diferencia": -3
+   },
+   {
+    "codi": "Z7",
+    "nom": "Espot (2.519 m)",
+    "alt": 2519,
+    "zona": "Pallaresa",
+    "temporada": 2018,
+    "estacio": 240,
+    "satel_lit": 224,
+    "diferencia": -16
+   },
+   {
+    "codi": "Z7",
+    "nom": "Espot (2.519 m)",
+    "alt": 2519,
+    "zona": "Pallaresa",
+    "temporada": 2020,
+    "estacio": 226,
+    "satel_lit": 182,
+    "diferencia": -44
+   },
+   {
+    "codi": "Z7",
+    "nom": "Espot (2.519 m)",
+    "alt": 2519,
+    "zona": "Pallaresa",
+    "temporada": 2021,
+    "estacio": 237,
+    "satel_lit": 223,
+    "diferencia": -14
+   },
+   {
+    "codi": "Z7",
+    "nom": "Espot (2.519 m)",
+    "alt": 2519,
+    "zona": "Pallaresa",
+    "temporada": 2022,
+    "estacio": 206,
+    "satel_lit": 178,
+    "diferencia": -28
+   },
+   {
+    "codi": "Z7",
+    "nom": "Espot (2.519 m)",
+    "alt": 2519,
+    "zona": "Pallaresa",
+    "temporada": 2025,
+    "estacio": 219,
+    "satel_lit": 221,
+    "diferencia": 2
+   },
+   {
+    "codi": "Z8",
+    "nom": "el Port del Comte (2.316 m)",
+    "alt": 2316,
+    "zona": "Prepirineu",
+    "temporada": 2018,
+    "estacio": 229,
+    "satel_lit": 160,
+    "diferencia": -69
+   },
+   {
+    "codi": "Z8",
+    "nom": "el Port del Comte (2.316 m)",
+    "alt": 2316,
+    "zona": "Prepirineu",
+    "temporada": 2019,
+    "estacio": 211,
+    "satel_lit": 190,
+    "diferencia": -21
+   },
+   {
+    "codi": "Z8",
+    "nom": "el Port del Comte (2.316 m)",
+    "alt": 2316,
+    "zona": "Prepirineu",
+    "temporada": 2020,
+    "estacio": 224,
+    "satel_lit": 161,
+    "diferencia": -63
+   },
+   {
+    "codi": "Z8",
+    "nom": "el Port del Comte (2.316 m)",
+    "alt": 2316,
+    "zona": "Prepirineu",
+    "temporada": 2021,
+    "estacio": 208,
+    "satel_lit": 212,
+    "diferencia": 4
+   },
+   {
+    "codi": "Z8",
+    "nom": "el Port del Comte (2.316 m)",
+    "alt": 2316,
+    "zona": "Prepirineu",
+    "temporada": 2022,
+    "estacio": 172,
+    "satel_lit": 160,
+    "diferencia": -12
+   },
+   {
+    "codi": "Z9",
+    "nom": "Cadí Nord (2.145 m) - Prat d'Aguiló",
+    "alt": 2145,
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "temporada": 2020,
+    "estacio": 224,
+    "satel_lit": 200,
+    "diferencia": -24
+   },
+   {
+    "codi": "Z9",
+    "nom": "Cadí Nord (2.145 m) - Prat d'Aguiló",
+    "alt": 2145,
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "temporada": 2021,
+    "estacio": 219,
+    "satel_lit": 213,
+    "diferencia": -6
+   },
+   {
+    "codi": "Z9",
+    "nom": "Cadí Nord (2.145 m) - Prat d'Aguiló",
+    "alt": 2145,
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "temporada": 2022,
+    "estacio": 214,
+    "satel_lit": 162,
+    "diferencia": -52
+   },
+   {
+    "codi": "Z9",
+    "nom": "Cadí Nord (2.145 m) - Prat d'Aguiló",
+    "alt": 2145,
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "temporada": 2023,
+    "estacio": 221,
+    "satel_lit": 189,
+    "diferencia": -32
+   },
+   {
+    "codi": "Z9",
+    "nom": "Cadí Nord (2.145 m) - Prat d'Aguiló",
+    "alt": 2145,
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "temporada": 2024,
+    "estacio": 227,
+    "satel_lit": 207,
+    "diferencia": -20
+   },
+   {
+    "codi": "Z9",
+    "nom": "Cadí Nord (2.145 m) - Prat d'Aguiló",
+    "alt": 2145,
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "temporada": 2025,
+    "estacio": 232,
+    "satel_lit": 202,
+    "diferencia": -30
+   },
+   {
+    "codi": "ZB",
+    "nom": "Salòria (2.451 m)",
+    "alt": 2451,
+    "zona": "Pallaresa",
+    "temporada": 2018,
+    "estacio": 237,
+    "satel_lit": 222,
+    "diferencia": -15
+   },
+   {
+    "codi": "ZB",
+    "nom": "Salòria (2.451 m)",
+    "alt": 2451,
+    "zona": "Pallaresa",
+    "temporada": 2020,
+    "estacio": 226,
+    "satel_lit": 182,
+    "diferencia": -44
+   },
+   {
+    "codi": "ZB",
+    "nom": "Salòria (2.451 m)",
+    "alt": 2451,
+    "zona": "Pallaresa",
+    "temporada": 2021,
+    "estacio": 237,
+    "satel_lit": 221,
+    "diferencia": -16
+   },
+   {
+    "codi": "ZB",
+    "nom": "Salòria (2.451 m)",
+    "alt": 2451,
+    "zona": "Pallaresa",
+    "temporada": 2022,
+    "estacio": 225,
+    "satel_lit": 174,
+    "diferencia": -51
+   },
+   {
+    "codi": "ZB",
+    "nom": "Salòria (2.451 m)",
+    "alt": 2451,
+    "zona": "Pallaresa",
+    "temporada": 2024,
+    "estacio": 225,
+    "satel_lit": 226,
+    "diferencia": 1
+   },
+   {
+    "codi": "ZB",
+    "nom": "Salòria (2.451 m)",
+    "alt": 2451,
+    "zona": "Pallaresa",
+    "temporada": 2025,
+    "estacio": 217,
+    "satel_lit": 218,
+    "diferencia": 1
+   },
+   {
+    "codi": "ZC",
+    "nom": "Ulldeter (2.413 m)",
+    "alt": 2413,
+    "zona": "Ter - Freser",
+    "temporada": 2018,
+    "estacio": 239,
+    "satel_lit": 217,
+    "diferencia": -22
+   },
+   {
+    "codi": "ZC",
+    "nom": "Ulldeter (2.413 m)",
+    "alt": 2413,
+    "zona": "Ter - Freser",
+    "temporada": 2020,
+    "estacio": 223,
+    "satel_lit": 176,
+    "diferencia": -47
+   },
+   {
+    "codi": "ZC",
+    "nom": "Ulldeter (2.413 m)",
+    "alt": 2413,
+    "zona": "Ter - Freser",
+    "temporada": 2021,
+    "estacio": 218,
+    "satel_lit": 216,
+    "diferencia": -2
+   },
+   {
+    "codi": "ZC",
+    "nom": "Ulldeter (2.413 m)",
+    "alt": 2413,
+    "zona": "Ter - Freser",
+    "temporada": 2022,
+    "estacio": 227,
+    "satel_lit": 161,
+    "diferencia": -66
+   },
+   {
+    "codi": "ZC",
+    "nom": "Ulldeter (2.413 m)",
+    "alt": 2413,
+    "zona": "Ter - Freser",
+    "temporada": 2024,
+    "estacio": 230,
+    "satel_lit": 221,
+    "diferencia": -9
+   },
+   {
+    "codi": "ZC",
+    "nom": "Ulldeter (2.413 m)",
+    "alt": 2413,
+    "zona": "Ter - Freser",
+    "temporada": 2025,
+    "estacio": 209,
+    "satel_lit": 215,
+    "diferencia": 6
+   },
+   {
+    "codi": "YN",
+    "nom": "Vielha - Elipòrt",
+    "alt": 1029,
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "temporada": 2022,
+    "estacio": 214,
+    "satel_lit": 148,
+    "diferencia": -66
+   },
+   {
+    "codi": "YN",
+    "nom": "Vielha - Elipòrt",
+    "alt": 1029,
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "temporada": 2025,
+    "estacio": 191,
+    "satel_lit": 104,
+    "diferencia": -87
+   },
+   {
+    "codi": "ZE",
+    "nom": "el Port del Comte (2.288 m)",
+    "alt": 2288,
+    "zona": "Prepirineu",
+    "temporada": 2023,
+    "estacio": 218,
+    "satel_lit": 187,
+    "diferencia": -31
+   },
+   {
+    "codi": "ZE",
+    "nom": "el Port del Comte (2.288 m)",
+    "alt": 2288,
+    "zona": "Prepirineu",
+    "temporada": 2024,
+    "estacio": 218,
+    "satel_lit": 204,
+    "diferencia": -14
+   },
+   {
+    "codi": "ZE",
+    "nom": "el Port del Comte (2.288 m)",
+    "alt": 2288,
+    "zona": "Prepirineu",
+    "temporada": 2025,
+    "estacio": 230,
+    "satel_lit": 198,
+    "diferencia": -32
+   },
+   {
+    "codi": "YT",
+    "nom": "Bonabé (1.691 m)",
+    "alt": 1691,
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "temporada": 2025,
+    "estacio": 204,
+    "satel_lit": 187,
+    "diferencia": -17
+   }
+  ],
+  "creuada": {
+   "n": 3682,
+   "biaix": -3.8,
+   "mediana": 1.0,
+   "eam": 20.3,
+   "eqm": 25.1,
+   "p10": -39.0,
+   "p25": -22,
+   "p75": 14,
+   "p90": 25.5,
+   "dins_p20_p80": 45
+  },
+  "metode": {
+   "n": 67,
+   "biaix": -27.2,
+   "mediana": -19,
+   "eam": 28.4,
+   "eqm": 39.0,
+   "p10": -66,
+   "p25": -44,
+   "p75": -5,
+   "p90": 1
+  }
+ },
+ "cota_estacions": {
+  "fiable": {
+   "n": 1918,
+   "encert": 86.0,
+   "mal_classificades_mediana_m": 175,
+   "neu_50pct_m": -255,
+   "transicio_25_75_m": 549
+  },
+  "r2_baix": {
+   "n": 62,
+   "encert": 91.9,
+   "mal_classificades_mediana_m": 882,
+   "neu_50pct_m": 610,
+   "transicio_25_75_m": 1208
+  },
+  "inici_20": {
+   "n": 396,
+   "encert": 81.6,
+   "mal_classificades_mediana_m": 151,
+   "neu_50pct_m": 90,
+   "transicio_25_75_m": 527
+  },
+  "nota": "d = altitud de l'estació − cota de la seva zona. neu_50pct_m: valor de d on la meitat de les estacions tenen neu (negatiu: les estacions tenen neu per sota de la cota del satèl·lit)."
+ },
+ "regla_isoterma": {
+  "n": 150,
+  "biaix": -118.9,
+  "mediana": -85.0,
+  "eam": 355.7,
+  "eqm": 468.3,
+  "p10": -709.0,
+  "p25": -384.3,
+  "p75": 153.6,
+  "p90": 436.0,
+  "regla_m": 300,
+  "per_dies": {
+   "1": {
+    "n": 97,
+    "biaix": -88.1,
+    "mediana": -58.5,
+    "eam": 353.0,
+    "eqm": 470.3,
+    "p10": -696.0,
+    "p25": -372.4,
+    "p75": 153.6,
+    "p90": 443.0
+   },
+   "2": {
+    "n": 33,
+    "biaix": -148.8,
+    "mediana": -126.4,
+    "eam": 346.1,
+    "eqm": 434.4,
+    "p10": -649.0,
+    "p25": -376.3,
+    "p75": 131.4,
+    "p90": 402.3
+   },
+   "3": {
+    "n": 20,
+    "biaix": -219.3,
+    "mediana": -158.0,
+    "eam": 384.4,
+    "eqm": 510.4,
+    "p10": -1030.0,
+    "p25": -395.0,
+    "p75": 186.0,
+    "p90": 283.0
+   }
+  },
+  "casos": [
+   {
+    "data": "2018-01-01",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1325,
+    "isoterma": 1511,
+    "dies": 3,
+    "dies_neu": [
+     3
+    ]
+   },
+   {
+    "data": "2018-01-01",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1700,
+    "isoterma": 1511,
+    "dies": 3,
+    "dies_neu": [
+     3
+    ]
+   },
+   {
+    "data": "2018-01-11",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1575,
+    "isoterma": 1218,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2018-01-11",
+    "zona": "Pallaresa",
+    "cota": 1330,
+    "isoterma": 1218,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2018-03-02",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1185,
+    "isoterma": 1090,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2018-03-02",
+    "zona": "Pallaresa",
+    "cota": 1545,
+    "isoterma": 1052,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2018-03-02",
+    "zona": "Perafita - Puigpedrós",
+    "cota": 1585,
+    "isoterma": 941,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2018-03-02",
+    "zona": "Prepirineu",
+    "cota": 1525,
+    "isoterma": 744,
+    "dies": 2,
+    "dies_neu": [
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2018-03-07",
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "cota": 1565,
+    "isoterma": 1629,
+    "dies": 2,
+    "dies_neu": [
+     2
+    ]
+   },
+   {
+    "data": "2018-03-22",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1190,
+    "isoterma": 1188,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2018-11-27",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1470,
+    "isoterma": 1619,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2018-11-27",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1895,
+    "isoterma": 1620,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2018-11-27",
+    "zona": "Pallaresa",
+    "cota": 2005,
+    "isoterma": 1617,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2018-12-17",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1435,
+    "isoterma": 1916,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     3
+    ]
+   },
+   {
+    "data": "2018-12-17",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1935,
+    "isoterma": 1959,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     3
+    ]
+   },
+   {
+    "data": "2018-12-17",
+    "zona": "Pallaresa",
+    "cota": 1945,
+    "isoterma": 1957,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     3
+    ]
+   },
+   {
+    "data": "2018-12-17",
+    "zona": "Perafita - Puigpedrós",
+    "cota": 2085,
+    "isoterma": 1978,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     3
+    ]
+   },
+   {
+    "data": "2019-01-11",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1360,
+    "isoterma": 1302,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2019-01-11",
+    "zona": "Pallaresa",
+    "cota": 2050,
+    "isoterma": 1295,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2019-01-26",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1355,
+    "isoterma": 826,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2019-01-26",
+    "zona": "Pallaresa",
+    "cota": 1070,
+    "isoterma": 847,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2019-01-26",
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "cota": 1950,
+    "isoterma": 731,
+    "dies": 2,
+    "dies_neu": [
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2019-01-26",
+    "zona": "Ter - Freser",
+    "cota": 1959,
+    "isoterma": 723,
+    "dies": 3,
+    "dies_neu": [
+     3
+    ]
+   },
+   {
+    "data": "2019-01-31",
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "cota": 1275,
+    "isoterma": 1056,
+    "dies": 2,
+    "dies_neu": [
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2019-01-31",
+    "zona": "Ter - Freser",
+    "cota": 1407,
+    "isoterma": 1058,
+    "dies": 2,
+    "dies_neu": [
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2019-01-31",
+    "zona": "Prepirineu",
+    "cota": 1690,
+    "isoterma": 1055,
+    "dies": 2,
+    "dies_neu": [
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2019-03-07",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1890,
+    "isoterma": 2235,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2019-11-17",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1000,
+    "isoterma": 1313,
+    "dies": 3,
+    "dies_neu": [
+     3
+    ]
+   },
+   {
+    "data": "2019-11-17",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1030,
+    "isoterma": 1313,
+    "dies": 3,
+    "dies_neu": [
+     3
+    ]
+   },
+   {
+    "data": "2019-11-17",
+    "zona": "Pallaresa",
+    "cota": 1395,
+    "isoterma": 1313,
+    "dies": 3,
+    "dies_neu": [
+     3
+    ]
+   },
+   {
+    "data": "2019-11-17",
+    "zona": "Perafita - Puigpedrós",
+    "cota": 1650,
+    "isoterma": 1313,
+    "dies": 3,
+    "dies_neu": [
+     3
+    ]
+   },
+   {
+    "data": "2019-11-17",
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "cota": 1585,
+    "isoterma": 1313,
+    "dies": 3,
+    "dies_neu": [
+     3
+    ]
+   },
+   {
+    "data": "2019-11-17",
+    "zona": "Ter - Freser",
+    "cota": 1708,
+    "isoterma": 1313,
+    "dies": 3,
+    "dies_neu": [
+     3
+    ]
+   },
+   {
+    "data": "2019-11-17",
+    "zona": "Prepirineu",
+    "cota": 1806,
+    "isoterma": 1313,
+    "dies": 3,
+    "dies_neu": [
+     3
+    ]
+   },
+   {
+    "data": "2019-12-07",
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "cota": 1785,
+    "isoterma": 2151,
+    "dies": 3,
+    "dies_neu": [
+     3
+    ]
+   },
+   {
+    "data": "2019-12-07",
+    "zona": "Ter - Freser",
+    "cota": 1925,
+    "isoterma": 2151,
+    "dies": 3,
+    "dies_neu": [
+     3
+    ]
+   },
+   {
+    "data": "2019-12-22",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1545,
+    "isoterma": 2295,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2019-12-22",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1700,
+    "isoterma": 2300,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2019-12-22",
+    "zona": "Pallaresa",
+    "cota": 1720,
+    "isoterma": 2295,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2019-12-22",
+    "zona": "Perafita - Puigpedrós",
+    "cota": 1735,
+    "isoterma": 2290,
+    "dies": 2,
+    "dies_neu": [
+     2
+    ]
+   },
+   {
+    "data": "2020-01-11",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1515,
+    "isoterma": 1668,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2020-03-11",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1695,
+    "isoterma": 1827,
+    "dies": 2,
+    "dies_neu": [
+     2
+    ]
+   },
+   {
+    "data": "2020-03-11",
+    "zona": "Pallaresa",
+    "cota": 2009,
+    "isoterma": 1827,
+    "dies": 2,
+    "dies_neu": [
+     2
+    ]
+   },
+   {
+    "data": "2020-12-11",
+    "zona": "Perafita - Puigpedrós",
+    "cota": 1370,
+    "isoterma": 1449,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     3
+    ]
+   },
+   {
+    "data": "2020-12-26",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1000,
+    "isoterma": 1154,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2020-12-26",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1710,
+    "isoterma": 1014,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2020-12-26",
+    "zona": "Pallaresa",
+    "cota": 1580,
+    "isoterma": 1014,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2020-12-26",
+    "zona": "Perafita - Puigpedrós",
+    "cota": 1776,
+    "isoterma": 1014,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2020-12-31",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1440,
+    "isoterma": 1208,
+    "dies": 3,
+    "dies_neu": [
+     3
+    ]
+   },
+   {
+    "data": "2020-12-31",
+    "zona": "Pallaresa",
+    "cota": 1335,
+    "isoterma": 1208,
+    "dies": 3,
+    "dies_neu": [
+     3
+    ]
+   },
+   {
+    "data": "2021-03-21",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1435,
+    "isoterma": 1309,
+    "dies": 2,
+    "dies_neu": [
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2021-11-26",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1626,
+    "isoterma": 1725,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2021-12-06",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1190,
+    "isoterma": 1224,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2021-12-06",
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "cota": 1150,
+    "isoterma": 1104,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2021-12-11",
+    "zona": "Ter - Freser",
+    "cota": 1355,
+    "isoterma": 1464,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2022-04-05",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1570,
+    "isoterma": 1000,
+    "dies": 3,
+    "dies_neu": [
+     3
+    ]
+   },
+   {
+    "data": "2022-04-05",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 2065,
+    "isoterma": 1000,
+    "dies": 3,
+    "dies_neu": [
+     3
+    ]
+   },
+   {
+    "data": "2022-04-05",
+    "zona": "Pallaresa",
+    "cota": 2030,
+    "isoterma": 1000,
+    "dies": 3,
+    "dies_neu": [
+     3
+    ]
+   },
+   {
+    "data": "2022-04-25",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1979,
+    "isoterma": 1925,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2022-11-06",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1842,
+    "isoterma": 1895,
+    "dies": 2,
+    "dies_neu": [
+     2
+    ]
+   },
+   {
+    "data": "2022-11-26",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 2105,
+    "isoterma": 2017,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2022-11-26",
+    "zona": "Pallaresa",
+    "cota": 2085,
+    "isoterma": 2017,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2022-12-01",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1500,
+    "isoterma": 1735,
+    "dies": 2,
+    "dies_neu": [
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2022-12-01",
+    "zona": "Perafita - Puigpedrós",
+    "cota": 2133,
+    "isoterma": 1757,
+    "dies": 2,
+    "dies_neu": [
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2023-01-10",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1675,
+    "isoterma": 2017,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2023-01-10",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1935,
+    "isoterma": 2123,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2023-01-10",
+    "zona": "Pallaresa",
+    "cota": 2070,
+    "isoterma": 2080,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2023-01-10",
+    "zona": "Perafita - Puigpedrós",
+    "cota": 2211,
+    "isoterma": 1696,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2023-01-20",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1290,
+    "isoterma": 1119,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2023-01-20",
+    "zona": "Pallaresa",
+    "cota": 1190,
+    "isoterma": 1115,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2023-01-20",
+    "zona": "Perafita - Puigpedrós",
+    "cota": 1070,
+    "isoterma": 1135,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     3
+    ]
+   },
+   {
+    "data": "2023-01-20",
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "cota": 1345,
+    "isoterma": 1164,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     3
+    ]
+   },
+   {
+    "data": "2023-01-20",
+    "zona": "Ter - Freser",
+    "cota": 1525,
+    "isoterma": 1129,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     3
+    ]
+   },
+   {
+    "data": "2023-01-20",
+    "zona": "Prepirineu",
+    "cota": 1645,
+    "isoterma": 1170,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     3
+    ]
+   },
+   {
+    "data": "2023-02-09",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1050,
+    "isoterma": 1079,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2023-02-09",
+    "zona": "Pallaresa",
+    "cota": 1885,
+    "isoterma": 1082,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2023-02-09",
+    "zona": "Perafita - Puigpedrós",
+    "cota": 1550,
+    "isoterma": 1084,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2023-02-09",
+    "zona": "Ter - Freser",
+    "cota": 1070,
+    "isoterma": 1088,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2023-02-24",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1045,
+    "isoterma": 1929,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2023-02-24",
+    "zona": "Pallaresa",
+    "cota": 1390,
+    "isoterma": 1940,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2023-02-24",
+    "zona": "Perafita - Puigpedrós",
+    "cota": 1470,
+    "isoterma": 1893,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2023-04-05",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1808,
+    "isoterma": 1890,
+    "dies": 2,
+    "dies_neu": [
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2023-12-06",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 2275,
+    "isoterma": 1748,
+    "dies": 2,
+    "dies_neu": [
+     2
+    ]
+   },
+   {
+    "data": "2023-12-16",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1430,
+    "isoterma": 1866,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2023-12-16",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 2200,
+    "isoterma": 1893,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2023-12-16",
+    "zona": "Pallaresa",
+    "cota": 2099,
+    "isoterma": 1886,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2023-12-16",
+    "zona": "Perafita - Puigpedrós",
+    "cota": 2429,
+    "isoterma": 1793,
+    "dies": 2,
+    "dies_neu": [
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2024-01-20",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1640,
+    "isoterma": 1620,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2024-01-20",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1800,
+    "isoterma": 1620,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2024-01-20",
+    "zona": "Pallaresa",
+    "cota": 1980,
+    "isoterma": 1620,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2024-01-20",
+    "zona": "Perafita - Puigpedrós",
+    "cota": 1811,
+    "isoterma": 1620,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2024-01-20",
+    "zona": "Ter - Freser",
+    "cota": 2250,
+    "isoterma": 1620,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2024-02-29",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1195,
+    "isoterma": 1661,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2024-02-29",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 2042,
+    "isoterma": 1687,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2024-02-29",
+    "zona": "Pallaresa",
+    "cota": 1996,
+    "isoterma": 1680,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2024-02-29",
+    "zona": "Perafita - Puigpedrós",
+    "cota": 2061,
+    "isoterma": 1677,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2024-02-29",
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "cota": 2091,
+    "isoterma": 1587,
+    "dies": 2,
+    "dies_neu": [
+     2
+    ]
+   },
+   {
+    "data": "2024-02-29",
+    "zona": "Ter - Freser",
+    "cota": 2120,
+    "isoterma": 1715,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2024-03-05",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1461,
+    "isoterma": 1592,
+    "dies": 2,
+    "dies_neu": [
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2024-03-05",
+    "zona": "Pallaresa",
+    "cota": 1672,
+    "isoterma": 1563,
+    "dies": 2,
+    "dies_neu": [
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2024-03-05",
+    "zona": "Perafita - Puigpedrós",
+    "cota": 1872,
+    "isoterma": 1533,
+    "dies": 2,
+    "dies_neu": [
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2024-03-05",
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "cota": 1783,
+    "isoterma": 1568,
+    "dies": 2,
+    "dies_neu": [
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2024-03-05",
+    "zona": "Prepirineu",
+    "cota": 1805,
+    "isoterma": 1577,
+    "dies": 2,
+    "dies_neu": [
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2024-04-09",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1498,
+    "isoterma": 3079,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2024-04-24",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1683,
+    "isoterma": 1416,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2024-05-09",
+    "zona": "Perafita - Puigpedrós",
+    "cota": 2473,
+    "isoterma": 2228,
+    "dies": 2,
+    "dies_neu": [
+     2
+    ]
+   },
+   {
+    "data": "2024-12-05",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 2087,
+    "isoterma": 2066,
+    "dies": 2,
+    "dies_neu": [
+     2
+    ]
+   },
+   {
+    "data": "2024-12-10",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1565,
+    "isoterma": 1484,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2024-12-10",
+    "zona": "Pallaresa",
+    "cota": 1237,
+    "isoterma": 1501,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2025-02-03",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1515,
+    "isoterma": 1419,
+    "dies": 2,
+    "dies_neu": [
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2025-02-03",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1950,
+    "isoterma": 1301,
+    "dies": 2,
+    "dies_neu": [
+     2
+    ]
+   },
+   {
+    "data": "2025-02-03",
+    "zona": "Pallaresa",
+    "cota": 2010,
+    "isoterma": 1301,
+    "dies": 2,
+    "dies_neu": [
+     2
+    ]
+   },
+   {
+    "data": "2025-02-08",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1155,
+    "isoterma": 1563,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2025-02-08",
+    "zona": "Pallaresa",
+    "cota": 1120,
+    "isoterma": 1563,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2025-02-08",
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "cota": 1230,
+    "isoterma": 1563,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2025-02-08",
+    "zona": "Ter - Freser",
+    "cota": 1025,
+    "isoterma": 1563,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2025-02-08",
+    "zona": "Prepirineu",
+    "cota": 1320,
+    "isoterma": 1563,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2025-02-23",
+    "zona": "Perafita - Puigpedrós",
+    "cota": 2058,
+    "isoterma": 2038,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2025-03-15",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1410,
+    "isoterma": 1501,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2025-03-15",
+    "zona": "Pallaresa",
+    "cota": 1430,
+    "isoterma": 1481,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2025-03-15",
+    "zona": "Perafita - Puigpedrós",
+    "cota": 1210,
+    "isoterma": 1434,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2025-03-15",
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "cota": 1095,
+    "isoterma": 1327,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2025-03-15",
+    "zona": "Ter - Freser",
+    "cota": 1270,
+    "isoterma": 1342,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2025-03-15",
+    "zona": "Prepirineu",
+    "cota": 1205,
+    "isoterma": 1326,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2025-11-22",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1260,
+    "isoterma": 869,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2025-11-22",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1980,
+    "isoterma": 869,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2025-11-22",
+    "zona": "Pallaresa",
+    "cota": 1760,
+    "isoterma": 869,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2025-11-22",
+    "zona": "Ter - Freser",
+    "cota": 1926,
+    "isoterma": 869,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2025-12-05",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 2185,
+    "isoterma": 1218,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2025-12-05",
+    "zona": "Pallaresa",
+    "cota": 1965,
+    "isoterma": 1218,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2025-12-05",
+    "zona": "Perafita - Puigpedrós",
+    "cota": 2150,
+    "isoterma": 1218,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2025-12-05",
+    "zona": "Ter - Freser",
+    "cota": 2515,
+    "isoterma": 1218,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2025-12-30",
+    "zona": "Pallaresa",
+    "cota": 1855,
+    "isoterma": 1846,
+    "dies": 3,
+    "dies_neu": [
+     3
+    ]
+   },
+   {
+    "data": "2025-12-30",
+    "zona": "Perafita - Puigpedrós",
+    "cota": 1825,
+    "isoterma": 1846,
+    "dies": 3,
+    "dies_neu": [
+     3
+    ]
+   },
+   {
+    "data": "2025-12-30",
+    "zona": "Ter - Freser",
+    "cota": 1590,
+    "isoterma": 1846,
+    "dies": 3,
+    "dies_neu": [
+     3
+    ]
+   },
+   {
+    "data": "2026-01-11",
+    "zona": "Pallaresa",
+    "cota": 1370,
+    "isoterma": 1366,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2026-01-11",
+    "zona": "Perafita - Puigpedrós",
+    "cota": 1416,
+    "isoterma": 1368,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2026-01-11",
+    "zona": "Ter - Freser",
+    "cota": 1450,
+    "isoterma": 1459,
+    "dies": 2,
+    "dies_neu": [
+     2
+    ]
+   },
+   {
+    "data": "2026-01-29",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1235,
+    "isoterma": 1760,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2026-01-29",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1455,
+    "isoterma": 1822,
+    "dies": 2,
+    "dies_neu": [
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2026-01-29",
+    "zona": "Pallaresa",
+    "cota": 1430,
+    "isoterma": 1742,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2026-01-29",
+    "zona": "Perafita - Puigpedrós",
+    "cota": 1450,
+    "isoterma": 1852,
+    "dies": 2,
+    "dies_neu": [
+     2,
+     3
+    ]
+   },
+   {
+    "data": "2026-01-29",
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "cota": 1570,
+    "isoterma": 2008,
+    "dies": 2,
+    "dies_neu": [
+     2
+    ]
+   },
+   {
+    "data": "2026-01-29",
+    "zona": "Ter - Freser",
+    "cota": 1560,
+    "isoterma": 2008,
+    "dies": 2,
+    "dies_neu": [
+     2
+    ]
+   },
+   {
+    "data": "2026-01-29",
+    "zona": "Prepirineu",
+    "cota": 1670,
+    "isoterma": 2008,
+    "dies": 2,
+    "dies_neu": [
+     2
+    ]
+   },
+   {
+    "data": "2026-03-15",
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "cota": 1170,
+    "isoterma": 1606,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2026-03-15",
+    "zona": "Pallaresa",
+    "cota": 1735,
+    "isoterma": 1606,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2026-03-15",
+    "zona": "Perafita - Puigpedrós",
+    "cota": 1775,
+    "isoterma": 1606,
+    "dies": 1,
+    "dies_neu": [
+     1
+    ]
+   },
+   {
+    "data": "2026-03-30",
+    "zona": "Pallaresa",
+    "cota": 1860,
+    "isoterma": 1488,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   },
+   {
+    "data": "2026-11-27",
+    "zona": "Ribagorçana - Vall Fosca",
+    "cota": 1794,
+    "isoterma": 1645,
+    "dies": 1,
+    "dies_neu": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ "erhin": {
+  "n": 101,
+  "area_nostra_km2": 2666,
+  "area_che_km2": 4455,
+  "mediana_ratio_per_km2": 0.9,
+  "mediana_ratio": 0.54,
+  "ratio_per_mes": {
+   "01": 0.43,
+   "02": 0.56,
+   "03": 0.64,
+   "04": 0.87,
+   "05": 0.65,
+   "06": 0.02,
+   "11": 0.1,
+   "12": 0.37
+  },
+  "p25_ratio": 0.36,
+  "p75_ratio": 0.78,
+  "r": 0.93,
+  "nostres_zones": [
+   "Aran - Franja Nord de la Pallaresa",
+   "Ribagorçana - Vall Fosca",
+   "Pallaresa",
+   "Perafita - Puigpedrós"
+  ],
+  "punts_che": [
+   "12",
+   "13",
+   "14",
+   "15",
+   "17"
+  ],
+  "setmanes": [
+   {
+    "data": "2022-12-13",
+    "nostre_hm3": 67.0,
+    "che_hm3": 178.8
+   },
+   {
+    "data": "2022-12-20",
+    "nostre_hm3": 73.8,
+    "che_hm3": 194.9
+   },
+   {
+    "data": "2022-12-26",
+    "nostre_hm3": 56.9,
+    "che_hm3": 181.7
+   },
+   {
+    "data": "2022-12-27",
+    "nostre_hm3": 56.5,
+    "che_hm3": 181.7
+   },
+   {
+    "data": "2023-01-03",
+    "nostre_hm3": 52.7,
+    "che_hm3": 180.1
+   },
+   {
+    "data": "2023-01-10",
+    "nostre_hm3": 62.2,
+    "che_hm3": 203.7
+   },
+   {
+    "data": "2023-01-17",
+    "nostre_hm3": 127.5,
+    "che_hm3": 248.5
+   },
+   {
+    "data": "2023-01-24",
+    "nostre_hm3": 175.7,
+    "che_hm3": 326.8
+   },
+   {
+    "data": "2023-01-31",
+    "nostre_hm3": 136.9,
+    "che_hm3": 326.0
+   },
+   {
+    "data": "2023-02-07",
+    "nostre_hm3": 115.7,
+    "che_hm3": 297.4
+   },
+   {
+    "data": "2023-02-14",
+    "nostre_hm3": 108.3,
+    "che_hm3": 313.9
+   },
+   {
+    "data": "2023-02-21",
+    "nostre_hm3": 175.7,
+    "che_hm3": 286.5
+   },
+   {
+    "data": "2023-02-28",
+    "nostre_hm3": 246.2,
+    "che_hm3": 362.9
+   },
+   {
+    "data": "2023-03-06",
+    "nostre_hm3": 179.2,
+    "che_hm3": 359.4
+   },
+   {
+    "data": "2023-03-07",
+    "nostre_hm3": 167.8,
+    "che_hm3": 359.4
+   },
+   {
+    "data": "2023-03-13",
+    "nostre_hm3": 102.3,
+    "che_hm3": 267.6
+   },
+   {
+    "data": "2023-03-14",
+    "nostre_hm3": 92.5,
+    "che_hm3": 267.6
+   },
+   {
+    "data": "2023-03-20",
+    "nostre_hm3": 46.2,
+    "che_hm3": 226.4
+   },
+   {
+    "data": "2023-03-21",
+    "nostre_hm3": 42.7,
+    "che_hm3": 226.4
+   },
+   {
+    "data": "2023-03-28",
+    "nostre_hm3": 22.5,
+    "che_hm3": 165.8
+   },
+   {
+    "data": "2023-04-04",
+    "nostre_hm3": 17.7,
+    "che_hm3": 129.1
+   },
+   {
+    "data": "2023-04-11",
+    "nostre_hm3": 18.0,
+    "che_hm3": 99.7
+   },
+   {
+    "data": "2023-04-18",
+    "nostre_hm3": 10.4,
+    "che_hm3": 92.8
+   },
+   {
+    "data": "2023-05-16",
+    "nostre_hm3": 14.4,
+    "che_hm3": 15.5
+   },
+   {
+    "data": "2023-11-13",
+    "nostre_hm3": 0.6,
+    "che_hm3": 51.4
+   },
+   {
+    "data": "2023-11-20",
+    "nostre_hm3": 3.5,
+    "che_hm3": 34.6
+   },
+   {
+    "data": "2023-11-27",
+    "nostre_hm3": 22.8,
+    "che_hm3": 71.4
+   },
+   {
+    "data": "2024-01-16",
+    "nostre_hm3": 75.5,
+    "che_hm3": 209.9
+   },
+   {
+    "data": "2024-01-23",
+    "nostre_hm3": 64.7,
+    "che_hm3": 221.6
+   },
+   {
+    "data": "2024-01-30",
+    "nostre_hm3": 38.3,
+    "che_hm3": 184.3
+   },
+   {
+    "data": "2024-02-04",
+    "nostre_hm3": 34.0,
+    "che_hm3": 166.4
+   },
+   {
+    "data": "2024-02-11",
+    "nostre_hm3": 45.3,
+    "che_hm3": 195.7
+   },
+   {
+    "data": "2024-02-20",
+    "nostre_hm3": 66.4,
+    "che_hm3": 186.2
+   },
+   {
+    "data": "2024-02-27",
+    "nostre_hm3": 114.9,
+    "che_hm3": 207.6
+   },
+   {
+    "data": "2024-03-05",
+    "nostre_hm3": 243.7,
+    "che_hm3": 331.7
+   },
+   {
+    "data": "2024-03-12",
+    "nostre_hm3": 336.7,
+    "che_hm3": 471.0
+   },
+   {
+    "data": "2024-03-19",
+    "nostre_hm3": 191.3,
+    "che_hm3": 312.1
+   },
+   {
+    "data": "2024-03-26",
+    "nostre_hm3": 173.5,
+    "che_hm3": 217.7
+   },
+   {
+    "data": "2024-04-01",
+    "nostre_hm3": 314.1,
+    "che_hm3": 328.5
+   },
+   {
+    "data": "2024-04-02",
+    "nostre_hm3": 299.9,
+    "che_hm3": 328.5
+   },
+   {
+    "data": "2024-04-08",
+    "nostre_hm3": 204.1,
+    "che_hm3": 205.4
+   },
+   {
+    "data": "2024-04-09",
+    "nostre_hm3": 179.5,
+    "che_hm3": 205.4
+   },
+   {
+    "data": "2024-04-16",
+    "nostre_hm3": 54.5,
+    "che_hm3": 136.2
+   },
+   {
+    "data": "2024-04-22",
+    "nostre_hm3": 53.2,
+    "che_hm3": 129.0
+   },
+   {
+    "data": "2024-04-23",
+    "nostre_hm3": 56.7,
+    "che_hm3": 129.0
+   },
+   {
+    "data": "2024-04-30",
+    "nostre_hm3": 94.7,
+    "che_hm3": 248.5
+   },
+   {
+    "data": "2024-05-07",
+    "nostre_hm3": 127.5,
+    "che_hm3": 223.0
+   },
+   {
+    "data": "2024-05-14",
+    "nostre_hm3": 106.8,
+    "che_hm3": 137.8
+   },
+   {
+    "data": "2024-05-21",
+    "nostre_hm3": 142.6,
+    "che_hm3": 141.5
+   },
+   {
+    "data": "2024-05-26",
+    "nostre_hm3": 60.8,
+    "che_hm3": 120.4
+   },
+   {
+    "data": "2024-05-28",
+    "nostre_hm3": 44.1,
+    "che_hm3": 120.4
+   },
+   {
+    "data": "2024-06-04",
+    "nostre_hm3": 1.8,
+    "che_hm3": 78.2
+   },
+   {
+    "data": "2024-12-03",
+    "nostre_hm3": 1.7,
+    "che_hm3": 16.9
+   },
+   {
+    "data": "2024-12-09",
+    "nostre_hm3": 57.1,
+    "che_hm3": 83.3
+   },
+   {
+    "data": "2024-12-22",
+    "nostre_hm3": 67.1,
+    "che_hm3": 99.7
+   },
+   {
+    "data": "2025-01-14",
+    "nostre_hm3": 56.6,
+    "che_hm3": 129.8
+   },
+   {
+    "data": "2025-01-21",
+    "nostre_hm3": 66.4,
+    "che_hm3": 130.2
+   },
+   {
+    "data": "2025-01-28",
+    "nostre_hm3": 62.6,
+    "che_hm3": 166.0
+   },
+   {
+    "data": "2025-02-03",
+    "nostre_hm3": 98.2,
+    "che_hm3": 195.5
+   },
+   {
+    "data": "2025-02-04",
+    "nostre_hm3": 104.1,
+    "che_hm3": 196.0
+   },
+   {
+    "data": "2025-02-10",
+    "nostre_hm3": 176.4,
+    "che_hm3": 246.5
+   },
+   {
+    "data": "2025-02-11",
+    "nostre_hm3": 188.4,
+    "che_hm3": 246.5
+   },
+   {
+    "data": "2025-02-18",
+    "nostre_hm3": 115.1,
+    "che_hm3": 230.2
+   },
+   {
+    "data": "2025-02-25",
+    "nostre_hm3": 130.7,
+    "che_hm3": 228.8
+   },
+   {
+    "data": "2025-03-03",
+    "nostre_hm3": 127.9,
+    "che_hm3": 236.9
+   },
+   {
+    "data": "2025-03-04",
+    "nostre_hm3": 127.4,
+    "che_hm3": 236.9
+   },
+   {
+    "data": "2025-03-11",
+    "nostre_hm3": 255.6,
+    "che_hm3": 324.9
+   },
+   {
+    "data": "2025-03-18",
+    "nostre_hm3": 497.0,
+    "che_hm3": 399.3
+   },
+   {
+    "data": "2025-03-25",
+    "nostre_hm3": 586.1,
+    "che_hm3": 467.1
+   },
+   {
+    "data": "2025-04-01",
+    "nostre_hm3": 470.9,
+    "che_hm3": 469.6
+   },
+   {
+    "data": "2025-04-07",
+    "nostre_hm3": 354.6,
+    "che_hm3": 389.3
+   },
+   {
+    "data": "2025-04-08",
+    "nostre_hm3": 335.3,
+    "che_hm3": 389.3
+   },
+   {
+    "data": "2025-04-15",
+    "nostre_hm3": 241.9,
+    "che_hm3": 279.3
+   },
+   {
+    "data": "2025-04-22",
+    "nostre_hm3": 411.4,
+    "che_hm3": 341.7
+   },
+   {
+    "data": "2025-04-29",
+    "nostre_hm3": 204.6,
+    "che_hm3": 285.3
+   },
+   {
+    "data": "2025-05-05",
+    "nostre_hm3": 117.2,
+    "che_hm3": 177.8
+   },
+   {
+    "data": "2025-05-06",
+    "nostre_hm3": 102.6,
+    "che_hm3": 177.8
+   },
+   {
+    "data": "2025-05-13",
+    "nostre_hm3": 107.4,
+    "che_hm3": 183.7
+   },
+   {
+    "data": "2025-05-19",
+    "nostre_hm3": 100.4,
+    "che_hm3": 122.8
+   },
+   {
+    "data": "2025-05-20",
+    "nostre_hm3": 99.3,
+    "che_hm3": 122.8
+   },
+   {
+    "data": "2025-05-27",
+    "nostre_hm3": 10.0,
+    "che_hm3": 87.0
+   },
+   {
+    "data": "2025-06-03",
+    "nostre_hm3": 0.6,
+    "che_hm3": 35.2
+   },
+   {
+    "data": "2025-06-10",
+    "nostre_hm3": 0.2,
+    "che_hm3": 20.5
+   },
+   {
+    "data": "2026-01-06",
+    "nostre_hm3": 149.5,
+    "che_hm3": 276.2
+   },
+   {
+    "data": "2026-01-13",
+    "nostre_hm3": 178.4,
+    "che_hm3": 350.9
+   },
+   {
+    "data": "2026-01-27",
+    "nostre_hm3": 638.8,
+    "che_hm3": 696.4
+   },
+   {
+    "data": "2026-02-03",
+    "nostre_hm3": 598.8,
+    "che_hm3": 748.4
+   },
+   {
+    "data": "2026-02-10",
+    "nostre_hm3": 597.7,
+    "che_hm3": 806.2
+   },
+   {
+    "data": "2026-02-17",
+    "nostre_hm3": 616.8,
+    "che_hm3": 918.1
+   },
+   {
+    "data": "2026-02-24",
+    "nostre_hm3": 562.2,
+    "che_hm3": 876.0
+   },
+   {
+    "data": "2026-03-03",
+    "nostre_hm3": 504.7,
+    "che_hm3": 793.3
+   },
+   {
+    "data": "2026-03-10",
+    "nostre_hm3": 552.0,
+    "che_hm3": 784.5
+   },
+   {
+    "data": "2026-03-17",
+    "nostre_hm3": 592.3,
+    "che_hm3": 786.8
+   },
+   {
+    "data": "2026-03-24",
+    "nostre_hm3": 496.0,
+    "che_hm3": 636.0
+   },
+   {
+    "data": "2026-03-31",
+    "nostre_hm3": 612.6,
+    "che_hm3": 657.0
+   },
+   {
+    "data": "2026-04-07",
+    "nostre_hm3": 520.8,
+    "che_hm3": 624.0
+   },
+   {
+    "data": "2026-04-14",
+    "nostre_hm3": 446.3,
+    "che_hm3": 463.0
+   },
+   {
+    "data": "2026-04-21",
+    "nostre_hm3": 282.7,
+    "che_hm3": 323.0
+   },
+   {
+    "data": "2026-04-28",
+    "nostre_hm3": 192.9,
+    "che_hm3": 178.9
+   },
+   {
+    "data": "2026-05-05",
+    "nostre_hm3": 168.1,
+    "che_hm3": 142.8
+   },
+   {
+    "data": "2026-05-12",
+    "nostre_hm3": 84.5,
+    "che_hm3": 133.1
+   }
+  ],
+  "font": "CHE, parts de neu setmanals (programa ERHIN del MITECO, model ASTER)"
+ },
+ "habitual": {
+  "Tota l'àrea": {
+   "tercil_baix_pct": 81,
+   "tercil_alt_pct": 110,
+   "minim_pct": 51,
+   "maxim_pct": 167,
+   "temporades": 9
+  },
+  "Aran - Franja Nord de la Pallaresa": {
+   "tercil_baix_pct": 93,
+   "tercil_alt_pct": 108,
+   "minim_pct": 64,
+   "maxim_pct": 133,
+   "temporades": 9
+  },
+  "Ribagorçana - Vall Fosca": {
+   "tercil_baix_pct": 87,
+   "tercil_alt_pct": 111,
+   "minim_pct": 48,
+   "maxim_pct": 159,
+   "temporades": 9
+  },
+  "Pallaresa": {
+   "tercil_baix_pct": 76,
+   "tercil_alt_pct": 109,
+   "minim_pct": 31,
+   "maxim_pct": 194,
+   "temporades": 9
+  },
+  "Perafita - Puigpedrós": {
+   "tercil_baix_pct": 76,
+   "tercil_alt_pct": 111,
+   "minim_pct": 20,
+   "maxim_pct": 197,
+   "temporades": 9
+  },
+  "Vessant Nord del Cadí - Moixeró": {
+   "tercil_baix_pct": 75,
+   "tercil_alt_pct": 109,
+   "minim_pct": 17,
+   "maxim_pct": 224,
+   "temporades": 9
+  },
+  "Ter - Freser": {
+   "tercil_baix_pct": 60,
+   "tercil_alt_pct": 114,
+   "minim_pct": 8,
+   "maxim_pct": 224,
+   "temporades": 9
+  },
+  "Prepirineu": {
+   "tercil_baix_pct": 48,
+   "tercil_alt_pct": 99,
+   "minim_pct": 6,
+   "maxim_pct": 303,
+   "temporades": 9
+  }
+ },
+ "soroll_superficie": {
+  "n": 18,
+  "mediana_km2": 68,
+  "p80_km2": 104,
+  "p90_km2": 124
+ },
+ "cota_prevista": {
+  "n": 82,
+  "biaix": -191.9,
+  "mediana": -186.5,
+  "eam": 395.4,
+  "eqm": 499.4,
+  "p10": -742.0,
+  "p25": -517.0,
+  "p75": 35.0,
+  "p90": 430.0,
+  "font": "Open-Meteo, API de previsions històriques"
+ }
+}

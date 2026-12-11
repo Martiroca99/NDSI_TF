@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=92cbc1ec"></script>
+  <script src="i18n/en.js?v=c62fa99e"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How it works · Snow in Numbers</title>
@@ -33,7 +33,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Snow in Numbers">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="estil.css?v=37">
+  <link rel="stylesheet" href="estil.css?v=38">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/com-funciona.html">
@@ -157,20 +157,77 @@
   <div class="taula-wrap"><table class="taula taula-estat">
     <thead><tr><th>Figure</th><th>Status</th><th>Basis</th><th>Validation</th></tr></thead>
     <tbody>
-      <tr><td class="ajusta">Snow map and snow-covered area (Sentinel-2)</td><td><span class="estat-ok">Validated</span></td><td class="ajusta">NDSI index (Dozier 1989; Hall et al. 1995) and Theia thresholds (Gascoin et al. 2019)</td><td class="ajusta">18 XEMA stations, 2016–2026: 87 % accuracy, kappa 0.74 (<a href="en/validacio.html">validation</a>)</td></tr>
+      <tr><td class="ajusta">Snow map and snow-covered area (Sentinel-2)</td><td><span class="estat-ok">Validated</span></td><td class="ajusta">NDSI index (Dozier 1989; Hall et al. 1995, 2002) and Theia thresholds (Gascoin et al. 2019)</td><td class="ajusta">18 XEMA stations, 2016–2026: 87 % accuracy, kappa 0.74 (<a href="en/validacio.html">validation</a>)</td></tr>
       <tr><td class="ajusta">% of usual, % by elevation and aspect</td><td><span class="estat-ok">Validated</span></td><td class="ajusta">Computed directly from the snow map; “usual” = mean of the Sentinel-2 seasons since 2017</td><td class="ajusta">Inherits the map validation</td></tr>
       <tr><td class="ajusta">Series since 2000 (MODIS)</td><td><span class="estat-ok">Validated</span></td><td class="ajusta">NASA MOD10A1 product</td><td class="ajusta">Same stations: 86.6 % accuracy, kappa 0.73</td></tr>
-      <tr><td class="ajusta">Snow line (50 %)</td><td>Published method</td><td class="ajusta">Regional snowline elevation (Krajčí et al. 2014), with a logistic fit</td><td class="ajusta">Not yet compared with direct observations</td></tr>
+      <tr><td class="ajusta">Snow line (50 %)</td><td><span class="estat-ok">Validated</span></td><td class="ajusta">Regional snowline elevation (Krajčí et al. 2014), with a logistic fit</td><td class="ajusta">Matches Krajčí's method (29 m mean difference over 195 days). Against XEMA stations, 86 % correct; when it fails, the station is about 175 m from the line. It marks where half of the terrain is snow-covered: at the stations there is often snow some 250 m lower</td></tr>
       <tr><td class="ajusta">Snow water, snowfall and melt (ERA5-Land)</td><td>External source</td><td class="ajusta">ECMWF reanalysis (Muñoz-Sabater et al. 2021)</td><td class="ajusta">Underestimates in the mountains: only for comparing years</td></tr>
       <tr><td class="ajusta">0 °C isotherm</td><td>Standard method</td><td class="ajusta">Temperature lapse rate, XEMA stations</td><td class="ajusta">Not yet compared with radiosondes</td></tr>
       <tr><td class="ajusta">Avalanche danger and station snow depth</td><td>Official source</td><td class="ajusta">ICGC and Meteocat</td><td class="ajusta">That of each agency</td></tr>
       <tr><td class="ajusta">Trip planner slopes</td><td>Standard method</td><td class="ajusta">Copernicus 30 m terrain model; 30° as the avalanche-terrain threshold (McClung and Schaerer, <i>The Avalanche Handbook</i>)</td><td class="ajusta">A 30 m terrain model smooths slopes: the real one may be steeper</td></tr>
-      <tr><td class="ajusta">Snow water (Sentinel-2 + stations)</td><td><span class="beta">BETA</span></td><td class="ajusta">Snow density from Sturm et al. (2010) and XEMA station snow depth</td><td class="ajusta">Done: it does not yet get each zone's volume right. That is why only its order of magnitude is given</td></tr>
-      <tr><td class="ajusta">When the snow will melt</td><td><span class="beta">BETA</span></td><td class="ajusta">Median of the springs seen by Sentinel-2 since 2017 (few seasons)</td><td class="ajusta">Still to be compared with snow melt-out at the stations</td></tr>
-      <tr><td class="ajusta">Forecast snow line and new snow</td><td><span class="beta">BETA</span></td><td class="ajusta">Forecast 0 °C level (Open-Meteo) minus 300 m; 1 mm of precipitation = 1 cm of snow</td><td class="ajusta">Still to be compared with the snow seen the next day</td></tr>
+      <tr><td class="ajusta">Snow water (Sentinel-2 + stations)</td><td><span class="beta">BETA</span></td><td class="ajusta">Snow density from Sturm et al. (2010) and XEMA station snow depth</td><td class="ajusta">Done: it does not get each zone's volume right. Compared with the CHE (ERHIN programme, 101 weeks), it follows the rises and falls well (r = 0.93). The zones are not the same basins: in total it gives 54 % of the CHE volume, and per km², 90 %. That is why only the order of magnitude is given</td></tr>
+      <tr><td class="ajusta">When the snow will melt</td><td><span class="beta">BETA</span></td><td class="ajusta">Median of the springs seen by Sentinel-2 since 2017 (few seasons)</td><td class="ajusta">Done: at the stations snow lasts about 19 days longer than in the band (median, 67 cases), and from one season to the next the real date is on average 20 days away from the typical one</td></tr>
+      <tr><td class="ajusta">Forecast snow line and new snow</td><td><span class="beta">BETA</span></td><td class="ajusta">Forecast 0 °C level (Open-Meteo) minus 300 m, within the 150–460 m range measured by White et al. (2010) in the USA; 1 mm of precipitation = 1 cm of snow</td><td class="ajusta">Done with 82 snowfalls: the forecast is off by about 400 m on average and tends to put the snow line too low. With the observed isotherm, the 300 m are not confirmed in the Pyrenees either</td></tr>
       <tr><td class="ajusta">Snow line simulator</td><td><span class="beta">BETA</span></td><td class="ajusta">Terrain-based simulation: not a measurement or a forecast</td><td class="ajusta">Not applicable</td></tr>
     </tbody></table></div>
   <p class="peu">Full references and the detail of each threshold are in the <a href="docs/nota-tecnica-metode.pdf" target="_blank" rel="noopener">technical method note (PDF)</a>.</p>
+  <!-- parametres:inici -->
+<details class="parametres" id="parametres"><summary>Every parameter of the method, one by one</summary>
+  <p class="peu">Table generated automatically from the site's code (qualitat/parametres.py): the values are exactly the ones in use. “Own validation” means compared by us with independent measurements (XEMA stations).</p>
+  <div class="taula-wrap"><table class="taula taula-estat taula-par">
+    <thead><tr><th>Parameter</th><th>Value</th><th>Justification</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr class="grup"><th colspan="4">Snow detection (Sentinel-2)</th></tr>
+      <tr><td class="ajusta">Snow index</td><td class="ajusta">NDSI = (B3 − B11) / (B3 + B11)</td><td class="ajusta">Dozier (1989); Hall et al. (1995)</td><td>Published</td></tr>
+      <tr><td class="ajusta">General NDSI threshold</td><td class="ajusta">NDSI ≥ 0.5</td><td class="ajusta">Hall et al. (2002) and Gascoin et al. (2019) use 0.4. With the satellite–station pairs, 0.4 and 0.5 give the same result (kappa 0.747 and 0.748 in the test seasons)</td><td><span class="estat-ok">Own validation</span></td></tr>
+      <tr><td class="ajusta">NDSI threshold in forest</td><td class="ajusta">NDSI ≥ 0.4</td><td class="ajusta">Klein et al. (1998); Gascoin et al. (2019). Chosen with 2016–21 and checked with 2021–27</td><td><span class="estat-ok">Own validation</span></td></tr>
+      <tr><td class="ajusta">Minimum near-infrared reflectance</td><td class="ajusta">B8 &gt; 0.11</td><td class="ajusta">Hall et al. (2002): MODIS band 2 ≥ 11 %</td><td>Published</td></tr>
+      <tr><td class="ajusta">Snow mixed with rock</td><td class="ajusta">NDSI ≥ 0.4 and B4 &gt; 0.2</td><td class="ajusta">Theia pass 1 (Gascoin et al. 2019). Test seasons: kappa 0.743 → 0.748</td><td>Published</td></tr>
+      <tr><td class="ajusta">Snow in shadow</td><td class="ajusta">NDSI ≥ 0.6, B8 &gt; 0.04, B3 &gt; 0.03</td><td class="ajusta">Test seasons: without the rule, kappa drops from 0.748 to 0.734</td><td><span class="estat-ok">Own validation</span></td></tr>
+      <tr><td class="ajusta">Snow in deep shadow</td><td class="ajusta">NDSI ≥ 0.88, B11 ≤ 0.006, B3 ≥ 0.04</td><td class="ajusta">Chosen with 2016–21, checked with 2021–27: kappa 0.72 → 0.75, no new false alarms</td><td><span class="estat-ok">Own validation</span></td></tr>
+      <tr><td class="ajusta">Snow that the cloud filter flags as cloud</td><td class="ajusta">NDSI ≥ 0.6, B3 &gt; 0.15, B11 &lt; 0.15</td><td class="ajusta">Clouds are bright in the shortwave infrared and snow is not (Dozier 1989). Values without a separate test. Included in the overall validation (87.2 % correct, kappa 0.74)</td><td><span class="estat-ok">Validated</span></td></tr>
+      <tr><td class="ajusta">Cloudy</td><td class="ajusta">Cloud Score+ &lt; 0.6</td><td class="ajusta">Pasquarella et al. (2023); Google recommends 0.50 to 0.65</td><td>Published</td></tr>
+      <tr><td class="ajusta">Forest</td><td class="ajusta">ESA WorldCover 2021, class 10</td><td class="ajusta">Zanaga et al. (2022)</td><td>Official source</td></tr>
+      <tr><td class="ajusta">Snow patches (map only, not counted)</td><td class="ajusta">NDSI ≥ 0.1, B3 ≥ 0.2, B4 &gt; 0.2</td><td class="ajusta">At the stations, 41 % of these pixels have snow, against 10 % for the rest</td><td><span class="estat-ok">Own validation</span></td></tr>
+      <tr><td class="ajusta">Valid day</td><td class="ajusta">≥ 50 % of the area visible</td><td class="ajusta">Each figure states how much of the area was visible</td><td>Chosen value, not tested by us</td></tr>
+      <tr><td class="ajusta">Area under clouds</td><td class="ajusta">The hidden part of each band behaves like the visible part</td><td class="ajusta">Assumption not tested by us: the figure shows it separately (km² seen and estimated)</td><td><a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a></td></tr>
+      <tr><td class="ajusta">Resolution of the figure calculation</td><td class="ajusta">30 m</td><td class="ajusta">The map is drawn at 20 m</td><td>Convention</td></tr>
+      <tr class="grup"><th colspan="4">Snow line</th></tr>
+      <tr><td class="ajusta">Snow line</td><td class="ajusta">Altitude where the snow-covered % is 50 %</td><td class="ajusta">Krajčí et al. (2014). Logistic fit: 29 m mean difference with their method over 195 days</td><td>Published</td></tr>
+      <tr><td class="ajusta">Comparison with the stations</td><td class="ajusta">Station above the line = snow</td><td class="ajusta">1,918 pairs: 86 % correct; when it fails, the station is 175 m from the line (median)</td><td><span class="estat-ok">Own validation</span></td></tr>
+      <tr><td class="ajusta">Bands used in the fit</td><td class="ajusta">≥ 5 ha observed, 100 m bands</td><td class="ajusta">Convention</td><td>Convention</td></tr>
+      <tr><td class="ajusta">Minimum quality to give the snow line</td><td class="ajusta">≥ 2 % snow-covered and R² ≥ 0.7</td><td class="ajusta">With R² &lt; 0.7 snow line errors are much larger: 882 m median against 175 m (62 pairs)</td><td><span class="estat-ok">Own validation</span></td></tr>
+      <tr><td class="ajusta">Elevation where snow starts (when there is no 50 % line)</td><td class="ajusta">First band with ≥ 20 % snow cover</td><td class="ajusta">396 pairs: 81.6 % correct at the stations</td><td><span class="estat-ok">Own validation</span></td></tr>
+      <tr><td class="ajusta">Aspects</td><td class="ajusta">N, E, S, W of 90°; flat if slope &lt; 5°</td><td class="ajusta">Usual convention</td><td>Convention</td></tr>
+      <tr class="grup"><th colspan="4">% of usual</th></tr>
+      <tr><td class="ajusta">Reference</td><td class="ajusta">Mean of the other Sentinel-2 seasons (since 2017) on the same date</td><td class="ajusta">9 seasons: it is the recent usual, not a 30-year climate normal</td><td><span class="estat-ok">Validated</span></td></tr>
+      <tr><td class="ajusta">“Within the usual range”</td><td class="ajusta">Between 85 % and 115 %</td><td class="ajusta">The terciles of the seasons on the same date fall, as a median, at 81 % and 110 %</td><td><span class="estat-ok">Own validation</span></td></tr>
+      <tr><td class="ajusta">“Well below / well above” (chronicle)</td><td class="ajusta">Below 50 % or above 150 %</td><td class="ajusta">The poorest and the richest season on the same date sit, as a median, at 51 % and 167 %</td><td><span class="estat-ok">Own validation</span></td></tr>
+      <tr class="grup"><th colspan="4">Weekly chronicle</th></tr>
+      <tr><td class="ajusta">“Steady week”</td><td class="ajusta">Change &lt; 50 km²</td><td class="ajusta">Between consecutive images with no snowfall or melt, the area varies by 68 km² (median, 18 pairs): a smaller change may be noise</td><td>Chosen value, not tested by us</td></tr>
+      <tr class="grup"><th colspan="4">Climate (MODIS, ERA5-Land, stations)</th></tr>
+      <tr><td class="ajusta">MODIS snow</td><td class="ajusta">NDSI_Snow_Cover ≥ 40</td><td class="ajusta">Hall et al. (2002). Validation with the stations: 86.6 % correct, kappa 0.73</td><td><span class="estat-ok">Validated</span></td></tr>
+      <tr><td class="ajusta">Valid MODIS day</td><td class="ajusta">≥ 50 % cloud-free</td><td class="ajusta">Days that meet it agree better with Sentinel-2 (RMSE from 8.6 to 7.1 points)</td><td>Chosen value, not tested by us</td></tr>
+      <tr><td class="ajusta">Snow albedo</td><td class="ajusta">Only pixels with NDSI ≥ 0.7</td><td class="ajusta">Our own filter to remove forest and patches, not tested separately</td><td><a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a></td></tr>
+      <tr><td class="ajusta">0 °C isotherm</td><td class="ajusta">Temperature–altitude line, XEMA stations ≥ 900 m</td><td class="ajusta">Linear lapse rate, standard method. Not compared with soundings</td><td>Published</td></tr>
+      <tr><td class="ajusta">Snow water, snowfall and melt</td><td class="ajusta">ERA5-Land, 9 km cells</td><td class="ajusta">Muñoz-Sabater et al. (2021). It falls short in the mountains: only for comparing years</td><td>Official source</td></tr>
+      <tr class="grup"><th colspan="4">When the snow will melt</th></tr>
+      <tr><td class="ajusta">Melt date of a band</td><td class="ajusta">When it drops below 50 % snow cover in spring</td><td class="ajusta">At the XEMA stations snow lasts longer: 19 days median (67 cases). Cross-validation: mean error of 20 days; only 45 % of the dates fall within the band shown</td><td><a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a></td></tr>
+      <tr><td class="ajusta">Season estimate</td><td class="ajusta">Shown if r ≥ 0.4</td><td class="ajusta">Chosen value</td><td><a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a></td></tr>
+      <tr class="grup"><th colspan="4">Forecast snow line</th></tr>
+      <tr><td class="ajusta">Snow line</td><td class="ajusta">Forecast 0 °C isotherm − 300 m</td><td class="ajusta">White et al. (2002, 2010) measured 150 to 460 m in the USA. It is not confirmed in the Pyrenees: after snowfall, the Sentinel-2 snow line sits a median 85 m above the observed isotherm, with a spread of ±356 m (150 cases). The forecast (Open-Meteo) is off by 395 m on average and puts the line 186 m too low (median, 82 cases)</td><td><a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a></td></tr>
+      <tr><td class="ajusta">New snow</td><td class="ajusta">1 mm of precipitation = 1 cm of snow</td><td class="ajusta">Usual 10:1 ratio; new snow density ranges from 10 to 257 kg/m³ (Judson and Doesken 2000)</td><td><a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a></td></tr>
+      <tr class="grup"><th colspan="4">Phone alerts</th></tr>
+      <tr><td class="ajusta">Snowfall alert</td><td class="ajusta">≥ 15 cm at 2,000 m in 72 h</td><td class="ajusta">Chosen value, using the new snow above</td><td><a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a></td></tr>
+      <tr><td class="ajusta">Avalanche alert</td><td class="ajusta">Danger ≥ 3 (considerable)</td><td class="ajusta">European avalanche danger scale (EAWS), ICGC bulletin</td><td>Official source</td></tr>
+      <tr class="grup"><th colspan="4">In the mountains</th></tr>
+      <tr><td class="ajusta">Avalanche terrain</td><td class="ajusta">Slope ≥ 30° with 30 m terrain model</td><td class="ajusta">A slope of about 30° is needed for a slab avalanche to release (Schweizer et al. 2021). A 30 m terrain model smooths slopes</td><td>Published</td></tr>
+      <tr class="grup"><th colspan="4">Snow water (hydrology)</th></tr>
+      <tr><td class="ajusta">Snow density</td><td class="ajusta">Alpine model</td><td class="ajusta">Sturm et al. (2010)</td><td>Published</td></tr>
+      <tr><td class="ajusta">Depth away from the stations</td><td class="ajusta">Altitude factor with stations ≥ 2,100 m</td><td class="ajusta">Our own fit with no proven spatial skill. Against the CHE (ERHIN, 101 weeks) it follows the evolution (r = 0.93); over different basins, it gives 54 % of their total volume and 90 % per km² (medians). That is why only the order of magnitude is given</td><td><a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a></td></tr>
+    </tbody></table></div>
+</details>
+<!-- parametres:fi -->
 
   <h2 id="limitacions">Limitations</h2>
   <p>How accurate is the snow detection compared with the snow depth measured at weather stations? We explain it on the <a href="en/validacio.html">validation</a> page.</p>
