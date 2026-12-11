@@ -128,7 +128,7 @@ def files():
         ('% de l\'habitual', '«Molt per sota / molt per sobre» (crònica)', 'Per sota del 50 % o per sobre del 150 %', 'scripts/cronica.py',
          ('La temporada més pobra i la més rica a la mateixa data queden, de mediana, al %s %% i al %s %%' % (hab.get('minim_pct'), hab.get('maxim_pct'))) if hab else 'Valors triats', 'propi'),
         ('Crònica setmanal', '«Setmana estable»', 'Canvi < %s km²' % py('scripts/cronica.py', 'CANVI'), 'scripts/cronica.py',
-         ('Entre imatges seguides sense nevada ni fusió, la superfície varia %s km² de mediana (%s parelles): un canvi més petit pot ser soroll' % (so.get('mediana_km2'), so.get('n'))) if so else '', 'triat'),
+         ('Entre imatges seguides sense nevada ni fusió, la superfície varia %s km² de mediana i %s km² al percentil 80 (%s parelles): un canvi més petit pot ser soroll' % (so.get('mediana_km2'), so.get('p80_km2'), so.get('n'))) if so else '', 'propi'),
         ('Clima (MODIS, ERA5-Land, estacions)', 'Neu MODIS', 'NDSI_Snow_Cover ≥ %s' % py('scripts/clima_neu.py', 'NDSI_MODIS'), 'scripts/clima_neu.py', 'Hall et al. (2002). Validació amb les estacions: 86,6 % d\'encert, kappa 0,73', 'ok'),
         ('Clima (MODIS, ERA5-Land, estacions)', 'Dia MODIS vàlid', '≥ %s %% sense núvols' % n(round(100 * py('scripts/clima_neu.py', 'MIN_CLAR'))), 'scripts/clima_neu.py', 'Els dies que la compleixen s\'assemblen més a Sentinel-2 (error quadràtic de 8,6 a 7,1 punts)', 'triat'),
         ('Clima (MODIS, ERA5-Land, estacions)', 'Albedo de la neu', 'Només píxels amb NDSI ≥ %s' % n(py('scripts/clima_neu.py', 'NDSI_ALBEDO') / 100), 'scripts/clima_neu.py', 'Filtre nostre per treure bosc i clapes, sense prova separada', 'beta'),

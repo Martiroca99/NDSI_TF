@@ -1885,5 +1885,7 @@
  "% de l'habitual: «dins del que és habitual»": "% of usual: “within the usual range”",
  "Terciles de les altres temporades Sentinel-2 a la mateixa data (mediana de la temporada, tota l'àrea).": "Terciles of the other Sentinel-2 seasons on the same date (season median, whole area).",
  "Els llindars del web, 85 % i 115 %, hi són a prop.": "The site's thresholds, 85 % and 115 %, are close to them.",
- "62 parelles amb R² inferior a 0,7: quan l'estació no coincideix, és a 882 m de la cota, davant de 175 m quan l'ajust és bo.": "62 pairs with R² below 0.7: when the station disagrees, it is 882 m from the line, against 175 m when the fit is good."
+ "62 parelles amb R² inferior a 0,7: quan l'estació no coincideix, és a 882 m de la cota, davant de 175 m quan l'ajust és bo.": "62 pairs with R² below 0.7: when the station disagrees, it is 882 m from the line, against 175 m when the fit is good.",
+ "Entre imatges seguides sense nevada ni fusió, la superfície varia 68 km² de mediana i 104 km² al percentil 80 (18 parelles): un canvi més petit pot ser soroll": "Between consecutive images with no snowfall or melt, the area varies by 68 km² (median) and 104 km² (80th percentile) over 18 pairs: a smaller change may be noise",
+ "Canvi &lt; 100 km²": "Change &lt; 100 km²"
 }
