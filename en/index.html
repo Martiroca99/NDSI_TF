@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=6255570e"></script>
+  <script src="i18n/en.js?v=99f4f0da"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snow in Numbers · Snow in the Catalan Pyrenees every day</title>
@@ -1020,13 +1020,21 @@
     })(performance.now());
   }
 
-  // Comparador "abans i ara": imatge anterior vs. l'última (de la zona triada si n'hi ha)
+  // Comparador "abans i ara": només dies clars (almenys un 90 % de l'àrea visible), de la zona triada si n'hi ha.
+  // L'«ara» és l'última imatge si és clara; si no, l'última clara (m.clara). L'«abans», una imatge clara anterior.
+  var ABANS_MIN_VISIBLE = 90;
+  function visibleDia(d) {
+    for (var i = serie.dies.length - 1; i >= 0; i--) { if (serie.dies[i].data === d) { return serie.dies[i].visible || 0; } }
+    return 0;
+  }
   function pintaAbansAra(m, zona) {
     var bloc = document.getElementById('comp-bloc'), ant = m.anterior;
-    if (!ant || !ant.fitxer) { bloc.hidden = true; return; }
-    var perZona = (ant.zones || {})[zona] && (m.zones || {})[zona];
+    var ara = visibleDia(m.data) >= ABANS_MIN_VISIBLE ? m : m.clara;
+    if (!ant || !ant.fitxer || !ara || !ara.fitxer || ant.data >= ara.data ||
+        visibleDia(ant.data) < ABANS_MIN_VISIBLE || visibleDia(ara.data) < ABANS_MIN_VISIBLE) { bloc.hidden = true; return; }
+    var perZona = (ant.zones || {})[zona] && (ara.zones || {})[zona];
     var fa = (perZona ? ant.zones[zona] : ant.fitxer) + '?v=' + encodeURIComponent(ant.data);
-    var fn = (perZona ? m.zones[zona] : m.fitxer) + '?v=' + encodeURIComponent(m.data);
+    var fn = (perZona ? ara.zones[zona] : ara.fitxer) + '?v=' + encodeURIComponent(ara.data);
     var ia = document.getElementById('comp-img-abans'), ib = document.getElementById('comp-img-ara');
     if (ia.getAttribute('src') !== fa) { ia.src = fa; }
     if (ib.getAttribute('src') !== fn) { ib.src = fn; }
@@ -1034,12 +1042,15 @@
     if (ib.complete) { ib.onload(); }
     // Deixar clar quina imatge és quina: rètols amb fletxa i una frase amb les dues dates
     document.getElementById('comp-et-abans').textContent = '◀ Abans · ' + dataLlarga(ant.data);
-    document.getElementById('comp-et-ara').textContent = 'Ara · ' + dataLlarga(m.data) + ' ▶';
-    var dies = Math.round((Date.UTC.apply(null, m.data.split('-').map(function (x, i) { return i === 1 ? x - 1 : +x; })) -
+    document.getElementById('comp-et-ara').textContent = 'Ara · ' + dataLlarga(ara.data) + ' ▶';
+    var dies = Math.round((Date.UTC.apply(null, ara.data.split('-').map(function (x, i) { return i === 1 ? x - 1 : +x; })) -
                            Date.UTC.apply(null, ant.data.split('-').map(function (x, i) { return i === 1 ? x - 1 : +x; }))) / 86400000);
-    document.getElementById('comp-explica').textContent = 'Esquerra: imatge del ' + dataLlarga(ant.data) +
-      '. Dreta: última imatge, del ' + dataLlarga(m.data) + (dies > 0 ? ' (' + dies + (dies === 1 ? ' dia després' : ' dies després') + ')' : '') +
-      '. Arrossega la línia per comparar-les.';
+    var despres = dies > 0 ? ' (' + dies + (dies === 1 ? ' dia després' : ' dies després') + ')' : '';
+    document.getElementById('comp-explica').textContent = ara === m
+      ? 'Esquerra: imatge del ' + dataLlarga(ant.data) + '. Dreta: última imatge, del ' + dataLlarga(ara.data) + despres +
+        '. Només es comparen dies amb el cel clar. Arrossega la línia per comparar-les.'
+      : 'Esquerra: imatge del ' + dataLlarga(ant.data) + '. Dreta: última imatge amb el cel clar, del ' + dataLlarga(ara.data) + despres +
+        '; la del ' + dataLlarga(m.data) + ' té massa núvols per comparar. Arrossega la línia per comparar-les.';
     bloc.hidden = false;
   }
 
