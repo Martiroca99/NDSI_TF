@@ -6,7 +6,8 @@ name: Timelapse de la temporada
 on:
   schedule:
     - cron: '47 9 * * 1'        # cada dilluns a les 09:47 UTC, després de les altres actualitzacions
-  push:
+  push:                        # només a main: les branques de prova no gasten quota d'Earth Engine
+    branches: [main]            # (per provar en una branca, llança-ho a mà amb workflow_dispatch)
     paths:
       - 'scripts/timelapse_neu.py'
       - '.github/workflows/timelapse.yml'

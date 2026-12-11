@@ -42,6 +42,23 @@ jobs:
       - name: Instal·la dependències
         run: pip install -r requirements.txt
 
+      # Un «push» que només canvia scripts locals (crònica, fusió, timelapse, portada) no necessita Earth Engine:
+      # es refan els fitxers locals i prou. L'Earth Engine només s'executa si canvia scripts/actualitza_neu.py.
+      - name: Decideix si cal Earth Engine
+        id: cal
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ABANS: ${{ github.event.before }}
+          ARA: ${{ github.sha }}
+        run: |
+          ee=si
+          if [ "${{ github.event_name }}" = "push" ]; then
+            fitxers=$(gh api "repos/$GITHUB_REPOSITORY/compare/$ABANS...$ARA" --jq '.files[].filename' 2>/dev/null || echo scripts/actualitza_neu.py)
+            if ! echo "$fitxers" | grep -qx 'scripts/actualitza_neu.py'; then ee=no; fi
+          fi
+          echo "Earth Engine: $ee"
+          echo "ee=$ee" >> "$GITHUB_OUTPUT"
+
       # Calcula i desa. Si mentrestant algú ha pujat dades (p. ex. el càlcul de temporades),
       # es descarta el resultat, es baixa la versió nova i es torna a calcular (només els dies que faltin).
       - name: Calcula la neu amb Earth Engine i desa els resultats
@@ -49,12 +66,15 @@ jobs:
           EE_SERVICE_ACCOUNT_KEY: ${{ secrets.EE_SERVICE_ACCOUNT_KEY }}
           EE_PROJECT: ${{ secrets.EE_PROJECT }}
           DES: ${{ github.event.inputs.des }}
+          EE: ${{ steps.cal.outputs.ee }}
         run: |
           git config user.name "actualitzacio-neu[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for intent in 1 2 3 4; do
             git fetch -q origin main && git reset -q --hard origin/main
-            if [ -n "$DES" ]; then
+            if [ "$EE" = "no" ]; then
+              python scripts/portada.py || echo "::warning::No s'ha pogut refer el fons de la portada"
+            elif [ -n "$DES" ]; then
               python scripts/actualitza_neu.py --des "$DES"
             else
               python scripts/actualitza_neu.py
