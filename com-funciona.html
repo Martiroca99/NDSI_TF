@@ -141,7 +141,7 @@
   <h3>5 · Cota de neu</h3>
   <p>El percentatge nevat de cada franja s'ajusta a una corba logística ponderada per la superfície observada (només franges amb almenys 5 ha observades):</p>
   <div class="formula">%neu(z) = A / (1 + e<sup>−(z − z₀) / s</sup>)</div>
-  <p>La <strong>cota de neu</strong> és l'altitud on la corba val el 50 %. Es calcula per al conjunt de l'àrea i per a cada orientació, amb el coeficient de determinació (R²) com a indicador de qualitat de l'ajust.</p>
+  <p>La <strong>cota de neu</strong> és l'altitud on la corba val el 50 %. Es calcula per al conjunt de l'àrea i per a cada orientació, amb el coeficient de determinació (R²) com a indicador de qualitat de l'ajust. La corba no s'extrapola per sobre del terreny: si ni la franja més alta amb terreny observat arriba al 50 % nevat, no es dona cota del 50 %.</p>
 
   <h3>6 · Comparació amb la classificació d'ESA (visor)</h3>
   <p>Per a cada dia es compara la neu detectada amb la classe «neu» de la classificació d'escena (SCL) del producte Sentinel-2 L2A d'ESA, en els píxels que totes dues fonts consideren vàlids. El visor mostra el % de concordança i les hectàrees de discrepància en cada sentit. És una comprovació de coherència, no una validació: l'SCL també es calcula amb el satèl·lit. La validació amb mesures independents és la de les estacions XEMA (<a href="validacio.html">pàgina de validació</a>).</p>
