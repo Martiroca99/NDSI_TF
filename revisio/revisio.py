@@ -227,7 +227,7 @@ def revisa_dades():
 
 # ---------------------------------------------------------------- 2b. Coherència i rigor
 # Pàgines que han de dur l'etiqueta BETA (estimacions no validades), amb el mínim d'etiquetes a l'HTML
-BETA_MIN = {'muntanya.html': 3, 'hidrologia.html': 5, 'cronica.html': 1, 'com-funciona.html': 4}
+BETA_MIN = {'muntanya.html': 3, 'hidrologia.html': 5, 'cronica.html': 1, 'com-funciona.html': 4, 'clima.html': 1}
 AREA_KM2 = 3741.5           # tota l'àrea d'estudi (dades/swe_alta.json arees_km2)
 REF_KM2 = {}
 
