@@ -27,6 +27,14 @@ import urllib.request
 
 import ee
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from portada import fes_portada  # noqa: E402
+
+try:                    # per aprimar les imatges (opcional: sense Pillow es desen tal com arriben)
+    from PIL import Image
+except ImportError:     # pragma: no cover
+    Image = None
+
 # =====================================================================
 # 0. PARÀMETRES (els mateixos que el visor)
 # =====================================================================
@@ -35,7 +43,9 @@ ZONES = 'users/Marti_roca/zn'                                 # zones nivoclimà
 CAMP_NOM_ZONA = 'NOM'
 MDE = 'projects/eemartiroca/assets/MDE_5X5'
 
-PAR = {'ndsi': 0.5, 'ndsiBosc': 0.5, 'nuvols': 0.6}
+# En bosc la capçada amaga part de la neu i l'NDSI baixa: llindar 0,4 (com la passada 1 de Theia/LIS i
+# Klein et al. 1998). Validació (des. 2026): triat només amb les temporades 2016-17 a 2020-21.
+PAR = {'ndsi': 0.5, 'ndsiBosc': 0.4, 'nuvols': 0.6}
 LLINDAR_NIR = 0.11
 # Cloud Score+ de vegades marca la neu molt brillant com a núvol (sobretot a l'hivern amb sol baix).
 # Un píxel amb aspecte clar de neu (NDSI alt, verd brillant i SWIR fosc, a diferència dels núvols d'aigua,
@@ -44,13 +54,20 @@ RESCAT_NEU = {'ndsi': 0.6, 'verd': 0.15, 'swir_max': 0.15}
 # Neu a l'ombra (obagues ombrejades): reflectància baixa, el NIR no arriba a LLINDAR_NIR,
 # però l'NDSI continua sent molt alt. S'accepta amb NDSI més exigent i NIR més baix, fora de l'aigua.
 NEU_OMBRA = {'ndsi': 0.6, 'nir': 0.04, 'verd': 0.03}
+# Neu a l'ombra profunda (obagues i bosc a l'hivern, sol molt baix): només arriba llum difusa del cel,
+# el NIR queda per sota de 0,04 i l'NDSI s'infla també en terreny sense neu (0,7-0,85). La neu, però,
+# absorbeix gairebé tot el SWIR: B11 < 0,006 i NDSI >= 0,88. Validació amb estacions XEMA (des. 2026):
+# triat amb 2016-17 a 2020-21 i comprovat amb 2021-22 a 2026-27 (cap falsa alarma nova).
+NEU_OMBRA_PROFUNDA = {'ndsi': 0.88, 'swir_max': 0.006, 'verd': 0.04}
 # Neu barrejada amb roca (diagnosi 7 des. 2026: píxels blancs i clars amb NDSI 0,2-0,5 i SWIR 0,2-0,3).
 NEU_BARREJA = {'ndsi': 0.4, 'vermell': 0.2}
-# Clapes de neu (només al mapa, no compten a les xifres)
-CLAPES = {'ndsi': 0.2, 'verd': 0.3, 'vermell': 0.2}
+# Clapes de neu (només al mapa, no compten a les xifres): píxels brillants amb NDSI >= 0,1 que no arriben a neu.
+# Són neu barrejada amb roca o amb arbres esparsos (p. ex. Malniu) i, en conjunt, a 4 de cada 10 hi ha neu a terra
+# segons les estacions XEMA (validació des. 2026), davant d'1 de cada 10 a la resta de píxels sense neu.
+CLAPES = {'ndsi': 0.1, 'verd': 0.2, 'vermell': 0.2}
 COLOR_CLAPES = '93c5fd'
-VERSIO_MASCARA = 4
-VERSIO_MAPA = 6
+VERSIO_MASCARA = 5          # 5: neu a l'ombra profunda i llindar de bosc 0,4 (des. 2026)
+VERSIO_MAPA = 7             # 7: clapes més àmplies i el mapa es refà quan canvia VERSIO_MASCARA
 MIDA_PIXEL_NEU = 20         # m per píxel de la capa de neu del mapa interactiu (la banda B11 és de 20 m)
 MAX_PECA = 3000             # píxels màxims per costat de cada peça          # augmenta-la força a refer el mapa (p. ex. si canvia el dibuix)
 COTA_MIN, COTA_MAX, PAS = 1000, 3200, 100
@@ -246,20 +263,22 @@ def fraccions_visibles(c, inici, fi):
 
 def es_neu(image, c):
     """Classificació de neu (bandes B3, B4, B8, B11 en reflectància): regla general, neu barrejada amb roca
-    (NDSI >= 0,4 i vermell > 0,2, com la passada 1 de Theia/LIS) i neu a l'ombra."""
+    (NDSI >= 0,4 i vermell > 0,2, com la passada 1 de Theia/LIS), neu a l'ombra i neu a l'ombra profunda."""
     ndsi = image.normalizedDifference(['B3', 'B11'])
     llindar = ee.Image.constant(PAR['ndsi']).where(c['bosc'], PAR['ndsiBosc'])
     general = ndsi.gte(llindar).And(image.select('B8').gt(LLINDAR_NIR))
     ombra = (ndsi.gte(NEU_OMBRA['ndsi']).And(image.select('B8').gt(NEU_OMBRA['nir']))
              .And(image.select('B3').gt(NEU_OMBRA['verd'])).And(c['aigua'].Not()))
     barreja = ndsi.gte(NEU_BARREJA['ndsi']).And(image.select('B4').gt(NEU_BARREJA['vermell']))
-    return general.Or(barreja).Or(ombra)
+    profunda = (ndsi.gte(NEU_OMBRA_PROFUNDA['ndsi']).And(image.select('B11').lte(NEU_OMBRA_PROFUNDA['swir_max']))
+                .And(image.select('B3').gte(NEU_OMBRA_PROFUNDA['verd'])).And(c['aigua'].Not()))
+    return general.Or(barreja).Or(ombra).Or(profunda)
 
 
 def clapes_neu(image, c):
-    """Només per al mapa: píxels blancs i brillants amb NDSI 0,2-0,4 (neu en clapes, part del píxel és roca)."""
+    """Només per al mapa: píxels brillants amb NDSI >= 0,1 que no arriben a neu (neu en clapes, part del píxel és roca o arbres)."""
     ndsi = image.normalizedDifference(['B3', 'B11'])
-    return (ndsi.gte(CLAPES['ndsi']).And(image.select('B3').gt(CLAPES['verd']))
+    return (ndsi.gte(CLAPES['ndsi']).And(image.select('B3').gte(CLAPES['verd']))
             .And(image.select('B4').gt(CLAPES['vermell'])).And(es_neu(image, c).Not()))
 
 
@@ -328,6 +347,7 @@ def mapa_neu(c, data, fitxer, zona=None):
     with open(os.path.join(ARREL, fitxer), 'wb') as f:
         f.write(contingut)
     print('Mapa de neu desat: %s (%s, %d kB).' % (fitxer, data, len(contingut) // 1024))
+    aprima_imatge(fitxer)
 
 
 def baixa_miniatura(imatge, params, fitxer):
@@ -339,6 +359,55 @@ def baixa_miniatura(imatge, params, fitxer):
     with open(os.path.join(ARREL, fitxer), 'wb') as f:
         f.write(contingut)
     print('Desat %s (%d kB).' % (fitxer, len(contingut) // 1024))
+    aprima_imatge(fitxer)
+
+
+def aprima_imatge(fitxer):
+    """Fa més lleugeres les imatges que es publiquen al web (sobretot pel mòbil), sense canviar-ne l'aspecte:
+    PNG amb pocs colors -> PNG de paleta; JPG -> qualitat 82 progressiu (EE el dona a ~95)."""
+    if Image is None:
+        return
+    ruta = os.path.join(ARREL, fitxer)
+    try:
+        abans = os.path.getsize(ruta)
+        im = Image.open(ruta)
+        im.load()
+        tmp = ruta + '.tmp'
+        if im.format == 'PNG':
+            rgba = im.convert('RGBA')
+            colors = rgba.getcolors(256)
+            if not colors or len(colors) < 2:     # una peça buida es deixa igual (la revisió diària vol >3 kB)
+                return
+            colors = [c for _, c in colors]
+            idx = {c: i for i, c in enumerate(colors)}
+            pal = Image.new('P', rgba.size)
+            px = rgba.get_flattened_data() if hasattr(rgba, 'get_flattened_data') else rgba.getdata()
+            pal.putdata([idx[p] for p in px])
+            pal.putpalette([v for c in colors for v in c[:3]])
+            pal.save(tmp, format='PNG', optimize=True, transparency=bytes(c[3] for c in colors))
+        elif im.format == 'JPEG':
+            im.convert('RGB').save(tmp, format='JPEG', quality=82, optimize=True, progressive=True)
+        else:
+            return
+        if os.path.getsize(tmp) < abans:
+            os.replace(tmp, ruta)
+            print('  aprimada %s: %d -> %d kB' % (fitxer, abans // 1024, os.path.getsize(ruta) // 1024))
+        else:
+            os.remove(tmp)
+    except Exception as e:      # aprimar és opcional
+        print('  no s\'ha pogut aprimar %s: %s' % (fitxer, e))
+
+
+def versio_petita(fitxer, desti, ample=900):
+    """Còpia petita d'una imatge (per a la portada al mòbil)."""
+    if Image is None:
+        return
+    try:
+        im = Image.open(os.path.join(ARREL, fitxer)).convert('RGB')
+        im.thumbnail((ample, ample))
+        im.save(os.path.join(ARREL, desti), format='JPEG', quality=78, optimize=True, progressive=True)
+    except Exception as e:
+        print('  no s\'ha pogut fer %s: %s' % (desti, e))
 
 
 def capes_mapa(c, data):
@@ -416,13 +485,37 @@ def zones_geojson(c):
     print('Desat dades/zones.geojson (%d zones).' % len(feats))
 
 
-def mapes_neu(c, data, mapa_vell):
+ANTERIOR_MIN_VISIBLE = 90     # % de l'àrea visible perquè una imatge serveixi d'"abans" (si no, hi surten sobretot núvols)
+ANTERIOR_MIN_DIES = 5         # si la candidata és més recent que això i ja n'hi ha una de bona, es conserva la que hi ha
+ANTERIOR_MAX_DIES = 21        # ... sempre que aquesta no tingui més de 3 setmanes
+
+
+def tria_anterior(data, mapa_vell, visibles):
+    """Decideix si el mapa vell passa a ser l'"abans" del comparador (True) o es conserva l'anterior que hi havia (False)."""
+    if not mapa_vell or not mapa_vell.get('data') or mapa_vell['data'] == data:
+        return False
+    ant = mapa_vell.get('anterior')
+    if not ant or not ant.get('data'):
+        return True
+    dies = lambda a, b: (dt.date.fromisoformat(b) - dt.date.fromisoformat(a)).days
+    vell_clar = visibles.get(mapa_vell['data'], 0) >= ANTERIOR_MIN_VISIBLE
+    ant_clar = visibles.get(ant['data'], 0) >= ANTERIOR_MIN_VISIBLE
+    ant_valid = ant_clar and dies(ant['data'], data) <= ANTERIOR_MAX_DIES
+    if not vell_clar and ant_valid:
+        return False
+    if dies(mapa_vell['data'], data) < ANTERIOR_MIN_DIES and ant_valid:
+        return False
+    return True
+
+
+def mapes_neu(c, data, mapa_vell, visibles=None):
     """Mapa de tota l'àrea i un d'ampliat per a cada zona. Si un falla, es conserva l'anterior."""
     vell = mapa_vell if mapa_vell and mapa_vell.get('data') == data else {}
-    mapa = {'fitxer': 'dades/mapa_neu.jpg', 'data': data, 'm': VERSIO_MAPA,
+    mapa = {'fitxer': 'dades/mapa_neu.jpg', 'data': data, 'm': VERSIO_MAPA, 'mm': VERSIO_MASCARA,
             'zones': dict(vell.get('zones') or {})}
-    # La imatge anterior es guarda per al comparador "abans / ara"
-    if mapa_vell and mapa_vell.get('data') and mapa_vell['data'] != data:
+    # La imatge anterior es guarda per al comparador "abans / ara": només si era prou clara i
+    # prou separada en el temps; si no, es conserva la que ja hi havia
+    if tria_anterior(data, mapa_vell, visibles or {}):
         try:
             ext = os.path.splitext(mapa_vell['fitxer'])[1]
             ant = {'fitxer': 'dades/mapa_anterior' + ext, 'data': mapa_vell['data'], 'zones': {}}
@@ -438,12 +531,15 @@ def mapes_neu(c, data, mapa_vell):
         mapa['anterior'] = mapa_vell['anterior']
     try:
         amb_reintents(lambda: mapa_neu(c, data, mapa['fitxer']), 'mapa de neu', intents=3)
+        versio_petita(mapa['fitxer'], 'dades/mapa_neu_petit.jpg')
     except Exception as e:      # el mapa és opcional
         print('No s\'ha pogut fer el mapa de neu: %s' % e)
         return mapa_vell
     try:
         mapa['limits'], parts = amb_reintents(lambda: capes_mapa(c, data), 'capes del mapa interactiu', intents=3)
         mapa['capes'] = {'rgb': 'dades/mapa_rgb.jpg', 'neu': 'dades/mapa_neu_capa.png', 'neu_parts': parts}
+        if os.path.exists(os.path.join(ARREL, 'dades', 'zones.geojson')):
+            fes_portada(mapa['limits'])      # fons nítid de la portada, en local a partir de les capes
     except Exception as e:
         print('No s\'han pogut fer les capes del mapa interactiu: %s' % e)
     try:
@@ -733,8 +829,9 @@ def main():
         actual['mapa'] = mapa_vell
         if (not mapa_vell or mapa_vell.get('data') != actual['data'] or not mapa_vell.get('zones')
                 or not mapa_vell.get('capes') or mapa_vell.get('m') != VERSIO_MAPA
+                or mapa_vell.get('mm') != VERSIO_MASCARA            # la regla de neu ha canviat: el mapa també
                 or not os.path.exists(F_MAPA)):
-            actual['mapa'] = mapes_neu(c, actual['data'], mapa_vell)
+            actual['mapa'] = mapes_neu(c, actual['data'], mapa_vell, {k: r.get('visible', 0) for k, r in registres.items()})
         if not actual.get('mapa'):
             actual.pop('mapa', None)
         actual['actualitzat'] = ara
