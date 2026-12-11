@@ -1,6 +1,6 @@
 {
  "versio": 2,
- "generat": "2026-12-11T04:55Z",
+ "generat": "2026-12-11T06:21Z",
  "estacions": {
   "CU": {
    "nom": "Vielha",
@@ -3069,18 +3069,6 @@
   "p80_km2": 104,
   "p90_km2": 124
  },
- "cota_prevista": {
-  "n": 82,
-  "biaix": -191.9,
-  "mediana": -186.5,
-  "eam": 395.4,
-  "eqm": 499.4,
-  "p10": -742.0,
-  "p25": -517.0,
-  "p75": 35.0,
-  "p90": 430.0,
-  "font": "Open-Meteo, API de previsions històriques"
- },
  "s2_modis": {
   "mcnemar": {
    "s2_encerta": 146,
@@ -3141,5 +3129,17 @@
    "p75_m": 321,
    "mes_de_100m": 0.982
   }
+ },
+ "cota_prevista": {
+  "n": 82,
+  "biaix": -191.9,
+  "mediana": -186.5,
+  "eam": 395.4,
+  "eqm": 499.4,
+  "p10": -742.0,
+  "p25": -517.0,
+  "p75": 35.0,
+  "p90": 430.0,
+  "font": "Open-Meteo, API de previsions històriques"
  }
 }
