@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=92cbc1ec"></script>
+  <script src="i18n/en.js?v=c62fa99e"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snow in Numbers · Snow in the Catalan Pyrenees every day</title>
@@ -37,7 +37,7 @@
   <meta name="apple-mobile-web-app-title" content="Snow in Numbers">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=37">
+  <link rel="stylesheet" href="estil.css?v=38">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/">
@@ -141,10 +141,12 @@
     <div class="xifra"><span class="etiqueta" id="e-orient-et">Snow line by aspect</span>
       <div class="orients" id="e-orient"></div><span class="detall" id="e-orient-nota"></span></div>
   </div>
+  <p class="procedencia">Source: Sentinel-2 (ESA/Copernicus), method v1.2 · validated with 18 XEMA stations (<a href="en/validacio.html">validation</a>) · <a href="en/com-funciona.html#parametres">all parameters</a></p>
   <a class="avanc-clima" id="avanc-clima" href="en/clima.html">
     <span class="ic" id="avanc-ic" aria-hidden="true">📈</span>
     <b id="avanc-t">How has snow changed since 2000?</b>
     <span class="sub" id="avanc-s">Trend, record seasons, water in the snow and the 0 °C isotherm · on the Climate and trends page</span>
+    <span class="sub avanc-r" id="avanc-r" hidden></span>
     <span class="mesura" id="avanc-mesura" hidden aria-hidden="true"><i class="ple" id="avanc-ple"></i><i class="cent"></i><span class="et-cent">normal</span></span>
     <span class="fl" aria-hidden="true">→</span>
   </a>
@@ -467,6 +469,12 @@
     return fetch(f, { cache: 'no-cache' }).then(function (r) { if (!r.ok) { throw new Error(f); } return r.json(); });
   }
 
+  carrega('dades/validacio_productes.json').then(function (v) {
+    var f = v && v.cota_estacions && v.cota_estacions.fiable;
+    if (f && f.encert != null) { encertCota = Math.round(f.encert);
+      var z = actual && actual.zones && actual.zones[document.getElementById('sel-zona').value];
+      if (z) { pintaCotes(z); } }
+  }).catch(function () {});
   Promise.all([carrega('dades/serie.json'), carrega('dades/actual.json')]).then(function (res) {
     serie = res[0]; actual = res[1];
     if (!serie.dies || !serie.dies.length) { return; }
@@ -557,6 +565,9 @@
     if (z) {
       compta(document.getElementById('e-sup'), z.neu_est_ha == null ? null : z.neu_est_ha / 100, ' km²');
       document.getElementById('e-pct').textContent = (z.pct_nevat == null ? '–' : z.pct_nevat.toLocaleString('ca-ES')) + ' % de l\'àrea d\'estudi';
+      // Part estimada sota núvols (la part tapada de cada franja es suposa com la vista): es diu a part
+      var sotaNuvols = z.neu_est_ha != null && z.neu_obs_ha != null ? Math.round((z.neu_est_ha - z.neu_obs_ha) / 100) : 0;
+      if (sotaNuvols >= 1) { document.getElementById('e-pct').appendChild(document.createTextNode(' · ' + num(sotaNuvols) + ' km² estimats sota núvols')); }
       pintaCotes(z);
     }
 
@@ -782,11 +793,14 @@
                        } } } },
       scales: { x: eixTemps, y: { beginAtZero: true, title: { display: true, text: 'km²' } } } }) });
     // Frase resum: com va la temporada respecte a la mitjana
-    var txt = '', rPortada = null, kTxt = -1;
+    var txt = '', rPortada = null, kTxt = -1, terciles = null;
     for (var k = meva.length - 1; k >= 0; k--) {
       if (meva[k] != null && mitjana[k].y) {
         var r = Math.round(100 * meva[k] / mitjana[k].y);
         rPortada = r; kTxt = k;
+        // Franja normal d'aquesta data: terciles de les altres temporades (com els butlletins climàtics), en % de la mitjana
+        var vk = altres.map(function (o) { return o.s[k]; }).filter(function (x) { return x != null; }).sort(function (a, b) { return a - b; });
+        terciles = vk.length >= 5 ? [Math.round(100 * vk[Math.round((vk.length - 1) / 3)] / mitjana[k].y), Math.round(100 * vk[Math.round(2 * (vk.length - 1) / 3)] / mitjana[k].y)] : null;
         txt = 'El ' + dataLlarga(isoLocal(dataDe(k))) + ' hi havia ' + num(Math.round(meva[k])) +
               ' km² de neu, un ' + r + ' % de la mitjana d\'aquella data (' + rang + ')' +
               (r >= 115 ? ': per sobre del que és habitual.' : r <= 85 ? ': per sota del que és habitual.' : ': dins del que és habitual.');
@@ -805,14 +819,17 @@
       document.getElementById('portada-xifra').textContent = Math.abs(dp) < 1 ? 'Ara hi ha la neu habitual al Pirineu' :
         'La neu al Pirineu està un ' + Math.abs(dp) + ' % ' + (dp < 0 ? 'per sota' : 'per sobre') + ' de l\'habitual';
       // El mateix percentatge (Sentinel-2, el de més detall) al recuadre de sota l'estat actual
-      window.habitualS2 = [rPortada, rang];
-      if (window.targetaHabitual) { window.targetaHabitual(rPortada, rang); }
+      window.habitualS2 = [rPortada, rang, terciles];
+      if (window.targetaHabitual) { window.targetaHabitual(rPortada, rang, terciles); }
     }
   }
 
   // --- Targetes de cota de l'estat actual
   // Si hi ha cota del 50 % fiable es mostra; si no, la cota on comença la neu (primera franja amb ≥ 20 % nevat)
   var LLINDAR_INICI = 20, COTA_TOP = 3100;
+  // Validació de la cota del 50 % amb les estacions XEMA (dades/validacio_productes.json): % de dies en què
+  // l'estació té neu si és per sobre de la cota i no en té si és per sota
+  var encertCota = null;
   function m(x) { return num(x); }
   function iniciNeu(llista, franges) {
     if (!llista) { return null; }
@@ -848,6 +865,7 @@
       et.textContent = 'Cota de neu (50 %)';
       val.textContent = c50 > COTA_TOP ? '> ' + m(COTA_TOP) + ' m' : m(c50) + ' m';
       det.textContent = 'Per sobre d\'aquesta cota, més de la meitat del terreny és nevat';
+      if (encertCota) { det.appendChild(document.createTextNode(' · les estacions XEMA hi coincideixen el ' + num(encertCota) + ' % dels dies')); }
     } else if (mode === 'inici') {
       et.textContent = 'Cota on comença la neu';
       val.textContent = '≈ ' + m(iniciNeu(pf.total, fr)) + ' m';
@@ -1378,7 +1396,7 @@
   function num(x, d) { return Number(x).toLocaleString('ca-ES', { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 }); }
   // Percentatge respecte a l'habitual (Sentinel-2, tota l'àrea, temporada actual): per sota, en ambre (dèficit); per sobre, en blau verdós.
   // El crida pintaComparacio quan té el valor.
-  window.targetaHabitual = function (pct, rang) {
+  window.targetaHabitual = function (pct, rang, terc) {
     var a = document.getElementById('avanc-clima'), dif = pct - 100, t;
     if (Math.abs(dif) < 1) { t = 'Hi ha la neu habitual per aquesta data'; }
     else if (dif < 0) { t = 'La neu està un ' + (-dif) + ' % per sota de l\'habitual per aquesta data'; }
@@ -1389,11 +1407,14 @@
     document.getElementById('avanc-t').textContent = t;
     document.getElementById('avanc-s').textContent = 'Ara hi ha un ' + pct + ' % de la superfície nevada mitjana d\'aquesta data a les temporades ' +
       rang + ' (Sentinel-2). Mira com ha canviat la neu des del 2000 a Clima i tendències';
+    // Franja normal d'aquesta data (terç central de les altres temporades): diu si la diferència és gran o normal
+    var r = document.getElementById('avanc-r');
+    if (r && terc) { r.textContent = 'Normal per aquesta data: entre el ' + terc[0] + ' % i el ' + terc[1] + ' % (el terç central dels anys ' + rang + ')'; r.hidden = false; }
     // Barra: 0–150 %, amb una marca a l'habitual (100 %)
     document.getElementById('avanc-ple').style.width = (Math.min(pct, 150) / 1.5) + '%';
     document.getElementById('avanc-mesura').hidden = false;
   };
-  if (window.habitualS2) { window.targetaHabitual(window.habitualS2[0], window.habitualS2[1]); }
+  if (window.habitualS2) { window.targetaHabitual(window.habitualS2[0], window.habitualS2[1], window.habitualS2[2]); }
   function tendencia(xs, ys) {      // recta de mínims quadrats + test de Mann-Kendall (com a Clima i tendències)
     var n = xs.length; if (n < 5) { return null; }
     var mean = function (v) { return v.reduce(function (p, q) { return p + q; }, 0) / v.length; };

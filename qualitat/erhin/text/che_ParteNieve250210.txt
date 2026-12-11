@@ -1,0 +1,959 @@
+                                                                                                                                                                                                                    Programa ERHIN
+
+                                           EVOLUCIÓN DE LA RESERVA DE NIEVE Y DE LAS APORTACIONES EN LAS SUBCUENCAS NIVALES DE
+                                               LAS VERTIENTES CANTÁBRICA Y PIRENAICA DE LA DEMARCACIÓN HIDROGRÁFICA DEL EBRO
+                                                                                     Fecha del informe: 10/02/2025
+
+      TOTAL                                                                                                                                         TOTAL                                                        APORTACIONES CONTROLADAS(1)
+                                                                            RESERVA DE NIEVE
+      DEMARCACIÓN                                                                                                                                   DEMARCACIÓN                                                  (Red de estaciones de aforo y modelo ASTER)
+                                                                       (Calculada con el modelo ASTER)
+                                       1.800                                                                                                                                                  12.000
+
+                                       1.600
+                                                                                                                                                                                              10.000
+                                       1.400
+
+
+
+
+hm³ equivalente de agua
+
+
+
+
+                                                                                                                                                      hm³ acumulados desde el 1 de octubre
+                                       1.200                                                                                                                                                   8.000
+
+                                       1.000
+                                                                                                                                                                                               6.000
+                                        800
+
+                                        600                                                                                                                                                    4.000
+
+                                        400
+                                                                                                                                                                                               2.000
+                                        200
+
+                                                  0 O      N       D        E   F        M         A   M       J      J   A       S
+                                                                                                                                                                                                  0 O       N      D       E      F      M       A     M          J      J        A      S
+                                                    c      o       i        n   e        a         b   a       u      u   g       e                                                                    c    o      i       n      e      a       b     a          u      u        g      e
+                                                    t      v       c        e   b        r         r   y       n      l   o       p                                                                    t    v      c       e      b      r       r     y          n      l        o      p
+
+                                                  Promedio últimos 5 años           Año 2023 /24           Año 2024 /25       Previsión                                                          Promedio últimos 5 años          Año 2023 /24             Año 2024 /25               Previsión
+
+
+
+                                                                                                                                                                                                                                                           (2)
+                                                                                                                                                                                                                                                                 VARIACIONES PREVISTAS
+                                                                                                                                                  ESTADO A FECHA: 10/02/2025
+                                                                        CUENCAS NIVALES                                                                                                                                                                                 A 7 DÍAS
+                                                                                                                                           RESERVA DE NIEVE                                                            APORTACIONES (1)                           NIEVE       APORTACIÓN
+                Nº                                 Pto. de control                                                                         (hm³)                          Comparativa (3)                         (hm³)       Comparativa (3)                           (hm³)                     (hm³)
+                    1                  Cantá-      Embalse del Ebro                                                                         2,5                           Normal                                 137,7              Normal                             -1,4                   +9,0
+                    2                  brica       Nela en Trespaderne                                                                      2,1                           Normal                                 279,4              Normal                             -2,1                  +19,4
+                    3                              Irati en Itoiz                                                                           9,3                             Alta                                 318,9             Muy alta                            -9,1                  +19,7
+                    4                              Salazar en Aspurz                                                                        7,5                             Alta                                 134,1              Normal                             -6,4                   +8,8
+                    5                              Aragón en E. de Yesa                                                                   122,6                           Normal                                 605,5              Normal                            -61,9                  +50,3
+                    6                              Gállego en E. de Búbal                                                                  68,2                          Muy baja                                208,8             Muy alta                            -1,7                  +15,2
+                    7                              Gállego en Sabiñánigo                                                                   20,5                            Baja                                  311,9             Muy alta                            -3,6                   +9,4
+                    8                              Ara en Boltaña                                                                          51,9                           Normal                                 235,5           Máxima 5 años                         -4,2                   +5,5
+
+                                        PIRINEO
+                    9                              Cinca en Escalona                                                                       87,1                          Muy baja                                509,9           Máxima 5 años                         -7,0                  +12,4
+                   10                              Ésera en Campo                                                                          92,8                             Alta                                 262,4           Máxima 5 años                         -6,7                   +8,9
+                   11                              Ésera en Emb. Barasona                                                                  17,4                           Normal                                 321,7             Muy alta                            -4,9                   +8,7
+                   12                              Garona en Bossòst                                                                       72,3                           Normal                                 120,0                Alta                             -1,6                   +4,9
+                   13                              Garona en Torán                                                                         10,5                            Baja                                   31,3                Alta                             -0,2                   +1,8
+                   14                              N. Ribagorzana Pont de Suert                                                            40,3                          Muy baja                                186,5             Muy alta                            -1,2                   +4,4
+                   15                              Pallaresa en E. de Talárn                                                               96,1                            Baja                                  276,3                Alta                            -10,8                  +10,5
+                   16                              Valira en Seo D´Urgel                                                                   35,4                          Muy baja                                 63,0              Normal                             -2,8                   +2,9
+                   17                              Segre en Seo D´Urgel                                                                    27,3                        Mínima 5 años                             122,2                Alta                             -3,1                   +3,5
+
+
+
+                    TOTALES
+                                                   Total cuenca del Ebro (Pirineo + C. Cantábrica):                                       681,0                                               Baja              3.973,9                  Alta                    -126,7                   +188,8
+                                                   Total cuenca del Garona (hasta frontera Francia):                                       82,8                                               Baja               151,3                   Alta                          -1,8                   +6,6
+                                                   Total Demarcación (Cuenca del Ebro + Garona):                                          763,7                                               Baja              4.125,2                  Alta                    -128,5                   +195,4
+                                      1, 2 Cabecera del Ebro y Nela (1+2):                                                                  4,5                                              Normal            417,1                  Normal                           -3,5                  +28,4
+
+
+
+
+                   Agrupado por ríos
+                                     3, 4, 5 Aragón, Irati y Salazar (3+4+5):                                                             139,4                                                Alta          1.058,5                   Alta                           -77,4                  +78,8
+                                      6, 7 Gállego (6+7)                                                                                   88,7                                              Muy baja          520,7                  Muy alta                         -5,3                  +24,6
+                                             Ara, Cinca y Ésera (8+9+10+11):
+                                  8, 9, 10, 11                                                                                            249,2                                               Baja           1.329,6                  Muy alta                        -22,7                  +35,5
+                                     12, 13 Garona hasta frontera con Francia (12+13):                                                     82,8                                               Baja             151,3                   Alta                            -1,8                   +6,6
+                                       14 N. Ribagorzana hasta Pont de Suert (14):                                                         40,3                                              Muy baja          186,5                  Muy alta                         -1,2                   +4,4
+                                       15 N. Pallaresa hasta E. de Talárn (15):                                                            96,1                                               Baja             276,3                   Alta                           -10,8                  +10,5
+                                     16, 17 Segre aguas abajo de Seo D´Urgel (16+17):                                                      62,7                                              Muy baja          185,2                  Normal                           -5,9                   +6,4
+(1) Las Aportaciones son el volumen total de agua que ha llegado a los embalses o                                                                             (2) Obtenida a partir de las previsiones HRES.IFS (ECMWF)
+puntos de cierre de las cuencas nivales desde el inicio del año hidrológico (1 de octubre)                                                                    (3) Valoración del dato actual respecto de las mismas fechas de los 5 años anteriores
+                                                                                                                                                              (percentil estadístico)
+
+                                                                                                                                                                                                           PREVISIONES PRÓXIMOS 7 DÍAS
+                                                                                                                                                                      +40
+
+                                                                                                                                                                      +30
+
+                                                                                                                                                                      +20
+
+                                                                                                                                                    hm³               +10
+
+                                                                                                                                                                                        +0
+
+                                                                                                                                                                              -10
+
+                                                                                                                                                                              -20
+
+                                                                                                                                                                              -30
+                                                                                                                                                                                                11/02/25    12/02/25       13/02/25     14/02/25     15/02/25          16/02/25       17/02/25
+                                                                                                                                                                                                                                      Fecha
+                                                                                                                                                                                                                       NIEVE                     Aportaciones
+                                                                                                                                                                                                                         Programa ERHIN
+
+                                            EVOLUCIÓN DE LA RESERVA DE NIEVE Y DE LAS APORTACIONES EN LAS SUBCUENCAS NIVALES DE
+                                                LAS VERTIENTES CANTÁBRICA Y PIRENAICA DE LA DEMARCACIÓN HIDROGRÁFICA DEL EBRO
+                                                                                         Fecha del informe: 10/02/2025
+
+  TOTAL                                                                                                                                                TOTAL
+                                       EBRO EN E. DEL EBRO                                                                                              NELA EN TRASPADERNE
+
+                                                 RESERVA DE NIEVE                                2,5 hm³                                                                                         RESERVA DE NIEVE                                                             2,1 hm³
+                                           12                                                                                                                                            20
+
+                                                                                                                                                                                         18
+                                           10
+                                                                                                                                                                                         16
+
+
+
+
+            hm³ equivalente de agua                                                                                                                           hm³ equivalente de agua
+                                                                                                                                                                                         14
+                                           8
+                                                                                                                                                                                         12
+
+                                           6                                                                                                                                             10
+
+                                                                                                                                                                                             8
+                                           4
+                                                                                                                                                                                             6
+
+                                                                                                                                                                                             4
+                                           2
+                                                                                                                                                                                             2
+
+                                           0 O          N       D      E           F      M       A       M        J      J         A        S                                               0 O         N       D       E         F          M       A       M        J      J     A        S
+                                                c       o       i      n           e      a       b       a        u      u         g        e                                                   c       o       i       n         e          a       b       a        u      u     g        e
+                                                t       v       c      e           b      r       r       y        n      l         o        p                                                   t       v       c       e         b          r       r       y        n      l     o        p
+
+                                                 Promedio últimos 5 años               Año 2023 /24            Año 2024 /25              Previsión                                           Promedio últimos 5 años               Año 2023 /24               Año 2024 /25         Previsión
+
+
+
+                                                                APORTACIONES CONTROLADAS                                                                                                                          APORTACIONES CONTROLADAS
+                                           300                                                                                                                                               600
+
+
+
+                                           250                                                                                                                                               500
+
+
+
+
+hm³ acumulados a origen                                                                                                                                hm³ acumulados a origen
+                                           200                                                                                                                                               400
+
+
+
+                                           150                                                                                                                                               300
+
+
+
+                                           100                                                                                                                                               200
+
+
+
+                                            50                                                                                                                                               100
+
+
+
+                                                0 O         N     D        E       F       M      A       M        J      J        A        S                                                    0 O         N       D       E         F       M       A       M        J     J    A        S
+                                                    c       o     i        n       e       a      b       a        u      u        g        e                                                        c       o       i       n         e       a       b       a        u     u    g        e
+                                                    t       v     c        e       b       r      r       y        n      l        o        p                                                        t       v       c       e         b       r       r       y        n     l    o        p
+
+                                                 Promedio últimos 5 años               Año 2023 /24            Año 2024 /25              Previsión                                               Promedio últimos 5 años                   Año 2023 /24             Año 2024 /25         Previsión
+
+
+
+                                                        PREVISIONES PRÓXIMOS 7 DÍAS                                                                                                                      PREVISIONES PRÓXIMOS 7 DÍAS
+                                      +4                                                                                                                                                +4
+
+
+                                      +2                                                                                                                                                +2
+                 hm³                                                                                                                                               hm³
+                                      +0                                                                                                                                                +0
+
+
+                                      -2                                                                                                                                                -2
+                                                 11/02/25       12/02/25       13/02/25        14/02/25       15/02/25        16/02/25      17/02/25                                             11/02/25        12/02/25        13/02/25          14/02/25        15/02/25   16/02/25     17/02/25
+                                                                                                 Fecha                                                                                                                                               Fecha
+                                                                           NIEVE                          Aportaciones                                                                                                    NIEVE                               Aportaciones
+                                                                                                                                                                                                                                 Programa ERHIN
+
+                                      EVOLUCIÓN DE LA RESERVA DE NIEVE Y DE LAS APORTACIONES EN LAS SUBCUENCAS NIVALES DE
+                                          LAS VERTIENTES CANTÁBRICA Y PIRENAICA DE LA DEMARCACIÓN HIDROGRÁFICA DEL EBRO
+                                                                                      Fecha del informe: 10/02/2025
+
+TOTAL                                                                                                                                                      TOTAL
+                                 IRATI EN ITOIZ                                                                                                             SALAZAR EN ASPURZ
+                                          RESERVA DE NIEVE                                       9,3 hm³                                                                                                                     RESERVA DE NIEVE                                       7,5 hm³
+                                 30                                                                                                                                                             25
+
+
+
+                                 25
+                                                                                                                                                                                                20
+
+
+                                 20
+
+
+
+
+       hm³ equivalente de agua                                                                                                                                       hm³ equivalente de agua
+                                                                                                                                                                                                15
+
+                                 15
+
+                                                                                                                                                                                                10
+                                 10
+
+
+                                                                                                                                                                                                    5
+                                      5
+
+
+
+                                      0 O                                                                                                                                                           0 O          N       D        E         F          M       A       M       J      J     A       S
+                                                     N       D       E        F         M         A        M          J       J        A        S
+                                          c          o       i       n        e         a         b        a          u       u        g        e                                                       c        o       i        n         e          a       b       a       u      u     g       e
+                                          t          v       c       e        b         r         r        y          n       l        o        p                                                       t        v       c        e         b          r       r       y       n      l     o       p
+
+
+                                          Promedio últimos 5 años                 Año 2023 /24                     Año 2024 /25              Previsión                                                  Promedio últimos 5 años                     Año 2023 /24            Año 2024 /25         Previsión
+
+
+
+
+                                                              APORTACIONES CONTROLADAS                                                                                                                                    APORTACIONES CONTROLADAS
+                                      700                                                                                                                                                           350
+
+
+                                      600                                                                                                                                                           300
+
+
+
+
+hm³ acumulados a origen                                                                                                                                    hm³ acumulados a origen
+                                      500                                                                                                                                                           250
+
+
+                                      400                                                                                                                                                           200
+
+
+                                      300                                                                                                                                                           150
+
+
+                                      200                                                                                                                                                           100
+
+
+                                      100                                                                                                                                                               50
+
+
+                                              0 O                                                                                                                                                       0 O          N       D        E         F          M       A   M        J     J     A       S
+                                                         N       D       E        F         M         A        M          J       J     A        S
+                                                 c       o       i       n        e         a         b        a          u       u     g        e                                                           c       o       i        n         e          a       b   a        u     u     g       e
+                                                 t       v       c       e        b         r         r        y          n       l     o        p                                                           t       v       c        e         b          r       r   y        n     l     o       p
+
+                                              Promedio últimos 5 años             Año 2023 /24                     Año 2024 /25              Previsión                                                  Promedio últimos 5 años                     Año 2023 /24            Año 2024 /25         Previsión
+
+
+
+
+                                                     PREVISIONES PRÓXIMOS 7 DÍAS                                                                                                                                 PREVISIONES PRÓXIMOS 7 DÍAS
+                                 6                                                                                                                                                             2
+                                 4
+                                                                                                                                                                                               0
+               hm³                                                                                                                                                     hm³
+                                 2
+                                 0
+                                                                                                                                                                                               -2
+                                 -2
+                                 -4                                                                                                                                                            -4
+                                              11/02/25       12/02/25        13/02/25           14/02/25       15/02/25           16/02/25      17/02/25                                                11/02/25         12/02/25         13/02/25         14/02/25        15/02/25   16/02/25     17/02/25
+                                                                                                  Fecha                                                                                                                                                      Fecha
+                                                                             NIEVE                                  Aportaciones                                                                                                          NIEVE                             Aportaciones
+                                                                                                                                                                                                               Programa ERHIN
+
+                                     EVOLUCIÓN DE LA RESERVA DE NIEVE Y DE LAS APORTACIONES EN LAS SUBCUENCAS NIVALES DE
+                                         LAS VERTIENTES CANTÁBRICA Y PIRENAICA DE LA DEMARCACIÓN HIDROGRÁFICA DEL EBRO
+                                                                                       Fecha del informe: 10/02/2025
+
+TOTAL                                                                                                                                          TOTAL
+                                ARAGÓN EN E. DE YESA                                                                                            GÁLLEGO EN E. DE BÚBAL
+                                          RESERVA DE NIEVE                                   122,6 hm³                                                                                                        RESERVA DE NIEVE                             68,2 hm³
+                                    300                                                                                                                                             160
+
+
+                                                                                                                                                                                    140
+                                    250
+
+                                                                                                                                                                                    120
+
+                                    200
+
+
+
+
+    hm³ equivalente de agua
+                                                                                                                                                      hm³ equivalente de agua
+                                                                                                                                                                                    100
+
+
+                                    150                                                                                                                                              80
+
+
+                                                                                                                                                                                     60
+                                    100
+
+                                                                                                                                                                                     40
+
+                                     50
+                                                                                                                                                                                     20
+
+
+                                      0 O           N         D        E       F        M         A    M       J      J     A        S
+                                                                                                                                                                                      0 O           N     D         E       F       M       A      M      J       J     A       S
+                                           c        o         i        n       e        a         b    a       u      u     g        e                                                     c        o     i         n       e       a       b      a      u       u     g       e
+                                           t        v         c        e       b        r         r    y       n      l     o        p                                                     t        v     c         e       b       r       r      y      n       l     o       p
+
+
+                                          Promedio últimos 5 años                  Año 2023 /24            Año 2024 /25          Previsión                                                Promedio últimos 5 años               Año 2023 /24           Año 2024 /25          Previsión
+
+
+
+
+                                                             APORTACIONES CONTROLADAS                                                                                                                    APORTACIONES CONTROLADAS
+                                    1.800                                                                                                                                            600
+
+                                    1.600
+                                                                                                                                                                                     500
+                                    1.400
+
+
+
+
+hm³ acumulados a origen                                                                                                                        hm³ acumulados a origen
+                                    1.200                                                                                                                                            400
+
+                                    1.000
+                                                                                                                                                                                     300
+                                      800
+
+                                      600                                                                                                                                            200
+
+                                      400
+                                                                                                                                                                                     100
+                                      200
+
+                                           0 O          N         D        E       F     M        A    M        J     J     A        S
+                                                                                                                                                                                      0 O           N      D        E       F       M       A      M       J      J     A       S
+                                               c        o         i        n       e     a        b    a        u     u     g        e                                                         c    o      i        n       e       a       b      a       u      u     g       e
+                                               t        v         c        e       b     r        r    y        n     l     o        p                                                         t    v      c        e       b       r       r      y       n      l     o       p
+
+                                      Promedio últimos 5 años                      Año 2023 /24            Año 2024 /25          Previsión                                                Promedio últimos 5 años               Año 2023 /24           Año 2024 /25          Previsión
+
+
+
+
+                                                   PREVISIONES PRÓXIMOS 7 DÍAS                                                                                                                     PREVISIONES PRÓXIMOS 7 DÍAS
+                              10                                                                                                                                                4
+                               5
+                                                                                                                                                                                2
+        hm³                                                                                                                                               hm³
+                               0
+                               -5
+                                                                                                                                                                                0
+                              -10
+                              -15                                                                                                                                               -2
+                                      11/02/25              12/02/25       13/02/25         14/02/25   15/02/25       16/02/25      17/02/25                                           11/02/25         12/02/25        13/02/25        14/02/25   15/02/25       16/02/25     17/02/25
+                                                                                              Fecha                                                                                                                                       Fecha
+                                                                           NIEVE                           Aportaciones                                                                                             NIEVE                          Aportaciones
+                                                                                                                                                                                                                  Programa ERHIN
+
+                                         EVOLUCIÓN DE LA RESERVA DE NIEVE Y DE LAS APORTACIONES EN LAS SUBCUENCAS NIVALES DE
+                                             LAS VERTIENTES CANTÁBRICA Y PIRENAICA DE LA DEMARCACIÓN HIDROGRÁFICA DEL EBRO
+                                                                                       Fecha del informe: 10/02/2025
+
+ TOTAL                                                                                                                                                TOTAL
+                                    GÁLLEGO EN SABIÑÁNIGO                                                                                              ARA EN BOLTAÑA
+
+                                              RESERVA DE NIEVE                                    20,5 hm³                                                                                                       RESERVA DE NIEVE                              51,9 hm³
+                                    60                                                                                                                                              140
+
+
+                                                                                                                                                                                    120
+                                    50
+
+
+                                                                                                                                                                                    100
+                                    40
+
+
+
+
+                                                                                                                                                         hm³ equivalente de agua
+         hm³ equivalente de agua
+                                                                                                                                                                                        80
+                                    30
+                                                                                                                                                                                        60
+
+                                    20
+                                                                                                                                                                                        40
+
+
+                                    10
+                                                                                                                                                                                        20
+
+
+                                        0 O                                                                                                                                              0 O           N     D        E       F        M       A      M       J      J     A       S
+                                                  N        D         E         F        M          A       M        J      J     A         S
+                                          c       o        i         n         e        a          b       a        u      u     g         e                                                  c        o     i        n       e        a       b      a       u      u     g       e
+                                          t       v        c         e         b        r          r       y        n      l     o         p                                                  t        v     c        e       b        r       r      y       n      l     o       p
+
+
+                                         Promedio últimos 5 años                 Año 2023 /24              Año 2024 /25              Previsión                                               Promedio últimos 5 años               Año 2023 /24           Año 2024 /25          Previsión
+
+
+
+
+                                                           APORTACIONES CONTROLADAS                                                                                                                         APORTACIONES CONTROLADAS
+                                        900                                                                                                                                             700
+
+                                        800
+                                                                                                                                                                                        600
+
+                                        700
+
+
+
+
+hm³ acumulados a origen                                                                                                                              hm³ acumulados a origen
+                                                                                                                                                                                        500
+                                        600
+
+                                        500                                                                                                                                             400
+
+
+                                        400                                                                                                                                             300
+
+                                        300
+                                                                                                                                                                                        200
+                                        200
+
+                                                                                                                                                                                        100
+                                        100
+
+                                           0 O        N        D         E         F        M          A   M        J      J     A         S
+                                                                                                                                                                                          0 O          N      D        E       F       M       A      M       J      J     A       S
+                                              c       o        i         n         e        a          b   a        u      u     g         e                                                      c    o      i        n       e       a       b      a       u      u     g       e
+                                              t       v        c         e         b        r          r   y        n      l     o         p                                                      t    v      c        e       b       r       r      y       n      l     o       p
+
+                                           Promedio últimos 5 años                 Año 2023 /24                 Año 2024 /25           Previsión                                             Promedio últimos 5 años               Año 2023 /24           Año 2024 /25          Previsión
+
+
+
+
+                                                  PREVISIONES PRÓXIMOS 7 DÍAS                                                                                                                         PREVISIONES PRÓXIMOS 7 DÍAS
+                                   2                                                                                                                                               2
+
+
+
+              hm³                  0                                                                                                                             hm³               0
+
+
+
+                                   -2                                                                                                                                              -2
+                                          11/02/25        12/02/25           13/02/25           14/02/25       15/02/25    16/02/25       17/02/25                                        11/02/25         12/02/25        13/02/25        14/02/25   15/02/25       16/02/25     17/02/25
+                                                                                                  Fecha                                                                                                                                      Fecha
+                                                                         NIEVE                             Aportaciones                                                                                                    NIEVE                          Aportaciones
+                                                                                                                                                                                                             Programa ERHIN
+
+                                  EVOLUCIÓN DE LA RESERVA DE NIEVE Y DE LAS APORTACIONES EN LAS SUBCUENCAS NIVALES DE
+                                      LAS VERTIENTES CANTÁBRICA Y PIRENAICA DE LA DEMARCACIÓN HIDROGRÁFICA DEL EBRO
+                                                                                  Fecha del informe: 10/02/2025
+
+ TOTAL                                                                                                                                      TOTAL
+                             CINCA EN E. DE ESCALONA                                                                                         ÉSERA EN CAMPO
+
+                                           RESERVA DE NIEVE                                                                                                                                              RESERVA DE NIEVE                               92,8 hm³
+                                                                                           87,1 hm³
+                             250                                                                                                                                        180
+
+                                                                                                                                                                        160
+
+                             200
+                                                                                                                                                                        140
+
+                                                                                                                                                                        120
+
+
+
+
+  hm³ equivalente de agua                                                                                                                   hm³ equivalente de agua
+                             150
+                                                                                                                                                                        100
+
+                                                                                                                                                                            80
+                             100
+                                                                                                                                                                            60
+
+                                                                                                                                                                            40
+                                 50
+
+                                                                                                                                                                            20
+
+                                  0 O          N         D        E       F        M       A       M        J      J     A        S
+                                                                                                                                                                            0 O            N         D        E          F       M       A      M      J       J     A       S
+                                       c       o         i        n       e        a       b       a        u      u     g        e                                               c        o         i        n          e       a       b      a      u       u     g       e
+                                       t       v         c        e       b        r       r       y        n      l     o        p                                               t        v         c        e          b       r       r      y      n       l     o       p
+
+
+                                 Promedio últimos 5 años                  Año 2023 /24             Año 2024 /25           Previsión                                              Promedio últimos 5 años                     Año 2023 /24           Año 2024 /25          Previsión
+
+
+
+
+                                                        APORTACIONES CONTROLADAS                                                                                                                    APORTACIONES CONTROLADAS
+                                 1.400                                                                                                                                      600
+
+
+                                 1.200
+                                                                                                                                                                            500
+
+
+
+
+hm³ acumulados a origen                                                                                                                      hm³ acumulados a origen
+                                 1.000
+                                                                                                                                                                            400
+
+                                  800
+                                                                                                                                                                            300
+                                  600
+
+                                                                                                                                                                            200
+                                  400
+
+
+                                                                                                                                                                            100
+                                  200
+
+
+                                       0 O         N         D        E       F        M       A    M        J     J     A        S
+                                                                                                                                                                                 0 O           N         D        E          F    M         A   M       J      J     A       S
+                                           c       o         i        n       e        a       b    a        u     u     g        e                                                   c        o         i        n          e    a         b   a       u      u     g       e
+                                           t       v         c        e       b        r       r    y        n     l     o        p                                                   t        v         c        e          b    r         r   y       n      l     o       p
+
+                                      Promedio últimos 5 años                 Año 2023 /24              Año 2024 /25          Previsión                                          Promedio últimos 5 años                     Año 2023 /24           Año 2024 /25          Previsión
+
+
+
+
+                                               PREVISIONES PRÓXIMOS 7 DÍAS                                                                                                                PREVISIONES PRÓXIMOS 7 DÍAS
+                            4                                                                                                                                          2
+
+                            2
+
+              hm³           0                                                                                                                           hm³            0
+
+                            -2
+
+                            -4                                                                                                                                         -2
+                                      11/02/25         12/02/25       13/02/25         14/02/25        15/02/25    16/02/25      17/02/25                                    11/02/25              12/02/25           13/02/25       14/02/25   15/02/25       16/02/25     17/02/25
+                                                                                         Fecha                                                                                                                                         Fecha
+                                                                  NIEVE                            Aportaciones                                                                                               NIEVE                             Aportaciones
+                                                                                                                                                                                                                    Programa ERHIN
+
+                                      EVOLUCIÓN DE LA RESERVA DE NIEVE Y DE LAS APORTACIONES EN LAS SUBCUENCAS NIVALES DE
+                                          LAS VERTIENTES CANTÁBRICA Y PIRENAICA DE LA DEMARCACIÓN HIDROGRÁFICA DEL EBRO
+                                                                                   Fecha del informe: 10/02/2025
+
+TOTAL                                                                                                                                                   TOTAL
+                              ÉSERA EN E. DE BARASONA                                                                                                    GARONA EN BOSSOST
+
+                                            RESERVA DE NIEVE                                  17,4 hm³                                                                                                             RESERVA DE NIEVE                             72,3 hm³
+                             50                                                                                                                                                       140
+
+                             45
+                                                                                                                                                                                      120
+                             40
+
+                             35                                                                                                                                                       100
+
+
+
+
+                                                                                                                                                           hm³ equivalente de agua
+   hm³ equivalente de agua
+                             30
+                                                                                                                                                                                          80
+                             25
+                                                                                                                                                                                          60
+                             20
+
+                             15                                                                                                                                                           40
+
+                             10
+                                                                                                                                                                                          20
+                                  5
+
+                                  0 O                                                                                                                                                      0 O           N     D        E        F       M       A      M      J       J     A       S
+                                                N        D       E        F         M         A        M          J       J        A         S
+                                      c         o        i       n        e         a         b        a          u       u        g         e                                                  c        o     i        n        e       a       b      a      u       u     g       e
+                                      t         v        c       e        b         r         r        y          n       l        o         p                                                  t        v     c        e        b       r       r      y      n       l     o       p
+
+
+                                      Promedio últimos 5 años                 Año 2023 /24                 Año 2024 /25                 Previsión                                              Promedio últimos 5 años               Año 2023 /24           Año 2024 /25          Previsión
+
+
+
+
+                                                          APORTACIONES CONTROLADAS                                                                                                                            APORTACIONES CONTROLADAS
+                              1.000                                                                                                                                                       500
+
+                                  900                                                                                                                                                     450
+
+                                  800                                                                                                                                                     400
+
+
+
+
+hm³ acumulados a origen                                                                                                                                hm³ acumulados a origen
+                                  700                                                                                                                                                     350
+
+                                  600                                                                                                                                                     300
+
+                                  500                                                                                                                                                     250
+
+                                  400                                                                                                                                                     200
+
+                                  300                                                                                                                                                     150
+
+                                  200                                                                                                                                                     100
+
+                                  100                                                                                                                                                     50
+
+                                       0 O                                                                                                                                                  0 O          N      D        E       F       M       A      M       J      J     A       S
+                                                     N       D       E        F         M         A        M          J       J     A        S
+                                            c        o       i       n        e         a         b        a          u       u     g        e                                                      c    o      i        n       e       a       b      a       u      u     g       e
+                                            t        v       c       e        b         r         r        y          n       l     o        p                                                      t    v      c        e       b       r       r      y       n      l     o       p
+
+                                          Promedio últimos 5 años                 Año 2023 /24                 Año 2024 /25              Previsión                                             Promedio últimos 5 años               Año 2023 /24           Año 2024 /25          Previsión
+
+
+
+
+                                                 PREVISIONES PRÓXIMOS 7 DÍAS                                                                                                                            PREVISIONES PRÓXIMOS 7 DÍAS
+                             2                                                                                                                                                       4
+
+
+                                                                                                                                                                                     2
+            hm³              0                                                                                                                                     hm³
+                                                                                                                                                                                     0
+
+
+                             -2                                                                                                                                                      -2
+                                          11/02/25       12/02/25        13/02/25           14/02/25       15/02/25           16/02/25      17/02/25                                        11/02/25         12/02/25        13/02/25        14/02/25   15/02/25       16/02/25     17/02/25
+                                                                                              Fecha                                                                                                                                            Fecha
+                                                                     NIEVE                             Aportaciones                                                                                                      NIEVE                          Aportaciones
+                                                                                                                                                                                                                      Programa ERHIN
+
+                                        EVOLUCIÓN DE LA RESERVA DE NIEVE Y DE LAS APORTACIONES EN LAS SUBCUENCAS NIVALES DE
+                                            LAS VERTIENTES CANTÁBRICA Y PIRENAICA DE LA DEMARCACIÓN HIDROGRÁFICA DEL EBRO
+                                                                                     Fecha del informe: 10/02/2025
+
+TOTAL GARONA EN TORÁN                                                                                                                                 TOTAL
+                                                                                                                                                       NOGUERA RIBAGORZANA EN PONT DE SUERT
+
+                                             RESERVA DE NIEVE                                    10,5 hm³                                                                                                         RESERVA DE NIEVE                               40,3 hm³
+                                18                                                                                                                                               120
+
+                                16
+                                                                                                                                                                                 100
+                                14
+
+                                12                                                                                                                                                   80
+
+
+
+
+hm³ equivalente de agua                                                                                                                               hm³ equivalente de agua
+                                10
+                                                                                                                                                                                     60
+                                    8
+
+                                    6                                                                                                                                                40
+
+                                    4
+                                                                                                                                                                                     20
+                                    2
+
+                                    0 O          N       D       E         F          M          A       M        J         J     A         S                                         0 O           N         D        E          F       M       A      M      J       J     A       S
+                                        c        o       i       n         e          a          b       a        u         u     g         e                                              c        o         i        n          e       a       b      a      u       u     g       e
+                                        t        v       c       e         b          r          r       y        n         l     o         p                                              t        v         c        e          b       r       r      y      n       l     o       p
+
+
+                                        Promedio últimos 5 años                Año 2023 /24                  Año 2024 /25              Previsión                                          Promedio últimos 5 años                     Año 2023 /24           Año 2024 /25          Previsión
+
+
+
+                                                          APORTACIONES CONTROLADAS                                                                                                                           APORTACIONES CONTROLADAS
+                                        90                                                                                                                                           600
+
+                                        80
+                                                                                                                                                                                     500
+                                        70
+
+
+
+
+     hm³ acumulados a origen                                                                                                                          hm³ acumulados a origen
+                                        60                                                                                                                                           400
+
+                                        50
+                                                                                                                                                                                     300
+                                        40
+
+                                        30                                                                                                                                           200
+
+                                        20
+                                                                                                                                                                                     100
+                                        10
+
+                                        0 O          N       D       E         F          M          A   M        J         J     A         S
+                                                                                                                                                                                          0 O           N         D        E          F    M         A   M       J      J     A       S
+                                             c       o       i       n         e          a          b   a        u         u     g         e                                                  c        o         i        n          e    a         b   a       u      u     g       e
+                                             t       v       c       e         b          r          r   y        n         l     o         p                                                  t        v         c        e          b    r         r   y       n      l     o       p
+
+                                         Promedio últimos 5 años                   Año 2023 /24               Año 2024 /25              Previsión                                         Promedio últimos 5 años                     Año 2023 /24           Año 2024 /25          Previsión
+
+
+
+                                                 PREVISIONES PRÓXIMOS 7 DÍAS                                                                                                                       PREVISIONES PRÓXIMOS 7 DÍAS
+                               2                                                                                                                                                2
+
+
+
+          hm³                  0                                                                                                                           hm³                  0
+
+
+
+                               -2                                                                                                                                               -2
+                                        11/02/25         12/02/25        13/02/25             14/02/25       15/02/25       16/02/25       17/02/25                                   11/02/25              12/02/25           13/02/25       14/02/25    15/02/25      16/02/25     17/02/25
+                                                                                                Fecha                                                                                                                                           Fecha
+                                                                     NIEVE                               Aportaciones                                                                                                  NIEVE                             Aportaciones
+                                                                                                                                                                                                                    Programa ERHIN
+
+                                      EVOLUCIÓN DE LA RESERVA DE NIEVE Y DE LAS APORTACIONES EN LAS SUBCUENCAS NIVALES DE
+                                          LAS VERTIENTES CANTÁBRICA Y PIRENAICA DE LA DEMARCACIÓN HIDROGRÁFICA DEL EBRO
+                                                                                         Fecha del informe: 10/02/2025
+
+TOTAL NOGUERA PALLARESA EN E. DE TALARN                                                                                                                TOTAL
+                                                                                                                                                        VALIRA EN SEO D´URGEL
+
+                                                                                                                                                                                                                   RESERVA DE NIEVE                                         35,4 hm³
+                                                RESERVA DE NIEVE                                  96,1 hm³
+                                  250                                                                                                                                             120
+
+
+
+                                                                                                                                                                                  100
+                                  200
+
+
+
+
+                                                                                                                                                       hm³ equivalente de agua
+                                                                                                                                                                                      80
+
+
+
+
+hm³ equivalente de agua
+                                  150
+
+                                                                                                                                                                                      60
+
+                                  100
+                                                                                                                                                                                      40
+
+
+                                      50
+                                                                                                                                                                                      20
+
+
+
+                                      0 O                                                                                                                                             0 O            N         D        E       F        M       A      M       J      J     A       S
+                                                     N        D         E        F        M       A       M          J       J       A      S
+                                           c         o        i         n        e        a       b       a          u       u       g      e                                               c        o         i        n       e        a       b      a       u      u     g       e
+                                           t         v        c         e        b        r       r       y          n       l       o      p                                               t        v         c        e       b        r       r      y       n      l     o       p
+
+
+                                      Promedio últimos 5 años                    Año 2023 /24             Año 2024 /25               Previsión                                             Promedio últimos 5 años                   Año 2023 /24            Año 2024 /25         Previsión
+
+
+
+                                                              APORTACIONES CONTROLADAS                                                                                                                        APORTACIONES CONTROLADAS
+                                      1.000                                                                                                                                           300
+
+                                       900
+                                                                                                                                                                                      250
+                                       800
+
+
+
+
+       hm³ acumulados a origen                                                                                                                         hm³ acumulados a origen
+                                       700
+                                                                                                                                                                                      200
+                                       600
+
+                                       500                                                                                                                                            150
+
+                                       400
+                                                                                                                                                                                      100
+                                       300
+
+                                       200
+                                                                                                                                                                                       50
+                                       100
+
+                                               0 O       N        D          E       F        M       A       M          J       J   A       S
+                                                                                                                                                                                           0 O           N      D        E       F       M       A       M       J     J     A       S
+                                                 c       o        i          n       e        a       b       a          u       u   g       e                                                  c        o      i        n       e       a       b       a       u     u     g       e
+                                                 t       v        c          e       b        r       r       y          n       l   o       p                                                  t        v      c        e       b       r       r       y       n     l     o       p
+
+                                           Promedio últimos 5 años                   Año 2023 /24                 Año 2024 /25           Previsión                                         Promedio últimos 5 años                   Año 2023 /24            Año 2024 /25         Previsión
+
+
+
+
+                                                     PREVISIONES PRÓXIMOS 7 DÍAS                                                                                                                    PREVISIONES PRÓXIMOS 7 DÍAS
+                                 4                                                                                                                                               2
+
+                                 2
+
+           hm³                   0                                                                                                                                  hm³          0
+
+                                 -2
+
+                                 -4                                                                                                                                              -2
+                                           11/02/25          12/02/25         13/02/25        14/02/25        15/02/25       16/02/25       17/02/25                                   11/02/25              12/02/25        13/02/25        14/02/25     15/02/25     16/02/25     17/02/25
+                                                                                                Fecha                                                                                                                                          Fecha
+                                                                            NIEVE                         Aportaciones                                                                                                  NIEVE                           Aportaciones
+                                                                                                                                                         Programa ERHIN
+
+                                 EVOLUCIÓN DE LA RESERVA DE NIEVE Y DE LAS APORTACIONES EN LAS SUBCUENCAS NIVALES DE
+                                     LAS VERTIENTES CANTÁBRICA Y PIRENAICA DE LA DEMARCACIÓN HIDROGRÁFICA DEL EBRO
+                                                                               Fecha del informe: 10/02/2025
+
+TOTAL                                                                                                                                            TOTAL
+
+                            SEGRE EN SEO D´URGEL
+                                       RESERVA DE NIEVE                                      27,3 hm³
+                             90
+
+                             80
+
+                             70
+
+
+
+
+  hm³ equivalente de agua
+                             60
+
+                             50
+
+                             40
+
+                             30
+
+                             20
+
+                             10
+
+                                 0 O       N       D        E         F          M          A       M        J         J     A         S
+                                   c       o       i        n         e          a          b       a        u         u     g         e
+                                   t       v       c        e         b          r          r       y        n         l     o         p
+
+
+                                  Promedio últimos 5 años                 Año 2023 /24                  Año 2024 /25             Previsión
+
+
+
+
+                                                    APORTACIONES CONTROLADAS
+
+                                 500
+
+                                 450
+
+                                 400
+
+
+
+
+hm³ acumulados a origen
+                                 350
+
+                                 300
+
+                                 250
+
+                                 200
+
+                                 150
+
+                                 100
+
+                                  50
+
+                                   0 O         N       D        E         F          M          A    M        J        J     A        S
+                                       c       o       i        n         e          a          b    a        u        u     g        e
+                                       t       v       c        e         b          r          r    y        n        l     o        p
+
+                                   Promedio últimos 5 años                    Año 2023 /24               Año 2024 /25             Previsión
+
+
+
+                                           PREVISIONES PRÓXIMOS 7 DÍAS
+                            2
+
+
+
+            hm³             0
+
+
+
+                            -2
+                                   11/02/25        12/02/25         13/02/25             14/02/25       15/02/25       16/02/25       17/02/25
+                                                                                           Fecha
+                                                              NIEVE                                 Aportaciones
+

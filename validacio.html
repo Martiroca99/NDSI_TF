@@ -29,7 +29,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Neu en xifres">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="estil.css?v=37">
+  <link rel="stylesheet" href="estil.css?v=38">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/validacio.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/validacio.html">
@@ -183,11 +183,19 @@
     <li>Les estacions amb sensor i entorn representatius (Bonaigua, Certascan, Sasseuva, Port del Comte, Lac Redon) tenen kappes entre 0,76 i 0,90.</li>
   </ul>
 
+  <h2 id="productes">Altres productes del web</h2>
+  <p>Amb les mateixes estacions i les dades que el web ja té guardades (sense tornar a processar imatges), comprovem també les xifres que es calculen a partir del mapa de neu. Les que no surten prou bé continuen marcades com a <a class="beta" href="com-funciona.html#estat-validacio" title="Estimació encara no validada. Mira l'estat de validació de cada dada.">BETA</a>.</p>
+  <div class="taula-wrap"><table class="taula taula-estat" id="t-productes">
+    <thead><tr><th>Producte</th><th>Resultat</th><th>Prova</th><th>Què en concloem</th></tr></thead>
+    <tbody><tr><td colspan="4" class="carregant">Carregant…</td></tr></tbody>
+  </table></div>
+  <p class="nota-grafic">Càlcul: <a href="https://github.com/Martiroca99/nivomarti/blob/main/qualitat/valida_productes.py" target="_blank" rel="noopener">qualitat/valida_productes.py</a> · dades: <a href="dades/validacio_productes.json">validacio_productes.json</a>. Es torna a calcular el dia 2 de cada mes.</p>
+
   <h2 id="limitacions">Limitacions</h2>
   <ul class="v-limits">
     <li><b>Un punt contra un píxel.</b> El sensor mesura la neu en uns pocs metres quadrats; Sentinel-2 veu 400 m² i MODIS, 25 hectàrees. Al voltant d'una estació la neu pot ser molt diferent per culpa del vent, el relleu o el sol. Part dels «errors» són diferències reals entre el punt i el píxel.</li>
     <li><b>Les estacions no són a qualsevol lloc.</b> Són en llocs plans i oberts, la majoria entre 2.100 i 2.550 m. Gairebé no n'hi ha dins el bosc, en vessants drets ni per sobre dels 2.600 m, i són terrenys on la detecció és més difícil (bosc) o on hi ha més neu (cims). Els resultats no es poden extrapolar directament a aquests terrenys.</li>
-    <li><b>Es valida la presència de neu, no les xifres derivades.</b> La superfície nevada i la cota de neu del web s'obtenen sumant milions de píxels; aquí es comprova la peça bàsica, si cada píxel està ben classificat. Els errors de píxels aïllats tendeixen a compensar-se en les sumes, però un biaix sistemàtic no.</li>
+    <li><b>Es valida sobretot la presència de neu.</b> La superfície nevada i la cota de neu del web s'obtenen sumant milions de píxels; aquí es comprova la peça bàsica, si cada píxel està ben classificat (la cota i les dates de fusió es comproven a part, a <a href="#productes">Altres productes</a>). Els errors de píxels aïllats tendeixen a compensar-se en les sumes, però un biaix sistemàtic no.</li>
     <li><b>Només els dies clars.</b> Quan el satèl·lit veu núvols no hi ha comparació possible. Si la màscara de núvols deixa passar algun núvol com si fos neu, o amaga neu com si fos núvol, això només es veu parcialment (vegeu l'apartat de núvols).</li>
     <li><b>El sensor també s'equivoca.</b> El gruix per ultrasons té un soroll d'1-2 cm i a vegades fa lectures errònies (herba alta, neu que cau, gebre). Es descarten valors impossibles i finestres amb salts de més de 40 cm, però les dades de la XEMA que es fan servir són les publicades en obert, no totes revisades.</li>
     <li><b>Poques estacions.</b> Amb menys de 20 estacions, una sola amb problemes pot moure els resultats. Per això es mostren també estació a estació.</li>
@@ -215,6 +223,6 @@
 
 <script src="comu.js?v=16"></script>
 <script src="vendor/chart.umd.js"></script>
-<script src="validacio.js?v=1"></script>
+<script src="validacio.js?v=2"></script>
 </body>
 </html>

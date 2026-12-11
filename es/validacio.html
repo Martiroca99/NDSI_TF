@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=1a9980cd"></script>
+  <script src="i18n/es.js?v=86483400"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Validación · La nieve en cifras</title>
@@ -33,7 +33,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Nieve en cifras">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="estil.css?v=37">
+  <link rel="stylesheet" href="estil.css?v=38">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/validacio.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/validacio.html">
@@ -187,11 +187,19 @@
     <li>Las estaciones con sensor y entorno representativos (Bonaigua, Certascan, Sasseuva, Port del Comte, Lac Redon) tienen kappas entre 0,76 y 0,90.</li>
   </ul>
 
+  <h2 id="productes">Otros productos de la web</h2>
+  <p>Con las mismas estaciones y los datos que la web ya tiene guardados (sin volver a procesar imágenes), comprobamos también las cifras que se calculan a partir del mapa de nieve. Las que no salen lo bastante bien siguen marcadas como <a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a>.</p>
+  <div class="taula-wrap"><table class="taula taula-estat" id="t-productes">
+    <thead><tr><th>Producto</th><th>Resultado</th><th>Prueba</th><th>Qué concluimos</th></tr></thead>
+    <tbody><tr><td colspan="4" class="carregant">Cargando…</td></tr></tbody>
+  </table></div>
+  <p class="nota-grafic">Cálculo: <a href="https://github.com/Martiroca99/nivomarti/blob/main/qualitat/valida_productes.py" target="_blank" rel="noopener">qualitat/valida_productes.py</a> · datos: <a href="dades/validacio_productes.json">validacio_productes.json</a>. Se vuelve a calcular el día 2 de cada mes.</p>
+
   <h2 id="limitacions">Limitaciones</h2>
   <ul class="v-limits">
     <li><b>Un punto contra un píxel.</b> El sensor mide la nieve en unos pocos metros cuadrados; Sentinel-2 ve 400 m² y MODIS, 25 hectáreas. Alrededor de una estación la nieve puede ser muy diferente por el viento, el relieve o el sol. Parte de los «errores» son diferencias reales entre el punto y el píxel.</li>
     <li><b>Las estaciones no están en cualquier sitio.</b> Están en lugares llanos y abiertos, la mayoría entre 2.100 y 2.550 m. Casi no hay dentro del bosque, en laderas empinadas ni por encima de los 2.600 m, terrenos donde la detección es más difícil (bosque) o donde hay más nieve (cumbres). Los resultados no se pueden extrapolar directamente a estos terrenos.</li>
-    <li><b>Se valida la presencia de nieve, no las cifras derivadas.</b> La superficie nevada y la cota de nieve de la web se obtienen sumando millones de píxeles; aquí se comprueba la pieza básica, si cada píxel está bien clasificado. Los errores de píxeles aislados tienden a compensarse en las sumas, pero un sesgo sistemático no.</li>
+    <li><b>Se valida sobre todo la presencia de nieve.</b> La superficie nevada y la cota de nieve de la web se obtienen sumando millones de píxeles; aquí se comprueba la pieza básica, si cada píxel está bien clasificado (la cota y las fechas de fusión se comprueban aparte, en <a href="es/validacio.html#productes">Otros productos</a>). Los errores de píxeles aislados tienden a compensarse en las sumas, pero un sesgo sistemático no.</li>
     <li><b>Solo los días despejados.</b> Cuando el satélite ve nubes no hay comparación posible. Si la máscara de nubes deja pasar alguna nube como si fuera nieve, u oculta nieve como si fuera nube, esto solo se ve parcialmente (véase el apartado de nubes).</li>
     <li><b>El sensor también se equivoca.</b> El espesor por ultrasonidos tiene un ruido de 1-2 cm y a veces da lecturas erróneas (hierba alta, nieve que cae, escarcha). Se descartan valores imposibles y ventanas con saltos de más de 40 cm, pero los datos de la XEMA que se usan son los publicados en abierto, no todos revisados.</li>
     <li><b>Pocas estaciones.</b> Con menos de 20 estaciones, una sola con problemas puede mover los resultados. Por eso se muestran también estación a estación.</li>
@@ -219,6 +227,6 @@
 
 <script src="comu.js?v=16"></script>
 <script src="vendor/chart.umd.js"></script>
-<script src="validacio.js?v=1"></script>
+<script src="validacio.js?v=2"></script>
 </body>
 </html>
