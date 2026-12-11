@@ -485,27 +485,108 @@ def zones_geojson(c):
     print('Desat dades/zones.geojson (%d zones).' % len(feats))
 
 
-ANTERIOR_MIN_VISIBLE = 90     # % de l'àrea visible perquè una imatge serveixi d'"abans" (si no, hi surten sobretot núvols)
-ANTERIOR_MIN_DIES = 5         # si la candidata és més recent que això i ja n'hi ha una de bona, es conserva la que hi ha
-ANTERIOR_MAX_DIES = 21        # ... sempre que aquesta no tingui més de 3 setmanes
+ABANS_MIN_VISIBLE = 90        # % de l'àrea visible perquè una imatge entri al comparador «Abans i ara» (si no, hi surten sobretot núvols)
+ABANS_MIN_DIES = 5            # separació preferida entre l'«abans» i l'«ara»
+ABANS_MAX_DIES = 21           # separació màxima: l'«abans» és un dia clar de les 3 setmanes anteriors
 
 
-def tria_anterior(data, mapa_vell, visibles):
-    """Decideix si el mapa vell passa a ser l'"abans" del comparador (True) o es conserva l'anterior que hi havia (False)."""
-    if not mapa_vell or not mapa_vell.get('data') or mapa_vell['data'] == data:
-        return False
+def _dies(a, b):
+    return (dt.date.fromisoformat(b) - dt.date.fromisoformat(a)).days
+
+
+def es_clara(data, visibles):
+    return bool(data) and visibles.get(data, 0) >= ABANS_MIN_VISIBLE
+
+
+def copia_mapa(entrada, prefix):
+    """Copia els fitxers d'un mapa (tota l'àrea + zones) amb un altre nom, abans que es sobreescriguin."""
+    ext = os.path.splitext(entrada['fitxer'])[1]
+    nova = {'fitxer': 'dades/%s%s' % (prefix, ext), 'data': entrada['data'],
+            'm': entrada.get('m'), 'mm': entrada.get('mm'), 'zones': {}}
+    shutil.copyfile(os.path.join(ARREL, entrada['fitxer']), os.path.join(ARREL, nova['fitxer']))
+    for i, (nom, f) in enumerate(sorted((entrada.get('zones') or {}).items()), start=1):
+        desti = 'dades/%s_z%d%s' % (prefix, i, os.path.splitext(f)[1])
+        shutil.copyfile(os.path.join(ARREL, f), os.path.join(ARREL, desti))
+        nova['zones'][nom] = desti
+    return nova
+
+
+def roda_abans_ara(data, mapa_vell, visibles):
+    """Comparador «Abans i ara»: només dies clars (>= ABANS_MIN_VISIBLE % visible).
+    'clara' = última imatge clara, si la nova no ho és (així l'«ara» no surt tapat de núvols);
+    'anterior' = la imatge clara d'abans. Es copien els fitxers abans que el mapa nou els sobreescrigui."""
+    res = {}
     ant = mapa_vell.get('anterior')
-    if not ant or not ant.get('data'):
-        return True
-    dies = lambda a, b: (dt.date.fromisoformat(b) - dt.date.fromisoformat(a)).days
-    vell_clar = visibles.get(mapa_vell['data'], 0) >= ANTERIOR_MIN_VISIBLE
-    ant_clar = visibles.get(ant['data'], 0) >= ANTERIOR_MIN_VISIBLE
-    ant_valid = ant_clar and dies(ant['data'], data) <= ANTERIOR_MAX_DIES
-    if not vell_clar and ant_valid:
-        return False
-    if dies(mapa_vell['data'], data) < ANTERIOR_MIN_DIES and ant_valid:
-        return False
-    return True
+    if ant and not es_clara(ant.get('data'), visibles):
+        ant = None
+    if es_clara(mapa_vell.get('data'), visibles):
+        darrera = mapa_vell
+    elif mapa_vell.get('clara') and es_clara(mapa_vell['clara'].get('data'), visibles):
+        darrera = mapa_vell['clara']
+    else:
+        darrera = None
+    if es_clara(data, visibles):
+        # La nova és clara: la clara d'abans passa a ser l'«abans», tret que sigui massa recent
+        # i ja n'hi hagi una de bona (així l'«abans» no queda a un o dos dies de l'«ara»)
+        ant_bona = ant and 0 < _dies(ant['data'], data) <= ABANS_MAX_DIES
+        if darrera and darrera['data'] != data and not (_dies(darrera['data'], data) < ABANS_MIN_DIES and ant_bona):
+            res['anterior'] = copia_mapa(darrera, 'mapa_anterior')
+        elif ant:
+            res['anterior'] = ant
+    else:
+        if darrera is mapa_vell:
+            res['clara'] = copia_mapa(darrera, 'mapa_clara')
+        elif darrera:
+            res['clara'] = darrera
+        if ant:
+            res['anterior'] = ant
+    return res
+
+
+def fes_mapes_dia(c, data, prefix):
+    """Mapa d'un dia concret (tota l'àrea + zones) amb un prefix propi; per al comparador «Abans i ara»."""
+    nova = {'fitxer': 'dades/%s.jpg' % prefix, 'data': data, 'm': VERSIO_MAPA, 'mm': VERSIO_MASCARA, 'zones': {}}
+    amb_reintents(lambda: mapa_neu(c, data, nova['fitxer']), 'mapa del %s' % data, intents=3)
+    for i, nom in enumerate(c['noms_zones'], start=1):
+        f = 'dades/%s_z%d.jpg' % (prefix, i)
+        try:
+            amb_reintents(lambda: mapa_neu(c, data, f, zona=i), 'mapa de %s del %s' % (nom, data), intents=3)
+            nova['zones'][nom] = f
+        except Exception as e:
+            print('No s\'ha pogut fer el mapa de %s del %s: %s' % (nom, data, e))
+    return nova
+
+
+def completa_abans_ara(c, mapa, visibles):
+    """Si el comparador no té una parella de dies clars (o els mapes són d'una versió antiga), la refà:
+    l'«abans» és el dia clar més recent d'entre 5 i 21 dies abans de l'«ara» (o, si no n'hi ha, de menys de 5).
+    Només crida l'Earth Engine quan cal (uns quants mapes petits)."""
+    versio = lambda e: e.get('m') == VERSIO_MAPA and e.get('mm') == VERSIO_MASCARA
+    clara = mapa.get('clara')
+    if es_clara(mapa.get('data'), visibles):
+        mapa.pop('clara', None)
+        ara = mapa
+    elif clara and es_clara(clara.get('data'), visibles):
+        if not versio(clara):
+            clara = mapa['clara'] = fes_mapes_dia(c, clara['data'], 'mapa_clara')
+        ara = clara
+    else:
+        mapa.pop('clara', None)
+        return mapa                       # cap «ara» clar: el comparador s'amaga
+    ant = mapa.get('anterior')
+    if ant and es_clara(ant.get('data'), visibles) and 0 < _dies(ant['data'], ara['data']) <= ABANS_MAX_DIES:
+        if not versio(ant):
+            mapa['anterior'] = fes_mapes_dia(c, ant['data'], 'mapa_anterior')
+        return mapa
+    cands = [d for d in visibles if es_clara(d, visibles) and 0 < _dies(d, ara['data']) <= ABANS_MAX_DIES]
+    if not cands:
+        mapa.pop('anterior', None)
+        return mapa
+    lluny = [d for d in cands if _dies(d, ara['data']) >= ABANS_MIN_DIES]
+    dia = max(lluny or cands)
+    print('Comparador «Abans i ara»: es fa el mapa del %s (%d %% visible).' % (dia, visibles[dia]))
+    mapa['anterior'] = fes_mapes_dia(c, dia, 'mapa_anterior')
+    return mapa
 
 
 def mapes_neu(c, data, mapa_vell, visibles=None):
@@ -513,22 +594,14 @@ def mapes_neu(c, data, mapa_vell, visibles=None):
     vell = mapa_vell if mapa_vell and mapa_vell.get('data') == data else {}
     mapa = {'fitxer': 'dades/mapa_neu.jpg', 'data': data, 'm': VERSIO_MAPA, 'mm': VERSIO_MASCARA,
             'zones': dict(vell.get('zones') or {})}
-    # La imatge anterior es guarda per al comparador "abans / ara": només si era prou clara i
-    # prou separada en el temps; si no, es conserva la que ja hi havia
-    if tria_anterior(data, mapa_vell, visibles or {}):
+    # Comparador «Abans i ara» (només dies clars): es guarden les imatges que calen abans de sobreescriure el mapa
+    if mapa_vell and mapa_vell.get('data') != data:
         try:
-            ext = os.path.splitext(mapa_vell['fitxer'])[1]
-            ant = {'fitxer': 'dades/mapa_anterior' + ext, 'data': mapa_vell['data'], 'zones': {}}
-            shutil.copyfile(os.path.join(ARREL, mapa_vell['fitxer']), os.path.join(ARREL, ant['fitxer']))
-            for i, (nom, f) in enumerate(sorted((mapa_vell.get('zones') or {}).items()), start=1):
-                desti = 'dades/mapa_anterior_z%d%s' % (i, os.path.splitext(f)[1])
-                shutil.copyfile(os.path.join(ARREL, f), os.path.join(ARREL, desti))
-                ant['zones'][nom] = desti
-            mapa['anterior'] = ant
+            mapa.update(roda_abans_ara(data, mapa_vell, visibles or {}))
         except OSError as e:
             print('No s\'ha pogut guardar la imatge anterior: %s' % e)
-    elif mapa_vell and mapa_vell.get('anterior'):
-        mapa['anterior'] = mapa_vell['anterior']
+    elif mapa_vell:
+        mapa.update({k: mapa_vell[k] for k in ('anterior', 'clara') if mapa_vell.get(k)})
     try:
         amb_reintents(lambda: mapa_neu(c, data, mapa['fitxer']), 'mapa de neu', intents=3)
         versio_petita(mapa['fitxer'], 'dades/mapa_neu_petit.jpg')
@@ -827,11 +900,17 @@ def main():
         actual['zones'] = {canvi.get(k, k): v for k, v in actual['zones'].items()}
     if actual:
         actual['mapa'] = mapa_vell
+        visibles = {k: r.get('visible', 0) for k, r in registres.items()}
         if (not mapa_vell or mapa_vell.get('data') != actual['data'] or not mapa_vell.get('zones')
                 or not mapa_vell.get('capes') or mapa_vell.get('m') != VERSIO_MAPA
                 or mapa_vell.get('mm') != VERSIO_MASCARA            # la regla de neu ha canviat: el mapa també
                 or not os.path.exists(F_MAPA)):
-            actual['mapa'] = mapes_neu(c, actual['data'], mapa_vell, {k: r.get('visible', 0) for k, r in registres.items()})
+            actual['mapa'] = mapes_neu(c, actual['data'], mapa_vell, visibles)
+        if actual.get('mapa'):
+            try:
+                actual['mapa'] = completa_abans_ara(c, actual['mapa'], visibles)
+            except Exception as e:      # el comparador és opcional
+                print('No s\'ha pogut completar el comparador «Abans i ara»: %s' % e)
         if not actual.get('mapa'):
             actual.pop('mapa', None)
         actual['actualitzat'] = ara
