@@ -7,6 +7,10 @@ on:
     paths:
       - 'revisio/**'
       - '.github/workflows/revisio.yml'
+  workflow_run:                # i just després de cada actualització de dades a main: els horaris de
+    workflows: ['Actualitza el mantell nival']   # GitHub no salten en aquest repo, però les
+    types: [completed]                           # execucions encadenades sí
+    branches: [main]
   workflow_dispatch:
 
 permissions:
