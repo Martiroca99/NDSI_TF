@@ -2045,5 +2045,8 @@
  "Gruix a cada estació": "Espesor en cada estación",
  "Mesurat per la XEMA, de l'estació més alta a la més baixa": "Medido por la XEMA, de la estación más alta a la más baja",
  "Terreny nevat per franja d'altitud": "Terreno nevado por franja de altitud",
- "Sentinel-2, % de la superfície de cada franja de 200 m": "Sentinel-2, % de la superficie de cada franja de 200 m"
+ "Sentinel-2, % de la superfície de cada franja de 200 m": "Sentinel-2, % de la superficie de cada franja de 200 m",
+ "Nou": "Nuevo",
+ "Compara zones, temporades i fonts, mira els cm de neu per cota i fes el teu propi gràfic.": "Compara zonas, temporadas y fuentes, mira los cm de nieve por cota y haz tu propio gráfico.",
+ "Laboratori de dades <span class=\"xip-nou\">Nou</span>": "Laboratorio de datos <span class=\"xip-nou\">Nuevo</span>"
 }
