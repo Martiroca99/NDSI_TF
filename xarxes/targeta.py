@@ -18,6 +18,7 @@ ARREL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ZONA = "Tota l'àrea"
 PAS, N = 2, 106                       # com a index.html: un punt cada 2 dies de l'1 de nov. a l'1 de juny
 MIN_PCT_COTA = 2
+MIN_R2_COTA = 0.7          # com la portada (index.html): amb un ajust pitjor la cota no es mostra
 
 MESOS = {
     'ca': ['de gener', 'de febrer', 'de març', "d'abril", 'de maig', 'de juny', 'de juliol', "d'agost",
@@ -98,6 +99,11 @@ def respecte_habitual(serie, data):
     return None, None
 
 
+def mostra_cota(z):
+    """La mateixa regla que la portada: prou neu i un ajust prou bo."""
+    return (z.get('pct_nevat') or 0) >= MIN_PCT_COTA and (z.get('r2') is None or z['r2'] >= MIN_R2_COTA)
+
+
 def num(n, llengua):
     s = f'{round(n):,}'
     return s.replace(',', '.') if llengua != 'en' else s
@@ -125,7 +131,7 @@ def pinta(llengua, act, hab, terc, fons):
         lo, hi = terc if terc else (85, 115)     # la mateixa regla que la portada (judiciHabitual)
         estat = t['sobre'] if hab > hi else t['sota'] if hab < lo else t['dins']
         caixes.append((f'{hab} %', f"{t['hab']} · {estat}"))
-    if z.get('pct_nevat') is not None and z['pct_nevat'] >= MIN_PCT_COTA:
+    if mostra_cota(z):
         caixes.append((num(z['cota'], llengua) + ' m' if z.get('cota') else z.get('cota_text', '–'), t['cota']))
 
     x, y0 = 80, 205
@@ -155,7 +161,10 @@ def main():
     for nom, z in act['zones'].items():
         avui['zones'][nom] = {'km2': round(z['neu_est_ha'] / 100) if z.get('neu_est_ha') is not None else None,
                               'pct_nevat': z.get('pct_nevat'),
-                              'cota': z.get('cota') if (z.get('pct_nevat') or 0) >= MIN_PCT_COTA else None}
+                              'cota': z.get('cota') if mostra_cota(z) else None,
+                              # part visible de la zona (per a l'indicador de confiança, com a la portada)
+                              'visible': act.get('visible') if nom == "Tota l'àrea" or z.get('pct_sense_dades') is None
+                              else round(100 - z['pct_sense_dades'])}
     with open(os.path.join(ARREL, 'dades', 'avui.json'), 'w', encoding='utf-8') as fh:
         json.dump(avui, fh, ensure_ascii=False, separators=(',', ':'))
     print('Targeta feta:', act['data'], 'habitual', hab)

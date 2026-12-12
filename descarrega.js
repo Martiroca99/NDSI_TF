@@ -4,13 +4,13 @@
   var WEB = 'https://martiroca99.github.io/nivomarti/';
   var lang = (document.documentElement.lang || 'ca').slice(0, 2);
   var TT = {
-    ca: { font: 'Font', cita: 'Cita', citaTxt: 'Roca Camps, M. La neu en xifres: mantell nival del Pirineu de Catalunya. ' + WEB,
+    ca: { font: 'Font', cita: 'Cita', citaTxt: 'Roca Camps, M. (2026). La neu en xifres: superfície nevada del Pirineu de Catalunya (mètode v1.2) [web i conjunt de dades]. ' + WEB,
           generat: 'Generat', actualitzat: 'Dades actualitzades', unitats: 'Columnes i unitats', notes: 'Notes',
           buit: 'Cel·la buida = sense dada.', llic: 'Llicència: CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/); les fonts originals mantenen la seva.', carregant: 'Preparant…', error: 'No s\'han pogut carregar les dades. Torna-ho a provar.' },
-    es: { font: 'Fuente', cita: 'Cita', citaTxt: 'Roca Camps, M. La neu en xifres: manto nival del Pirineo de Cataluña. ' + WEB,
+    es: { font: 'Fuente', cita: 'Cita', citaTxt: 'Roca Camps, M. (2026). La neu en xifres: superficie nevada del Pirineo de Cataluña (método v1.2) [web y conjunto de datos]. ' + WEB,
           generat: 'Generado', actualitzat: 'Datos actualizados', unitats: 'Columnas y unidades', notes: 'Notas',
           buit: 'Celda vacía = sin dato.', llic: 'Licencia: CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/); las fuentes originales mantienen la suya.', carregant: 'Preparando…', error: 'No se han podido cargar los datos. Vuelve a intentarlo.' },
-    en: { font: 'Source', cita: 'Citation', citaTxt: 'Roca Camps, M. La neu en xifres: snowpack of the Catalan Pyrenees. ' + WEB,
+    en: { font: 'Source', cita: 'Citation', citaTxt: 'Roca Camps, M. (2026). La neu en xifres: snow cover of the Catalan Pyrenees (method v1.2) [website and dataset]. ' + WEB,
           generat: 'Generated', actualitzat: 'Data updated', unitats: 'Columns and units', notes: 'Notes',
           buit: 'Empty cell = no data.', llic: 'Licence: CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/); original sources keep their own licences.', carregant: 'Preparing…', error: 'Could not load the data. Please try again.' }
   };
@@ -203,4 +203,32 @@
       .then(function () { b.disabled = false; b.textContent = txt; },
             function () { b.disabled = false; b.textContent = T.error; setTimeout(function () { b.textContent = txt; }, 4000); });
   });
+})();
+
+// Giny per incrustar (com-funciona.html#widget): tria zona i idioma, mostra el codi i una vista prèvia en directe.
+(function () {
+  var zona = document.getElementById('giny-zona'), idioma = document.getElementById('giny-idioma');
+  var codi = document.getElementById('giny-codi'), mostra = document.getElementById('giny-mostra'), boto = document.getElementById('giny-copia');
+  if (!zona || !idioma || !codi) { return; }
+  var lang = (document.documentElement.lang || 'ca').slice(0, 2);
+  if (['ca', 'es', 'en'].indexOf(lang) >= 0) { idioma.value = lang; }
+  function actualitza() {
+    var q = 'zona=' + zona.value + '&idioma=' + idioma.value;
+    codi.textContent = '<iframe src="https://martiroca99.github.io/nivomarti/widget.html?' + q +
+      '" width="100%" height="150" style="border:0;max-width:480px" loading="lazy" title="La neu en xifres"></iframe>';
+    if (mostra) { mostra.src = 'widget.html?' + q; }
+  }
+  zona.addEventListener('change', actualitza);
+  idioma.addEventListener('change', actualitza);
+  actualitza();
+  if (boto && navigator.clipboard) {
+    boto.hidden = false;
+    var txt0 = boto.textContent;
+    boto.addEventListener('click', function () {
+      navigator.clipboard.writeText(codi.textContent).then(function () {
+        boto.textContent = ({ es: 'Copiado ✓', en: 'Copied ✓' })[lang] || 'Copiat ✓';
+        setTimeout(function () { boto.textContent = txt0; }, 2000);
+      });
+    });
+  }
 })();
