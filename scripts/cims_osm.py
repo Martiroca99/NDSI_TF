@@ -49,7 +49,7 @@ def main():
     cims, vist = [], set()
     for e in els:
         t = e.get('tags', {})
-        nom = (t.get('name') or t.get('name:ca') or '').split(';')[0].strip()
+        nom = (t.get('name') or t.get('name:ca') or '').split(';')[0].split(' / ')[0].strip()
         if not nom or not dins(e['lat'], e['lon']):
             continue
         clau = (nom, round(e['lat'], 3), round(e['lon'], 3))
