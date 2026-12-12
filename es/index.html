@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=cc3cf15e"></script>
+  <script src="i18n/es.js?v=133b7b56"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La nieve en cifras · Nieve en el Pirineo de Cataluña cada día</title>
@@ -37,7 +37,7 @@
   <meta name="apple-mobile-web-app-title" content="Nieve en cifras">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=52">
+  <link rel="stylesheet" href="estil.css?v=53">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/">
@@ -176,7 +176,7 @@
     <a id="mapa-enllac" target="_blank" rel="noopener"><img id="mapa-img" alt="Mapa de la nieve detectada en la última imagen de satélite" loading="lazy"></a>
     <figcaption><b>Mapa de nieve · <span id="mapa-data"></span></b>
       <span class="llegenda-mapa"><i class="m-neu"></i> nieve detectada <span><i class="m-clapes"></i> manchas de nieve</span> <span><i class="m-dubte"></i> nube / posible nieve</span> <span><i class="m-fora"></i> <span id="mapa-fora">fuera del ámbito</span></span></span>
-      <span class="peu-mapa" id="mapa-ajuda" hidden>Arrastra para moverte y usa + / − para acercarte. Toca cualquier punto para saber su altitud, pendiente, orientación y si hoy hay nieve, y desde allí abre la ficha de la zona. Con el botón de capas (arriba a la derecha) puedes cambiar el fondo, añadir la imagen del satélite y ajustar su transparencia.</span>
+      <span class="peu-mapa" id="mapa-ajuda" hidden>Arrastra para moverte y usa + / − para acercarte. Toca cualquier punto para saber su altitud, pendiente, orientación y si hoy hay nieve, y desde allí abre la ficha de la zona o míralo en 3D. Con el botón de capas (arriba a la derecha) puedes cambiar el fondo, añadir la imagen del satélite y ajustar su transparencia.</span>
       <span class="peu-mapa" id="mapa-peu-estatic">Imagen Sentinel-2 en color real. Las nubes se ven blancas o grises pero no se cuentan como nieve.</span></figcaption>
   </figure>
   <div class="comp-bloc" id="comp-bloc" hidden>
@@ -333,7 +333,7 @@
     <div class="cams-enllacos">
       <a class="cam-enllac" href="https://www.3cat.cat/el-temps/vaqueira/camera/18/" target="_blank" rel="noopener"><span class="cam-tipus tv3">TV3</span><span class="cam-text"><b>Baqueira Beret</b><span>2.500 m · Val d'Aran</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
       <a class="cam-enllac" href="https://www.3cat.cat/3catinfo/el-temps/camera/Vielha/17/" target="_blank" rel="noopener"><span class="cam-tipus tv3">TV3</span><span class="cam-text"><b>Vielha</b><span>Val d'Aran</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
-      <a class="cam-enllac" href="https://www.3cat.cat/3catinfo/el-temps/camera/vall-de-nuria-2-000/12/" target="_blank" rel="noopener"><span class="cam-tipus tv3">TV3</span><span class="cam-text"><b>Vall de Núria</b><span>2.000 m · Ripollès</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
+      <a class="cam-enllac" href="https://www.3cat.cat/3catinfo/el-temps/camera/vall-de-nuria-2-000/12/" target="_blank" rel="noopener"><span class="cam-tipus tv3">TV3</span><span class="cam-text"><b>Valle de Núria</b><span>2.000 m · Ripollès</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
       <a class="cam-enllac" href="https://www.3cat.cat/3catinfo/el-temps/camera/port-comte/43/" target="_blank" rel="noopener"><span class="cam-tipus tv3">TV3</span><span class="cam-text"><b>Port del Comte</b><span>1.800 m · Solsonès</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
       <a class="cam-enllac" href="https://www.3cat.cat/3catinfo/el-temps/quin-temps-fa-ara/" target="_blank" rel="noopener"><span class="cam-tipus tv3">TV3</span><span class="cam-text"><b>Todas las cámaras de TV3</b><span>Pirineo, costa y ciudades</span></span><span class="cam-obre" aria-hidden="true">↗</span></a>
     </div>
@@ -401,7 +401,7 @@
 <script src="comu.js?v=19"></script>
 
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="punt.js?v=2"></script>
+<script src="punt.js?v=3"></script>
 <script src="camp.js?v=2"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
@@ -1214,7 +1214,24 @@
     mapaL.on('overlayadd', function (e) { if (e.layer === rgb) { neu.bringToFront(); } });
     if (window.ObsCamp) { window.ObsCamp.capa(mapaL, ctrlCapes); }   // observacions de camp recents (camp.js)
     L.control.scale({ imperial: false }).addTo(mapaL);
-    mapaL.fitBounds(m.limits);
+    // Neu en 3D (vista3d.js): si t'has apropat, el centre del mapa; si no, un lloc de la zona triada
+    if (window.Punt && window.Punt.obre3d) {
+      var Boto3d = L.Control.extend({ options: { position: 'topleft' }, onAdd: function () {
+        var b = L.DomUtil.create('button', 'boto-3d');
+        b.type = 'button';
+        b.innerHTML = '<span aria-hidden="true">⛰</span> <span>Neu en 3D</span><span class="xip-nou">Nou</span>';
+        b.title = 'Gira la muntanya en 3D i mira on hi ha neu a cada vessant';
+        L.DomEvent.disableClickPropagation(b);
+        L.DomEvent.on(b, 'click', function () {
+          var c = mapaL.getCenter(), zona = document.getElementById('sel-zona').value;
+          if (mapaL.getZoom() >= 11) { window.Punt.obre3d(c.lat, c.lng); }
+          else { window.Punt.obre3d(null, null, { zona: zona }); }
+        });
+        return b;
+      } });
+      new Boto3d().addTo(mapaL);
+    }
+    mapaL.fitBounds(m.limits, { paddingTopLeft: [0, 46] });   // deixa lloc al botó «Neu en 3D»
     mapaL.on('focus click', function () { mapaL.scrollWheelZoom.enable(); });
     // Toca qualsevol punt: altitud, pendent, orientació i neu d'avui (punt.js). Al mòbil, des d'aquí s'obre la fitxa de la zona.
     if (window.Punt) {
