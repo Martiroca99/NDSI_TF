@@ -47,6 +47,42 @@
     'Diferència mitjana entre les corbes de l\'1 d\'octubre al {0}: com més petita, més semblants. La barra més curta és la temporada més semblant. És una comparació, no una previsió.': ['Diferencia media entre las curvas del 1 de octubre al {0}: cuanto más pequeña, más parecidas. La barra más corta es la temporada más parecida. Es una comparación, no una previsión.', 'Mean difference between the curves from 1 October to {0}: the smaller, the more alike. The shortest bar is the most similar season. It is a comparison, not a forecast.'],
     'Sentinel-2 interpolat cada 2 dies, com a la portada.': ['Sentinel-2 interpolado cada 2 días, como en la portada.', 'Sentinel-2 interpolated every 2 days, as on the home page.'],
     'MODIS és context climàtic (des del 2000, menys detall); la xifra de referència del web és la de Sentinel-2.': ['MODIS es contexto climático (desde 2000, menos detalle); la cifra de referencia de la web es la de Sentinel-2.', 'MODIS is climate context (since 2000, less detail); the reference figure on this site is the Sentinel-2 one.'],
+    'cap': ['ninguno', 'none'],
+    'Consultant les estacions de la XEMA…': ['Consultando las estaciones de la XEMA…', 'Querying XEMA stations…'],
+    'Terreny nevat, Sentinel-2 (%) · {0}': ['Terreno nevado, Sentinel-2 (%) · {0}', 'Snow-covered ground, Sentinel-2 (%) · {0}'],
+    'Gruix estimat (S2 + XEMA, BETA) · setmana del {0}': ['Espesor estimado (S2 + XEMA, BETA) · semana del {0}', 'Estimated depth (S2 + XEMA, BETA) · week of {0}'],
+    'No s\'han pogut consultar les estacions de la XEMA per al {0}.': ['No se han podido consultar las estaciones de la XEMA para el {0}.', 'XEMA stations could not be queried for {0}.'],
+    'La XEMA encara no té lectures del {0} entre les 09:00 i les 12:59 UTC.': ['La XEMA aún no tiene lecturas del {0} entre las 09:00 y las 12:59 UTC.', 'XEMA has no readings yet for {0} between 09:00 and 12:59 UTC.'],
+    'Mitjana de les estacions XEMA · {0}': ['Media de las estaciones XEMA · {0}', 'Mean of XEMA stations · {0}'],
+    'sense estacions': ['sin estaciones', 'no stations'],
+    '{0} estació': ['{0} estación', '{0} station'],
+    '{0} estacions': ['{0} estaciones', '{0} stations'],
+    'Més de {0} m': ['Más de {0} m', 'Above {0} m'],
+    '{0} cm de mitjana (de {1} a {2} cm): {3}': ['{0} cm de media (de {1} a {2} cm): {3}', '{0} cm on average ({1} to {2} cm): {3}'],
+    '{0}: per sobre de 2.000 m, les estacions marquen uns {1} cm de mitjana (de {2} a {3} cm segons l\'estació).': ['{0}: por encima de 2.000 m, las estaciones marcan unos {1} cm de media (de {2} a {3} cm según la estación).', '{0}: above 2,000 m, stations show about {1} cm on average ({2} to {3} cm depending on the station).'],
+    '{0}: cap estació de més de 2.000 m amb dades.': ['{0}: ninguna estación de más de 2.000 m con datos.', '{0}: no station above 2,000 m with data.'],
+    'Són {0} cm més que el {1}.': ['Son {0} cm más que el {1}.', 'That is {0} cm more than on {1}.'],
+    'Són {0} cm menys que el {1}.': ['Son {0} cm menos que el {1}.', 'That is {0} cm less than on {1}.'],
+    'Igual que el {1}.': ['Igual que el {1}.', 'The same as on {1}.'],
+    'Punts: cada estació a la seva altitud. Zona blava: % del terreny nevat que veu Sentinel-2 a cada franja de 100 m (eix de dalt).': ['Puntos: cada estación a su altitud. Zona azul: % del terreno nevado que ve Sentinel-2 en cada franja de 100 m (eje de arriba).', 'Points: each station at its altitude. Blue area: % of snow-covered ground seen by Sentinel-2 in each 100 m band (top axis).'],
+    'Línia lila: gruix estimat per franges de 200 m, orientatiu': ['Línea lila: espesor estimado por franjas de 200 m, orientativo', 'Purple line: estimated depth in 200 m bands, indicative'],
+    'Gruix estimat (BETA) · {0}': ['Espesor estimado (BETA) · {0}', 'Estimated depth (BETA) · {0}'],
+    'Estacions XEMA (cm) · {0}': ['Estaciones XEMA (cm) · {0}', 'XEMA stations (cm) · {0}'],
+    'Nevat S2 (%) · {0}': ['Nevado S2 (%) · {0}', 'Snow-covered S2 (%) · {0}'],
+    'Gruix mesurat a les estacions XEMA (cm) · {0}': ['Espesor medido en las estaciones XEMA (cm) · {0}', 'Depth measured at XEMA stations (cm) · {0}'],
+    'No hi ha dades per a aquest dia.': ['No hay datos para este día.', 'No data for this day.'],
+    'Altitud (m)': ['Altitud (m)', 'Altitude (m)'],
+    'nevat': ['nevado', 'snow-covered'],
+    'Gruix de neu (cm)': ['Espesor de nieve (cm)', 'Snow depth (cm)'],
+    'Terreny nevat, Sentinel-2 (%)': ['Terreno nevado, Sentinel-2 (%)', 'Snow-covered ground, Sentinel-2 (%)'],
+    '{0}: {1} estacions de la XEMA amb dades. La que en té més és {2} ({3} m), amb {4} cm.': ['{0}: {1} estaciones de la XEMA con datos. La que tiene más es {2} ({3} m), con {4} cm.', '{0}: {1} XEMA stations with data. The deepest is {2} ({3} m), with {4} cm.'],
+    'Per sobre de 2.000 m, de {0} a {1} cm.': ['Por encima de 2.000 m, de {0} a {1} cm.', 'Above 2,000 m, from {0} to {1} cm.'],
+    'Les estacions mesuren un sol punt: el vent pot escombrar o acumular la neu. Dades de la XEMA (Meteocat), consultades en directe.': ['Las estaciones miden un solo punto: el viento puede barrer o acumular la nieve. Datos de la XEMA (Meteocat), consultados en directo.', 'Stations measure a single point: wind can scour or pile up snow. XEMA data (Meteocat), queried live.'],
+    'El gruix estimat per franja és orientatiu': ['El espesor estimado por franja es orientativo', 'The estimated depth per band is indicative'],
+    'Estació': ['Estación', 'Station'],
+    'Altitud': ['Altitud', 'Altitude'],
+    'Diferència': ['Diferencia', 'Difference'],
+    'Gruix de neu per cota · {0}': ['Espesor de nieve por cota · {0}', 'Snow depth by altitude · {0}'],
     'Temporades semblants a {0} · {1}': ['Temporadas parecidas a {0} · {1}', 'Seasons similar to {0} · {1}'],
     'La neu en xifres · Laboratori de dades · {0}': ['La nieve en cifras · Laboratorio de datos · {0}', 'Snow in Numbers · Data lab · {0}'],
     'Fonts: {0}': ['Fuentes: {0}', 'Sources: {0}'],
@@ -242,7 +278,7 @@
   }
 
   // ---------- estat (es guarda a l'adreça per poder compartir el gràfic)
-  var E = { m: 's', corbes: [], h: false, dif: false, tx: 'any', ty: 'dies_neu', tz: 0, pa: null, pz: 0, pf: 's2' };
+  var E = { m: 's', gd: null, gd2: null, gz: 0, corbes: [], h: false, dif: false, tx: 'any', ty: 'dies_neu', tz: 0, pa: null, pz: 0, pf: 's2' };
   function llegeixAdreca() {
     var h = location.hash.replace(/^#/, ''); if (!h || h.indexOf('=') < 0) { return false; }
     var q = {}; h.split('&').forEach(function (p) { var kv = p.split('='); q[kv[0]] = decodeURIComponent(kv[1] || ''); });
@@ -265,6 +301,9 @@
     if (q.z != null && q.z !== '') { E.tz = E.pz = Math.max(0, Math.min(zones.length - 1, Number(q.z) || 0)); }
     if (q.a) { E.pa = q.a === 'a' ? null : Number(q.a); }
     if (q.f === 'modis' || q.f === 's2') { E.pf = q.f; }
+    if (q.z != null && q.z !== '') { E.gz = E.pz; }
+    if (/^\d{4}-\d\d-\d\d$/.test(q.dia || '')) { E.gd = q.dia; }
+    if (/^\d{4}-\d\d-\d\d$/.test(q.dia2 || '')) { E.gd2 = q.dia2; }
     return true;
   }
   function adreca() {
@@ -273,6 +312,7 @@
       p.push('c=' + E.corbes.map(function (c) { return [c.v, VAR[c.v].est ? c.e : c.z, c.o, c.a].join('.'); }).join('~'));
       if (E.h) { p.push('h=1'); } if (E.dif) { p.push('d=1'); }
     } else if (E.m === 't') { p.push('x=' + E.tx, 'y=' + E.ty, 'z=' + E.tz); }
+    else if (E.m === 'g') { p.push('z=' + (E.gz || 0)); if (E.gd) { p.push('dia=' + E.gd); } if (E.gd2) { p.push('dia2=' + E.gd2); } }
     else { p.push('z=' + E.pz, 'f=' + E.pf); if (E.pa != null) { p.push('a=' + E.pa); } }
     return p.join('&');
   }
@@ -678,6 +718,160 @@
     });
   }
 
+  // ================= MODE 4: gruix per cota (estacions XEMA en directe + Sentinel-2 + estimació BETA)
+  var SOCRATA = 'https://analisi.transparenciacatalunya.cat/resource/', V_GRUIX = '38', FINESTRA = [9, 12];   // finestra UTC de la validació
+  var exportG = null, estXema = null;
+  var FRANGES_G = [[2500, 9000], [2000, 2500], [1500, 2000], [1000, 1500]];
+  function nomFranja(fr) { return fr[1] > 5000 ? F('Més de {0} m', num(fr[0])) : num(fr[0]) + '–' + num(fr[1]) + ' m'; }
+  function socrata(taula, q) { return fetch(SOCRATA + taula + '.json?' + Object.keys(q).map(function (k) { return k + '=' + encodeURIComponent(q[k]); }).join('&')).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); }); }
+  function estacionsXema() {
+    if (!estXema) {
+      estXema = socrata('yqwd-vj5e', { $limit: 1000 }).then(function (es) {
+        var o = {}; es.forEach(function (e) { o[e.codi_estacio] = { codi: e.codi_estacio, nom: String(e.nom_estacio).replace(/\s*\(.*\)\s*$/, ''), alt: Number(e.altitud) }; }); return o;
+      });
+    }
+    return estXema;
+  }
+  // Gruix de cada estació un dia: mitjana de les lectures de 09:00 a 12:59 UTC, després del filtre de lectures errònies
+  function gruixDia(d) {
+    return carrega.cauXema && carrega.cauXema[d] ? carrega.cauXema[d] : ((carrega.cauXema = carrega.cauXema || {})[d] = Promise.all([estacionsXema(),
+      socrata('nzvn-apee', { $select: 'codi_estacio, valor_lectura, data_lectura', $where: "codi_variable='" + V_GRUIX + "' AND data_lectura >= '" + d + "T06:00:00' AND data_lectura < '" + d + "T16:00:00'", $order: 'data_lectura', $limit: 20000 })
+    ]).then(function (r) {
+      var es = r[0], series = {};
+      r[1].forEach(function (l) { (series[l.codi_estacio] = series[l.codi_estacio] || []).push({ x: new Date(l.data_lectura.replace(/\.\d+$/, '') + 'Z').getTime(), y: Number(l.valor_lectura) }); });
+      return Object.keys(series).map(function (c) {
+        var s = window.netejaGruix ? window.netejaGruix(series[c]) : series[c];
+        var v = s.filter(function (p) { var h = new Date(p.x).getUTCHours(); return h >= FINESTRA[0] && h <= FINESTRA[1]; }).map(function (p) { return p.y; });
+        var e = es[c]; if (!v.length || !e || !isFinite(e.alt)) { return null; }
+        return { codi: c, nom: e.nom, alt: e.alt, cm: v.reduce(function (a, b) { return a + b; }, 0) / v.length };
+      }).filter(function (e) { return e && e.alt >= 1000; }).sort(function (a, b) { return b.alt - a.alt; });
+    }));
+  }
+  function carregaPerfils() {
+    return D.perfils ? Promise.resolve() : carrega('dades/perfils.json').then(function (p) {
+      Object.keys(p.dies).forEach(function (d) { var n = {}; Object.keys(p.dies[d]).forEach(function (k) { n[netejaNom(k)] = p.dies[d][k]; }); p.dies[d] = n; });
+      D.perfils = p;
+    });
+  }
+  function perfilS2(d, z) {
+    var p = D.perfils && D.perfils.dies[d], q = p && perZona(p, z);
+    if (!q) { return []; }
+    return q[0].map(function (v, i) { return v == null ? null : { x: v, y: 1000 + 100 * i + 50 }; }).filter(Boolean);
+  }
+  // Setmana del producte S2 + XEMA més propera (com a molt 3 dies)
+  function estimacio(d) {
+    var a = tempDe(d);
+    return (D.alta && D.alta.temporades[String(a)] ? carrega('dades/swe_alta/temporada_' + a + '.json') : Promise.resolve(null)).then(function (t) {
+      if (!t) { return null; }
+      var best = null, dist = 4;
+      Object.keys(t.dies).forEach(function (k) { var x = Math.abs((parseData(k) - parseData(d)) / DIA); if (x < dist && t.dies[k].franges) { dist = x; best = k; } });
+      if (!best) { return null; }
+      var f = t.dies[best].franges;
+      return { data: best, punts: Object.keys(f).map(Number).sort(function (p, q) { return p - q; }).filter(function (k) { return f[k].gruix_cm != null && f[k].neu_km2 > 0; })
+        .map(function (k) { return { x: f[k].gruix_cm, y: k + 100 }; }) };
+    }).catch(function () { return null; });
+  }
+  ['g-dia', 'g-dia2', 'g-zona'].forEach(function (id) {
+    $(id).addEventListener('change', function () { E.gd = $('g-dia').value; E.gd2 = $('g-dia2').value || null; E.gz = Number($('g-zona').value); pintaGruix(); });
+  });
+  function pintaGruix() {
+    var dies = Object.keys(D.perfils.dies).sort().reverse();
+    if (!E.gd || dies.indexOf(E.gd) < 0) { E.gd = dies[0]; }
+    if (E.gd2 && dies.indexOf(E.gd2) < 0) { E.gd2 = null; }
+    $('g-dia').innerHTML = dies.map(function (d) { return '<option value="' + d + '">' + dataLlarga(d) + '</option>'; }).join('');
+    $('g-dia2').innerHTML = '<option value="">' + esc(F('cap')) + '</option>' + dies.map(function (d) { return '<option value="' + d + '">' + dataLlarga(d) + '</option>'; }).join('');
+    $('g-dia').value = E.gd; $('g-dia2').value = E.gd2 || ''; $('g-zona').value = E.gz || 0;
+    desaAdreca();
+    var estret = window.innerWidth < 600, z = zones[E.gz || 0], c = colors(), dd = [E.gd].concat(E.gd2 ? [E.gd2] : []);
+    $('g-buit').hidden = false; $('g-buit-t').textContent = F('Consultant les estacions de la XEMA…');
+    Promise.all(dd.map(function (d) { return Promise.all([gruixDia(d).catch(function () { return null; }), estimacio(d)]); })).then(function (r) {
+      var ds = [], files = {}, nota = [], fosc_ = fosc(), cols = [c.pal[0], c.pal[1]];
+      dd.forEach(function (d, k) {
+        var est = r[k][0], alt = r[k][1], s2 = perfilS2(d, z), col = cols[k], seg = k === 1, nomD = dataLlarga(d);
+        if (s2.length) { ds.push({ label: F(estret ? 'Nevat S2 (%) · {0}' : 'Terreny nevat, Sentinel-2 (%) · {0}', nomD), data: s2, xAxisID: 'x2', borderColor: col + (seg ? '99' : 'cc'), backgroundColor: col + (seg ? '14' : '24'), fill: seg ? false : 'start', borderDash: seg ? [5, 4] : [], borderWidth: 1.5, pointRadius: 0, showLine: true, tension: 0.2, tipus: 's2', order: 3 }); }
+        if (alt && alt.punts.length) { ds.push({ label: estret ? F('Gruix estimat (BETA) · {0}', dataLlarga(alt.data)) : F('Gruix estimat (S2 + XEMA, BETA) · setmana del {0}', dataLlarga(alt.data)), data: alt.punts, borderColor: fosc_ ? '#b197fc' : '#7048e8', backgroundColor: 'transparent', borderDash: seg ? [5, 4] : [], borderWidth: 2, pointRadius: 2.5, showLine: true, stepped: false, tipus: 'alta', order: 2 }); }
+        if (est === null) { nota.push(F('No s\'han pogut consultar les estacions de la XEMA per al {0}.', nomD)); }
+        else if (!est.length) { nota.push(F('La XEMA encara no té lectures del {0} entre les 09:00 i les 12:59 UTC.', nomD)); }
+        else {
+          ds.push({ label: F(estret ? 'Estacions XEMA (cm) · {0}' : 'Gruix mesurat a les estacions XEMA (cm) · {0}', nomD), data: est.map(function (e) { return { x: e.cm, y: e.alt, nom: e.nom }; }), borderColor: col, backgroundColor: seg ? 'transparent' : col, pointBorderColor: col, pointBorderWidth: 2, pointRadius: 5.5, pointHoverRadius: 7, showLine: false, tipus: 'est', order: 1 });
+          est.forEach(function (e) { files[e.codi] = files[e.codi] || { nom: e.nom, alt: e.alt }; files[e.codi]['d' + k] = e.cm; });
+        }
+      });
+      if (!ds.length) { $('g-buit-t').textContent = F('No hi ha dades per a aquest dia.'); return; }
+      $('g-buit').hidden = true;
+      var eixY = { min: 1000, max: 3200, title: { display: true, text: F('Altitud (m)'), color: c.suau }, ticks: { color: c.suau, stepSize: 200 }, grid: { color: c.reixa } };
+      dibuixa('g-lab-g', { type: 'scatter', data: { datasets: ds }, options: {
+        locale: 'ca-ES', responsive: true, maintainAspectRatio: false, animation: { duration: 300 },
+        interaction: { mode: 'nearest', intersect: true },
+        plugins: { legend: { position: 'bottom', labels: { color: c.text, usePointStyle: true, boxWidth: 22 } },
+          tooltip: { callbacks: { label: function (it) {
+            var t = it.dataset.tipus, p = it.raw;
+            if (t === 'est') { return p.nom + ' (' + num(p.y) + ' m): ' + num(p.x) + ' cm'; }
+            if (t === 's2') { return (p.y - 50) + '–' + (p.y + 50) + ' m: ' + num(p.x) + ' % ' + F('nevat'); }
+            return (p.y - 100) + '–' + (p.y + 100) + ' m: ' + num(p.x) + ' cm (BETA)';
+          } } } },
+        scales: { y: eixY,
+          x: { position: 'bottom', min: 0, title: { display: true, text: F('Gruix de neu (cm)'), color: c.suau }, ticks: { color: c.suau }, grid: { color: c.reixa } },
+          x2: { position: 'top', min: 0, max: 100, title: { display: true, text: F('Terreny nevat, Sentinel-2 (%)'), color: c.suau }, ticks: { color: c.suau, callback: function (v) { return v + ' %'; } }, grid: { drawOnChartArea: false } } } } });
+      // vista principal: gruix mesurat per franges de 500 m (mitjana de les estacions de cada franja)
+      var mitjanes = dd.map(function (d, k) {
+        var est = r[k][0] || [];
+        return FRANGES_G.map(function (fr) {
+          var v = est.filter(function (e) { return e.alt >= fr[0] && e.alt < fr[1]; });
+          return v.length ? { cm: v.reduce(function (s_, e) { return s_ + e.cm; }, 0) / v.length, n: v.length, min: Math.min.apply(null, v.map(function (e) { return e.cm; })), max: Math.max.apply(null, v.map(function (e) { return e.cm; })), noms: v.map(function (e) { return e.nom; }) } : null;
+        });
+      });
+      var etiq = FRANGES_G.map(nomFranja);
+      var dsb = dd.map(function (d, k) {
+        return { label: F('Mitjana de les estacions XEMA · {0}', dataLlarga(d)), data: mitjanes[k].map(function (m) { return m ? Math.round(m.cm) : null; }), info: mitjanes[k],
+          backgroundColor: k ? cols[1] + '88' : cols[0], borderColor: cols[k], borderWidth: k ? 1.5 : 0, borderRadius: 4, barPercentage: dd.length > 1 ? 0.9 : 0.6, categoryPercentage: 0.8 };
+      });
+      var maxB = Math.max.apply(null, [5].concat(dsb.map(function (x) { return Math.max.apply(null, x.data.filter(function (v) { return v != null; }).concat([0])); })));
+      var etiquetes = { id: 'etiquetesB', afterDatasetsDraw: function (ch) {
+        var cx = ch.ctx; cx.save(); cx.font = '600 13px system-ui, sans-serif'; cx.fillStyle = c.text; cx.textBaseline = 'middle';
+        ch.data.datasets.forEach(function (x, i) {
+          ch.getDatasetMeta(i).data.forEach(function (el, j) {
+            var m = x.info[j]; var t = m ? num(Math.round(m.cm)) + ' cm' : F('sense estacions');
+            if (m && !estret) { t += ' · ' + F(m.n === 1 ? '{0} estació' : '{0} estacions', m.n); }
+            cx.fillText(t, (m ? el.x : ch.scales.x.left) + 6, el.y);
+          });
+        }); cx.restore();
+      } };
+      dibuixa('g-lab-b', { type: 'bar', data: { labels: etiq, datasets: dsb }, plugins: [etiquetes], options: {
+        indexAxis: 'y', locale: 'ca-ES', responsive: true, maintainAspectRatio: false, animation: { duration: 300 },
+        layout: { padding: { right: 8 } },
+        plugins: { legend: { display: dd.length > 1, position: 'bottom', labels: { color: c.text, boxWidth: 14 } },
+          tooltip: { callbacks: { label: function (it) { var m = it.dataset.info[it.dataIndex]; return m ? F('{0} cm de mitjana (de {1} a {2} cm): {3}', num(m.cm), num(m.min), num(m.max), m.noms.join(', ')) : F('sense estacions'); } } } },
+        scales: { x: { min: 0, max: Math.ceil(maxB * (estret ? 1.45 : 1.6) / 5) * 5, title: { display: true, text: F('Gruix de neu (cm)'), color: c.suau }, ticks: { color: c.suau }, grid: { color: c.reixa } },
+          y: { ticks: { color: c.text, font: { weight: '600' } }, grid: { display: false } } } } });
+      var e0 = r[0][0] || [], alts = e0.filter(function (e) { return e.alt >= 2000; });
+      if (e0.length) {
+        var fr = [];
+        if (alts.length) { var mA = alts.reduce(function (s_, e) { return s_ + e.cm; }, 0) / alts.length;
+          fr.push(F('{0}: per sobre de 2.000 m, les estacions marquen uns {1} cm de mitjana (de {2} a {3} cm segons l\'estació).', dataLlarga(E.gd), num(Math.round(mA)), num(Math.min.apply(null, alts.map(function (e) { return e.cm; }))), num(Math.max.apply(null, alts.map(function (e) { return e.cm; }))))); }
+        else { fr.push(F('{0}: cap estació de més de 2.000 m amb dades.', dataLlarga(E.gd))); }
+        if (E.gd2 && r[1][0] && r[1][0].length) {
+          var a2 = r[1][0].filter(function (e) { return e.alt >= 2000; });
+          if (a2.length && alts.length) { var m2 = a2.reduce(function (s_, e) { return s_ + e.cm; }, 0) / a2.length, dif = Math.round(mA - m2);
+            fr.push(F(dif > 0 ? 'Són {0} cm més que el {1}.' : dif < 0 ? 'Són {0} cm menys que el {1}.' : 'Igual que el {1}.', num(Math.abs(dif)), dataLlarga(E.gd2))); }
+        }
+        $('g-veredicte').innerHTML = frases(fr);
+      } else { $('g-veredicte').innerHTML = ''; }
+      nota.push(F('Les estacions mesuren un sol punt: el vent pot escombrar o acumular la neu. Dades de la XEMA (Meteocat), consultades en directe.'));
+      $('g-nota').innerHTML = frases(nota);
+      $('g-nota2').innerHTML = frases([F('Punts: cada estació a la seva altitud. Zona blava: % del terreny nevat que veu Sentinel-2 a cada franja de 100 m (eix de dalt).')]) + ' <span>' + F('Línia lila: gruix estimat per franges de 200 m, orientatiu') + '</span> ' + BETA;
+      var ll = Object.keys(files).map(function (k) { return files[k]; }).sort(function (a, b) { return b.alt - a.alt; });
+      $('g-cap').innerHTML = '<th>' + F('Estació') + '</th><th>' + F('Altitud') + '</th><th>' + esc(dataLlarga(E.gd)) + '</th>' + (E.gd2 ? '<th>' + esc(dataLlarga(E.gd2)) + '</th><th>' + F('Diferència') + '</th>' : '');
+      $('g-files').innerHTML = ll.map(function (f) {
+        var dif = f.d0 != null && f.d1 != null ? f.d0 - f.d1 : null;
+        return '<tr><td>' + esc(f.nom) + '</td><td>' + num(f.alt) + ' m</td><td>' + (f.d0 == null ? '–' : num(f.d0) + ' cm') + '</td>' +
+          (E.gd2 ? '<td>' + (f.d1 == null ? '–' : num(f.d1) + ' cm') + '</td><td>' + (dif == null ? '–' : (dif > 0 ? '+' : '') + num(dif) + ' cm') + '</td>' : '') + '</tr>';
+      }).join('');
+      exportG = { titol: F('Gruix de neu per cota · {0}', dd.map(dataLlarga).join(' vs. ')), canvas: $('g-lab-b'), fonts: ['XEMA (Meteocat)', 'Sentinel-2', 'S2 + XEMA (BETA)'],
+        cap: ['estacio', 'altitud_m'].concat(dd.map(function (d) { return 'gruix_cm_' + d; })), files: ll.map(function (f) { return [f.nom, f.alt, f.d0 == null ? '' : Math.round(f.d0)].concat(E.gd2 ? [f.d1 == null ? '' : Math.round(f.d1)] : []); }) };
+    });
+  }
+
   // ================= exportació: PNG, CSV i enllaç
   var ACCIONS = '<button type="button" class="boto-play" data-acc="png">Baixa la imatge (PNG)</button>' +
     '<button type="button" class="boto-play" data-acc="csv">Baixa les dades (CSV)</button>' +
@@ -698,7 +892,7 @@
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.lab-accions [data-acc]'); if (!b) { return; }
-    var m = b.parentNode.dataset.mode, x = m === 's' ? exportS : m === 't' ? exportT : exportP;
+    var m = b.parentNode.dataset.mode, x = m === 's' ? exportS : m === 't' ? exportT : m === 'g' ? exportG : exportP;
     var acc = b.dataset.acc, txt = b.textContent;
     var avisa = function (t) { b.textContent = t + ' ✓'; setTimeout(function () { b.textContent = txt; }, 1400); };
     if (acc === 'link') {
@@ -715,8 +909,8 @@
   function posaMode(m, desplaca) {
     E.m = m;
     document.querySelectorAll('#lab-modes [data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === m)); });
-    ['s', 't', 'p'].forEach(function (k) { $('mode-' + k).hidden = k !== m; });
-    if (m === 's') { pintaCorbes(); pintaSeries(); } else if (m === 't') { pintaTemporades(); } else { pintaSemblants(); }
+    ['s', 'g', 't', 'p'].forEach(function (k) { $('mode-' + k).hidden = k !== m; });
+    if (m === 's') { pintaCorbes(); pintaSeries(); } else if (m === 't') { pintaTemporades(); } else if (m === 'g') { carregaPerfils().then(pintaGruix); } else { pintaSemblants(); }
     if (desplaca) { $('lab-modes').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   }
   $('lab-modes').addEventListener('click', function (e) { var b = e.target.closest('[data-mode]'); if (b) { posaMode(b.dataset.mode); } });
@@ -732,14 +926,14 @@
     zones = (D.serie.zones || D.resum.zones).map(netejaNom);
     D.serie.dies.forEach(function (d) { var n = {}; Object.keys(d.zones).forEach(function (k) { n[netejaNom(k)] = d.zones[k]; }); d.zones = n; });
     var opZ = zones.map(function (z, k) { return '<option value="' + k + '">' + esc(z) + '</option>'; }).join('');
-    $('t-zona').innerHTML = opZ; $('p-zona').innerHTML = opZ;
+    $('t-zona').innerHTML = opZ; $('p-zona').innerHTML = opZ; $('g-zona').innerHTML = opZ;
     if (!llegeixAdreca() || (E.m === 's' && !E.corbes.length)) {
       var ts = tempsVar(VAR.s2_km2);
       E.corbes = [{ v: 's2_km2', z: 0, o: 't', e: null, a: ts[ts.length - 1] }, { v: 's2_km2', z: 0, o: 't', e: null, a: ts[ts.length - 2] }];
       E.h = true;
     }
     if (!E.corbes.length) { var t2 = tempsVar(VAR.s2_km2); E.corbes = [{ v: 's2_km2', z: 0, o: 't', e: null, a: t2[t2.length - 1] }]; }
-    if (['s', 't', 'p'].indexOf(E.m) < 0) { E.m = 's'; }
+    if (['s', 'g', 't', 'p'].indexOf(E.m) < 0) { E.m = 's'; }
     posaMode(E.m);
   }).catch(function (err) {
     $('s-buit').hidden = false; $('s-buit-t').textContent = 'No s\'han pogut carregar les dades. Torna-ho a provar més tard.';

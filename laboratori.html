@@ -29,7 +29,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Neu en xifres">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="estil.css?v=42">
+  <link rel="stylesheet" href="estil.css?v=44">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/laboratori.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/laboratori.html">
@@ -61,6 +61,7 @@
       </div>
       <div class="seccions"><span class="et-seccions">En aquesta pàgina:</span>
         <a href="#series" data-mode="s">Sèries dia a dia</a>
+        <a href="#gruix-cota" data-mode="g">Gruix per cota</a>
         <a href="#temporades" data-mode="t">Temporada a temporada</a>
         <a href="#semblants" data-mode="p">Temporades semblants</a>
         <a href="#com-funciona-lab">Com funciona</a>
@@ -84,6 +85,7 @@
   <p class="intro-clima">Creua les dades del web com vulguis: tria què vols veure, de quina zona i de quina temporada, i compara-ho. Tot es calcula al teu navegador amb les mateixes dades que la resta de pàgines, sense fer cap càlcul nou al satèl·lit.</p>
   <div class="xips lab-modes" id="lab-modes" role="tablist" aria-label="Mode del laboratori">
     <button type="button" class="xip" style="--c: var(--neu)" role="tab" data-mode="s" aria-pressed="true">Sèries dia a dia</button>
+    <button type="button" class="xip" style="--c: var(--neu)" role="tab" data-mode="g" aria-pressed="false">Gruix per cota</button>
     <button type="button" class="xip" style="--c: var(--neu)" role="tab" data-mode="t" aria-pressed="false">Temporada a temporada</button>
     <button type="button" class="xip" style="--c: var(--neu)" role="tab" data-mode="p" aria-pressed="false">Temporades semblants</button>
   </div>
@@ -102,6 +104,29 @@
         <div class="lloc lloc-alt lab-lloc"><canvas id="g-lab-s"></canvas><div class="sense-dades" id="s-buit" hidden><span id="s-buit-t">Carregant…</span></div></div>
         <p class="nota-grafic" id="s-nota"></p>
         <div class="lab-accions" data-mode="s"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab-mode" id="mode-g" hidden>
+    <h2 id="gruix-cota">Gruix per cota</h2>
+    <div class="grafics">
+      <div class="grafic ample" data-sense-comparteix><div class="cap-grafic"><h3>Quanta neu hi ha a cada altitud</h3><div class="ajuda" id="aj-lab-g" hidden><p><b>Què mostra.</b> Per a un dia, el gruix de neu que mesuren les estacions de la XEMA, fent la mitjana de les estacions de cada franja de 500 m d'altitud.</p><p><b>Com llegir-lo.</b> Com més llarga la barra, més neu. Pots afegir un altre dia (per exemple, de l'any passat) per comparar. Al detall hi ha cada estació, el terreny nevat que veu Sentinel-2 i un gruix estimat (BETA).</p><p><b>Compte.</b> Cada estació és un sol punt: el vent pot escombrar o acumular la neu, i a pocs metres el gruix pot ser molt diferent. Són dades orientatives per fer-se una idea, no substitueixen el butlletí d'allaus.</p><p class="ajuda-mes"><a href="hidrologia.html">Més a Hidrologia nival →</a></p></div></div>
+        <div class="lab-corbes lab-tria">
+          <label>Dia: <select id="g-dia"></select></label>
+          <label>Compara amb: <select id="g-dia2"></select></label>
+        </div>
+        <p class="lab-veredicte" id="g-veredicte"></p>
+        <div class="lloc lab-lloc lab-lloc-b"><canvas id="g-lab-b"></canvas><div class="sense-dades" id="g-buit" hidden><span id="g-buit-t">Carregant…</span></div></div>
+        <p class="nota-grafic" id="g-nota"></p>
+        <div class="lab-accions" data-mode="g"></div>
+        <details class="parametres lab-detall" id="g-detall">
+          <summary>Veure el detall: cada estació, Sentinel-2 i gruix estimat (BETA)</summary>
+          <div class="lab-corbes lab-tria"><label>Zona (Sentinel-2): <select id="g-zona"></select></label></div>
+          <div class="lloc lloc-alt lab-lloc lab-lloc-g"><canvas id="g-lab-g"></canvas></div>
+          <p class="nota-grafic" id="g-nota2"></p>
+          <div class="taula-wrap lab-taula"><table class="taula" id="g-taula"><thead><tr id="g-cap"></tr></thead><tbody id="g-files"></tbody></table></div>
+        </details>
       </div>
     </div>
   </div>
@@ -146,8 +171,8 @@
     <p>El laboratori no calcula cap dada nova: fa servir els mateixos fitxers que la resta del web i els pots descarregar en CSV.</p>
     <ul>
       <li><b>Sentinel-2</b> (des del 2017) és la font principal del web: superfície nevada, % nevat i cota de neu de cada imatge clara. La cota només surt els dies en què és fiable, com al gràfic de la portada.</li>
-      <li><b>Estacions XEMA</b>: gruix de neu mesurat cada dia, amb el mateix filtre de lectures errònies que la resta del web.</li>
-      <li><b>Aigua a la neu, millor estimació</b> (Sentinel-2 + XEMA, des del 2021) <a class="beta" href="com-funciona.html#estat-validacio" title="Estimació encara no validada. Mira l'estat de validació de cada dada.">BETA</a>: el mateix càlcul setmanal de la pàgina d'hidrologia.</li>
+      <li><b>Estacions XEMA</b>: gruix de neu mesurat cada dia, amb el mateix filtre de lectures errònies que la resta del web. A «Gruix per cota» es consulten en directe (dades obertes del Meteocat) i es fa la mitjana de les lectures de 09:00 a 12:59 UTC, la mateixa finestra de la validació.</li>
+      <li><b>Aigua a la neu, millor estimació</b> (Sentinel-2 + XEMA, des del 2021) <a class="beta" href="com-funciona.html#estat-validacio" title="Estimació encara no validada. Mira l'estat de validació de cada dada.">BETA</a>: el mateix càlcul setmanal de la pàgina d'hidrologia. El gruix per franja que en surt és el gruix de les estacions de més de 2.100 m multiplicat per un factor de cota (0,41 per sota de 1.900 m, que puja fins a 1 a 2.200 m).</li>
       <li><b>MODIS</b> (des del 2000) i <b>ERA5-Land</b> (model) són context climàtic: serveixen per comparar amb el passat, però tenen menys detall.</li>
       <li><b>L'habitual</b> de Sentinel-2 és la mitjana de les altres temporades Sentinel-2, interpolades cada 2 dies des de l'1 de novembre, el mateix càlcul que el «% de la neu habitual» de la portada. El de MODIS, ERA5-Land i l'isoterma és la climatologia de les temporades des del 2000 (la mateixa de la pàgina Clima): la mitjana i el rang de 8 de cada 10 temporades.</li>
       <li><b>La r de Pearson</b> mesura la relació lineal entre dos indicadors, només amb les temporades acabades.</li>
@@ -167,6 +192,6 @@
 <script src="comu.js?v=18"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="laboratori.js?v=1"></script>
+<script src="laboratori.js?v=3"></script>
 </body>
 </html>

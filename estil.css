@@ -1322,3 +1322,7 @@ details.parametres[open] > summary { margin-bottom: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { .novetat, .novetat-xip { animation: novetat-entra .01s both; } }
 @media print { .novetat { display: none; } }
+.lab-lloc-g { height: 480px !important; } @media (max-width: 600px) { .lab-lloc-g { height: 440px !important; } }
+.lab-lloc-b { height: 300px !important; }
+details.lab-detall { margin-top: 16px; }
+details.lab-detall[open] > summary { margin-bottom: 10px; }
