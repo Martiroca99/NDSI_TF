@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=9a4e06c4"></script>
+  <script src="i18n/es.js?v=48b64f05"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>En la montaña · La nieve en cifras</title>
@@ -34,7 +34,7 @@
   <meta name="apple-mobile-web-app-title" content="Nieve en cifras">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=50">
+  <link rel="stylesheet" href="estil.css?v=51">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/muntanya.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/muntanya.html">
@@ -232,6 +232,18 @@
 <section class="dades revela" id="cota-prev">
   <h2>La cota de nieve, los próximos 7 días <a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></h2>
   <p class="intro-clima">Cómo subirá o bajará la cota de nieve y cuánta nieve nueva puede caer en cada zona del Pirineo catalán durante la semana, según el modelo meteorológico. La cota de nieve se estima unos 300 m por debajo de la isoterma de 0 °C (regla general medida en EE. UU.), y solo cuenta cuando hay precipitación. En el Pirineo esta regla aún no se confirma: comparada con lo que ve Sentinel-2 después de cada nevada, la previsión se equivoca unos 400 m de media (<a href="es/validacio.html#productes">validación</a>).</p>
+  <div class="finde" id="finde">
+    <h3 class="m-h3">Dónde encontrar nieve este fin de semana <a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></h3>
+    <p class="peu" id="fd-dies"></p>
+    <div class="fd-llista" id="fd-llista"><p class="carregant">Cargando…</p></div>
+    <details class="fd-com"><summary>Cómo lo calculamos</summary>
+      <p><b>Nieve.</b> En cada orientación, la altitud a partir de la cual más de la mitad del terreno aparece nevado en la última imagen de Sentinel-2 (el mismo dato que la rosa nival de la sección de aludes). La frase indica la orientación donde la nieve baja más, y las que quedan a menos de 100 m.</p>
+      <p><b>Previsión.</b> La nieve nueva de aquí al domingo a esa altitud y la isoterma de 0 °C más alta entre las 10 y las 16 h del fin de semana, con las mismas reglas que la tabla de abajo (Open-Meteo).</p>
+      <p><b>Aludes.</b> El grado de peligro de hoy del Boletín de Peligro de Aludes del ICGC. A partir del grado 3 (notable) te lo recordamos aparte.</p>
+    </details>
+    <p class="fd-avis">⚠️ Es orientativo y no es una recomendación de seguridad: dice dónde está la nieve, no si es seguro ir. Antes de salir, consulta el <a href="https://bpa.icgc.cat/?lg=es" target="_blank" rel="noopener">boletín de aludes</a> y la predicción del <a href="https://www.meteo.cat/" target="_blank" rel="noopener">Meteocat</a>.</p>
+  </div>
+  <h3 class="m-h3">La cota de nieve zona por zona</h3>
   <div class="barra m-tria-atles">
     <label>Zona: <select id="cp-zona"></select></label>
     <label>Nieve nueva a: <select id="cp-alt"><option value="1500">1.500 m</option><option value="2000" selected>2.000 m</option><option value="2500">2.500 m</option></select></label>
@@ -308,7 +320,7 @@
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="punt.js?v=1"></script>
 <script src="muntanya.js?v=10"></script>
-<script src="muntanya-seccions.js?v=9"></script>
+<script src="muntanya-seccions.js?v=10"></script>
 <script src="simulador.js?v=2"></script>
 <script src="ruta.js?v=3"></script>
 <script src="fusio.js?v=2"></script>

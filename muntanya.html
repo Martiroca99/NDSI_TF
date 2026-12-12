@@ -30,7 +30,7 @@
   <meta name="apple-mobile-web-app-title" content="Neu en xifres">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=50">
+  <link rel="stylesheet" href="estil.css?v=51">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/muntanya.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/muntanya.html">
@@ -228,6 +228,18 @@
 <section class="dades revela" id="cota-prev">
   <h2>La cota de neu, els pròxims 7 dies <a class="beta" href="com-funciona.html#estat-validacio" title="Estimació encara no validada. Mira l'estat de validació de cada dada.">BETA</a></h2>
   <p class="intro-clima">Com pujarà o baixarà la cota de neu i quanta neu nova pot caure a cada zona del Pirineu català durant la setmana, segons el model meteorològic. La cota de neu s'estima uns 300 m per sota de la isoterma de 0 °C (regla general mesurada als EUA), i només compta quan hi ha precipitació. Al Pirineu aquesta regla encara no es confirma: comparada amb el que veu Sentinel-2 després de cada nevada, la previsió s'equivoca uns 400 m de mitjana (<a href="validacio.html#productes">validació</a>).</p>
+  <div class="finde" id="finde">
+    <h3 class="m-h3">On trobar neu aquest cap de setmana <a class="beta" href="com-funciona.html#estat-validacio" title="Estimació encara no validada. Mira l'estat de validació de cada dada.">BETA</a></h3>
+    <p class="peu" id="fd-dies"></p>
+    <div class="fd-llista" id="fd-llista"><p class="carregant">Carregant…</p></div>
+    <details class="fd-com"><summary>Com ho calculem</summary>
+      <p><b>Neu.</b> A cada orientació, l'altitud a partir de la qual més de la meitat del terreny surt nevat a l'última imatge de Sentinel-2 (la mateixa dada que la rosa nival de la secció d'allaus). La frase diu l'orientació on la neu baixa més, i les que hi queden a menys de 100 m.</p>
+      <p><b>Previsió.</b> La neu nova d'ara a diumenge a aquella altitud i la isoterma de 0 °C més alta entre les 10 i les 16 h del cap de setmana, amb les mateixes regles que la taula de sota (Open-Meteo).</p>
+      <p><b>Allaus.</b> El grau de perill d'avui del Butlletí de Perill d'Allaus de l'ICGC. A partir del grau 3 (marcat) t'ho recordem a part.</p>
+    </details>
+    <p class="fd-avis">⚠️ És orientatiu i no és una recomanació de seguretat: diu on és la neu, no si és segur anar-hi. Abans de sortir, consulta el <a href="https://bpa.icgc.cat/" target="_blank" rel="noopener">butlletí d'allaus</a> i la predicció del <a href="https://www.meteo.cat/" target="_blank" rel="noopener">Meteocat</a>.</p>
+  </div>
+  <h3 class="m-h3">La cota de neu zona per zona</h3>
   <div class="barra m-tria-atles">
     <label>Zona: <select id="cp-zona"></select></label>
     <label>Neu nova a: <select id="cp-alt"><option value="1500">1.500 m</option><option value="2000" selected>2.000 m</option><option value="2500">2.500 m</option></select></label>
@@ -304,7 +316,7 @@
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="punt.js?v=1"></script>
 <script src="muntanya.js?v=10"></script>
-<script src="muntanya-seccions.js?v=9"></script>
+<script src="muntanya-seccions.js?v=10"></script>
 <script src="simulador.js?v=2"></script>
 <script src="ruta.js?v=3"></script>
 <script src="fusio.js?v=2"></script>
