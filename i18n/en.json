@@ -2055,5 +2055,8 @@
  "Gruix a cada estació": "Depth at each station",
  "Mesurat per la XEMA, de l'estació més alta a la més baixa": "Measured by XEMA, from the highest station to the lowest",
  "Terreny nevat per franja d'altitud": "Snow-covered ground by altitude band",
- "Sentinel-2, % de la superfície de cada franja de 200 m": "Sentinel-2, % of the area of each 200 m band"
+ "Sentinel-2, % de la superfície de cada franja de 200 m": "Sentinel-2, % of the area of each 200 m band",
+ "Nou": "New",
+ "Compara zones, temporades i fonts, mira els cm de neu per cota i fes el teu propi gràfic.": "Compare zones, seasons and sources, see snow depth by altitude and make your own chart.",
+ "Laboratori de dades <span class=\"xip-nou\">Nou</span>": "Data lab <span class=\"xip-nou\">New</span>"
 }

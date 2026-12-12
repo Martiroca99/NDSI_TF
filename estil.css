@@ -1333,3 +1333,5 @@ details.lab-detall[open] > summary { margin-bottom: 10px; }
 .lab-zona-s2 select { margin-left: 4px; }
 .lab-lloc-s { height: 360px !important; }
 @media (max-width: 760px) { .lab-detall-graf { grid-template-columns: 1fr; } }
+.xip-nou { display: inline-block; vertical-align: middle; margin-left: 6px; font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: #ffd43b; color: #3b2a00; animation: novetat-xip 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .xip-nou { animation: none; } }
