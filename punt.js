@@ -191,6 +191,7 @@
     }
     if (op.extra) { t += '<div class="punt-extra">' + op.extra + '</div>'; }
     var enllacos = [];
+    if (o.alt != null) { enllacos.push('<button type="button" class="punt-3d">⛰ Mira-ho en 3D</button>'); }
     if (op.zonaBoto && o.zona) { enllacos.push('<button type="button" class="punt-zbtn">Fitxa de la zona →</button>'); }
     if (op.fitxa !== false) {
       enllacos.push('<a href="muntanya.html#punt=' + o.lat.toFixed(4) + ',' + o.lon.toFixed(4) + '">Fitxa completa del punt →</a>');
@@ -207,11 +208,33 @@
       if (!mapa.hasLayer(p)) { return; }
       p.setContent(html(o, op));
       var b = p.getElement() && p.getElement().querySelector('.punt-zbtn');
+      // Delegat al contenidor: el traductor (es/en) pot substituir el botó després de crear-lo
+      var el = p.getElement();
+      if (el && o.alt != null) {
+        el.onclick = function (ev) { if (ev.target.closest && ev.target.closest('.punt-3d')) { obre3d(o.lat, o.lon); } };
+      }
       if (b && op.zonaBoto) { b.addEventListener('click', function () { mapa.closePopup(p); op.zonaBoto(o.zona); }); }
       // Si el mapa encara s'estava movent (p. ex. s'apropa a la zona tocada), torna a encabir la fitxa quan pari
       mapa.once('moveend', function () { if (mapa.hasLayer(p)) { p.update(); } });
     }).catch(function () { if (mapa.hasLayer(p)) { p.setContent('<div class="punt-pop">No s\'ha pogut calcular</div>'); } });
     return p;
+  }
+
+  // Neu en 3D (vista3d.js + three.js): només es descarrega quan algú l'obre
+  var carrega3d = null;
+  function obre3d(lat, lon, op) {
+    if (!carrega3d) {
+      carrega3d = new Promise(function (ok, ko) {
+        if (window.Vista3D) { ok(); return; }
+        window.addEventListener('vista3d-llesta', function () { ok(); }, { once: true });
+        var s = document.createElement('script'); s.type = 'module'; s.src = 'vista3d.js?v=1';
+        s.onerror = function () { carrega3d = null; ko(); };
+        document.head.appendChild(s);
+      });
+    }
+    return carrega3d.then(function () { window.Vista3D.obre(lat, lon, op); }, function () {
+      alert('No s\'ha pogut carregar la vista 3D. Comprova la connexió.');
+    });
   }
 
   function activa(mapa, op) {
@@ -221,5 +244,5 @@
     });
   }
 
-  window.Punt = { info: info, relleu: relleu, popup: popup, html: html, activa: activa };
+  window.Punt = { info: info, relleu: relleu, popup: popup, html: html, activa: activa, obre3d: obre3d };
 })();

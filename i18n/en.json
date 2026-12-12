@@ -2059,5 +2059,22 @@
  "Nou": "New",
  "Compara zones, temporades i fonts, mira els cm de neu per cota i fes el teu propi gràfic.": "Compare zones, seasons and sources, see snow depth by altitude and make your own chart.",
  "Laboratori de dades <span class=\"xip-nou\">Nou</span>": "Data lab <span class=\"xip-nou\">New</span>",
- "Laboratori <span class=\"xip-nou\">Nou</span>": "Data lab <span class=\"xip-nou\">New</span>"
+ "Laboratori <span class=\"xip-nou\">Nou</span>": "Data lab <span class=\"xip-nou\">New</span>",
+ "⛰ Mira el lloc en 3D <small>gira la vall i mira on queda la neu a cada vessant</small>": "⛰ See the place in 3D <small>spin the valley and see where the snow lies on each slope</small>",
+ "⛰ Mira-ho en 3D": "⛰ See it in 3D",
+ "Neu en 3D": "Snow in 3D",
+ "Carregant el relleu i la neu…": "Loading terrain and snow…",
+ "Construint el relleu…": "Building the terrain…",
+ "Mira els vessants orientats a:": "Look at slopes facing:",
+ "Mira els vessants orientats a": "Look at slopes facing",
+ "Relleu exagerat (×1,5)": "Exaggerated relief (×1.5)",
+ "Colors del mapa": "Map colours",
+ "Arrossega per girar, pessiga o fes servir la roda per apropar-te. Bloc de 14 × 14 km.": "Drag to rotate, pinch or use the wheel to zoom. 14 × 14 km block.",
+ "Les zones planes de la vora queden fora del relleu d'alta muntanya que fem servir.": "Flat areas at the edge are outside the high-mountain terrain we use.",
+ "Aquest navegador no pot mostrar gràfics 3D (WebGL).": "This browser can't show 3D graphics (WebGL).",
+ "Aquí no hi ha relleu d'alta muntanya per mostrar en 3D.": "There's no high-mountain terrain to show in 3D here.",
+ "No s'ha pogut carregar el relleu o la neu. Torna-ho a provar.": "Couldn't load the terrain or snow. Please try again.",
+ "No s'ha pogut carregar la vista 3D. Comprova la connexió.": "Couldn't load the 3D view. Check your connection.",
+ "Tanca": "Close",
+ "Relleu: Copernicus GLO-30 (~30 m). Neu: la mateixa capa de Sentinel-2 (20 m) que els mapes d'avui.": "Terrain: Copernicus GLO-30 (~30 m). Snow: the same Sentinel-2 layer (20 m) as today's maps."
 }
