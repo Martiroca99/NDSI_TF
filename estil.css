@@ -1340,3 +1340,16 @@ details.lab-detall[open] > summary { margin-bottom: 10px; }
 nav .pag:has(.xip-nou) { position: relative; }
 nav .pag .xip-nou { position: absolute; top: -9px; right: -6px; margin: 0; font-size: .58rem; padding: 1px 6px; box-shadow: 0 1px 4px rgba(0,0,0,.25); pointer-events: none; }
 @media (max-width: 700px) { nav .pagines { padding-top: 11px; margin-top: -9px; } }
+
+/* Dades obertes (com-funciona.html#descarrega): codi copiable, camps dels JSON i tria del giny */
+.codi-widget { background: var(--targeta-a); border: 1px solid var(--targeta-vora); border-radius: 8px; padding: 10px 12px; font-size: .8rem; white-space: pre-wrap; word-break: break-all; }
+.codi-widget code { background: none; padding: 0; border: 0; font-size: inherit; }
+.taula-dades td:first-child { min-width: 0; }
+.taula-dades td:nth-child(2) { width: 1%; white-space: nowrap; }
+dl.camps-json { margin: 6px 0 10px; font-size: .9rem; }
+dl.camps-json dt { font-weight: 600; margin-top: 8px; }
+dl.camps-json dd { margin: 2px 0 0 0; color: var(--suau); }
+.giny-tria { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 8px 0; font-size: .9rem; }
+.giny-tria select { font: inherit; font-size: .88rem; margin-left: 6px; max-width: 15em; }
+#giny-mostra { margin: 4px 0 8px; }
+#dades-obertes + p code { overflow-wrap: anywhere; }
