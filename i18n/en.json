@@ -2058,5 +2058,6 @@
  "Sentinel-2, % de la superfície de cada franja de 200 m": "Sentinel-2, % of the area of each 200 m band",
  "Nou": "New",
  "Compara zones, temporades i fonts, mira els cm de neu per cota i fes el teu propi gràfic.": "Compare zones, seasons and sources, see snow depth by altitude and make your own chart.",
- "Laboratori de dades <span class=\"xip-nou\">Nou</span>": "Data lab <span class=\"xip-nou\">New</span>"
+ "Laboratori de dades <span class=\"xip-nou\">Nou</span>": "Data lab <span class=\"xip-nou\">New</span>",
+ "Laboratori <span class=\"xip-nou\">Nou</span>": "Data lab <span class=\"xip-nou\">New</span>"
 }
