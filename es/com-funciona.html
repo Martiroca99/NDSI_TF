@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=da8ea1a8"></script>
+  <script src="i18n/es.js?v=0242225c"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cómo funciona · La nieve en cifras</title>
@@ -145,7 +145,7 @@
   <h3>5 · Cota de nieve</h3>
   <p>El porcentaje nevado de cada franja se ajusta a una curva logística ponderada por la superficie observada (solo franjas con al menos 5 ha observadas):</p>
   <div class="formula">%nieve(z) = A / (1 + e<sup>−(z − z₀) / s</sup>)</div>
-  <p>La <strong>cota de nieve</strong> es la altitud donde la curva vale el 50 %. Se calcula para el conjunto del área y para cada orientación, con el coeficiente de determinación (R²) como indicador de calidad del ajuste. La curva no se extrapola por encima del terreno: si ni la franja más alta con terreno observado llega al 50 % nevado, no se da cota del 50 %.</p>
+  <p>La <strong>cota de nieve</strong> es la altitud donde la curva vale el 50 %. Se calcula para el conjunto del área y para cada orientación, con el coeficiente de determinación (R²) como indicador de calidad del ajuste. El R² se calcula con todas las franjas, también las bajas sin nieve, y por eso suele ser muy alto (mediana 0,99). Una prueba con solo las franjas donde la nieve cambia (entre el 5 % y el 95 % nevado) da prácticamente lo mismo (mediana 0,99, 1.633 casos): el R² alto no viene de las franjas vacías, sino de perfiles limpios. El umbral de 0,7 descarta un 6 % de los casos. La curva no se extrapola por encima del terreno: si ni la franja más alta con terreno observado llega al 50 % nevado, no se da cota del 50 %.</p>
 
   <h3>6 · Comparación con la clasificación de la ESA (visor)</h3>
   <p>Para cada día se compara la nieve detectada con la clase «nieve» de la clasificación de escena (SCL) del producto Sentinel-2 L2A de la ESA, en los píxeles que ambas fuentes consideran válidos. El visor muestra el % de concordancia y las hectáreas de discrepancia en cada sentido. Es una comprobación de coherencia, no una validación: la SCL también se calcula con el satélite. La validación con medidas independientes es la de las estaciones XEMA (<a href="es/validacio.html">página de validación</a>).</p>
@@ -331,7 +331,7 @@
     <dt id="glossari-tendencia">Tendencia</dt>
     <dd>Recta que resume cómo ha cambiado una variable a lo largo de los años, ajustada por mínimos cuadrados. Que sea estadísticamente significativa (test de Mann-Kendall, 95 %) quiere decir que es muy poco probable que se deba a la variación natural de un año a otro.</dd>
     <dt id="glossari-r2">R² (coeficiente de determinación)</dt>
-    <dd>Indica, del 0 al 1, cómo se ajusta la curva a los puntos. En la cota de nieve, un R² cercano a 1 quiere decir que el % nevado sube de forma limpia con la altitud; si es inferior a 0,7, la cota no se da.</dd>
+    <dd>Indica, del 0 al 1, cómo se ajusta la curva a los puntos. En la cota de nieve, un R² cercano a 1 quiere decir que el % nevado sube de forma limpia con la altitud; si es inferior a 0,7, la cota no se da. Se calcula con todas las franjas de altitud; con solo las franjas donde la nieve cambia (5–95 % nevado) da el mismo valor típico (0,99), así que no es alto por culpa de las franjas sin nieve.</dd>
     <dt id="glossari-exactitud">Exactitud global</dt>
     <dd>Porcentaje de días en que el satélite y la estación coinciden (los dos dicen nieve o los dos dicen que no hay). Por sí sola puede engañar: si casi nunca hay nieve, decir siempre «no» ya da una exactitud alta. Por eso se acompaña del <a href="es/com-funciona.html#glossari-kappa">kappa</a>.</dd>
     <dt id="glossari-kappa">Kappa (de Cohen)</dt>

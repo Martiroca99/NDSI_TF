@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=1f894111"></script>
+  <script src="i18n/en.js?v=2d147b98"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How it works · Snow in Numbers</title>
@@ -145,7 +145,7 @@
   <h3>5 · Snow line</h3>
   <p>The snow-covered percentage of each band is fitted to a logistic curve weighted by the observed area (only bands with at least 5 ha observed):</p>
   <div class="formula">%snow(z) = A / (1 + e<sup>−(z − z₀) / s</sup>)</div>
-  <p>The <strong>snow line</strong> is the altitude where the curve reaches 50 %. It is calculated for the whole area and for each aspect, with the coefficient of determination (R²) as an indicator of fit quality. The curve is not extrapolated above the terrain: if not even the highest band with observed terrain reaches 50 % snow cover, no 50 % snow line is given.</p>
+  <p>The <strong>snow line</strong> is the altitude where the curve reaches 50 %. It is calculated for the whole area and for each aspect, with the coefficient of determination (R²) as an indicator of fit quality. R² is computed over all bands, including the low snow-free ones, so it is usually very high (median 0.99). A test using only the bands where snow changes (between 5 % and 95 % snow-covered) gives practically the same (median 0.99, 1,633 cases): the high R² does not come from the empty bands but from clean profiles. The 0.7 threshold discards 6 % of cases. The curve is not extrapolated above the terrain: if not even the highest band with observed terrain reaches 50 % snow cover, no 50 % snow line is given.</p>
 
   <h3>6 · Comparison with ESA's classification (viewer)</h3>
   <p>For each day the detected snow is compared with the "snow" class of the scene classification (SCL) in ESA's Sentinel-2 L2A product, on the pixels both sources consider valid. The viewer shows the % agreement and the hectares of disagreement in each direction. This is a consistency check, not a validation: the SCL is also derived from the satellite. The validation against independent measurements is the one with the XEMA stations (<a href="en/validacio.html">validation page</a>).</p>
@@ -331,7 +331,7 @@
     <dt id="glossari-tendencia">Trend</dt>
     <dd>A straight line summarising how a variable has changed over the years, fitted by least squares. Being statistically significant (Mann-Kendall test, 95 %) means it is very unlikely to be just natural year-to-year variation.</dd>
     <dt id="glossari-r2">R² (coefficient of determination)</dt>
-    <dd>Shows, from 0 to 1, how well the curve fits the points. For the snow line, an R² close to 1 means the % snow cover rises cleanly with elevation; below 0.7 no snow line is given.</dd>
+    <dd>Shows, from 0 to 1, how well the curve fits the points. For the snow line, an R² close to 1 means the % snow cover rises cleanly with elevation; below 0.7 no snow line is given. It is computed over all elevation bands; using only the bands where snow changes (5–95 % snow-covered) gives the same typical value (0.99), so it is not high just because of the snow-free bands.</dd>
     <dt id="glossari-exactitud">Overall accuracy</dt>
     <dd>Percentage of days on which the satellite and the station agree (both say snow or both say none). On its own it can mislead: if there is almost never snow, always saying 'no' already gives high accuracy. That is why it comes with <a href="en/com-funciona.html#glossari-kappa">kappa</a>.</dd>
     <dt id="glossari-kappa">Kappa (Cohen's)</dt>

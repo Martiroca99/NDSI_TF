@@ -141,7 +141,7 @@
   <h3>5 · Cota de neu</h3>
   <p>El percentatge nevat de cada franja s'ajusta a una corba logística ponderada per la superfície observada (només franges amb almenys 5 ha observades):</p>
   <div class="formula">%neu(z) = A / (1 + e<sup>−(z − z₀) / s</sup>)</div>
-  <p>La <strong>cota de neu</strong> és l'altitud on la corba val el 50 %. Es calcula per al conjunt de l'àrea i per a cada orientació, amb el coeficient de determinació (R²) com a indicador de qualitat de l'ajust. La corba no s'extrapola per sobre del terreny: si ni la franja més alta amb terreny observat arriba al 50 % nevat, no es dona cota del 50 %.</p>
+  <p>La <strong>cota de neu</strong> és l'altitud on la corba val el 50 %. Es calcula per al conjunt de l'àrea i per a cada orientació, amb el coeficient de determinació (R²) com a indicador de qualitat de l'ajust. L'R² es calcula amb totes les franges, també les baixes sense neu, i per això sol ser molt alt (mediana 0,99). Una prova amb només les franges on la neu canvia (entre el 5 % i el 95 % nevat) dona pràcticament el mateix (mediana 0,99, 1.633 casos): l'R² alt no ve de les franges buides, sinó de perfils nets. El llindar de 0,7 descarta un 6 % dels casos. La corba no s'extrapola per sobre del terreny: si ni la franja més alta amb terreny observat arriba al 50 % nevat, no es dona cota del 50 %.</p>
 
   <h3>6 · Comparació amb la classificació d'ESA (visor)</h3>
   <p>Per a cada dia es compara la neu detectada amb la classe «neu» de la classificació d'escena (SCL) del producte Sentinel-2 L2A d'ESA, en els píxels que totes dues fonts consideren vàlids. El visor mostra el % de concordança i les hectàrees de discrepància en cada sentit. És una comprovació de coherència, no una validació: l'SCL també es calcula amb el satèl·lit. La validació amb mesures independents és la de les estacions XEMA (<a href="validacio.html">pàgina de validació</a>).</p>
@@ -327,7 +327,7 @@
     <dt id="glossari-tendencia">Tendència</dt>
     <dd>Recta que resumeix com ha canviat una variable al llarg dels anys, ajustada per mínims quadrats. Que sigui estadísticament significativa (test de Mann-Kendall, 95 %) vol dir que és molt poc probable que sigui fruit de la variació natural d'un any a l'altre.</dd>
     <dt id="glossari-r2">R² (coeficient de determinació)</dt>
-    <dd>Indica, del 0 a l'1, com s'ajusta la corba als punts. A la cota de neu, un R² proper a 1 vol dir que el % nevat puja de manera neta amb l'altitud; si és inferior a 0,7, la cota no es dona.</dd>
+    <dd>Indica, del 0 a l'1, com s'ajusta la corba als punts. A la cota de neu, un R² proper a 1 vol dir que el % nevat puja de manera neta amb l'altitud; si és inferior a 0,7, la cota no es dona. Es calcula amb totes les franges d'altitud; amb només les franges on la neu canvia (5–95 % nevat) dona el mateix valor típic (0,99), així que no és alt per culpa de les franges sense neu.</dd>
     <dt id="glossari-exactitud">Exactitud global</dt>
     <dd>Percentatge de dies en què el satèl·lit i l'estació coincideixen (tots dos diuen neu o tots dos diuen que no n'hi ha). Per si sola pot enganyar: si gairebé mai no hi ha neu, dir sempre «no» ja dona una exactitud alta. Per això s'acompanya del <a href="#glossari-kappa">kappa</a>.</dd>
     <dt id="glossari-kappa">Kappa (de Cohen)</dt>
