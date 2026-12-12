@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=1f894111"></script>
+  <script src="i18n/en.js?v=2d147b98"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Climate and trends · Snow in Numbers</title>
@@ -108,7 +108,7 @@
   <h2>The season in context</h2>
   <div class="avis" id="c-avis" hidden></div>
   <p class="intro-clima">How this season compares with all those of the last 25 years. The current figures are from Sentinel-2; the chart, from the MODIS satellites, which have photographed the Pyrenees every day since 2000.</p>
-  <p class="nota-grafic"><b>Two sources, two roles.</b> The current figures (snow cover, % of usual and water in the snow) come from Sentinel-2, the same as on the <a href="en/">home page</a> and on <a href="en/hidrologia.html">Hydrology</a>: 20 m pixels, the finest detail. MODIS (500 m pixels, every day since 2000) sees small patches and shady slopes less well, but has 25 reference seasons: here it only places the season among the others, it does not give today's figures.</p>
+  <p class="nota-grafic"><b>Two sources, two roles.</b> The current figures (snow cover, % of usual and water in the snow) come from Sentinel-2, the same as on the <a href="en/">home page</a> and on <a href="en/hidrologia.html">Hydrology</a>: 20 m pixels, the finest detail. MODIS (500 m pixels, every day since 2000) sees small patches and shady slopes less well, but has 25 reference seasons: here it only places the season among the others, it does not give today's figures. That is why "below usual" on the home page and "within what happens 8 years out of 10" here may not match: they compare with different periods (seasons since 2017 and since 2000) and MODIS sees less of the patchy snow (<a href="en/validacio.html#s2-modis">why</a>).</p>
   <div class="estat">
     <div class="xifra"><span class="etiqueta">Snow-covered area</span><span class="valor" id="k-sup">–</span><span class="detall" id="k-sup-d"></span></div>
     <div class="xifra"><span class="etiqueta">Water stored in the snow</span><span class="valor" id="k-swe">–</span><span class="detall" id="k-swe-d"></span></div>
@@ -191,6 +191,7 @@
   <h2 id="metode">Where the data come from</h2>
   <ul class="fonts-clima">
     <li><strong>Snow cover and albedo</strong>: MODIS (NASA's Terra and Aqua satellites), product MOD10A1/MYD10A1 version 6.1, 500 m, one image a day since February 2000. A pixel counts as snow-covered if its NDSI is ≥ 0.4. Days with more than half of the zone under cloud are not used and are interpolated between clear days. Only terrain above 1,000 m is counted.</li>
+    <li><strong>Terra and Aqua</strong>: each day the two overpasses are combined (Terra in the morning, Aqua in the afternoon), which gives more cloud-free days. Aqua starts on 4 July 2002 (<a href="https://nsidc.org/data/myd10a1" target="_blank" rel="noopener">NSIDC</a>): the 2000-01 and 2001-02 seasons have Terra only and fewer clear days (33 % and 49 %, against 47–66 % in the others). Since 2020 Terra's orbit passes a little earlier each year, with longer shadows in the mountains (<a href="https://terra.nasa.gov/about/terra-orbital-drift-information" target="_blank" rel="noopener">NASA</a>); over Greenland this has been shown to slightly alter MODIS albedo (<a href="https://doaj.org/article/014a27004f6b4fa189315b2cc799f00c" target="_blank" rel="noopener">Feng et al., 2024</a>). Our own test (December 2026): without the two Terra-only seasons, no whole-area trend changes sign or significance, and since 2020 the share of clear days (54–66 %) is within the earlier range. The effect of the drift on snow cover has not been measured separately; the validation against stations uses Terra only.</li>
     <li><strong>Water in the snow, snowfall, melt and temperature</strong>: ERA5-Land (ECMWF / Copernicus Climate Change Service), daily reanalysis at ~9 km. It is a model constrained by observations: it captures the evolution and year-to-year differences well, but smooths out values on the summits. The volume (hm³) is the mean water depth times the area of the zone above 1,000 m.</li>
     <li><strong>0 °C isotherm</strong>: daily mean temperature from XEMA stations (Catalan Meteorological Service, Generalitat open data) in the Pyrenees and Pre-Pyrenees above 900 m. Each day a temperature–altitude line is fitted and the altitude where it reaches 0 °C is found. Days with a temperature inversion are not calculated.</li>
     <li><strong>Snow line</strong>: the same as on the main page (Sentinel-2, 10–20 m, since 2017).</li>

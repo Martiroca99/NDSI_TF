@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=da8ea1a8"></script>
+  <script src="i18n/es.js?v=0242225c"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clima y tendencias · La nieve en cifras</title>
@@ -108,7 +108,7 @@
   <h2>La temporada en contexto</h2>
   <div class="avis" id="c-avis" hidden></div>
   <p class="intro-clima">Cómo va esta temporada comparada con todas las de los últimos 25 años. Las cifras de ahora son las de Sentinel-2; el gráfico, de los satélites MODIS, que fotografían el Pirineo cada día desde 2000.</p>
-  <p class="nota-grafic"><b>Dos fuentes, dos papeles.</b> Las cifras de ahora (superficie nevada, % de lo habitual y agua en la nieve) son de Sentinel-2, las mismas que en la <a href="es/">portada</a> y en <a href="es/hidrologia.html">Hidrología</a>: píxeles de 20 m, el mayor detalle. MODIS (píxeles de 500 m, cada día desde 2000) ve peor las manchas pequeñas y las umbrías, pero tiene 25 temporadas de referencia: aquí solo sirve para situar la temporada entre las demás, no para dar cifras de hoy.</p>
+  <p class="nota-grafic"><b>Dos fuentes, dos papeles.</b> Las cifras de ahora (superficie nevada, % de lo habitual y agua en la nieve) son de Sentinel-2, las mismas que en la <a href="es/">portada</a> y en <a href="es/hidrologia.html">Hidrología</a>: píxeles de 20 m, el mayor detalle. MODIS (píxeles de 500 m, cada día desde 2000) ve peor las manchas pequeñas y las umbrías, pero tiene 25 temporadas de referencia: aquí solo sirve para situar la temporada entre las demás, no para dar cifras de hoy. Por eso el «por debajo de lo habitual» de la portada y el «dentro de lo que pasa 8 años de cada 10» de aquí pueden no coincidir: comparan con periodos distintos (temporadas desde 2017 y desde 2000) y MODIS ve peor la nieve a manchas (<a href="es/validacio.html#s2-modis">por qué</a>).</p>
   <div class="estat">
     <div class="xifra"><span class="etiqueta">Superficie nevada</span><span class="valor" id="k-sup">–</span><span class="detall" id="k-sup-d"></span></div>
     <div class="xifra"><span class="etiqueta">Agua almacenada en la nieve</span><span class="valor" id="k-swe">–</span><span class="detall" id="k-swe-d"></span></div>
@@ -191,6 +191,7 @@
   <h2 id="metode">De dónde salen los datos</h2>
   <ul class="fonts-clima">
     <li><strong>Superficie nevada y albedo</strong>: MODIS (satélites Terra y Aqua de la NASA), producto MOD10A1/MYD10A1 versión 6.1, 500 m, una imagen diaria desde febrero de 2000. Un píxel cuenta como nevado si el índice NDSI es ≥ 0,4. Los días con más de la mitad de la zona tapada por nubes no se usan y se interpolan entre los días despejados. Solo se cuenta el terreno por encima de 1.000 m.</li>
+    <li><strong>Terra y Aqua</strong>: cada día se combinan las dos pasadas (Terra por la mañana y Aqua por la tarde), porque así hay más días sin nubes. Aqua empieza el 4 de julio de 2002 (<a href="https://nsidc.org/data/myd10a1" target="_blank" rel="noopener">NSIDC</a>): las temporadas 2000-01 y 2001-02 solo tienen Terra y menos días despejados (33 % y 49 %, frente al 47–66 % de las demás). Desde 2020 la órbita de Terra pasa cada año un poco más temprano, con sombras más largas en la montaña (<a href="https://terra.nasa.gov/about/terra-orbital-drift-information" target="_blank" rel="noopener">NASA</a>); en Groenlandia se ha visto que esto altera ligeramente el albedo de MODIS (<a href="https://doaj.org/article/014a27004f6b4fa189315b2cc799f00c" target="_blank" rel="noopener">Feng et al., 2024</a>). Prueba propia (diciembre de 2026): sin las dos temporadas solo de Terra, ninguna tendencia de toda el área cambia de signo ni de significación, y desde 2020 la proporción de días despejados (54–66 %) está dentro del rango de antes. El efecto de la deriva sobre la superficie nevada no se ha medido por separado; la validación con las estaciones usa solo Terra.</li>
     <li><strong>Agua en la nieve, nieve caída, fusión y temperatura</strong>: ERA5-Land (ECMWF / Copernicus Climate Change Service), reanálisis diario a ~9 km. Es un modelo ajustado con observaciones: reproduce bien la evolución y las diferencias entre años, pero suaviza los valores de las cumbres. El volumen (hm³) es el agua media por la superficie de la zona por encima de 1.000 m.</li>
     <li><strong>Isoterma de 0 °C</strong>: temperatura media diaria de las estaciones de la XEMA (Servei Meteorològic de Catalunya, datos abiertos de la Generalitat) del Pirineo y el Prepirineo por encima de 900 m. Cada día se ajusta una recta temperatura–altitud y se busca dónde da 0 °C. Los días con inversión térmica no se calculan.</li>
     <li><strong>Cota de nieve</strong>: la misma de la página principal (Sentinel-2, 10–20 m, desde 2017).</li>

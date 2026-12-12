@@ -1,0 +1,745 @@
+{
+ "data": "2026-12-12",
+ "modis_terra_aqua": {
+  "dies_clars_pct_per_temporada": {
+   "2000": 33,
+   "2001": 49,
+   "2002": 56,
+   "2003": 47,
+   "2004": 58,
+   "2005": 57,
+   "2006": 53,
+   "2007": 55,
+   "2008": 53,
+   "2009": 49,
+   "2010": 56,
+   "2011": 66,
+   "2012": 50,
+   "2013": 52,
+   "2014": 58,
+   "2015": 56,
+   "2016": 61,
+   "2017": 53,
+   "2018": 58,
+   "2019": 54,
+   "2020": 54,
+   "2021": 63,
+   "2022": 56,
+   "2023": 55,
+   "2024": 54,
+   "2025": 66
+  },
+  "dies_clars_2002_2019": [
+   47,
+   55,
+   66
+  ],
+  "dies_clars_2020_ara": [
+   54,
+   58,
+   66
+  ],
+  "tendencies": [
+   {
+    "zona": "Tota l'àrea",
+    "indicador": "dies_neu",
+    "tota_la_serie": [
+     -8.13,
+     true
+    ],
+    "sense_2000_2001": [
+     -9.88,
+     true
+    ]
+   },
+   {
+    "zona": "Tota l'àrea",
+    "indicador": "dies_50",
+    "tota_la_serie": [
+     -11.99,
+     false
+    ],
+    "sense_2000_2001": [
+     -15.88,
+     false
+    ]
+   },
+   {
+    "zona": "Tota l'àrea",
+    "indicador": "sup_max_km2",
+    "tota_la_serie": [
+     -14.82,
+     false
+    ],
+    "sense_2000_2001": [
+     -12.09,
+     false
+    ]
+   },
+   {
+    "zona": "Tota l'àrea",
+    "indicador": "inici",
+    "tota_la_serie": [
+     2.15,
+     false
+    ],
+    "sense_2000_2001": [
+     2.47,
+     false
+    ]
+   },
+   {
+    "zona": "Tota l'àrea",
+    "indicador": "fusio",
+    "tota_la_serie": [
+     -8.64,
+     false
+    ],
+    "sense_2000_2001": [
+     -11.1,
+     false
+    ]
+   },
+   {
+    "zona": "Tota l'àrea",
+    "indicador": "vel_fusio_km2_dia",
+    "tota_la_serie": [
+     1.99,
+     false
+    ],
+    "sense_2000_2001": [
+     0.48,
+     false
+    ]
+   },
+   {
+    "zona": "Tota l'àrea",
+    "indicador": "albedo_primavera",
+    "tota_la_serie": [
+     -1.32,
+     false
+    ],
+    "sense_2000_2001": [
+     -1.61,
+     false
+    ]
+   },
+   {
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "indicador": "dies_neu",
+    "tota_la_serie": [
+     -11.34,
+     true
+    ],
+    "sense_2000_2001": [
+     -14.55,
+     true
+    ]
+   },
+   {
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "indicador": "dies_50",
+    "tota_la_serie": [
+     -11.3,
+     true
+    ],
+    "sense_2000_2001": [
+     -13.43,
+     true
+    ]
+   },
+   {
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "indicador": "sup_max_km2",
+    "tota_la_serie": [
+     0.26,
+     false
+    ],
+    "sense_2000_2001": [
+     -0.65,
+     false
+    ]
+   },
+   {
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "indicador": "inici",
+    "tota_la_serie": [
+     2.12,
+     false
+    ],
+    "sense_2000_2001": [
+     0.53,
+     false
+    ]
+   },
+   {
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "indicador": "fusio",
+    "tota_la_serie": [
+     -6.9,
+     false
+    ],
+    "sense_2000_2001": [
+     -8.33,
+     true
+    ]
+   },
+   {
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "indicador": "vel_fusio_km2_dia",
+    "tota_la_serie": [
+     -1.01,
+     false
+    ],
+    "sense_2000_2001": [
+     -1.2,
+     false
+    ]
+   },
+   {
+    "zona": "Aran - Franja Nord de la Pallaresa",
+    "indicador": "albedo_primavera",
+    "tota_la_serie": [
+     -1.03,
+     false
+    ],
+    "sense_2000_2001": [
+     -1.38,
+     false
+    ]
+   },
+   {
+    "zona": "Ribagorçana - Vall Fosca",
+    "indicador": "dies_neu",
+    "tota_la_serie": [
+     -9.65,
+     true
+    ],
+    "sense_2000_2001": [
+     -10.55,
+     false
+    ]
+   },
+   {
+    "zona": "Ribagorçana - Vall Fosca",
+    "indicador": "dies_50",
+    "tota_la_serie": [
+     -12.01,
+     false
+    ],
+    "sense_2000_2001": [
+     -12.27,
+     false
+    ]
+   },
+   {
+    "zona": "Ribagorçana - Vall Fosca",
+    "indicador": "sup_max_km2",
+    "tota_la_serie": [
+     -3.3,
+     false
+    ],
+    "sense_2000_2001": [
+     -3.97,
+     false
+    ]
+   },
+   {
+    "zona": "Ribagorçana - Vall Fosca",
+    "indicador": "inici",
+    "tota_la_serie": [
+     7.85,
+     true
+    ],
+    "sense_2000_2001": [
+     7.87,
+     true
+    ]
+   },
+   {
+    "zona": "Ribagorçana - Vall Fosca",
+    "indicador": "fusio",
+    "tota_la_serie": [
+     -6.15,
+     false
+    ],
+    "sense_2000_2001": [
+     -6.26,
+     false
+    ]
+   },
+   {
+    "zona": "Ribagorçana - Vall Fosca",
+    "indicador": "vel_fusio_km2_dia",
+    "tota_la_serie": [
+     0.55,
+     false
+    ],
+    "sense_2000_2001": [
+     0.33,
+     false
+    ]
+   },
+   {
+    "zona": "Ribagorçana - Vall Fosca",
+    "indicador": "albedo_primavera",
+    "tota_la_serie": [
+     -1.25,
+     false
+    ],
+    "sense_2000_2001": [
+     -1.65,
+     false
+    ]
+   },
+   {
+    "zona": "Pallaresa",
+    "indicador": "dies_neu",
+    "tota_la_serie": [
+     -6.57,
+     false
+    ],
+    "sense_2000_2001": [
+     -9.0,
+     false
+    ]
+   },
+   {
+    "zona": "Pallaresa",
+    "indicador": "dies_50",
+    "tota_la_serie": [
+     -8.19,
+     false
+    ],
+    "sense_2000_2001": [
+     -10.9,
+     false
+    ]
+   },
+   {
+    "zona": "Pallaresa",
+    "indicador": "sup_max_km2",
+    "tota_la_serie": [
+     18.18,
+     false
+    ],
+    "sense_2000_2001": [
+     10.69,
+     false
+    ]
+   },
+   {
+    "zona": "Pallaresa",
+    "indicador": "inici",
+    "tota_la_serie": [
+     2.4,
+     false
+    ],
+    "sense_2000_2001": [
+     3.76,
+     false
+    ]
+   },
+   {
+    "zona": "Pallaresa",
+    "indicador": "fusio",
+    "tota_la_serie": [
+     -16.38,
+     true
+    ],
+    "sense_2000_2001": [
+     -17.36,
+     true
+    ]
+   },
+   {
+    "zona": "Pallaresa",
+    "indicador": "vel_fusio_km2_dia",
+    "tota_la_serie": [
+     0.07,
+     false
+    ],
+    "sense_2000_2001": [
+     -0.52,
+     false
+    ]
+   },
+   {
+    "zona": "Pallaresa",
+    "indicador": "albedo_primavera",
+    "tota_la_serie": [
+     -2.42,
+     false
+    ],
+    "sense_2000_2001": [
+     -2.33,
+     false
+    ]
+   },
+   {
+    "zona": "Perafita - Puigpedrós",
+    "indicador": "dies_neu",
+    "tota_la_serie": [
+     -8.79,
+     false
+    ],
+    "sense_2000_2001": [
+     -10.78,
+     true
+    ]
+   },
+   {
+    "zona": "Perafita - Puigpedrós",
+    "indicador": "dies_50",
+    "tota_la_serie": [
+     -12.37,
+     false
+    ],
+    "sense_2000_2001": [
+     -16.99,
+     false
+    ]
+   },
+   {
+    "zona": "Perafita - Puigpedrós",
+    "indicador": "sup_max_km2",
+    "tota_la_serie": [
+     -4.74,
+     false
+    ],
+    "sense_2000_2001": [
+     -4.84,
+     false
+    ]
+   },
+   {
+    "zona": "Perafita - Puigpedrós",
+    "indicador": "inici",
+    "tota_la_serie": [
+     -1.91,
+     false
+    ],
+    "sense_2000_2001": [
+     -2.98,
+     false
+    ]
+   },
+   {
+    "zona": "Perafita - Puigpedrós",
+    "indicador": "fusio",
+    "tota_la_serie": [
+     -9.68,
+     false
+    ],
+    "sense_2000_2001": [
+     -9.67,
+     false
+    ]
+   },
+   {
+    "zona": "Perafita - Puigpedrós",
+    "indicador": "vel_fusio_km2_dia",
+    "tota_la_serie": [
+     -0.4,
+     false
+    ],
+    "sense_2000_2001": [
+     -0.68,
+     false
+    ]
+   },
+   {
+    "zona": "Perafita - Puigpedrós",
+    "indicador": "albedo_primavera",
+    "tota_la_serie": [
+     -1.67,
+     false
+    ],
+    "sense_2000_2001": [
+     -1.38,
+     false
+    ]
+   },
+   {
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "indicador": "dies_neu",
+    "tota_la_serie": [
+     -4.54,
+     false
+    ],
+    "sense_2000_2001": [
+     -6.84,
+     false
+    ]
+   },
+   {
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "indicador": "dies_50",
+    "tota_la_serie": [
+     -9.71,
+     false
+    ],
+    "sense_2000_2001": [
+     -12.63,
+     false
+    ]
+   },
+   {
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "indicador": "sup_max_km2",
+    "tota_la_serie": [
+     -3.04,
+     false
+    ],
+    "sense_2000_2001": [
+     -1.68,
+     false
+    ]
+   },
+   {
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "indicador": "inici",
+    "tota_la_serie": [
+     -1.39,
+     false
+    ],
+    "sense_2000_2001": [
+     -1.11,
+     false
+    ]
+   },
+   {
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "indicador": "fusio",
+    "tota_la_serie": [
+     -2.57,
+     false
+    ],
+    "sense_2000_2001": [
+     -8.64,
+     false
+    ]
+   },
+   {
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "indicador": "vel_fusio_km2_dia",
+    "tota_la_serie": [
+     0.22,
+     false
+    ],
+    "sense_2000_2001": [
+     0.22,
+     false
+    ]
+   },
+   {
+    "zona": "Vessant Nord del Cadí - Moixeró",
+    "indicador": "albedo_primavera",
+    "tota_la_serie": [
+     -3.14,
+     true
+    ],
+    "sense_2000_2001": [
+     -2.53,
+     true
+    ]
+   },
+   {
+    "zona": "Ter - Freser",
+    "indicador": "dies_neu",
+    "tota_la_serie": [
+     -8.32,
+     false
+    ],
+    "sense_2000_2001": [
+     -9.76,
+     false
+    ]
+   },
+   {
+    "zona": "Ter - Freser",
+    "indicador": "dies_50",
+    "tota_la_serie": [
+     -10.13,
+     false
+    ],
+    "sense_2000_2001": [
+     -10.41,
+     false
+    ]
+   },
+   {
+    "zona": "Ter - Freser",
+    "indicador": "sup_max_km2",
+    "tota_la_serie": [
+     -28.14,
+     false
+    ],
+    "sense_2000_2001": [
+     -24.09,
+     false
+    ]
+   },
+   {
+    "zona": "Ter - Freser",
+    "indicador": "inici",
+    "tota_la_serie": [
+     -0.66,
+     false
+    ],
+    "sense_2000_2001": [
+     -4.37,
+     false
+    ]
+   },
+   {
+    "zona": "Ter - Freser",
+    "indicador": "fusio",
+    "tota_la_serie": [
+     1.24,
+     false
+    ],
+    "sense_2000_2001": [
+     -4.66,
+     false
+    ]
+   },
+   {
+    "zona": "Ter - Freser",
+    "indicador": "vel_fusio_km2_dia",
+    "tota_la_serie": [
+     0.05,
+     false
+    ],
+    "sense_2000_2001": [
+     -0.02,
+     true
+    ]
+   },
+   {
+    "zona": "Ter - Freser",
+    "indicador": "albedo_primavera",
+    "tota_la_serie": [
+     -0.48,
+     false
+    ],
+    "sense_2000_2001": [
+     -0.22,
+     false
+    ]
+   },
+   {
+    "zona": "Prepirineu",
+    "indicador": "dies_neu",
+    "tota_la_serie": [
+     -2.93,
+     false
+    ],
+    "sense_2000_2001": [
+     -4.16,
+     false
+    ]
+   },
+   {
+    "zona": "Prepirineu",
+    "indicador": "dies_50",
+    "tota_la_serie": [
+     -2.39,
+     false
+    ],
+    "sense_2000_2001": [
+     -2.53,
+     false
+    ]
+   },
+   {
+    "zona": "Prepirineu",
+    "indicador": "sup_max_km2",
+    "tota_la_serie": [
+     -15.07,
+     false
+    ],
+    "sense_2000_2001": [
+     -11.83,
+     false
+    ]
+   },
+   {
+    "zona": "Prepirineu",
+    "indicador": "inici",
+    "tota_la_serie": [
+     3.31,
+     false
+    ],
+    "sense_2000_2001": [
+     0.72,
+     false
+    ]
+   },
+   {
+    "zona": "Prepirineu",
+    "indicador": "fusio",
+    "tota_la_serie": [
+     5.09,
+     false
+    ],
+    "sense_2000_2001": [
+     -2.17,
+     false
+    ]
+   },
+   {
+    "zona": "Prepirineu",
+    "indicador": "vel_fusio_km2_dia",
+    "tota_la_serie": [
+     1.68,
+     false
+    ],
+    "sense_2000_2001": [
+     1.3,
+     false
+    ]
+   },
+   {
+    "zona": "Prepirineu",
+    "indicador": "albedo_primavera",
+    "tota_la_serie": [
+     -3.01,
+     false
+    ],
+    "sense_2000_2001": [
+     -1.24,
+     false
+    ]
+   }
+  ],
+  "n_tendencies": 56,
+  "canvien_de_signe": 5,
+  "canvien_de_significacio": 4
+ },
+ "r2_cota": {
+  "n_cotes": 1774,
+  "r2_publicat": {
+   "mediana": 1.0,
+   "p10": 0.87,
+   "frac_ge_095": 0.845,
+   "frac_lt_07": 0.057
+  },
+  "r2_refet_totes_franges": {
+   "mediana": 0.995,
+   "p10": 0.893
+  },
+  "r2_franges_transicio_5_95": {
+   "n": 1633,
+   "mediana": 0.991,
+   "p10": 0.878,
+   "p25": 0.969,
+   "frac_lt_07": 0.063
+  },
+  "llindar_07_amb_transicio": {
+   "surten": 50,
+   "entren": 0,
+   "acceptades": 1536
+  }
+ }
+}
