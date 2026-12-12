@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=133b7b56"></script>
+  <script src="i18n/es.js?v=c3499d30"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La nieve en cifras · Nieve en el Pirineo de Cataluña cada día</title>
@@ -37,7 +37,7 @@
   <meta name="apple-mobile-web-app-title" content="Nieve en cifras">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=53">
+  <link rel="stylesheet" href="estil.css?v=54">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/">
@@ -95,6 +95,7 @@
         <a class="pag" href="es/" aria-current="page">La nieve en cifras</a>
         <a class="pag" href="es/clima.html">Clima y tendencias</a>
         <a class="pag" href="es/muntanya.html">En la montaña</a>
+        <a class="pag destacada" href="es/neu3d.html">Nieve en 3D <span class="xip-nou">Nuevo</span></a>
         <a class="pag" href="es/hidrologia.html">Hidrología nival</a>
         <a class="pag destacada" href="es/laboratori.html">Laboratorio <span class="xip-nou">Nuevo</span></a>
         <a class="pag" href="es/cronica.html">Crónica</a>
@@ -352,6 +353,12 @@
 
 <main class="ample">
 
+  <a class="enllac-pagina revela" href="es/neu3d.html">
+    <strong>Nieve en 3D <span class="xip-nou">Nuevo</span></strong>
+    <span>Gira los valles del Pirineo en 3D, mira dónde hay nieve en cada vertiente y compáralo con las semanas anteriores.</span>
+    <span class="fletxa-pagina" aria-hidden="true">→</span>
+  </a>
+
   <a class="enllac-pagina revela" href="es/laboratori.html">
     <strong>Laboratorio de datos <span class="xip-nou">Nuevo</span></strong>
     <span>Compara zonas, temporadas y fuentes, mira los cm de nieve por cota y haz tu propio gráfico.</span>
@@ -401,7 +408,7 @@
 <script src="comu.js?v=19"></script>
 
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="punt.js?v=3"></script>
+<script src="punt.js?v=4"></script>
 <script src="camp.js?v=2"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
@@ -1215,7 +1222,7 @@
     if (window.ObsCamp) { window.ObsCamp.capa(mapaL, ctrlCapes); }   // observacions de camp recents (camp.js)
     L.control.scale({ imperial: false }).addTo(mapaL);
     // Neu en 3D (vista3d.js): si t'has apropat, el centre del mapa; si no, un lloc de la zona triada
-    if (window.Punt && window.Punt.obre3d) {
+    if (window.L) {
       var Boto3d = L.Control.extend({ options: { position: 'topleft' }, onAdd: function () {
         var b = L.DomUtil.create('button', 'boto-3d');
         b.type = 'button';
@@ -1223,9 +1230,10 @@
         b.title = 'Gira la muntanya en 3D i mira on hi ha neu a cada vessant';
         L.DomEvent.disableClickPropagation(b);
         L.DomEvent.on(b, 'click', function () {
+          // La pàgina «Neu en 3D»: si t'has apropat, centrada on mires; si no, en una vall de la zona triada
           var c = mapaL.getCenter(), zona = document.getElementById('sel-zona').value;
-          if (mapaL.getZoom() >= 11) { window.Punt.obre3d(c.lat, c.lng); }
-          else { window.Punt.obre3d(null, null, { zona: zona }); }
+          var url = new URL('neu3d.html', location.href).href;
+          location.href = url + (mapaL.getZoom() >= 11 ? '#ll=' + c.lat.toFixed(4) + ',' + c.lng.toFixed(4) : '#z=' + encodeURIComponent(zona));
         });
         return b;
       } });
