@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=905e2308"></script>
+  <script src="i18n/en.js?v=74b68e81"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How it works · Snow in Numbers</title>
@@ -190,8 +190,8 @@
       <tr><td class="ajusta">Cloudy</td><td class="ajusta">Cloud Score+ &lt; 0.6</td><td class="ajusta">Pasquarella et al. (2023); Google recommends 0.50 to 0.65</td><td>Published</td></tr>
       <tr><td class="ajusta">Forest</td><td class="ajusta">ESA WorldCover 2021, class 10</td><td class="ajusta">Zanaga et al. (2022)</td><td>Official source</td></tr>
       <tr><td class="ajusta">Snow patches (map only, not counted)</td><td class="ajusta">NDSI ≥ 0.1, B3 ≥ 0.2, B4 &gt; 0.2</td><td class="ajusta">At the stations, 41 % of these pixels have snow, against 10 % for the rest</td><td><span class="estat-ok">Own validation</span></td></tr>
-      <tr><td class="ajusta">Valid day</td><td class="ajusta">≥ 50 % of the area visible</td><td class="ajusta">Each figure states how much of the area was visible</td><td>Chosen value, not tested by us</td></tr>
-      <tr><td class="ajusta">Area under clouds</td><td class="ajusta">The hidden part of each band behaves like the visible part</td><td class="ajusta">Assumption not tested by us: the figure shows it separately (km² seen and estimated)</td><td><a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a></td></tr>
+      <tr><td class="ajusta">Valid day</td><td class="ajusta">≥ 50 % of the area visible</td><td class="ajusta">With less than half visible, a zone's % snow-covered is 9.1 points (median, 25 cases) away from the interpolation between clear days, against 2.7 to 4.3 points with 50–90 % visible and 3.4 on clear days</td><td><span class="estat-ok">Own validation</span></td></tr>
+      <tr><td class="ajusta">Area under clouds</td><td class="ajusta">The hidden part of each band behaves like the visible part</td><td class="ajusta">With 50–90 % of the zone visible, the % snow-covered is 2.7 to 4.3 points (median, 98 cases) away from the interpolation between clear days, like clear days (3.4): the assumption holds. The figure shows it separately (km² seen and estimated)</td><td><span class="estat-ok">Own validation</span></td></tr>
       <tr><td class="ajusta">Resolution of the figure calculation</td><td class="ajusta">30 m</td><td class="ajusta">The map is drawn at 20 m</td><td>Convention</td></tr>
       <tr class="grup"><th colspan="4">Snow line</th></tr>
       <tr><td class="ajusta">Snow line</td><td class="ajusta">Altitude where the snow-covered % is 50 %</td><td class="ajusta">Krajčí et al. (2014). Logistic fit: 29 m mean difference with their method over 195 days</td><td>Published</td></tr>

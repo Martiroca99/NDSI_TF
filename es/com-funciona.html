@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=9a4e06c4"></script>
+  <script src="i18n/es.js?v=a01ce1da"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cómo funciona · La nieve en cifras</title>
@@ -190,8 +190,8 @@
       <tr><td class="ajusta">Nubes</td><td class="ajusta">Cloud Score+ &lt; 0,6</td><td class="ajusta">Pasquarella et al. (2023); Google recomienda de 0,50 a 0,65</td><td>Publicado</td></tr>
       <tr><td class="ajusta">Bosque</td><td class="ajusta">ESA WorldCover 2021, clase 10</td><td class="ajusta">Zanaga et al. (2022)</td><td>Fuente oficial</td></tr>
       <tr><td class="ajusta">Manchas de nieve (solo en el mapa, no cuentan)</td><td class="ajusta">NDSI ≥ 0,1, B3 ≥ 0,2, B4 &gt; 0,2</td><td class="ajusta">En las estaciones, el 41 % de estos píxeles tienen nieve, frente a un 10 % en el resto</td><td><span class="estat-ok">Validación propia</span></td></tr>
-      <tr><td class="ajusta">Día válido</td><td class="ajusta">≥ 50 % del área visible</td><td class="ajusta">Cada cifra dice qué parte del área era visible</td><td>Valor elegido, sin prueba propia</td></tr>
-      <tr><td class="ajusta">Superficie bajo nubes</td><td class="ajusta">La parte tapada de cada franja se comporta como la parte vista</td><td class="ajusta">Hipótesis sin prueba propia: la cifra la lleva aparte (km² vistos y estimados)</td><td><a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></td></tr>
+      <tr><td class="ajusta">Día válido</td><td class="ajusta">≥ 50 % del área visible</td><td class="ajusta">Con menos de la mitad visible, el % nevado de una zona se aleja 9,1 puntos (mediana, 25 casos) de la interpolación entre días despejados, frente a 2,7 a 4,3 puntos con un 50–90 % visible y 3,4 con días despejados</td><td><span class="estat-ok">Validación propia</span></td></tr>
+      <tr><td class="ajusta">Superficie bajo nubes</td><td class="ajusta">La parte tapada de cada franja se comporta como la parte vista</td><td class="ajusta">Con un 50–90 % de la zona visible, el % nevado se aleja 2,7 a 4,3 puntos (mediana, 98 casos) de la interpolación entre días despejados, como los días despejados (3,4): la hipótesis se sostiene. La cifra la lleva separada (km² vistos y estimados)</td><td><span class="estat-ok">Validación propia</span></td></tr>
       <tr><td class="ajusta">Resolución del cálculo de las cifras</td><td class="ajusta">30 m</td><td class="ajusta">El mapa se dibuja a 20 m</td><td>Convención</td></tr>
       <tr class="grup"><th colspan="4">Cota de nieve</th></tr>
       <tr><td class="ajusta">Cota de nieve</td><td class="ajusta">Altitud donde el % nevado vale 50 %</td><td class="ajusta">Krajčí et al. (2014). Ajuste logístico: 29 m de diferencia media con su método en 195 días</td><td>Publicado</td></tr>
