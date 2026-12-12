@@ -226,10 +226,10 @@ function etiqueta(text, mida) {
 
 function construeix(el, g, rel, neu, op) {
   const W = el.clientWidth, H = el.clientHeight;
-  const renderer = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+  const renderer = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MOBIL ? 2 : 1.75));
   renderer.setSize(W, H);
-  renderer.setClearColor(0x0b1a2e, 1);
+  renderer.setClearColor(0x000000, 0);   // fons transparent: el cel el posa el CSS (.v3d-escena, .n3-escena-caixa)
   el.appendChild(renderer.domElement);
 
   const scene = new T.Scene();
@@ -302,16 +302,48 @@ function posaAltures(v) {
   v.agulla.position.set(0, yC, 0);
   const yCards = (v.rel.min - 250) / 1000 * e;
   v.cards.children.forEach((s) => { s.position.y = yCards + 0.2; });
-  v.controls.target.set(0, (v.rel.min + v.rel.max) / 2000 * e, 0);
+  v.controls.target.set(0, (v.rel.min - 250 + v.rel.max) / 2000 * e, 0);   // centre del bloc, de la base al cim més alt
+}
+
+// Enquadra el bloc sencer (i les lletres dels punts cardinals) tan gran com es pugui i centrat a la pantalla.
+// Torna el punt on mira la càmera i la distància.
+function enquadra(v, dir) {
+  const e = v.op.exag, base = (v.rel.min - 250) / 1000 * e, dalt = v.rel.max / 1000 * e, M = MITJA, L = MITJA + 0.9;
+  const punts = [];
+  [-M, M].forEach((x) => [-M, M].forEach((z) => [base, dalt].forEach((y) => punts.push(new T.Vector3(x, y, z)))));
+  [[0, -L], [0, L], [L, 0], [-L, 0]].forEach((c) => punts.push(new T.Vector3(c[0], base + 0.2, c[1])));
+  const cam = v.camera.clone(), q = new T.Vector3(), t = new T.Vector3(0, (base + dalt) / 2, 0);
+  const posa = (d) => { cam.position.copy(t).addScaledVector(dir, d); cam.lookAt(t); cam.updateMatrixWorld(); cam.updateProjectionMatrix(); };
+  const caixa = () => {
+    let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+    punts.forEach((p) => { q.copy(p).project(cam); x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); });
+    return { x0, x1, y0, y1 };
+  };
+  const cap = (d) => { posa(d); const c = caixa(); return c.x1 - c.x0 <= 1.84 && c.y1 - c.y0 <= 1.56; };
+  let d = 30;
+  for (let it = 0; it < 3; it++) {
+    let lo = 3, hi = 90;
+    for (let i = 0; i < 22; i++) { const m = (lo + hi) / 2; if (cap(m)) { hi = m; } else { lo = m; } }
+    d = hi; posa(d);
+    // Desplaça el punt de mira perquè el bloc quedi centrat (amb una mica més d'aire a dalt, on hi ha el títol)
+    const c = caixa(), th = Math.tan(cam.fov * Math.PI / 360) * d;
+    const up = new T.Vector3(0, 1, 0).applyQuaternion(cam.quaternion), dreta = new T.Vector3(1, 0, 0).applyQuaternion(cam.quaternion);
+    t.addScaledVector(dreta, (c.x0 + c.x1) / 2 * th * cam.aspect).addScaledVector(up, ((c.y0 + c.y1) / 2 + 0.04) * th);
+  }
+  return { t, d };
 }
 
 // Col·loca la càmera al costat indicat (N: des del nord, per veure els vessants que miren al nord)
 function miraDes(v, costat, directe) {
   const ang = { N: Math.PI, E: Math.PI / 2, S: 0, O: -Math.PI / 2 }[costat] + (costat === 'S' ? 0.45 : 0);
-  // Distància perquè hi càpiga tot el bloc, també amb la pantalla vertical del mòbil
-  const asp = v.camera.aspect, vert = asp < 1, f = vert ? 1.6 / asp : 1;
-  const r = (vert ? 13 : 17) * f, alt = (vert ? 10 : 8.5) * f, t = v.controls.target;
-  const desti = new T.Vector3(t.x + r * Math.sin(ang), t.y + alt, t.z + r * Math.cos(ang));
+  // Tan a prop com es pugui sense tallar el bloc: així no queden grans buits foscos al voltant
+  const vert = v.camera.aspect < 1, incl = (vert ? 52 : 33) * Math.PI / 180;
+  const dir = new T.Vector3(Math.sin(ang) * Math.cos(incl), Math.sin(incl), Math.cos(ang) * Math.cos(incl));
+  const fit = enquadra(v, dir), d = fit.d, r = d * Math.cos(incl), alt = d * Math.sin(incl);
+  const ini0 = v.camera.position.clone().sub(v.controls.target);
+  v.controls.target.copy(fit.t); v.camera.position.copy(fit.t).add(ini0);
+  const t = v.controls.target;
+  const desti = new T.Vector3(t.x + dir.x * d, t.y + dir.y * d, t.z + dir.z * d);
   if (directe || matchMedia('(prefers-reduced-motion: reduce)').matches) { v.camera.position.copy(desti); v.anim = null; return; }
   const ini = v.camera.position.clone(), t0 = performance.now(), dur = 900;
   // Gira al voltant del punt (no travessa la muntanya)
@@ -334,7 +366,7 @@ function refesGeometria(v) {
   const geo = geometria(v.rel, v.op.exag);
   v.mSup.geometry.dispose(); v.mPar.geometry.dispose();
   v.mSup.geometry = geo.sup; v.mPar.geometry = geo.par;
-  const dy = (v.rel.min + v.rel.max) / 2000 * v.op.exag - v.controls.target.y;
+  const dy = (v.rel.min - 250 + v.rel.max) / 2000 * v.op.exag - v.controls.target.y;
   posaAltures(v); v.camera.position.y += dy;
 }
 

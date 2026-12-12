@@ -1467,7 +1467,9 @@ html.v3d-obert, html.v3d-obert body { overflow: hidden; }
 .n3-llegenda { color: var(--suau); }
 .n3-llegenda i { border-color: var(--targeta-vora); }
 @media (max-width: 700px) {
-  .n3-escena-caixa { height: 70vh; min-height: 380px; border-radius: 12px; }
+  .n3-escena-caixa { height: min(125vw, 72vh); min-height: 380px; border-radius: 12px; }
   .n3-controls .v3d-mira > span { width: auto; }
   .n3-mapa { height: 280px; }
 }
+/* Cel darrere el bloc 3D (el llenç és transparent): sense forats negres al voltant */
+.v3d-escena, .n3-escena { background: radial-gradient(ellipse 85% 70% at 50% 58%, #35597f 0%, #1a3354 50%, #0d1e34 100%); }

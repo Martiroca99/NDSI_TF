@@ -227,7 +227,7 @@
       carrega3d = new Promise(function (ok, ko) {
         if (window.Vista3D) { ok(); return; }
         window.addEventListener('vista3d-llesta', function () { ok(); }, { once: true });
-        var s = document.createElement('script'); s.type = 'module'; s.src = 'vista3d.js?v=3';
+        var s = document.createElement('script'); s.type = 'module'; s.src = 'vista3d.js?v=4';
         s.onerror = function () { carrega3d = null; ko(); };
         document.head.appendChild(s);
       });
