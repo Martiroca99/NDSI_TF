@@ -1421,3 +1421,13 @@ html.v3d-obert, html.v3d-obert body { overflow: hidden; }
   .v3d-mira > span { width: 100%; }
 }
 .v3d-font { margin-top: -.3rem; font-size: .72rem; opacity: .85; }
+.boto-3d { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; font: inherit; font-size: .88rem; font-weight: 700; color: #fff; background: linear-gradient(135deg, #1f6feb, #6741d9); border: 0; border-radius: 999px; box-shadow: 0 2px 10px rgba(31,111,235,.45); cursor: pointer; }
+.boto-3d:hover { filter: brightness(1.08); }
+.boto-3d .xip-nou { margin-left: 2px; font-size: .6rem; padding: 1px 6px; }
+.v3d-llocs { flex: none; margin-left: auto; }
+.v3d-llocs select { max-width: 46vw; height: 36px; padding: 0 .5rem; border-radius: 8px; border: 1px solid rgba(255,255,255,.28); background: #13243b; color: #e6eef8; font: inherit; font-size: .85rem; }
+.v3d-amaga { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 700px) {
+  .v3d-sub { white-space: normal; }
+  .v3d-llocs select { max-width: 34vw; font-size: .8rem; }
+}

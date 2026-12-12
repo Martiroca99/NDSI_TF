@@ -2192,5 +2192,12 @@
  "Tanca": "Cerrar",
  "Relleu: Copernicus GLO-30 (~30 m). Neu: la mateixa capa de Sentinel-2 (20 m) que els mapes d'avui.": "Relieve: Copernicus GLO-30 (~30 m). Nieve: la misma capa de Sentinel-2 (20 m) que los mapas de hoy.",
  "Amb menys de la meitat visible, el % nevat d'una zona s'allunya 9,1 punts (mediana, 25 casos) de la interpolació entre dies clars, davant de 2,7 a 4,3 punts amb un 50–90 % visible i 3,4 amb dies clars": "Con menos de la mitad visible, el % nevado de una zona se aleja 9,1 puntos (mediana, 25 casos) de la interpolación entre días despejados, frente a 2,7 a 4,3 puntos con un 50–90 % visible y 3,4 con días despejados",
- "Amb un 50–90 % de la zona visible, el % nevat s'allunya 2,7 a 4,3 punts (mediana, 98 casos) de la interpolació entre dies clars, com els dies clars (3,4): la hipòtesi aguanta. La xifra la porta separada (km² vistos i estimats)": "Con un 50–90 % de la zona visible, el % nevado se aleja 2,7 a 4,3 puntos (mediana, 98 casos) de la interpolación entre días despejados, como los días despejados (3,4): la hipótesis se sostiene. La cifra la lleva separada (km² vistos y estimados)"
+ "Amb un 50–90 % de la zona visible, el % nevat s'allunya 2,7 a 4,3 punts (mediana, 98 casos) de la interpolació entre dies clars, com els dies clars (3,4): la hipòtesi aguanta. La xifra la porta separada (km² vistos i estimats)": "Con un 50–90 % de la zona visible, el % nevado se aleja 2,7 a 4,3 puntos (mediana, 98 casos) de la interpolación entre días despejados, como los días despejados (3,4): la hipótesis se sostiene. La cifra la lleva separada (km² vistos y estimados)",
+ "Arrossega per moure't i fes servir + / − per apropar-te. Toca qualsevol punt per saber-ne l'altitud, el pendent, l'orientació i si avui hi ha neu, i des d'allà obre la fitxa de la zona o mira-ho en 3D. Amb el botó de capes (a dalt a la dreta) pots canviar el fons, afegir la imatge del satèl·lit i ajustar-ne la transparència.": "Arrastra para moverte y usa + / − para acercarte. Toca cualquier punto para saber su altitud, pendiente, orientación y si hoy hay nieve, y desde allí abre la ficha de la zona o míralo en 3D. Con el botón de capas (arriba a la derecha) puedes cambiar el fondo, añadir la imagen del satélite y ajustar su transparencia.",
+ "Gira la muntanya en 3D i mira on hi ha neu a cada vessant": "Gira la montaña en 3D y mira dónde hay nieve en cada vertiente",
+ "Canvia de lloc": "Cambiar de lugar",
+ "Canvia de lloc…": "Cambiar de lugar…",
+ "Sant Maurici i els Encantats": "Sant Maurici y los Encantats",
+ "Montarto i la Restanca": "Montarto y la Restanca",
+ "Vall de Núria": "Valle de Núria"
 }
