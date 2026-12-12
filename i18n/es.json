@@ -2041,5 +2041,9 @@
  "<b>Què mostra.</b> Per a un dia, el gruix de neu que mesuren les estacions de la XEMA, fent la mitjana de les estacions de cada franja de 500 m d'altitud.": "<b>Qué muestra.</b> Para un día, el espesor de nieve que miden las estaciones de la XEMA, haciendo la media de las estaciones de cada franja de 500 m de altitud.",
  "<b>Com llegir-lo.</b> Com més llarga la barra, més neu. Pots afegir un altre dia (per exemple, de l'any passat) per comparar. Al detall hi ha cada estació, el terreny nevat que veu Sentinel-2 i un gruix estimat (BETA).": "<b>Cómo leerlo.</b> Cuanto más larga la barra, más nieve. Puedes añadir otro día (por ejemplo, del año pasado) para comparar. En el detalle están cada estación, el terreno nevado que ve Sentinel-2 y un espesor estimado (BETA).",
  "<b>Compte.</b> Cada estació és un sol punt: el vent pot escombrar o acumular la neu, i a pocs metres el gruix pot ser molt diferent. Són dades orientatives per fer-se una idea, no substitueixen el butlletí d'allaus.": "<b>Ojo.</b> Cada estación es un solo punto: el viento puede barrer o acumular la nieve, y a pocos metros el espesor puede ser muy distinto. Son datos orientativos para hacerse una idea, no sustituyen el boletín de aludes.",
- "Veure el detall: cada estació, Sentinel-2 i gruix estimat (BETA)": "Ver el detalle: cada estación, Sentinel-2 y espesor estimado (BETA)"
+ "Veure el detall: cada estació, Sentinel-2 i gruix estimat (BETA)": "Ver el detalle: cada estación, Sentinel-2 y espesor estimado (BETA)",
+ "Gruix a cada estació": "Espesor en cada estación",
+ "Mesurat per la XEMA, de l'estació més alta a la més baixa": "Medido por la XEMA, de la estación más alta a la más baja",
+ "Terreny nevat per franja d'altitud": "Terreno nevado por franja de altitud",
+ "Sentinel-2, % de la superfície de cada franja de 200 m": "Sentinel-2, % de la superficie de cada franja de 200 m"
 }
