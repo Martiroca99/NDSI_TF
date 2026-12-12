@@ -92,6 +92,43 @@
   }
 })();
 
+// 4b. Confiança de les xifres d'avui (la mateixa regla a tot el web; el widget.html en té una còpia).
+//    Mira dues coses de la imatge Sentinel-2 d'on surt la xifra:
+//      - quants dies fa (compten en hora de Catalunya),
+//      - quina part de la zona es veia (sense núvols).
+//    Alta: 5 dies o menys i almenys la meitat de la zona visible. Mitjana: de 6 a 10 dies. Baixa: més de 10 dies
+//    o menys de la meitat visible. Per què aquests llindars: qualitat/proves/confianca.py (amb dies clars, el % nevat
+//    canvia una mediana de 5 punts en 5 dies i de 9 punts en 6-10 dies; amb menys de la meitat visible, l'error
+//    de l'estimació sota núvols es triplica). Explicat a com-funciona.html#confianca.
+window.CONFIANCA = { diesAlta: 5, diesMitjana: 10, minVisible: 50 };
+window.diesDes = function (dataISO) {
+  var avui = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  return Math.max(0, Math.round((Date.parse(avui + 'T00:00:00Z') - Date.parse(dataISO + 'T00:00:00Z')) / 86400000));
+};
+window.confianca = function (dataISO, visible, totaArea) {
+  var C = window.CONFIANCA, dies = window.diesDes(dataISO), vis = visible == null ? null : Math.round(visible);
+  var nivell = (vis != null && vis < C.minVisible) || dies > C.diesMitjana ? 'baixa' : dies > C.diesAlta ? 'mitjana' : 'alta';
+  var quan = dies === 0 ? 'Imatge d\'avui' : dies === 1 ? 'Imatge d\'ahir' : 'Imatge de fa ' + dies + ' dies';
+  var motiu = nivell === 'alta' ? 'Confiança alta: imatge de 5 dies o menys i almenys la meitat de la zona visible.' :
+    nivell === 'mitjana' ? 'Confiança mitjana: la imatge té de 6 a 10 dies i la neu pot haver canviat.' :
+    (vis != null && vis < C.minVisible ? 'Confiança baixa: es veia menys de la meitat de la zona; la resta s\'estima.' :
+      'Confiança baixa: la imatge té més de 10 dies i la neu pot haver canviat molt.');
+  var el = document.createElement('a');
+  el.className = 'confianca ' + nivell;
+  el.href = 'com-funciona.html#confianca';
+  el.title = motiu + ' Toca per veure com es decideix.';
+  el.textContent = nivell === 'alta' ? 'Confiança alta' : nivell === 'mitjana' ? 'Confiança mitjana' : 'Confiança baixa';
+  var visText = vis == null ? '' : vis + (totaArea ? ' % de l\'àrea visible' : ' % de la zona visible');
+  return { nivell: nivell, dies: dies, visible: vis, quan: quan, visText: visText, element: el,
+    // Omple un element amb «Imatge de fa N dies · N % visible» i l'etiqueta (trossos separats perquè es tradueixin sols)
+    pinta: function (dest) {
+      dest.textContent = '';
+      dest.appendChild(document.createTextNode(quan));
+      if (visText) { dest.appendChild(document.createTextNode(' · ')); dest.appendChild(document.createTextNode(visText)); }
+      dest.appendChild(el);
+    } };
+};
+
 // 4. Capa de neu dels mapes, lleugera per al mòbil: a vista general es fa servir una sola imatge
 //    (dades/mapa_neu_capa.png) i, només en apropar-s'hi, les peces de 20 m que queden a la vista.
 window.capaNeu = function (m, op) {

@@ -306,6 +306,11 @@
     if (av.franja != null) { exp += fw(LW.franja, Math.round(av.franja), fb, fb + 100, ll.or ? fw(LW.orientat, LW.or[ll.or]) : ''); }
     if (av.local) { exp += (av.franja != null ? LW.localI : LW.localHi) + fw(LW.local, Math.round(av.local.neu)) + (av.local.dubte > 10 ? fw(LW.dubte, Math.round(av.local.dubte)) : ''); }
     $('f-explica').textContent = exp + fw(LW.imatge, LANG === 'ca' ? dataCat(actual.data) : dataL(actual.data));
+    // Confiança de la xifra (comu.js): dies de la imatge i part visible de la zona, la mateixa regla que la portada
+    if (window.confianca) {
+      var za = (actual.zones || {})[z.dins ? z.nom : "Tota l'àrea"];
+      window.confianca(actual.data, za && za.pct_sense_dades != null ? 100 - za.pct_sense_dades : actual.visible, !z.dins).pinta($('f-confianca'));
+    }
 
     // Cota
     var c = cotaZona(z.nom, ll.or);

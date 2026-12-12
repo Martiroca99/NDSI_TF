@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=27dd8734"></script>
+  <script src="i18n/en.js?v=905e2308"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How it works · Snow in Numbers</title>
@@ -33,7 +33,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Snow in Numbers">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="estil.css?v=49">
+  <link rel="stylesheet" href="estil.css?v=50">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/com-funciona.html">
@@ -230,6 +230,18 @@
 </details>
 <!-- parametres:fi -->
 
+  <h3 id="confianca">Confidence of today's figures</h3>
+  <p>Next to today's figures there is a confidence label: <span class="confianca alta">High confidence</span> <span class="confianca mitjana">Medium confidence</span> <span class="confianca baixa">Low confidence</span>. It does not say whether the method is good (the table above does that), but whether the image the figure comes from still describes today. It looks at two things: how many days old the image is and how much of the zone was visible without clouds.</p>
+  <div class="taula-wrap"><table class="taula taula-estat">
+    <thead><tr><th>Confidence</th><th>Rule</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td><span class="confianca alta">High</span></td><td class="ajusta">Image 5 days old or less and at least half of the zone visible</td><td class="ajusta">Sentinel-2 passes every 5 days. Between two clear images 5 days or less apart, a zone's % snow-covered changes by a median of 5 points (562 pairs)</td></tr>
+      <tr><td><span class="confianca mitjana">Mean</span></td><td class="ajusta">Image 6 to 10 days old</td><td class="ajusta">Between 6 and 10 days, the change almost doubles: a median of 9 points and 23 at the 80th percentile (580 pairs)</td></tr>
+      <tr><td><span class="confianca baixa">Low</span></td><td class="ajusta">Image more than 10 days old, or less than half of the zone visible</td><td class="ajusta">Beyond two passes without a valid image, the change exceeds 10 points. And when less than half of the zone is visible, the under-cloud estimate is three times as wrong: a median of 9 points, against 3 to 4 points when more than half is visible</td></tr>
+    </tbody></table></div>
+  <p class="peu">Our own validation with the site's Sentinel-2 series (seasons 2017–2026, no Earth Engine): <code>qualitat/proves/confianca.py</code>. The under-cloud error is measured by comparing the % snow-covered of each cloudy day with the interpolation between the nearby clear days (6 days or less). Days are counted in Catalan time, from the image date to today.</p>
+
+
   <h2 id="limitacions">Limitations</h2>
   <p>How accurate is the snow detection compared with the snow depth measured at weather stations? We explain it on the <a href="en/validacio.html">validation</a> page.</p>
   <ul>
@@ -425,7 +437,7 @@ taula = pd.DataFrame(d['zones']).T   # km2, pct_nevat, cota</code></pre>
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=18"></script>
+<script src="comu.js?v=19"></script>
 <script>
 (function () {
   var s = document.getElementById('csv-temporada'); if (!s) { return; }
