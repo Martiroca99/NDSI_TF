@@ -348,6 +348,9 @@
       L.control.layers({ 'Topogràfic (ICGC)': topo, 'Topogràfic gris': gris, 'Ortofoto': orto }, capes, { collapsed: true }).addTo(mapaLloc);
       mapaLloc.capaLloc = L.layerGroup().addTo(mapaLloc);
       if (window.Punt) { window.Punt.activa(mapaLloc); }
+      $('f-3d').addEventListener('click', function () {
+        var l = actualLloc; if (l && window.Punt) { window.Punt.obre3d(l.lat, l.lon, { nom: l.tipus === 'punt' ? '' : l.nom }); }
+      });
       $('f-data-mapa').textContent = actual.mapa ? dataCat(actual.mapa.data) : '–';
     }
     mapaLloc.capaLloc.clearLayers();

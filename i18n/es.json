@@ -2173,5 +2173,22 @@
  "<b>Previsió.</b> La neu nova d'ara a diumenge a aquella altitud i la isoterma de 0 °C més alta entre les 10 i les 16 h del cap de setmana, amb les mateixes regles que la taula de sota (Open-Meteo).": "<b>Previsión.</b> La nieve nueva de aquí al domingo a esa altitud y la isoterma de 0 °C más alta entre las 10 y las 16 h del fin de semana, con las mismas reglas que la tabla de abajo (Open-Meteo).",
  "<b>Allaus.</b> El grau de perill d'avui del Butlletí de Perill d'Allaus de l'ICGC. A partir del grau 3 (marcat) t'ho recordem a part.": "<b>Aludes.</b> El grado de peligro de hoy del Boletín de Peligro de Aludes del ICGC. A partir del grado 3 (notable) te lo recordamos aparte.",
  "⚠️ És orientatiu i no és una recomanació de seguretat: diu on és la neu, no si és segur anar-hi. Abans de sortir, consulta el <a href=\"https://bpa.icgc.cat/\" target=\"_blank\" rel=\"noopener\">butlletí d'allaus</a> i la predicció del <a href=\"https://www.meteo.cat/\" target=\"_blank\" rel=\"noopener\">Meteocat</a>.": "⚠️ Es orientativo y no es una recomendación de seguridad: dice dónde está la nieve, no si es seguro ir. Antes de salir, consulta el <a href=\"https://bpa.icgc.cat/?lg=es\" target=\"_blank\" rel=\"noopener\">boletín de aludes</a> y la predicción del <a href=\"https://www.meteo.cat/\" target=\"_blank\" rel=\"noopener\">Meteocat</a>.",
- "La cota de neu zona per zona": "La cota de nieve zona por zona"
+ "La cota de neu zona per zona": "La cota de nieve zona por zona",
+ "⛰ Mira el lloc en 3D <small>gira la vall i mira on queda la neu a cada vessant</small>": "⛰ Ver el lugar en 3D <small>gira el valle y mira dónde queda la nieve en cada vertiente</small>",
+ "⛰ Mira-ho en 3D": "⛰ Verlo en 3D",
+ "Neu en 3D": "Nieve en 3D",
+ "Carregant el relleu i la neu…": "Cargando el relieve y la nieve…",
+ "Construint el relleu…": "Construyendo el relieve…",
+ "Mira els vessants orientats a:": "Mira las vertientes orientadas al:",
+ "Mira els vessants orientats a": "Mira las vertientes orientadas al",
+ "Relleu exagerat (×1,5)": "Relieve exagerado (×1,5)",
+ "Colors del mapa": "Colores del mapa",
+ "Arrossega per girar, pessiga o fes servir la roda per apropar-te. Bloc de 14 × 14 km.": "Arrastra para girar, pellizca o usa la rueda para acercarte. Bloque de 14 × 14 km.",
+ "Les zones planes de la vora queden fora del relleu d'alta muntanya que fem servir.": "Las zonas planas del borde quedan fuera del relieve de alta montaña que usamos.",
+ "Aquest navegador no pot mostrar gràfics 3D (WebGL).": "Este navegador no puede mostrar gráficos 3D (WebGL).",
+ "Aquí no hi ha relleu d'alta muntanya per mostrar en 3D.": "Aquí no hay relieve de alta montaña para mostrar en 3D.",
+ "No s'ha pogut carregar el relleu o la neu. Torna-ho a provar.": "No se ha podido cargar el relieve o la nieve. Vuelve a intentarlo.",
+ "No s'ha pogut carregar la vista 3D. Comprova la connexió.": "No se ha podido cargar la vista 3D. Comprueba la conexión.",
+ "Tanca": "Cerrar",
+ "Relleu: Copernicus GLO-30 (~30 m). Neu: la mateixa capa de Sentinel-2 (20 m) que els mapes d'avui.": "Relieve: Copernicus GLO-30 (~30 m). Nieve: la misma capa de Sentinel-2 (20 m) que los mapas de hoy."
 }
