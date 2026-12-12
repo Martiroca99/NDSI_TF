@@ -1245,3 +1245,52 @@ details.parametres[open] > summary { margin-bottom: 6px; }
 .rd-zones { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 6px; }
 .rd-t .rd-zones a { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 3px; border-radius: 999px; background: var(--targeta-a); border: 1px solid var(--targeta-vora); color: inherit; font-weight: 500; font-size: .8rem; text-decoration: none; white-space: nowrap; }
 .rd-zones .rd-grau { font-size: .78rem; }
+/* Laboratori de dades (laboratori.html) i enllaços «Compara» dels gràfics */
+.boto-lab { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font-size: .78rem; font-weight: 600; color: var(--neu); text-decoration: none;
+  padding: 3px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--neu) 45%, transparent); white-space: nowrap; }
+.boto-lab::before { content: '⇄'; font-size: .9rem; line-height: 1; }
+.boto-lab:hover { background: var(--neu); color: #fff; }
+.lab-modes { margin: 10px 0 4px; font-size: .9rem; }
+.lab-modes .xip { font-size: .9rem; padding: 6px 14px; }
+.lab-mode[hidden] { display: none; }
+.lab-corbes { display: grid; gap: 8px; margin: 6px 0 10px; }
+.lab-corba { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 10px; padding: 8px 10px; border: 1px solid var(--targeta-vora); border-radius: 10px; background: var(--targeta-a); }
+.lab-corba label, .lab-tria label { display: flex; flex-direction: column; gap: 2px; font-size: .78rem; color: var(--suau); min-width: 0; }
+.lab-tria { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.lab-tria label { font-size: .82rem; }
+.lab-et { font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; }
+.lab-corba select, .lab-tria select { font: inherit; font-size: .88rem; color: var(--text); padding: 5px 8px; border-radius: 8px; border: 1px solid var(--targeta-vora); background: var(--targeta-b); max-width: 100%; }
+.lab-corba select[data-c="v"] { max-width: 19em; }
+.lab-corba select[data-c="z"], .lab-corba select[data-c="e"] { max-width: 16em; }
+.lab-color { width: 14px; height: 14px; border-radius: 50%; flex: none; align-self: center; box-shadow: 0 0 0 2px var(--targeta-b), 0 0 0 3px var(--targeta-vora); }
+.lab-treu { margin-left: auto; align-self: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--targeta-vora); background: var(--targeta-b); color: var(--suau); font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.lab-treu:hover { color: #c92a2a; border-color: #c92a2a; }
+.lab-treu[hidden] { display: none; }
+.lab-opcions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 0 0 10px; font-size: .88rem; }
+.lab-opcions label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.lab-opcions .boto-play[hidden] { display: none; }
+.lab-lloc { height: 400px !important; }
+.lab-accions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; }
+.lab-accions .boto-play { font-size: .82rem; padding: 4px 12px; }
+.lab-veredicte { margin: 4px 0 8px; font-size: .98rem; }
+.lab-semblants { margin: 10px 0 6px; }
+.lab-semblants li { cursor: default; }
+.lab-taula { margin: 12px 0 6px; max-height: 360px; overflow: auto; }
+.lab-taula th.ordenable { cursor: pointer; user-select: none; }
+.lab-taula th.actiu { color: var(--neu); }
+.lab-taula .en-curs { font-size: .72rem; color: #e8590c; font-weight: 600; margin-left: 4px; }
+.lab-com { max-width: 1200px; }
+.lab-com ul { margin: 6px 0; padding-left: 1.2em; font-size: .9rem; }
+.lab-com li { margin: 4px 0; }
+@media (max-width: 600px) {
+  .lab-lloc { height: 340px !important; }
+  .lab-corba { padding: 8px; }
+  .lab-corba label { flex: 1 1 40%; }
+  .lab-corba label:first-of-type { flex-basis: 100%; }
+  .lab-corba select[data-c="v"], .lab-corba select[data-c="z"], .lab-corba select[data-c="e"] { max-width: 100%; width: 100%; }
+  .lab-corba select { width: 100%; }
+  .lab-tria label { flex: 1 1 100%; }
+  .lab-tria select { width: 100%; }
+  .lab-modes .xip { padding: 6px 10px; font-size: .84rem; }
+}
+.lab-mida { display: block; font-size: .84rem; color: var(--suau); margin-top: 2px; }

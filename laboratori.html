@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ca">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('tema');if(t==='fosc'||t==='clar'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}</script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratori de dades · La neu en xifres</title>
+  <meta name="description" content="Compara la neu del Pirineu de Catalunya com vulguis: superposa zones, temporades i fonts (Sentinel-2, estacions XEMA, MODIS i ERA5-Land), busca temporades semblants i descarrega el gràfic o les dades.">
+  <link rel="canonical" href="https://martiroca99.github.io/nivomarti/laboratori.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ca_ES">
+  <meta property="og:site_name" content="La neu en xifres">
+  <meta property="og:title" content="Laboratori de dades · La neu en xifres">
+  <meta property="og:description" content="Superposa zones, temporades i fonts, busca temporades semblants i descarrega el teu gràfic de la neu del Pirineu.">
+  <meta property="og:url" content="https://martiroca99.github.io/nivomarti/laboratori.html">
+  <meta property="og:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La neu en xifres: superfície nevada, comparació amb l'habitual i cota de neu de l'última imatge Sentinel-2 al Pirineu de Catalunya">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Laboratori de dades · La neu en xifres">
+  <meta name="twitter:description" content="Superposa zones, temporades i fonts, busca temporades semblants i descarrega el teu gràfic de la neu del Pirineu.">
+  <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og.jpg">
+  <meta name="theme-color" content="#12345f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/app/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="img/app/icona.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Neu en xifres">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="stylesheet" href="estil.css?v=41">
+<!-- idiomes:inici (generat per scripts/idiomes.py) -->
+  <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/laboratori.html">
+  <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/laboratori.html">
+  <link rel="alternate" hreflang="en" href="https://martiroca99.github.io/nivomarti/en/laboratori.html">
+  <link rel="alternate" hreflang="x-default" href="https://martiroca99.github.io/nivomarti/laboratori.html">
+  <style>.idiomes{position:absolute;top:0;right:0;z-index:3;display:flex;gap:2px;font-size:.82rem;font-weight:600}.idiomes a{color:#fff;text-decoration:none;padding:3px 7px;border-radius:6px;opacity:.75;letter-spacing:.03em}.idiomes a:hover{opacity:1;background:rgba(255,255,255,.15)}.idiomes a[aria-current]{opacity:1;background:rgba(255,255,255,.22)}header .contingut{padding-right:0}@media(max-width:600px){.idiomes{font-size:.75rem}}</style>
+  <!-- idiomes:fi -->
+</head>
+<body>
+
+<header>
+  <canvas id="neu-cau" aria-hidden="true"></canvas>
+  <div class="contingut">
+    <!-- idiomes:selector --><div class="idiomes" role="navigation" aria-label="Idioma · Language"><a href="laboratori.html" hreflang="ca" lang="ca" title="Català" aria-current="true">CA</a><a href="es/laboratori.html" hreflang="es" lang="es" title="Español">ES</a><a href="en/laboratori.html" hreflang="en" lang="en" title="English">EN</a></div><!-- /idiomes:selector -->
+    <h1>Laboratori de dades</h1>
+    <p class="subtitol">Compara zones, temporades i fonts, i fes el teu propi gràfic</p>
+    <p class="tecnic">Sentinel-2 · estacions XEMA · MODIS i ERA5-Land com a context — sèries, indicadors per temporada i temporades semblants</p>
+    <nav>
+      <div class="pagines" aria-label="Pàgines del web">
+        <a class="pag" href="./">La neu en xifres</a>
+        <a class="pag" href="clima.html">Clima i tendències</a>
+        <a class="pag" href="muntanya.html">A la muntanya</a>
+        <a class="pag" href="hidrologia.html">Hidrologia nival</a>
+        <a class="pag" href="laboratori.html" aria-current="page">Laboratori</a>
+        <a class="pag" href="cronica.html">Crònica</a>
+        <a class="pag" href="com-funciona.html">Com funciona</a>
+        <a class="pag" href="validacio.html">Validació</a>
+        <a class="pag" href="sobre.html">Sobre el projecte</a>
+      </div>
+      <div class="seccions"><span class="et-seccions">En aquesta pàgina:</span>
+        <a href="#series" data-mode="s">Sèries dia a dia</a>
+        <a href="#temporades" data-mode="t">Temporada a temporada</a>
+        <a href="#semblants" data-mode="p">Temporades semblants</a>
+        <a href="#com-funciona-lab">Com funciona</a>
+      </div>
+    </nav>
+  </div>
+<svg class="muntanyes" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<clipPath id="clip-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath>
+<clipPath id="clip-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath>
+</defs>
+<path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z" fill="#a9c3e3" fill-opacity="0.55"/><clipPath id="ombra-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath><path d="M90 82 L160 104 L98 149Z M260 48 L340 96 L270 141Z M430 70 L520 108 L441 153Z M620 38 L720 94 L632 139Z M820 64 L900 100 L830 145Z M1010 42 L1100 88 L1021 133Z M1190 58 L1290 104 L1202 149Z" fill="#0c2a52" fill-opacity="0.22" clip-path="url(#ombra-far)"/>
+<path d="M1440 0 L0 0 L0 75 L22 71 L44 79 L66 72 L88 77 L110 70 L132 73 L154 69 L176 72 L198 69 L220 73 L242 71 L264 76 L286 67 L308 73 L330 71 L352 78 L374 66 L396 78 L418 70 L440 82 L462 72 L484 81 L506 70 L528 73 L550 71 L572 75 L594 67 L616 74 L638 69 L660 78 L682 70 L704 77 L726 72 L748 73 L770 71 L792 79 L814 69 L836 75 L858 68 L880 77 L902 70 L924 80 L946 68 L968 74 L990 69 L1012 77 L1034 67 L1056 79 L1078 70 L1100 82 L1122 71 L1144 76 L1166 67 L1188 74 L1210 69 L1232 72 L1254 68 L1276 80 L1298 69 L1320 81 L1342 70 L1364 79 L1386 68 L1408 78 L1430 69 L1440 72Z" fill="#ffffff" fill-opacity="0.7" clip-path="url(#clip-far)"/>
+<path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z" fill="#4f78ab" fill-opacity="0.9"/><clipPath id="ombra-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath><path d="M70 128 L150 150 L80 195Z M240 96 L300 126 L247 171Z M380 110 L470 146 L391 191Z M560 92 L640 132 L570 177Z M740 104 L830 146 L751 191Z M930 86 L1020 130 L941 175Z M1120 100 L1210 142 L1131 187Z M1300 98 L1380 132 L1310 177Z" fill="#0a2244" fill-opacity="0.3" clip-path="url(#ombra-mid)"/>
+<path d="M1440 0 L0 0 L0 130 L22 116 L44 127 L66 118 L88 123 L110 118 L132 128 L154 116 L176 130 L198 120 L220 126 L242 118 L264 122 L286 119 L308 124 L330 121 L352 123 L374 117 L396 123 L418 121 L440 126 L462 117 L484 123 L506 119 L528 127 L550 117 L572 130 L594 117 L616 125 L638 120 L660 126 L682 117 L704 132 L726 121 L748 124 L770 121 L792 124 L814 119 L836 128 L858 120 L880 122 L902 119 L924 126 L946 119 L968 132 L990 118 L1012 127 L1034 118 L1056 129 L1078 122 L1100 131 L1122 117 L1144 131 L1166 117 L1188 126 L1210 120 L1232 123 L1254 118 L1276 123 L1298 122 L1320 124 L1342 121 L1364 125 L1386 122 L1408 122 L1430 121 L1440 122Z" fill="#ffffff" fill-opacity="0.85" clip-path="url(#clip-mid)"/>
+<path d="M0 220 L0 176 L110 150 L200 176 L320 140 L420 180 L540 152 L650 184 L780 146 L900 182 L1010 156 L1130 186 L1250 150 L1360 178 L1440 160 L1440 220Z" class="primer-pla" fill="#ecf3fa" fill-opacity="1"/>
+</svg>
+</header>
+
+<section class="dades revela" id="laboratori">
+  <p class="intro-clima">Creua les dades del web com vulguis: tria què vols veure, de quina zona i de quina temporada, i compara-ho. Tot es calcula al teu navegador amb les mateixes dades que la resta de pàgines, sense fer cap càlcul nou al satèl·lit.</p>
+  <div class="xips lab-modes" id="lab-modes" role="tablist" aria-label="Mode del laboratori">
+    <button type="button" class="xip" style="--c: var(--neu)" role="tab" data-mode="s" aria-pressed="true">Sèries dia a dia</button>
+    <button type="button" class="xip" style="--c: var(--neu)" role="tab" data-mode="t" aria-pressed="false">Temporada a temporada</button>
+    <button type="button" class="xip" style="--c: var(--neu)" role="tab" data-mode="p" aria-pressed="false">Temporades semblants</button>
+  </div>
+
+  <div class="lab-mode" id="mode-s">
+    <h2 id="series">Sèries dia a dia</h2>
+    <div class="grafics">
+      <div class="grafic ample" data-sense-comparteix><div class="cap-grafic"><h3>Compara corbes</h3><div class="ajuda" id="aj-lab-s" hidden><p><b>Què mostra.</b> Cada corba és una variable, d'una zona o estació i d'una temporada. Totes les temporades es dibuixen sobre el mateix calendari (de l'1 d'octubre al 31 de juliol), perquè es puguin superposar.</p><p><b>Com llegir-lo.</b> Si dues corbes tenen unitats diferents, la segona fa servir l'eix de la dreta. «Mostra l'habitual» hi afegeix el que és normal per a aquella data, i «Diferència amb l'habitual» dibuixa quant se n'allunya cada dia.</p><p><b>Compte.</b> Sentinel-2 només veu el terra els dies clars, per això els seus punts són més espaiats. MODIS i ERA5-Land són context climàtic: tenen menys detall i no són la xifra de referència del web.</p><p class="ajuda-mes"><a href="com-funciona.html#glossari">Més al glossari →</a></p></div></div>
+        <div class="lab-corbes" id="s-corbes"></div>
+        <div class="lab-opcions">
+          <button type="button" class="boto-play" id="s-afegeix">+ Afegeix una corba</button>
+          <label><input type="checkbox" id="s-habitual"> Mostra l'habitual</label>
+          <label><input type="checkbox" id="s-dif"> Diferència amb l'habitual</label>
+        </div>
+        <p class="lab-veredicte" id="s-titol"></p>
+        <div class="lloc lloc-alt lab-lloc"><canvas id="g-lab-s"></canvas><div class="sense-dades" id="s-buit" hidden><span id="s-buit-t">Carregant…</span></div></div>
+        <p class="nota-grafic" id="s-nota"></p>
+        <div class="lab-accions" data-mode="s"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab-mode" id="mode-t" hidden>
+    <h2 id="temporades">Temporada a temporada</h2>
+    <div class="grafics">
+      <div class="grafic ample" data-sense-comparteix><div class="cap-grafic"><h3>Un indicador contra un altre</h3><div class="ajuda" id="aj-lab-t" hidden><p><b>Què mostra.</b> Cada punt és una temporada: la seva posició diu quant valen els dos indicadors que has triat. Si a l'eix horitzontal hi poses «Temporada», veus com ha canviat un indicador amb els anys.</p><p><b>Com llegir-lo.</b> Si els punts s'alineen pujant, els dos indicadors van junts; si baixen, van al revés. La r de Pearson ho resumeix: prop d'1 o de −1, relació forta; prop de 0, cap relació lineal. Els punts més foscos són les temporades més recents.</p><p><b>Compte.</b> Que dos indicadors vagin junts no vol dir que l'un causi l'altre. La temporada en curs surt buida i no entra a la r, perquè encara no ha acabat.</p><p class="ajuda-mes"><a href="com-funciona.html#glossari">Més al glossari →</a></p></div></div>
+        <div class="lab-corbes lab-tria">
+          <label>Eix vertical: <select id="t-y"></select></label>
+          <label>Eix horitzontal: <select id="t-x"></select></label>
+          <label>Zona: <select id="t-zona"></select></label>
+        </div>
+        <div class="lloc lloc-alt lab-lloc"><canvas id="g-lab-t"></canvas><div class="sense-dades" id="t-buit" hidden><span id="t-buit-t">Carregant…</span></div></div>
+        <p class="nota-grafic" id="t-nota"></p>
+        <div class="lab-accions" data-mode="t"></div>
+        <div class="taula-wrap lab-taula"><table class="taula" id="t-taula"><thead><tr id="t-cap"></tr></thead><tbody id="t-files"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab-mode" id="mode-p" hidden>
+    <h2 id="semblants">Temporades semblants</h2>
+    <div class="grafics">
+      <div class="grafic ample" data-sense-comparteix><div class="cap-grafic"><h3>A quina temporada s'assembla?</h3><div class="ajuda" id="aj-lab-p" hidden><p><b>Què mostra.</b> Compara la corba d'una temporada, fins al darrer dia amb dades, amb la de totes les altres temporades durant els mateixos dies, i ordena-les de més a menys semblant.</p><p><b>Com llegir-lo.</b> La diferència mitjana és quant s'allunyen les dues corbes de mitjana cada dia (en km² o en punts de %). Com més petita, més semblants. Les corbes de les temporades semblants continuen fins al final, perquè vegis com van acabar.</p><p><b>Compte.</b> És una comparació, no una previsió: que el començament s'assembli no vol dir que la resta de la temporada anirà igual.</p></div></div>
+        <div class="lab-corbes lab-tria">
+          <label>Temporada: <select id="p-temp"></select></label>
+          <label>Zona: <select id="p-zona"></select></label>
+          <label>Dades: <select id="p-font"><option value="s2">Sentinel-2 · superfície nevada (des del 2017)</option><option value="modis">MODIS · % nevat (context, des del 2000)</option></select></label>
+        </div>
+        <p class="lab-veredicte" id="p-veredicte"></p>
+        <div class="lloc lloc-alt lab-lloc"><canvas id="g-lab-p"></canvas><div class="sense-dades" id="p-buit" hidden><span id="p-buit-t">Carregant…</span></div></div>
+        <p class="nota-grafic" id="p-nota"></p>
+        <div class="lab-accions" data-mode="p"></div>
+        <ol class="ranking lab-semblants" id="p-llista"></ol>
+      </div>
+    </div>
+  </div>
+
+  <details class="parametres lab-com" id="com-funciona-lab">
+    <summary>Com funciona el laboratori</summary>
+    <p>El laboratori no calcula cap dada nova: fa servir els mateixos fitxers que la resta del web i els pots descarregar en CSV.</p>
+    <ul>
+      <li><b>Sentinel-2</b> (des del 2017) és la font principal del web: superfície nevada, % nevat i cota de neu de cada imatge clara. La cota només surt els dies en què és fiable, com al gràfic de la portada.</li>
+      <li><b>Estacions XEMA</b>: gruix de neu mesurat cada dia, amb el mateix filtre de lectures errònies que la resta del web.</li>
+      <li><b>Aigua a la neu, millor estimació</b> (Sentinel-2 + XEMA, des del 2021) <a class="beta" href="com-funciona.html#estat-validacio" title="Estimació encara no validada. Mira l'estat de validació de cada dada.">BETA</a>: el mateix càlcul setmanal de la pàgina d'hidrologia.</li>
+      <li><b>MODIS</b> (des del 2000) i <b>ERA5-Land</b> (model) són context climàtic: serveixen per comparar amb el passat, però tenen menys detall.</li>
+      <li><b>L'habitual</b> de Sentinel-2 és la mitjana de les altres temporades Sentinel-2, interpolades cada 2 dies des de l'1 de novembre, el mateix càlcul que el «% de la neu habitual» de la portada. El de MODIS, ERA5-Land i l'isoterma és la climatologia de les temporades des del 2000 (la mateixa de la pàgina Clima): la mitjana i el rang de 8 de cada 10 temporades.</li>
+      <li><b>La r de Pearson</b> mesura la relació lineal entre dos indicadors, només amb les temporades acabades.</li>
+      <li><b>La semblança</b> entre temporades és la diferència absoluta mitjana entre les dues corbes durant els mateixos dies (cal que coincideixin almenys 8 de cada 10 dies).</li>
+    </ul>
+  </details>
+</section>
+
+
+<footer data-dades="dades/serie.json" data-camp="actualitzat">
+  <a href="sobre.html" rel="author">Martí Roca Camps</a> · <span id="any"></span> · <a href="./">La neu en xifres</a> · <a href="muntanya.html">A la muntanya</a> · <a href="hidrologia.html">Hidrologia nival</a> · <a href="com-funciona.html">Com funciona</a> · <a href="com-funciona.html#descarrega">Descarrega les dades (CSV)</a> ·
+  Dades: Copernicus Sentinel-2, Meteocat (XEMA), NASA MODIS, Copernicus ERA5-Land
+  <p class="peu-llicencia">Dades actualitzades el <time id="dades-act">…</time> · Dades i mapes sota llicència <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ca" rel="license noopener" target="_blank">CC BY-NC 4.0</a> · Fonts: Copernicus Sentinel-2 (ESA), NASA MODIS, ECMWF ERA5-Land, Meteocat (XEMA) i ICGC · <a href="sobre.html#citar">Com citar-lo</a></p>
+  <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
+</footer>
+
+<script src="comu.js?v=17"></script>
+<script src="vendor/chart.umd.js"></script>
+<script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
+<script src="laboratori.js?v=1"></script>
+</body>
+</html>

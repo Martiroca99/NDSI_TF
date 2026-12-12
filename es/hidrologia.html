@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=0242225c"></script>
+  <script src="i18n/es.js?v=8a4ad32a"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hidrología nival · La nieve en cifras</title>
@@ -34,7 +34,7 @@
   <meta name="apple-mobile-web-app-title" content="Nieve en cifras">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=40">
+  <link rel="stylesheet" href="estil.css?v=41">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/hidrologia.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/hidrologia.html">
@@ -58,6 +58,7 @@
         <a class="pag" href="es/clima.html">Clima y tendencias</a>
         <a class="pag" href="es/muntanya.html">En la montaña</a>
         <a class="pag" href="es/hidrologia.html" aria-current="page">Hidrología nival</a>
+        <a class="pag" href="es/laboratori.html">Laboratorio</a>
         <a class="pag" href="es/cronica.html">Crónica</a>
         <a class="pag" href="es/com-funciona.html">Cómo funciona</a>
         <a class="pag" href="es/validacio.html">Validación</a>
@@ -114,7 +115,7 @@
     </ul>
   </div>
   <div class="grafics" id="g-alta-g" hidden>
-    <div class="grafic ample"><div class="cap-grafic"><h3><span id="t-alta">Mejor estimación semanal: esta temporada y las anteriores</span> <a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></h3><div class="ajuda" id="aj-alta" hidden><p><b>Qué muestra.</b> El agua guardada en la nieve cada semana según el satélite y las estaciones, para la temporada actual (lila) y las anteriores desde 2021 (gris).</p><p><b>Cómo leerlo.</b> Fíjate en la forma de la temporada y compara la línea lila con las grises en la misma fecha. La franja lila solo incluye el error de las estaciones y de la densidad: el error real puede ser mayor.</p><p><b>Ojo.</b> Solo hay cinco temporadas anteriores, demasiado pocas para decir qué es «normal»: por eso la comparación con lo habitual se hace con el modelo ERA5-Land (gráfico siguiente). Las semanas con demasiadas nubes no salen.</p></div></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3><span id="t-alta">Mejor estimación semanal: esta temporada y las anteriores</span> <a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></h3><div class="ajuda" id="aj-alta" hidden><p><b>Qué muestra.</b> El agua guardada en la nieve cada semana según el satélite y las estaciones, para la temporada actual (lila) y las anteriores desde 2021 (gris).</p><p><b>Cómo leerlo.</b> Fíjate en la forma de la temporada y compara la línea lila con las grises en la misma fecha. La franja lila solo incluye el error de las estaciones y de la densidad: el error real puede ser mayor.</p><p><b>Ojo.</b> Solo hay cinco temporadas anteriores, demasiado pocas para decir qué es «normal»: por eso la comparación con lo habitual se hace con el modelo ERA5-Land (gráfico siguiente). Las semanas con demasiadas nubes no salen.</p></div><a class="boto-lab" href="es/laboratori.html#m=s&amp;c=alta_hm3.0.t.a~alta_hm3.0.t.a1" data-zona="h-zona" title="Abre este gráfico en el laboratorio para compararlo con otras zonas, temporadas o fuentes">Compara</a></div>
       <div class="lloc"><canvas id="g-alta"></canvas></div>
       <p class="nota-grafic" id="n-alta"></p></div>
   </div>
@@ -169,10 +170,10 @@
   <h2>Años de mucha y poca nieve (2000–ahora)</h2>
   <p class="intro-clima">El máximo de agua que ha llegado a guardar la nieve cada invierno y cuándo se ha fundido, del día del máximo hasta que ya no queda. Modelo ERA5-Land: compara los años entre sí.</p>
   <div class="grafics">
-    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-pic">Máximo de agua en la nieve de cada invierno</h3></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3 id="t-pic">Máximo de agua en la nieve de cada invierno</h3><a class="boto-lab" href="es/laboratori.html#m=t&amp;x=neu_caiguda_mm&amp;y=swe_max_hm3&amp;z=0" data-zona="h-zona" title="Abre este gráfico en el laboratorio para compararlo con otras zonas, temporadas o fuentes">Compara</a></div>
       <div class="lloc lloc-alt"><canvas id="g-pic"></canvas></div>
       <p class="nota-grafic" id="n-pic"></p></div>
-    <div class="grafic ample"><div class="cap-grafic"><h3>Cuándo se funde: del máximo hasta que ya no queda nieve</h3></div>
+    <div class="grafic ample"><div class="cap-grafic"><h3>Cuándo se funde: del máximo hasta que ya no queda nieve</h3><a class="boto-lab" href="es/laboratori.html#m=t&amp;x=any&amp;y=fi_neu_swe&amp;z=0" data-zona="h-zona" title="Abre este gráfico en el laboratorio para compararlo con otras zonas, temporadas o fuentes">Compara</a></div>
       <div class="lloc lloc-alt"><canvas id="g-fusio"></canvas></div>
       <p class="nota-grafic">Cada barra va del día en que la nieve guardaba más agua hasta el día en que el modelo ya no tiene en la zona. Cuanto más abajo, más tarde se ha fundido.</p></div>
   </div>
@@ -222,7 +223,7 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=16"></script>
+<script src="comu.js?v=17"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>

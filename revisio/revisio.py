@@ -443,7 +443,7 @@ def revisa_pagines():
         avis('web', 'Playwright no instal·lat: no es revisen les pàgines')
         return
     # Totes les pàgines en català i la portada en castellà i anglès (traductor al navegador)
-    pagines = ['', 'clima.html', 'muntanya.html', 'hidrologia.html', 'com-funciona.html', 'validacio.html', 'sobre.html', 'cronica.html', 'es/', 'en/']
+    pagines = ['', 'clima.html', 'muntanya.html', 'hidrologia.html', 'com-funciona.html', 'validacio.html', 'sobre.html', 'cronica.html', 'laboratori.html', 'es/', 'en/']
     detalls = {}
     with sync_playwright() as p:
         nav = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None)

@@ -1,0 +1,175 @@
+<!-- Pàgina generada automàticament per scripts/idiomes.py a partir de ../laboratori.html. No l'editis a mà. -->
+<!DOCTYPE html>
+<html lang="en">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('tema');if(t==='fosc'||t==='clar'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}</script>
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <script src="i18n/en.js?v=410d64c3"></script>
+  <script src="i18n/idioma.js?v=2"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data lab · Snow in Numbers</title>
+  <meta name="description" content="Compare snow in the Catalan Pyrenees any way you like: overlay zones, seasons and sources (Sentinel-2, XEMA stations, MODIS and ERA5-Land), find similar seasons and download the chart or the data.">
+  <link rel="canonical" href="https://martiroca99.github.io/nivomarti/en/laboratori.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Snow in Numbers">
+  <meta property="og:title" content="Data lab · Snow in Numbers">
+  <meta property="og:description" content="Overlay zones, seasons and sources, find similar seasons and download your own Pyrenees snow chart.">
+  <meta property="og:url" content="https://martiroca99.github.io/nivomarti/en/laboratori.html">
+  <meta property="og:image" content="https://martiroca99.github.io/nivomarti/img/og_en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Snow in Numbers: snow-covered area, comparison with usual and snow line from the latest Sentinel-2 image in the Catalan Pyrenees">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Data lab · Snow in Numbers">
+  <meta name="twitter:description" content="Overlay zones, seasons and sources, find similar seasons and download your own Pyrenees snow chart.">
+  <meta name="twitter:image" content="https://martiroca99.github.io/nivomarti/img/og_en.jpg">
+  <meta name="theme-color" content="#12345f">
+  <link rel="manifest" href="en/manifest.webmanifest">
+  <link rel="icon" href="img/app/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="img/app/icona.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Snow in Numbers">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="stylesheet" href="estil.css?v=41">
+<!-- idiomes:inici (generat per scripts/idiomes.py) -->
+  <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/laboratori.html">
+  <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/laboratori.html">
+  <link rel="alternate" hreflang="en" href="https://martiroca99.github.io/nivomarti/en/laboratori.html">
+  <link rel="alternate" hreflang="x-default" href="https://martiroca99.github.io/nivomarti/laboratori.html">
+  <style>.idiomes{position:absolute;top:0;right:0;z-index:3;display:flex;gap:2px;font-size:.82rem;font-weight:600}.idiomes a{color:#fff;text-decoration:none;padding:3px 7px;border-radius:6px;opacity:.75;letter-spacing:.03em}.idiomes a:hover{opacity:1;background:rgba(255,255,255,.15)}.idiomes a[aria-current]{opacity:1;background:rgba(255,255,255,.22)}header .contingut{padding-right:0}@media(max-width:600px){.idiomes{font-size:.75rem}}</style>
+  <!-- idiomes:fi -->
+</head>
+<body>
+
+<header>
+  <canvas id="neu-cau" aria-hidden="true"></canvas>
+  <div class="contingut">
+    <!-- idiomes:selector --><div class="idiomes" role="navigation" aria-label="Idioma · Language"><a href="laboratori.html" hreflang="ca" lang="ca" title="Català">CA</a><a href="es/laboratori.html" hreflang="es" lang="es" title="Español">ES</a><a href="en/laboratori.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a></div><!-- /idiomes:selector -->
+    <h1>Data lab</h1>
+    <p class="subtitol">Compare zones, seasons and sources, and make your own chart</p>
+    <p class="tecnic">Sentinel-2 · XEMA stations · MODIS and ERA5-Land as context — series, season indicators and similar seasons</p>
+    <nav>
+      <div class="pagines" aria-label="Site pages">
+        <a class="pag" href="en/">Snow in Numbers</a>
+        <a class="pag" href="en/clima.html">Climate and trends</a>
+        <a class="pag" href="en/muntanya.html">In the mountains</a>
+        <a class="pag" href="en/hidrologia.html">Snow hydrology</a>
+        <a class="pag" href="en/laboratori.html" aria-current="page">Data lab</a>
+        <a class="pag" href="en/cronica.html">Chronicle</a>
+        <a class="pag" href="en/com-funciona.html">How it works</a>
+        <a class="pag" href="en/validacio.html">Validation</a>
+        <a class="pag" href="en/sobre.html">About</a>
+      </div>
+      <div class="seccions"><span class="et-seccions">On this page:</span>
+        <a href="en/laboratori.html#series" data-mode="s">Day-by-day series</a>
+        <a href="en/laboratori.html#temporades" data-mode="t">Season by season</a>
+        <a href="en/laboratori.html#semblants" data-mode="p">Similar seasons</a>
+        <a href="en/laboratori.html#com-funciona-lab">How it works</a>
+      </div>
+    </nav>
+  </div>
+<svg class="muntanyes" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<clipPath id="clip-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath>
+<clipPath id="clip-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath>
+</defs>
+<path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z" fill="#a9c3e3" fill-opacity="0.55"/><clipPath id="ombra-far"><path d="M0 220 L0 120 L90 82 L160 104 L260 48 L340 96 L430 70 L520 108 L620 38 L720 94 L820 64 L900 100 L1010 42 L1100 88 L1190 58 L1290 104 L1370 72 L1440 92 L1440 220Z"/></clipPath><path d="M90 82 L160 104 L98 149Z M260 48 L340 96 L270 141Z M430 70 L520 108 L441 153Z M620 38 L720 94 L632 139Z M820 64 L900 100 L830 145Z M1010 42 L1100 88 L1021 133Z M1190 58 L1290 104 L1202 149Z" fill="#0c2a52" fill-opacity="0.22" clip-path="url(#ombra-far)"/>
+<path d="M1440 0 L0 0 L0 75 L22 71 L44 79 L66 72 L88 77 L110 70 L132 73 L154 69 L176 72 L198 69 L220 73 L242 71 L264 76 L286 67 L308 73 L330 71 L352 78 L374 66 L396 78 L418 70 L440 82 L462 72 L484 81 L506 70 L528 73 L550 71 L572 75 L594 67 L616 74 L638 69 L660 78 L682 70 L704 77 L726 72 L748 73 L770 71 L792 79 L814 69 L836 75 L858 68 L880 77 L902 70 L924 80 L946 68 L968 74 L990 69 L1012 77 L1034 67 L1056 79 L1078 70 L1100 82 L1122 71 L1144 76 L1166 67 L1188 74 L1210 69 L1232 72 L1254 68 L1276 80 L1298 69 L1320 81 L1342 70 L1364 79 L1386 68 L1408 78 L1430 69 L1440 72Z" fill="#ffffff" fill-opacity="0.7" clip-path="url(#clip-far)"/>
+<path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z" fill="#4f78ab" fill-opacity="0.9"/><clipPath id="ombra-mid"><path d="M0 220 L0 150 L70 128 L150 150 L240 96 L300 126 L380 110 L470 146 L560 92 L640 132 L740 104 L830 146 L930 86 L1020 130 L1120 100 L1210 142 L1300 98 L1380 132 L1440 118 L1440 220Z"/></clipPath><path d="M70 128 L150 150 L80 195Z M240 96 L300 126 L247 171Z M380 110 L470 146 L391 191Z M560 92 L640 132 L570 177Z M740 104 L830 146 L751 191Z M930 86 L1020 130 L941 175Z M1120 100 L1210 142 L1131 187Z M1300 98 L1380 132 L1310 177Z" fill="#0a2244" fill-opacity="0.3" clip-path="url(#ombra-mid)"/>
+<path d="M1440 0 L0 0 L0 130 L22 116 L44 127 L66 118 L88 123 L110 118 L132 128 L154 116 L176 130 L198 120 L220 126 L242 118 L264 122 L286 119 L308 124 L330 121 L352 123 L374 117 L396 123 L418 121 L440 126 L462 117 L484 123 L506 119 L528 127 L550 117 L572 130 L594 117 L616 125 L638 120 L660 126 L682 117 L704 132 L726 121 L748 124 L770 121 L792 124 L814 119 L836 128 L858 120 L880 122 L902 119 L924 126 L946 119 L968 132 L990 118 L1012 127 L1034 118 L1056 129 L1078 122 L1100 131 L1122 117 L1144 131 L1166 117 L1188 126 L1210 120 L1232 123 L1254 118 L1276 123 L1298 122 L1320 124 L1342 121 L1364 125 L1386 122 L1408 122 L1430 121 L1440 122Z" fill="#ffffff" fill-opacity="0.85" clip-path="url(#clip-mid)"/>
+<path d="M0 220 L0 176 L110 150 L200 176 L320 140 L420 180 L540 152 L650 184 L780 146 L900 182 L1010 156 L1130 186 L1250 150 L1360 178 L1440 160 L1440 220Z" class="primer-pla" fill="#ecf3fa" fill-opacity="1"/>
+</svg>
+</header>
+
+<section class="dades revela" id="laboratori">
+  <p class="intro-clima">Combine the site's data however you like: choose what to see, for which zone and season, and compare. Everything is computed in your browser from the same data as the other pages, with no new satellite processing.</p>
+  <div class="xips lab-modes" id="lab-modes" role="tablist" aria-label="Lab mode">
+    <button type="button" class="xip" style="--c: var(--neu)" role="tab" data-mode="s" aria-pressed="true">Day-by-day series</button>
+    <button type="button" class="xip" style="--c: var(--neu)" role="tab" data-mode="t" aria-pressed="false">Season by season</button>
+    <button type="button" class="xip" style="--c: var(--neu)" role="tab" data-mode="p" aria-pressed="false">Similar seasons</button>
+  </div>
+
+  <div class="lab-mode" id="mode-s">
+    <h2 id="series">Day-by-day series</h2>
+    <div class="grafics">
+      <div class="grafic ample" data-sense-comparteix><div class="cap-grafic"><h3>Compare curves</h3><div class="ajuda" id="aj-lab-s" hidden><p><b>What it shows.</b> Each curve is one variable, for one zone or station and one season. All seasons are drawn on the same calendar (1 October to 31 July) so they can be overlaid.</p><p><b>How to read it.</b> If two curves have different units, the second one uses the right-hand axis. “Show usual” adds what is normal for that date, and “Difference from usual” plots how far each day is from it.</p><p><b>Careful.</b> Sentinel-2 only sees the ground on clear days, so its points are further apart. MODIS and ERA5-Land are climate context: they have less detail and are not the site's reference figure.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari">More in the glossary →</a></p></div></div>
+        <div class="lab-corbes" id="s-corbes"></div>
+        <div class="lab-opcions">
+          <button type="button" class="boto-play" id="s-afegeix">+ Add a curve</button>
+          <label><input type="checkbox" id="s-habitual"> Show usual</label>
+          <label><input type="checkbox" id="s-dif"> Difference from usual</label>
+        </div>
+        <p class="lab-veredicte" id="s-titol"></p>
+        <div class="lloc lloc-alt lab-lloc"><canvas id="g-lab-s"></canvas><div class="sense-dades" id="s-buit" hidden><span id="s-buit-t">Loading…</span></div></div>
+        <p class="nota-grafic" id="s-nota"></p>
+        <div class="lab-accions" data-mode="s"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab-mode" id="mode-t" hidden>
+    <h2 id="temporades">Season by season</h2>
+    <div class="grafics">
+      <div class="grafic ample" data-sense-comparteix><div class="cap-grafic"><h3>One indicator against another</h3><div class="ajuda" id="aj-lab-t" hidden><p><b>What it shows.</b> Each point is a season: its position gives the value of the two indicators you chose. Put “Season” on the horizontal axis to see how an indicator has changed over the years.</p><p><b>How to read it.</b> If the points line up going upwards, the two indicators move together; if they go down, they move in opposite directions. Pearson's r sums it up: near 1 or −1, strong relationship; near 0, no linear relationship. Darker points are more recent seasons.</p><p><b>Careful.</b> Two indicators moving together does not mean one causes the other. The current season is drawn hollow and is left out of r, because it has not finished yet.</p><p class="ajuda-mes"><a href="en/com-funciona.html#glossari">More in the glossary →</a></p></div></div>
+        <div class="lab-corbes lab-tria">
+          <label>Vertical axis: <select id="t-y"></select></label>
+          <label>Horizontal axis: <select id="t-x"></select></label>
+          <label>Zone: <select id="t-zona"></select></label>
+        </div>
+        <div class="lloc lloc-alt lab-lloc"><canvas id="g-lab-t"></canvas><div class="sense-dades" id="t-buit" hidden><span id="t-buit-t">Loading…</span></div></div>
+        <p class="nota-grafic" id="t-nota"></p>
+        <div class="lab-accions" data-mode="t"></div>
+        <div class="taula-wrap lab-taula"><table class="taula" id="t-taula"><thead><tr id="t-cap"></tr></thead><tbody id="t-files"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab-mode" id="mode-p" hidden>
+    <h2 id="semblants">Similar seasons</h2>
+    <div class="grafics">
+      <div class="grafic ample" data-sense-comparteix><div class="cap-grafic"><h3>Which season does it look like?</h3><div class="ajuda" id="aj-lab-p" hidden><p><b>What it shows.</b> It compares one season's curve, up to its last day with data, with every other season over the same days, and ranks them from most to least similar.</p><p><b>How to read it.</b> The mean difference is how far apart the two curves are on an average day (in km² or % points). The smaller, the more alike. The similar seasons' curves run to the end so you can see how they finished.</p><p><b>Careful.</b> It is a comparison, not a forecast: a similar start does not mean the rest of the season will go the same way.</p></div></div>
+        <div class="lab-corbes lab-tria">
+          <label>Season: <select id="p-temp"></select></label>
+          <label>Zone: <select id="p-zona"></select></label>
+          <label>Data: <select id="p-font"><option value="s2">Sentinel-2 · snow-covered area (since 2017)</option><option value="modis">MODIS · % snow-covered (context, since 2000)</option></select></label>
+        </div>
+        <p class="lab-veredicte" id="p-veredicte"></p>
+        <div class="lloc lloc-alt lab-lloc"><canvas id="g-lab-p"></canvas><div class="sense-dades" id="p-buit" hidden><span id="p-buit-t">Loading…</span></div></div>
+        <p class="nota-grafic" id="p-nota"></p>
+        <div class="lab-accions" data-mode="p"></div>
+        <ol class="ranking lab-semblants" id="p-llista"></ol>
+      </div>
+    </div>
+  </div>
+
+  <details class="parametres lab-com" id="com-funciona-lab">
+    <summary>How the data lab works</summary>
+    <p>The lab computes no new data: it uses the same files as the rest of the site, and you can download them as CSV.</p>
+    <ul>
+      <li><b>Sentinel-2</b> (since 2017) is the site's main source: snow-covered area, % snow cover and snow line from each clear image. The snow line is only shown on days when it is reliable, as on the home page chart.</li>
+      <li><b>XEMA stations</b>: snow depth measured every day, with the same faulty-reading filter as the rest of the site.</li>
+      <li><b>Water in the snow, best estimate</b> (Sentinel-2 + XEMA, since 2021) <a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a>: the same weekly calculation as on the hydrology page.</li>
+      <li><b>MODIS</b> (since 2000) and <b>ERA5-Land</b> (model) are climate context: useful for comparing with the past, but with less detail.</li>
+      <li><b>The usual</b> for Sentinel-2 is the mean of the other Sentinel-2 seasons, interpolated every 2 days from 1 November, the same calculation as the home page's “% of usual snow”. For MODIS, ERA5-Land and the freezing level it is the climatology of the seasons since 2000 (the same as on the Climate page): the mean and the range of 8 out of 10 seasons.</li>
+      <li><b>Pearson's r</b> measures the linear relationship between two indicators, using completed seasons only.</li>
+      <li><b>Similarity</b> between seasons is the mean absolute difference between the two curves over the same days (at least 8 out of 10 days must overlap).</li>
+    </ul>
+  </details>
+</section>
+
+
+<footer data-dades="dades/serie.json" data-camp="actualitzat">
+  <a href="en/sobre.html" rel="author">Martí Roca Camps</a> · <span id="any"></span> · <a href="en/">Snow in Numbers</a> · <a href="en/muntanya.html">In the mountains</a> · <a href="en/hidrologia.html">Snow hydrology</a> · <a href="en/com-funciona.html">How it works</a> · <a href="en/com-funciona.html#descarrega">Download the data (CSV)</a> · Data: Copernicus Sentinel-2, Meteocat (XEMA), NASA MODIS, Copernicus ERA5-Land
+  <p class="peu-llicencia">Data updated on <time id="dades-act">…</time> · Data and maps licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en" rel="license noopener" target="_blank">CC BY-NC 4.0</a> · Sources: Copernicus Sentinel-2 (ESA), NASA MODIS, ECMWF ERA5-Land, Meteocat (XEMA) and ICGC · <a href="en/sobre.html#citar">How to cite</a></p>
+  <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
+</footer>
+
+<script src="comu.js?v=17"></script>
+<script src="vendor/chart.umd.js"></script>
+<script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
+<script src="laboratori.js?v=1"></script>
+</body>
+</html>

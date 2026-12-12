@@ -247,8 +247,8 @@ window.netejaGruix = function (punts, op) {
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { tanca(); } });
 
   // Imatge del gràfic: fons del tema, títol a dalt i adreça del web a baix
-  function imatge(canvas, titol, cb) {
-    var esc = Math.max(1, canvas.width / (canvas.clientWidth || canvas.width)), w = canvas.width, h = canvas.height, m = 18 * esc, cap = 44 * esc, peu = 30 * esc;
+  function imatge(canvas, titol, cb, extra) {
+    var esc = Math.max(1, canvas.width / (canvas.clientWidth || canvas.width)), w = canvas.width, h = canvas.height, m = 18 * esc, cap = 44 * esc, peu = (extra ? 48 : 30) * esc;
     var c = document.createElement('canvas'); c.width = w + 2 * m; c.height = h + cap + peu;
     var x = c.getContext('2d'), st = getComputedStyle(document.body);
     x.fillStyle = st.backgroundColor && st.backgroundColor !== 'rgba(0, 0, 0, 0)' ? st.backgroundColor : '#ffffff';
@@ -260,8 +260,10 @@ window.netejaGruix = function (punts, op) {
     x.font = '500 ' + (12 * esc) + 'px Inter, system-ui, sans-serif';
     x.globalAlpha = 0.7;
     x.fillText(T.web + ' · martiroca99.github.io/nivomarti', m, c.height - 11 * esc);
+    if (extra) { x.fillText(extra, m, c.height - 29 * esc); }
     c.toBlob(cb, 'image/png');
   }
+  window.imatgeGrafic = imatge;   // el laboratori la fa servir per als seus botons de PNG
   function nomFitxer(titol) {
     return (titol || 'grafic').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) + '.png';
   }
@@ -322,6 +324,7 @@ window.netejaGruix = function (punts, op) {
   // Gràfics
   document.querySelectorAll('.grafic .cap-grafic h3').forEach(function (h3) {
     var g = h3.closest('.grafic'), sec = h3.closest('section[id]');
+    if (g.hasAttribute('data-sense-comparteix')) { return; }   // el laboratori té els seus botons
     var b = botoIcona(T.graf);
     h3.parentNode.insertBefore(b, h3.nextSibling);   // fora del h3: alguns títols els reescriu el script
     b.addEventListener('click', function (e) {
@@ -565,3 +568,13 @@ window.netejaGruix = function (punts, op) {
   // A l'iPhone no hi ha avís del navegador: s'explica com fer-ho, a partir de la segona visita
   if (ios && visites >= 2) { setTimeout(mostra, 8000); }
 })();
+
+// Enllaços «Compara» dels gràfics: obren el laboratori amb la zona que hi ha triada a la pàgina
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a.boto-lab[data-zona]');
+  if (!a) { return; }
+  var sel = document.getElementById(a.getAttribute('data-zona'));
+  if (!sel || sel.selectedIndex < 0) { return; }
+  var i = sel.selectedIndex, h = a.getAttribute('href');
+  a.setAttribute('href', h.replace(/([=~])([a-z0-9_]+)\.\d+\./g, '$1$2.' + i + '.').replace(/([#&])z=\d+/, '$1z=' + i));
+});
