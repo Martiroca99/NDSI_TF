@@ -36,7 +36,7 @@
   <meta name="apple-mobile-web-app-title" content="Neu en xifres">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=48">
+  <link rel="stylesheet" href="estil.css?v=49">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/">
@@ -399,7 +399,7 @@
 </footer>
 
 
-<script src="comu.js?v=18"></script>
+<script src="comu.js?v=19"></script>
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="punt.js?v=1"></script>
@@ -578,7 +578,12 @@
     document.getElementById('zona-evol').textContent = '· ' + netejaNom(zona);
     var z = (actual.zones || {})[zona];
     document.getElementById('e-data').textContent = dataLlarga(actual.data);
-    document.getElementById('e-vis').textContent = actual.visible + ' % de l\'àrea visible';
+    // Quants dies fa la imatge i quina part de la zona es veia, amb la confiança de la xifra (comu.js, la mateixa regla a tot el web)
+    var eVis = document.getElementById('e-vis'), visZ = zona === ZONA_TOTA || !z || z.pct_sense_dades == null ? actual.visible : 100 - z.pct_sense_dades;
+    if (window.confianca) {
+      var cf = window.confianca(actual.data, visZ, zona === ZONA_TOTA);
+      cf.pinta(eVis);
+    } else { eVis.textContent = actual.visible + ' % de l\'àrea visible'; }
     if (z) {
       compta(document.getElementById('e-sup'), z.neu_est_ha == null ? null : z.neu_est_ha / 100, ' km²');
       document.getElementById('e-pct').textContent = (z.pct_nevat == null ? '–' : z.pct_nevat.toLocaleString('ca-ES')) + ' % de l\'àrea d\'estudi';
@@ -1324,6 +1329,11 @@
     fitxaOberta = zona;
     document.getElementById('fz-nom').textContent = netejaNom(zona);
     document.getElementById('fz-data').textContent = 'Imatge del ' + dataLlarga(actual.data) + ' · Sentinel-2';
+    if (window.confianca) {
+      var fzc = window.confianca(actual.data, z.pct_sense_dades == null ? null : 100 - z.pct_sense_dades);
+      document.getElementById('fz-data').appendChild(document.createTextNode(' '));
+      document.getElementById('fz-data').appendChild(fzc.element);
+    }
     document.getElementById('fz-pct').textContent = z.pct_nevat == null ? '–' : z.pct_nevat.toLocaleString('ca-ES') + ' %';
     document.getElementById('fz-ha').textContent = z.neu_est_ha == null ? '' : num(z.neu_est_ha / 100) + ' km²';
     // Cota: mateix criteri que la targeta de l'estat actual

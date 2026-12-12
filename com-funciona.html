@@ -29,7 +29,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Neu en xifres">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="estil.css?v=48">
+  <link rel="stylesheet" href="estil.css?v=49">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/com-funciona.html">
@@ -226,6 +226,18 @@
 </details>
 <!-- parametres:fi -->
 
+  <h3 id="confianca">Confiança de les xifres d'avui</h3>
+  <p>Al costat de les xifres d'avui hi ha una etiqueta de confiança: <span class="confianca alta">Confiança alta</span> <span class="confianca mitjana">Confiança mitjana</span> <span class="confianca baixa">Confiança baixa</span>. No diu si el mètode és bo (això ho diu la taula de dalt), sinó si la imatge d'on surt la xifra encara descriu el dia d'avui. Mira dues coses: quants dies fa la imatge i quina part de la zona es veia sense núvols.</p>
+  <div class="taula-wrap"><table class="taula taula-estat">
+    <thead><tr><th>Confiança</th><th>Regla</th><th>Per què</th></tr></thead>
+    <tbody>
+      <tr><td><span class="confianca alta">Alta</span></td><td class="ajusta">Imatge de 5 dies o menys i almenys la meitat de la zona visible</td><td class="ajusta">Sentinel-2 passa cada 5 dies. Entre dues imatges clares separades 5 dies o menys, el % nevat d'una zona canvia una mediana de 5 punts (562 parelles)</td></tr>
+      <tr><td><span class="confianca mitjana">Mitjana</span></td><td class="ajusta">Imatge de 6 a 10 dies</td><td class="ajusta">Entre 6 i 10 dies, el canvi gairebé es dobla: 9 punts de mediana i 23 al percentil 80 (580 parelles)</td></tr>
+      <tr><td><span class="confianca baixa">Baixa</span></td><td class="ajusta">Imatge de més de 10 dies, o menys de la meitat de la zona visible</td><td class="ajusta">Més enllà de dues passades sense imatge vàlida, el canvi passa de 10 punts. I quan es veu menys de la meitat de la zona, l'estimació sota núvols s'equivoca el triple: 9 punts de mediana, davant de 3 a 4 punts quan se'n veu més de la meitat</td></tr>
+    </tbody></table></div>
+  <p class="peu">Validació pròpia amb la sèrie Sentinel-2 del web (temporades 2017–2026, sense Earth Engine): <code>qualitat/proves/confianca.py</code>. L'error sota núvols es mesura comparant el % nevat de cada dia ennuvolat amb la interpolació entre els dies clars del voltant (6 dies o menys). Els dies compten en hora de Catalunya, des del dia de la imatge fins avui.</p>
+
+
   <h2 id="limitacions">Limitacions</h2>
   <p>Com d'encertada és la detecció de neu comparada amb el gruix mesurat a les estacions meteorològiques? Ho expliquem a la pàgina de <a href="validacio.html">validació</a>.</p>
   <ul>
@@ -369,7 +381,7 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=18"></script>
+<script src="comu.js?v=19"></script>
 <script>
 (function () {
   var s = document.getElementById('csv-temporada'); if (!s) { return; }

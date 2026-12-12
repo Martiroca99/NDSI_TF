@@ -155,7 +155,10 @@ def main():
     for nom, z in act['zones'].items():
         avui['zones'][nom] = {'km2': round(z['neu_est_ha'] / 100) if z.get('neu_est_ha') is not None else None,
                               'pct_nevat': z.get('pct_nevat'),
-                              'cota': z.get('cota') if (z.get('pct_nevat') or 0) >= MIN_PCT_COTA else None}
+                              'cota': z.get('cota') if (z.get('pct_nevat') or 0) >= MIN_PCT_COTA else None,
+                              # part visible de la zona (per a l'indicador de confiança, com a la portada)
+                              'visible': act.get('visible') if nom == "Tota l'àrea" or z.get('pct_sense_dades') is None
+                              else round(100 - z['pct_sense_dades'])}
     with open(os.path.join(ARREL, 'dades', 'avui.json'), 'w', encoding='utf-8') as fh:
         json.dump(avui, fh, ensure_ascii=False, separators=(',', ':'))
     print('Targeta feta:', act['data'], 'habitual', hab)

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=2a7aaca5"></script>
+  <script src="i18n/es.js?v=fa968dd4"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cómo funciona · La nieve en cifras</title>
@@ -33,7 +33,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Nieve en cifras">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="estil.css?v=48">
+  <link rel="stylesheet" href="estil.css?v=49">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/com-funciona.html">
@@ -230,6 +230,18 @@
 </details>
 <!-- parametres:fi -->
 
+  <h3 id="confianca">Confianza de las cifras de hoy</h3>
+  <p>Junto a las cifras de hoy hay una etiqueta de confianza: <span class="confianca alta">Confianza alta</span> <span class="confianca mitjana">Confianza media</span> <span class="confianca baixa">Confianza baja</span>. No dice si el método es bueno (eso lo dice la tabla de arriba), sino si la imagen de la que sale la cifra aún describe el día de hoy. Mira dos cosas: cuántos días tiene la imagen y qué parte de la zona se veía sin nubes.</p>
+  <div class="taula-wrap"><table class="taula taula-estat">
+    <thead><tr><th>Confianza</th><th>Regla</th><th>Por qué</th></tr></thead>
+    <tbody>
+      <tr><td><span class="confianca alta">Alta</span></td><td class="ajusta">Imagen de 5 días o menos y al menos la mitad de la zona visible</td><td class="ajusta">Sentinel-2 pasa cada 5 días. Entre dos imágenes despejadas separadas 5 días o menos, el % nevado de una zona cambia una mediana de 5 puntos (562 pares)</td></tr>
+      <tr><td><span class="confianca mitjana">Media</span></td><td class="ajusta">Imagen de 6 a 10 días</td><td class="ajusta">Entre 6 y 10 días, el cambio casi se dobla: 9 puntos de mediana y 23 en el percentil 80 (580 pares)</td></tr>
+      <tr><td><span class="confianca baixa">Baja</span></td><td class="ajusta">Imagen de más de 10 días, o menos de la mitad de la zona visible</td><td class="ajusta">Más allá de dos pasadas sin imagen válida, el cambio supera los 10 puntos. Y cuando se ve menos de la mitad de la zona, la estimación bajo nubes se equivoca el triple: 9 puntos de mediana, frente a 3 a 4 puntos cuando se ve más de la mitad</td></tr>
+    </tbody></table></div>
+  <p class="peu">Validación propia con la serie Sentinel-2 de la web (temporadas 2017–2026, sin Earth Engine): <code>qualitat/proves/confianca.py</code>. El error bajo nubes se mide comparando el % nevado de cada día nublado con la interpolación entre los días despejados cercanos (6 días o menos). Los días cuentan en hora de Cataluña, desde el día de la imagen hasta hoy.</p>
+
+
   <h2 id="limitacions">Limitaciones</h2>
   <p>¿Qué tan acertada es la detección de nieve comparada con el espesor medido en las estaciones meteorológicas? Lo explicamos en la página de <a href="es/validacio.html">validación</a>.</p>
   <ul>
@@ -372,7 +384,7 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=18"></script>
+<script src="comu.js?v=19"></script>
 <script>
 (function () {
   var s = document.getElementById('csv-temporada'); if (!s) { return; }
