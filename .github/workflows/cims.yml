@@ -1,0 +1,31 @@
+name: Noms dels cims (OpenStreetMap)
+
+# Baixa una sola vegada els noms i altituds dels cims d'OpenStreetMap per a la vista 3D
+# (dades/cims.json). Els cims no canvien: només cal tornar-lo a executar a mà si es vol refrescar.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['scripts/cims_osm.py']
+
+permissions:
+  contents: write
+
+jobs:
+  cims:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Baixa els cims
+        run: python scripts/cims_osm.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Desa
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dades/cims.json
+          if git diff --cached --quiet; then echo "Res a canviar"; exit 0; fi
+          git commit -q -m "Noms dels cims (OpenStreetMap)"
+          git push -q origin HEAD:${GITHUB_REF_NAME}

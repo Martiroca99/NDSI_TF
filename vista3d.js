@@ -2,6 +2,7 @@
 // Tot al navegador i amb dades del mateix web, sense cap servei extern ni Earth Engine:
 //   dades/relleu/index.json + r_FILA_COL.webp   relleu Copernicus GLO-30 (~30 m), altitud = R*256 + G
 //   actual.json -> mapa.capes.neu_parts          la mateixa capa de neu (20 m) que tots els mapes d'avui
+//   dades/cims.json                              noms i altituds dels cims, © OpenStreetMap (ODbL), scripts/cims_osm.py
 // Es carrega només quan algú obre la vista (Punt.obre3d), amb three.js reduït (vendor/three).
 // Ús: Vista3D.obre(lat, lon, { nom })
 import * as T from './vendor/three/three-vista3d.min.js';
@@ -182,6 +183,112 @@ function textura(g, rel, neu, mode) {
   return c;
 }
 
+// =================== NOMS DELS CIMS ===================
+// Cims d'OpenStreetMap (natural=peak amb nom). Se'n mostren pocs: els més alts del bloc, separats entre ells,
+// i a cada moment s'amaguen els que queden darrere d'una muntanya o es trepitgen amb un de més alt.
+let cimsP = null;
+const carregaCims = () => cimsP || (cimsP = json('dades/cims.json').then((d) => d.cims || [], () => []));
+const MAX_CIMS = MOBIL ? 8 : 14, SEPARA = MOBIL ? 1.6 : 1.2, ALT_RETOL = MOBIL ? 21 : 24;   // alçada del rètol en px   // km entre cims triats
+
+function triaCims(llista, g, rel) {
+  const dins = [];
+  llista.forEach((c) => {
+    const x = (c[2] - g.lon0) * g.kmLon, z = (g.lat0 - c[1]) * g.kmLat;
+    if (Math.abs(x) > MITJA - 0.25 || Math.abs(z) > MITJA - 0.25) { return; }
+    // Altitud del relleu: la més alta a ~60 m del node (el node d'OSM no sempre és exactament al cim)
+    const i = (x + MITJA) / (2 * MITJA) * (N - 1), j = (z + MITJA) / (2 * MITJA) * (N - 1);
+    let dem = -Infinity;
+    for (let b = -1; b <= 1; b++) { for (let a = -1; a <= 1; a++) {
+      const ii = Math.round(i) + a, jj = Math.round(j) + b;
+      if (ii >= 0 && jj >= 0 && ii < N && jj < N) { dem = Math.max(dem, rel.alt[jj * N + ii]); }
+    } }
+    if (!isFinite(dem) || dem <= rel.min + 1) { return; }   // fora del relleu d'alta muntanya
+    // Altitud escrita: la d'OSM si és coherent amb el relleu (±100 m); si no, la del relleu
+    const ele = c[3] != null && Math.abs(c[3] - dem) <= 100 ? c[3] : dem;
+    dins.push({ nom: c[0], x, z, dem, ele: Math.round(ele) });
+  });
+  dins.sort((a, b) => b.ele - a.ele);
+  const tria = [];
+  dins.forEach((c) => {
+    if (tria.length >= MAX_CIMS) { return; }
+    if (tria.every((t) => Math.hypot(t.x - c.x, t.z - c.z) >= SEPARA)) { tria.push(c); }
+  });
+  return tria;
+}
+
+function retolCim(c) {
+  const dpr = 2, fN = 26 * dpr, fA = 22 * dpr, pad = 10 * dpr, punta = 9 * dpr;
+  const cv = document.createElement('canvas'), cx = cv.getContext('2d');
+  const tN = c.nom, tA = nf(c.ele) + ' m';
+  cx.font = '600 ' + fN + 'px system-ui, sans-serif'; const wN = cx.measureText(tN).width;
+  cx.font = fA + 'px system-ui, sans-serif'; const wA = cx.measureText(tA).width;
+  const gap = 8 * dpr, w = Math.ceil(wN + gap + wA + pad * 2), hc = Math.round(fN * 1.55), h = hc + punta;
+  cv.width = w; cv.height = h;
+  cx.fillStyle = 'rgba(10,22,40,.80)';
+  const r = hc / 2;
+  cx.beginPath(); cx.moveTo(r, 0); cx.lineTo(w - r, 0); cx.arc(w - r, r, r, -Math.PI / 2, Math.PI / 2); cx.lineTo(w / 2 + punta, hc);
+  cx.lineTo(w / 2, h); cx.lineTo(w / 2 - punta, hc); cx.lineTo(r, hc); cx.arc(r, r, r, Math.PI / 2, Math.PI * 1.5); cx.fill();
+  cx.textBaseline = 'middle';
+  cx.fillStyle = '#fff'; cx.font = '600 ' + fN + 'px system-ui, sans-serif'; cx.fillText(tN, pad, hc / 2 + dpr);
+  cx.fillStyle = '#c7d7ee'; cx.font = fA + 'px system-ui, sans-serif'; cx.fillText(tA, pad + wN + gap, hc / 2 + dpr);
+  const t = new T.CanvasTexture(cv); t.colorSpace = T.SRGBColorSpace;
+  const s = new T.Sprite(new T.SpriteMaterial({ map: t, depthTest: false, transparent: true, sizeAttenuation: false, opacity: 0 }));
+  s.center.set(0.5, 0); s.renderOrder = 11;   // per sobre de les lletres N/E/S/O
+  s.userData = { cim: c, vol: 0, ra: w / h };
+  return s;
+}
+
+function posaCims(v, llista) {
+  if (v.cims) { v.scene.remove(v.cims); v.cims.traverse((o) => { if (o.material) { o.material.map.dispose(); o.material.dispose(); } }); }
+  v.cims = new T.Group();
+  triaCims(llista, v.g, v.rel).forEach((c) => v.cims.add(retolCim(c)));
+  v.cims.visible = v.op.cims !== false;
+  v.scene.add(v.cims);
+  alturesCims(v);
+}
+function alturesCims(v) {
+  if (!v.cims) { return; }
+  v.cims.children.forEach((s) => { s.position.set(s.userData.cim.x, s.userData.cim.dem / 1000 * v.op.exag + 0.03, s.userData.cim.z); });
+}
+// Altura del terreny (km, amb exageració) en un punt del bloc
+function terreny(v, x, z) {
+  const i = Math.round((x + MITJA) / (2 * MITJA) * (N - 1)), j = Math.round((z + MITJA) / (2 * MITJA) * (N - 1));
+  if (i < 0 || j < 0 || i >= N || j >= N) { return -Infinity; }
+  return v.rel.alt[j * N + i] / 1000 * v.op.exag;
+}
+const pC = new T.Vector3();
+function actualitzaCims(v) {
+  if (!v.cims || !v.cims.visible) { return; }
+  const cam = v.camera.position, W = v.el.clientWidth || 1, H = v.el.clientHeight || 1, ocupat = [];
+  // Mida fixa en píxels: sense atenuació, l'alçada a la pantalla és escala * P[1][1] * H / 2
+  const esc = ALT_RETOL * 2 / (H * v.camera.projectionMatrix.elements[5]);
+  v.cims.children.forEach((s) => {   // ja estan ordenats del més alt al més baix
+    const p = s.position;
+    s.scale.set(esc * s.userData.ra, esc, 1);
+    let vol = 1;
+    // Amagat si el terreny talla la línia entre la càmera i el cim
+    for (let k = 1; k < 48 && vol; k++) {
+      const f = k / 48;
+      if (f > 0.985) { break; }
+      const x = p.x + (cam.x - p.x) * f, y = p.y + (cam.y - p.y) * f, z = p.z + (cam.z - p.z) * f;
+      if (terreny(v, x, z) > y + 0.015) { vol = 0; }
+    }
+    if (vol) {
+      // Caixa a la pantalla, per no trepitjar un rètol d'un cim més alt
+      pC.copy(p).project(v.camera);
+      const hh = ALT_RETOL, ww = ALT_RETOL * s.userData.ra, cxp = (pC.x + 1) * W / 2, cyp = (1 - pC.y) * H / 2;
+      const r = { x0: cxp - ww / 2 - 3, x1: cxp + ww / 2 + 3, y0: cyp - hh - 2, y1: cyp + 2 };
+      if (pC.z > 1 || r.x0 < 2 || r.x1 > W - 2 || r.y0 < 2 || r.y1 > H) { vol = 0; } else {
+        if (ocupat.some((o) => r.x0 < o.x1 && r.x1 > o.x0 && r.y0 < o.y1 && r.y1 > o.y0)) { vol = 0; } else { ocupat.push(r); }
+      }
+    }
+    s.userData.vol = vol;
+    const m = s.material, o = m.opacity + (vol - m.opacity) * 0.2;
+    m.opacity = Math.abs(o - vol) < 0.02 ? vol : o;
+    s.visible = m.opacity > 0.01;
+  });
+}
+
 // =================== ESCENA ===================
 let V = null;   // estat de la vista oberta
 
@@ -268,6 +375,7 @@ function construeix(el, g, rel, neu, op) {
 
   const v = { el, renderer, scene, camera, controls, tex, mSup, mPar, agulla, cards, g, rel, neu, op, altC, anim: null, viu: true };
   posaAltures(v);
+  carregaCims().then((ll) => { if (v.viu) { posaCims(v, ll); } });
   // Vista inicial: des del sud-est, a mitja alçada, mirant el punt (els vessants nord queden a la vista girant)
   miraDes(v, 'S', true);
   const bucle = () => {
@@ -275,6 +383,7 @@ function construeix(el, g, rel, neu, op) {
     requestAnimationFrame(bucle);
     if (v.anim) { v.anim(); }
     controls.update();
+    actualitzaCims(v);
     renderer.render(scene, camera);
   };
   bucle();
@@ -302,6 +411,7 @@ function posaAltures(v) {
   v.agulla.position.set(0, yC, 0);
   const yCards = (v.rel.min - 250) / 1000 * e;
   v.cards.children.forEach((s) => { s.position.y = yCards + 0.2; });
+  alturesCims(v);
   v.controls.target.set(0, (v.rel.min - 250 + v.rel.max) / 2000 * e, 0);   // centre del bloc, de la base al cim més alt
 }
 
@@ -411,11 +521,12 @@ function obre(lat, lon, opcions) {
       '<div class="v3d-opcions">' +
         '<label><input type="checkbox" id="v3d-exag"> <span>Relleu exagerat (×1,5)</span></label>' +
         '<label><input type="checkbox" id="v3d-mode"> <span>Colors del mapa</span></label>' +
+        '<label><input type="checkbox" id="v3d-cims" checked> <span>Noms dels cims</span></label>' +
       '</div>' +
       '<div class="v3d-llegenda" id="v3d-llegenda"></div>' +
       '<p class="v3d-nota"><a class="v3d-pagina" id="v3d-pagina" href="neu3d.html">Obre-ho a la pàgina 3D: compara amb les setmanes anteriors →</a></p>' +
       '<p class="v3d-nota" id="v3d-nota">Arrossega per girar, pessiga o fes servir la roda per apropar-te. Bloc de 14 × 14 km.</p>' +
-      '<p class="v3d-nota v3d-font">Relleu: Copernicus GLO-30 (~30 m). Neu: la mateixa capa de Sentinel-2 (20 m) que els mapes d\'avui.</p>' +
+      '<p class="v3d-nota v3d-font">Relleu: Copernicus GLO-30 (~30 m). Neu: la mateixa capa de Sentinel-2 (20 m) que els mapes d\'avui. Noms dels cims: © OpenStreetMap (ODbL).</p>' +
     '</div>';
   document.body.appendChild(caixa);
   document.documentElement.classList.add('v3d-obert');
@@ -444,7 +555,7 @@ function obre(lat, lon, opcions) {
       const rel = altituds(g);
       if (!rel || rel.max - rel.min < 150) { error('Aquí no hi ha relleu d\'alta muntanya per mostrar en 3D.'); return; }
       const data = actual.mapa ? actual.mapa.data : actual.data;
-      const op = { exag: 1, mode: 'real' };
+      const op = { exag: 1, mode: 'real', cims: true };
       escena.innerHTML = '';
       // Deixa pintar el missatge abans del càlcul de la textura (~0,2 s)
       requestAnimationFrame(() => setTimeout(() => {
@@ -456,6 +567,7 @@ function obre(lat, lon, opcions) {
         llegenda(caixa, op.mode);
         caixa.querySelectorAll('.v3d-mira button').forEach((b) => b.addEventListener('click', () => miraDes(v, b.dataset.c)));
         caixa.querySelector('#v3d-exag').addEventListener('change', (e) => { op.exag = e.target.checked ? 1.5 : 1; refesGeometria(v); });
+        caixa.querySelector('#v3d-cims').addEventListener('change', (e) => { op.cims = e.target.checked; if (v.cims) { v.cims.visible = op.cims; } });
         caixa.querySelector('#v3d-mode').addEventListener('change', (e) => { op.mode = e.target.checked ? 'mapa' : 'real'; refesTextura(v); llegenda(caixa, op.mode); });
         if (rel.forats > 0.15) {
           caixa.querySelector('#v3d-nota').insertAdjacentHTML('beforeend', ' <span>Les zones planes de la vora queden fora del relleu d\'alta muntanya que fem servir.</span>');
@@ -476,7 +588,7 @@ function llegenda(caixa, mode) {
 // const h = Vista3D.munta(element); await h.lloc(lat, lon); await h.capa('2026-11-29', [{url, limits}], true); h.mostra('2026-11-29')
 function munta(el) {
   let dades = null;
-  const h = { v: null, g: null, rel: null, actual: null, exag: 1, mode: 'real', clau: 'avui', cau: {}, llencs: {}, torn: 0 };
+  const h = { v: null, g: null, rel: null, actual: null, exag: 1, mode: 'real', cims: true, clau: 'avui', cau: {}, llencs: {}, torn: 0 };
   h.dades = () => dades || (dades = Promise.all([json('dades/actual.json'), json('dades/relleu/index.json')]).then(([a, i]) => { h.actual = a; idxRelleu = i; return a; }));
   h.suporta = suportaWebGL;
   h.lloc = (lat, lon) => {
@@ -489,7 +601,7 @@ function munta(el) {
         if (!rel || rel.max - rel.min < 150) { throw new Error('pla'); }
         if (h.v) { destrueix(h.v); }
         h.g = g; h.rel = rel; h.cau = { avui: neu }; h.llencs = {}; h.clau = 'avui';
-        h.v = construeix(el, g, rel, neu, { exag: h.exag, mode: h.mode });
+        h.v = construeix(el, g, rel, neu, { exag: h.exag, mode: h.mode, cims: h.cims });
         return { alt: rel.alt[Math.floor(N / 2) * N + Math.floor(N / 2)], data: h.actual.mapa ? h.actual.mapa.data : h.actual.data };
       });
     });
@@ -515,6 +627,7 @@ function munta(el) {
   h.mira = (c) => { if (h.v) { h.v.controls.autoRotate = false; miraDes(h.v, c); } };
   h.posaExag = (x) => { h.exag = x; if (h.v) { h.v.op.exag = x; refesGeometria(h.v); } };
   h.posaMode = (m) => { h.mode = m; if (h.v) { h.v.op.mode = m; h.mostra(h.clau); } };
+  h.posaCims = (on) => { h.cims = !!on; if (h.v) { h.v.op.cims = h.cims; if (h.v.cims) { h.v.cims.visible = h.cims; } } };
   h.gira = (on) => { if (h.v) { h.v.controls.autoRotate = !!on; h.v.controls.autoRotateSpeed = 0.7; } };
   h.camera = () => (h.v ? { az: h.v.controls.getAzimuthalAngle(), po: h.v.controls.getPolarAngle(), di: h.v.controls.getDistance() } : null);
   h.posaCamera = (c) => {

@@ -109,6 +109,7 @@
   <div class="n3-opcions">
     <label><input type="checkbox" id="n3-exag"> <span>Relleu exagerat (×1,5)</span></label>
     <label><input type="checkbox" id="n3-mode"> <span>Colors del mapa</span></label>
+    <label><input type="checkbox" id="n3-cims" checked> <span>Noms dels cims</span></label>
     <div class="v3d-llegenda n3-llegenda" id="n3-llegenda"></div>
   </div>
 
@@ -116,6 +117,7 @@
     <summary>Com funciona la vista 3D</summary>
     <ul>
       <li><b>Relleu:</b> model Copernicus GLO-30 (~30 m), el mateix que fan servir el simulador de cota i la planificació de rutes. L'ombrejat simula una llum des del nord-oest.</li>
+      <li><b>Noms dels cims:</b> d'OpenStreetMap (© col·laboradors d'OpenStreetMap, llicència ODbL). Es mostren els més alts del bloc i s'amaguen els que queden darrere d'una muntanya. L'altitud és la d'OpenStreetMap si coincideix amb el relleu (±100 m); si no, la del relleu.</li>
       <li><b>Avui:</b> la mateixa capa de neu de Sentinel-2 (20 m) que la resta de mapes d'avui, amb la mateixa data. En groc, el que tapaven els núvols.</li>
       <li><b>Setmanes anteriors:</b> els mapes setmanals de «La temporada setmana a setmana» (portada): per a cada píxel, l'última observació sense núvols dels 14 dies anteriors, amb una resolució d'uns 150 m. Per això són més borrosos que el d'avui.</li>
       <li><b>Barres:</b> la superfície amb neu dins el bloc, comptada sobre els mapes setmanals (també la d'avui, amb el mapa setmanal d'avui), perquè totes tinguin la mateixa resolució i es puguin comparar.</li>
@@ -127,13 +129,13 @@
 
 <footer data-dades="dades/serie.json" data-camp="actualitzat">
   <a href="sobre.html" rel="author">Martí Roca Camps</a> · <span id="any"></span> · <a href="./">La neu en xifres</a> · <a href="muntanya.html">A la muntanya</a> · <a href="hidrologia.html">Hidrologia nival</a> · <a href="com-funciona.html">Com funciona</a> · <a href="com-funciona.html#descarrega">Descarrega les dades (CSV)</a> ·
-  Dades: Copernicus Sentinel-2, Copernicus DEM GLO-30
+  Dades: Copernicus Sentinel-2, Copernicus DEM GLO-30, OpenStreetMap
   <p class="peu-llicencia">Dades actualitzades el <time id="dades-act">…</time> · Dades i mapes sota llicència <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ca" rel="license noopener" target="_blank">CC BY-NC 4.0</a> · Fonts: Copernicus Sentinel-2 (ESA), NASA MODIS, ECMWF ERA5-Land, Meteocat (XEMA) i ICGC · <a href="sobre.html#citar">Com citar-lo</a></p>
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
 <script src="comu.js?v=19"></script>
-<script type="module" src="vista3d.js?v=4"></script>
-<script type="module" src="neu3d.js?v=1"></script>
+<script type="module" src="vista3d.js?v=5"></script>
+<script type="module" src="neu3d.js?v=2"></script>
 </body>
 </html>
