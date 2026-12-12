@@ -1098,8 +1098,8 @@ h2 .boto-ajuda { width: 22px; height: 22px; margin-left: 10px; font-size: 13px; 
 [data-tema="fosc"] .punt-neu.p-nuvol { color: #e0b84a; }
 .punt-extra { border-top: 1px solid var(--vora); padding-top: .3rem; }
 .punt-links { display: flex; flex-direction: column; gap: .2rem; margin-top: .45rem !important; }
-.punt-links a, .punt-zbtn { font: inherit; font-weight: 600; color: var(--neu); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; text-decoration: none; }
-.punt-links a:hover, .punt-zbtn:hover { text-decoration: underline; }
+.punt-links a, .punt-zbtn, .punt-3d { font: inherit; font-weight: 600; color: var(--neu); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; text-decoration: none; }
+.punt-links a:hover, .punt-zbtn:hover, .punt-3d:hover { text-decoration: underline; }
 .punt-carrega { color: var(--suau); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema="clar"]) .punt-pend { color: #fb923c; }
@@ -1390,3 +1390,34 @@ dl.camps-json dd { margin: 2px 0 0 0; color: var(--suau); }
 .fd-com { font-size: .85rem; margin: 4px 0 8px; }
 .fd-com p { margin: 6px 0; color: var(--suau); }
 .fd-avis { font-size: .82rem; margin: 6px 0 0; padding: 8px 11px; border-left: 3px solid #d97706; background: rgba(245, 158, 11, .08); border-radius: 0 8px 8px 0; }
+
+/* ===== Neu en 3D (vista3d.js) ===== */
+.v3d-obre { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; margin-top: .6rem; padding: .6rem .8rem; font: inherit; font-weight: 700; color: var(--neu); background: var(--targeta-a); border: 1px solid var(--targeta-vora); border-radius: 10px; cursor: pointer; text-align: left; }
+.v3d-obre small { font-weight: 400; color: var(--suau); font-size: .82rem; }
+.v3d-obre:hover { border-color: var(--neu); }
+html.v3d-obert, html.v3d-obert body { overflow: hidden; }
+.v3d { position: fixed; inset: 0; z-index: 3000; display: flex; flex-direction: column; background: #0b1a2e; color: #e6eef8; }
+.v3d-cap { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .6rem .9rem; background: rgba(8, 17, 32, .9); border-bottom: 1px solid rgba(90, 130, 180, .3); }
+.v3d-titol { font-size: 1rem; line-height: 1.3; min-width: 0; }
+.v3d-sub { display: block; font-size: .82rem; color: #9cb3cf; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v3d-tanca { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; font-size: 1.1rem; cursor: pointer; }
+.v3d-tanca:hover { background: rgba(255,255,255,.18); }
+.v3d-escena { position: relative; flex: 1; min-height: 0; touch-action: none; }
+.v3d-escena canvas { display: block; width: 100% !important; height: 100% !important; }
+.v3d-carrega { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: .6rem; padding: 1rem; text-align: center; color: #b9cbe2; }
+.v3d-roda { width: 22px; height: 22px; border: 3px solid rgba(255,255,255,.2); border-top-color: #5aa2ff; border-radius: 50%; animation: v3d-gira 0.9s linear infinite; }
+@keyframes v3d-gira { to { transform: rotate(360deg); } }
+.v3d-peu { padding: .55rem .9rem calc(.6rem + env(safe-area-inset-bottom)); background: rgba(8, 17, 32, .92); border-top: 1px solid rgba(90, 130, 180, .3); font-size: .85rem; display: flex; flex-wrap: wrap; gap: .45rem 1.2rem; align-items: center; }
+.v3d-mira { display: flex; align-items: center; gap: .35rem; flex-wrap: wrap; }
+.v3d-mira button { min-width: 38px; height: 34px; border-radius: 8px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.v3d-mira button:hover, .v3d-mira button:focus-visible { background: #1f6feb; border-color: #1f6feb; }
+.v3d-opcions { display: flex; gap: .3rem 1rem; flex-wrap: wrap; }
+.v3d-opcions label { display: inline-flex; align-items: center; gap: .35rem; cursor: pointer; }
+.v3d-llegenda { display: flex; flex-wrap: wrap; gap: .2rem .9rem; color: #c7d6e8; }
+.v3d-llegenda i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; border: 1px solid rgba(255,255,255,.35); }
+.v3d-nota { margin: 0; width: 100%; color: #8ea5c2; font-size: .78rem; }
+@media (max-width: 700px) {
+  .v3d-peu { gap: .35rem .8rem; font-size: .8rem; }
+  .v3d-mira > span { width: 100%; }
+}
+.v3d-font { margin-top: -.3rem; font-size: .72rem; opacity: .85; }
