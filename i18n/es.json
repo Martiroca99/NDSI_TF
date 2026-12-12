@@ -2228,5 +2228,7 @@
  "Aquí no hi ha relleu d'alta muntanya per mostrar en 3D. Tria un altre lloc.": "Aquí no hay relieve de alta montaña para mostrar en 3D. Elige otro lugar.",
  "Obre-ho a la pàgina 3D: compara amb les setmanes anteriors →": "Ábrelo en la página 3D: compara con las semanas anteriores →",
  "<a href=\"sobre.html\" rel=\"author\">Martí Roca Camps</a> · <span id=\"any\"></span> · <a href=\"./\">La neu en xifres</a> · <a href=\"muntanya.html\">A la muntanya</a> · <a href=\"hidrologia.html\">Hidrologia nival</a> · <a href=\"com-funciona.html\">Com funciona</a> · <a href=\"com-funciona.html#descarrega\">Descarrega les dades (CSV)</a> · Dades: Copernicus Sentinel-2, Copernicus DEM GLO-30": "<a href=\"sobre.html\" rel=\"author\">Martí Roca Camps</a> · <span id=\"any\"></span> · <a href=\"./\">La nieve en cifras</a> · <a href=\"muntanya.html\">En la montaña</a> · <a href=\"hidrologia.html\">Hidrología nival</a> · <a href=\"com-funciona.html\">Cómo funciona</a> · <a href=\"com-funciona.html#descarrega\">Descarga los datos (CSV)</a> · Datos: Copernicus Sentinel-2, Copernicus DEM GLO-30",
- "Núvol: no es veu": "Nube: no se ve"
+ "Núvol: no es veu": "Nube: no se ve",
+ "Gira les valls del Pirineu en 3D, mira on hi ha neu a cada vessant i compara-ho amb les setmanes anteriors.": "Gira los valles del Pirineo en 3D, mira dónde hay nieve en cada vertiente y compáralo con las semanas anteriores.",
+ "Neu en 3D <span class=\"xip-nou\">Nou</span>": "Nieve en 3D <span class=\"xip-nou\">Nuevo</span>"
 }
