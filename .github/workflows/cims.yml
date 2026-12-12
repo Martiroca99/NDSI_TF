@@ -4,6 +4,8 @@ name: Noms dels cims (OpenStreetMap)
 # (dades/cims.json). Els cims no canvien: només cal tornar-lo a executar a mà si es vol refrescar.
 on:
   workflow_dispatch:
+  push:
+    paths: ['scripts/cims_osm.py']
 
 permissions:
   contents: write
