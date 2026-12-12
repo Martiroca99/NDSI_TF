@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=b45d6533"></script>
+  <script src="i18n/es.js?v=f5b68b35"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Laboratorio de datos · La nieve en cifras</title>
@@ -33,7 +33,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Nieve en cifras">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="estil.css?v=43">
+  <link rel="stylesheet" href="estil.css?v=44">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/laboratori.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/laboratori.html">
@@ -115,17 +115,22 @@
   <div class="lab-mode" id="mode-g" hidden>
     <h2 id="gruix-cota">Espesor por cota</h2>
     <div class="grafics">
-      <div class="grafic ample" data-sense-comparteix><div class="cap-grafic"><h3>Cuánta nieve hay a cada altitud</h3><div class="ajuda" id="aj-lab-g" hidden><p><b>Qué muestra.</b> Para un día, el espesor de nieve que mide cada estación de la XEMA, colocada a su altitud (puntos), y el % del terreno nevado que ve Sentinel-2 en cada franja de 100 m (zona azul, eje de arriba).</p><p><b>Cómo leerlo.</b> Sube por el eje vertical para ver cómo cambia la nieve con la altitud. La línea lila es el espesor medio estimado por franjas de 200 m, y puedes añadir otro día para comparar.</p><p><b>Ojo.</b> Cada estación es un solo punto: el viento puede barrer o acumular la nieve, y a pocos metros el espesor puede ser muy distinto. El espesor estimado es orientativo (BETA): por encima de 2.200 m usa el mismo espesor en todas las cotas.</p><p class="ajuda-mes"><a href="es/hidrologia.html">Más en Hidrología nival →</a></p></div></div>
+      <div class="grafic ample" data-sense-comparteix><div class="cap-grafic"><h3>Cuánta nieve hay a cada altitud</h3><div class="ajuda" id="aj-lab-g" hidden><p><b>Qué muestra.</b> Para un día, el espesor de nieve que miden las estaciones de la XEMA, haciendo la media de las estaciones de cada franja de 500 m de altitud.</p><p><b>Cómo leerlo.</b> Cuanto más larga la barra, más nieve. Puedes añadir otro día (por ejemplo, del año pasado) para comparar. En el detalle están cada estación, el terreno nevado que ve Sentinel-2 y un espesor estimado (BETA).</p><p><b>Ojo.</b> Cada estación es un solo punto: el viento puede barrer o acumular la nieve, y a pocos metros el espesor puede ser muy distinto. Son datos orientativos para hacerse una idea, no sustituyen el boletín de aludes.</p><p class="ajuda-mes"><a href="es/hidrologia.html">Más en Hidrología nival →</a></p></div></div>
         <div class="lab-corbes lab-tria">
           <label>Día: <select id="g-dia"></select></label>
           <label>Comparar con: <select id="g-dia2"></select></label>
-          <label>Zona (Sentinel-2): <select id="g-zona"></select></label>
         </div>
         <p class="lab-veredicte" id="g-veredicte"></p>
-        <div class="lloc lloc-alt lab-lloc lab-lloc-g"><canvas id="g-lab-g"></canvas><div class="sense-dades" id="g-buit" hidden><span id="g-buit-t">Cargando…</span></div></div>
+        <div class="lloc lab-lloc lab-lloc-b"><canvas id="g-lab-b"></canvas><div class="sense-dades" id="g-buit" hidden><span id="g-buit-t">Cargando…</span></div></div>
         <p class="nota-grafic" id="g-nota"></p>
         <div class="lab-accions" data-mode="g"></div>
-        <div class="taula-wrap lab-taula"><table class="taula" id="g-taula"><thead><tr id="g-cap"></tr></thead><tbody id="g-files"></tbody></table></div>
+        <details class="parametres lab-detall" id="g-detall">
+          <summary>Ver el detalle: cada estación, Sentinel-2 y espesor estimado (BETA)</summary>
+          <div class="lab-corbes lab-tria"><label>Zona (Sentinel-2): <select id="g-zona"></select></label></div>
+          <div class="lloc lloc-alt lab-lloc lab-lloc-g"><canvas id="g-lab-g"></canvas></div>
+          <p class="nota-grafic" id="g-nota2"></p>
+          <div class="taula-wrap lab-taula"><table class="taula" id="g-taula"><thead><tr id="g-cap"></tr></thead><tbody id="g-files"></tbody></table></div>
+        </details>
       </div>
     </div>
   </div>
@@ -190,6 +195,6 @@
 <script src="comu.js?v=18"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="laboratori.js?v=2"></script>
+<script src="laboratori.js?v=3"></script>
 </body>
 </html>

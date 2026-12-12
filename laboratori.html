@@ -29,7 +29,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Neu en xifres">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="estil.css?v=43">
+  <link rel="stylesheet" href="estil.css?v=44">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/laboratori.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/laboratori.html">
@@ -111,17 +111,22 @@
   <div class="lab-mode" id="mode-g" hidden>
     <h2 id="gruix-cota">Gruix per cota</h2>
     <div class="grafics">
-      <div class="grafic ample" data-sense-comparteix><div class="cap-grafic"><h3>Quanta neu hi ha a cada altitud</h3><div class="ajuda" id="aj-lab-g" hidden><p><b>Què mostra.</b> Per a un dia, el gruix de neu que mesura cada estació de la XEMA, col·locada a la seva altitud (punts), i el % del terreny nevat que veu Sentinel-2 a cada franja de 100 m (zona blava, eix de dalt).</p><p><b>Com llegir-lo.</b> Puja per l'eix vertical per veure com canvia la neu amb l'altitud. La línia lila és el gruix mitjà estimat per franges de 200 m, i pots afegir un altre dia per comparar.</p><p><b>Compte.</b> Cada estació és un sol punt: el vent pot escombrar o acumular la neu, i a pocs metres el gruix pot ser molt diferent. El gruix estimat és orientatiu (BETA): per sobre de 2.200 m fa servir el mateix gruix a totes les cotes.</p><p class="ajuda-mes"><a href="hidrologia.html">Més a Hidrologia nival →</a></p></div></div>
+      <div class="grafic ample" data-sense-comparteix><div class="cap-grafic"><h3>Quanta neu hi ha a cada altitud</h3><div class="ajuda" id="aj-lab-g" hidden><p><b>Què mostra.</b> Per a un dia, el gruix de neu que mesuren les estacions de la XEMA, fent la mitjana de les estacions de cada franja de 500 m d'altitud.</p><p><b>Com llegir-lo.</b> Com més llarga la barra, més neu. Pots afegir un altre dia (per exemple, de l'any passat) per comparar. Al detall hi ha cada estació, el terreny nevat que veu Sentinel-2 i un gruix estimat (BETA).</p><p><b>Compte.</b> Cada estació és un sol punt: el vent pot escombrar o acumular la neu, i a pocs metres el gruix pot ser molt diferent. Són dades orientatives per fer-se una idea, no substitueixen el butlletí d'allaus.</p><p class="ajuda-mes"><a href="hidrologia.html">Més a Hidrologia nival →</a></p></div></div>
         <div class="lab-corbes lab-tria">
           <label>Dia: <select id="g-dia"></select></label>
           <label>Compara amb: <select id="g-dia2"></select></label>
-          <label>Zona (Sentinel-2): <select id="g-zona"></select></label>
         </div>
         <p class="lab-veredicte" id="g-veredicte"></p>
-        <div class="lloc lloc-alt lab-lloc lab-lloc-g"><canvas id="g-lab-g"></canvas><div class="sense-dades" id="g-buit" hidden><span id="g-buit-t">Carregant…</span></div></div>
+        <div class="lloc lab-lloc lab-lloc-b"><canvas id="g-lab-b"></canvas><div class="sense-dades" id="g-buit" hidden><span id="g-buit-t">Carregant…</span></div></div>
         <p class="nota-grafic" id="g-nota"></p>
         <div class="lab-accions" data-mode="g"></div>
-        <div class="taula-wrap lab-taula"><table class="taula" id="g-taula"><thead><tr id="g-cap"></tr></thead><tbody id="g-files"></tbody></table></div>
+        <details class="parametres lab-detall" id="g-detall">
+          <summary>Veure el detall: cada estació, Sentinel-2 i gruix estimat (BETA)</summary>
+          <div class="lab-corbes lab-tria"><label>Zona (Sentinel-2): <select id="g-zona"></select></label></div>
+          <div class="lloc lloc-alt lab-lloc lab-lloc-g"><canvas id="g-lab-g"></canvas></div>
+          <p class="nota-grafic" id="g-nota2"></p>
+          <div class="taula-wrap lab-taula"><table class="taula" id="g-taula"><thead><tr id="g-cap"></tr></thead><tbody id="g-files"></tbody></table></div>
+        </details>
       </div>
     </div>
   </div>
@@ -187,6 +192,6 @@
 <script src="comu.js?v=18"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="laboratori.js?v=2"></script>
+<script src="laboratori.js?v=3"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=f24338d3"></script>
+  <script src="i18n/en.js?v=9d375035"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Data lab · Snow in Numbers</title>
@@ -33,7 +33,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Snow in Numbers">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="estil.css?v=43">
+  <link rel="stylesheet" href="estil.css?v=44">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/laboratori.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/laboratori.html">
@@ -115,17 +115,22 @@
   <div class="lab-mode" id="mode-g" hidden>
     <h2 id="gruix-cota">Depth by altitude</h2>
     <div class="grafics">
-      <div class="grafic ample" data-sense-comparteix><div class="cap-grafic"><h3>How much snow there is at each altitude</h3><div class="ajuda" id="aj-lab-g" hidden><p><b>What it shows.</b> For one day, the snow depth measured by each XEMA station, placed at its altitude (points), and the % of snow-covered ground seen by Sentinel-2 in each 100 m band (blue area, top axis).</p><p><b>How to read it.</b> Go up the vertical axis to see how snow changes with altitude. The purple line is the estimated mean depth in 200 m bands, and you can add another day to compare.</p><p><b>Careful.</b> Each station is a single point: wind can strip or pile up snow, and a few metres away the depth can be very different. The estimated depth is indicative (BETA): above 2,200 m it uses the same depth at every altitude.</p><p class="ajuda-mes"><a href="en/hidrologia.html">More in Snow hydrology →</a></p></div></div>
+      <div class="grafic ample" data-sense-comparteix><div class="cap-grafic"><h3>How much snow there is at each altitude</h3><div class="ajuda" id="aj-lab-g" hidden><p><b>What it shows.</b> For one day, the snow depth measured by XEMA stations, averaging the stations in each 500 m altitude band.</p><p><b>How to read it.</b> The longer the bar, the more snow. You can add another day (for example, from last year) to compare. The detail shows each station, the snow-covered ground seen by Sentinel-2 and an estimated depth (BETA).</p><p><b>Careful.</b> Each station is a single point: wind can strip or pile up snow, and a few metres away the depth can be very different. These are indicative figures to get an idea; they do not replace the avalanche bulletin.</p><p class="ajuda-mes"><a href="en/hidrologia.html">More in Snow hydrology →</a></p></div></div>
         <div class="lab-corbes lab-tria">
           <label>Day: <select id="g-dia"></select></label>
           <label>Compare with: <select id="g-dia2"></select></label>
-          <label>Zone (Sentinel-2): <select id="g-zona"></select></label>
         </div>
         <p class="lab-veredicte" id="g-veredicte"></p>
-        <div class="lloc lloc-alt lab-lloc lab-lloc-g"><canvas id="g-lab-g"></canvas><div class="sense-dades" id="g-buit" hidden><span id="g-buit-t">Loading…</span></div></div>
+        <div class="lloc lab-lloc lab-lloc-b"><canvas id="g-lab-b"></canvas><div class="sense-dades" id="g-buit" hidden><span id="g-buit-t">Loading…</span></div></div>
         <p class="nota-grafic" id="g-nota"></p>
         <div class="lab-accions" data-mode="g"></div>
-        <div class="taula-wrap lab-taula"><table class="taula" id="g-taula"><thead><tr id="g-cap"></tr></thead><tbody id="g-files"></tbody></table></div>
+        <details class="parametres lab-detall" id="g-detall">
+          <summary>See the detail: each station, Sentinel-2 and estimated depth (BETA)</summary>
+          <div class="lab-corbes lab-tria"><label>Zone (Sentinel-2): <select id="g-zona"></select></label></div>
+          <div class="lloc lloc-alt lab-lloc lab-lloc-g"><canvas id="g-lab-g"></canvas></div>
+          <p class="nota-grafic" id="g-nota2"></p>
+          <div class="taula-wrap lab-taula"><table class="taula" id="g-taula"><thead><tr id="g-cap"></tr></thead><tbody id="g-files"></tbody></table></div>
+        </details>
       </div>
     </div>
   </div>
@@ -190,6 +195,6 @@
 <script src="comu.js?v=18"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="laboratori.js?v=2"></script>
+<script src="laboratori.js?v=3"></script>
 </body>
 </html>
