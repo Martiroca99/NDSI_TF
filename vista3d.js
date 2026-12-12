@@ -21,6 +21,18 @@ const json = (u) => fetch(u).then((r) => { if (!r.ok) { throw new Error(r.status
 const imatge = (u) => new Promise((ok, ko) => { const im = new Image(); im.onload = () => ok(im); im.onerror = ko; im.src = u; });
 const mercY = (lat) => { const r = lat * Math.PI / 180; return Math.log(Math.tan(Math.PI / 4 + r / 2)); };
 
+// Llocs per començar o canviar de vall (un o dos per zona nivoclimàtica, per explorar)
+const LLOCS = [
+  { nom: 'Sant Maurici i els Encantats', lat: 42.582, lon: 1.000, zona: 'Pallaresa' },
+  { nom: "Pica d'Estats", lat: 42.666, lon: 1.398, zona: 'Pallaresa' },
+  { nom: "Aigüestortes", lat: 42.573, lon: 0.944, zona: 'Ribagorçana - Vall Fosca' },
+  { nom: 'Montarto i la Restanca', lat: 42.660, lon: 0.870, zona: 'Aran - Franja Nord de la Pallaresa' },
+  { nom: 'Puigpedrós', lat: 42.480, lon: 1.790, zona: 'Perafita - Puigpedrós' },
+  { nom: 'Cadí', lat: 42.290, lon: 1.650, zona: 'Vessant Nord del Cadí - Moixeró' },
+  { nom: 'Vall de Núria', lat: 42.397, lon: 2.153, zona: 'Ter - Freser' },
+  { nom: 'Pedraforca', lat: 42.239, lon: 1.703, zona: 'Prepirineu' }
+];
+
 // =================== RELLEU ===================
 let idxRelleu = null;
 const peces = {};
@@ -325,12 +337,19 @@ function suportaWebGL() {
 
 function obre(lat, lon, opcions) {
   opcions = opcions || {};
+  if (lat == null) {
+    const l = LLOCS.filter((x) => x.zona === opcions.zona)[0] || LLOCS[0];
+    lat = l.lat; lon = l.lon; opcions.nom = l.nom;
+  }
+  const focusPrevi = V ? V.tornaFocus : document.activeElement;
   if (V) { tanca(true); }
   const caixa = document.createElement('div');
   caixa.className = 'v3d'; caixa.setAttribute('role', 'dialog'); caixa.setAttribute('aria-modal', 'true'); caixa.setAttribute('aria-label', 'Neu en 3D');
   caixa.innerHTML =
     '<div class="v3d-cap">' +
       '<div class="v3d-titol"><b>Neu en 3D</b> <span class="v3d-sub" id="v3d-sub">Carregant el relleu i la neu…</span></div>' +
+      '<label class="v3d-llocs"><span class="v3d-amaga">Canvia de lloc</span><select id="v3d-lloc"><option value="">Canvia de lloc…</option>' +
+        LLOCS.map((l, i) => '<option value="' + i + '">' + l.nom + '</option>').join('') + '</select></label>' +
       '<button type="button" class="v3d-tanca" aria-label="Tanca">✕</button>' +
     '</div>' +
     '<div class="v3d-escena" id="v3d-escena"><div class="v3d-carrega"><span class="v3d-roda" aria-hidden="true"></span><span>Construint el relleu…</span></div></div>' +
@@ -348,11 +367,14 @@ function obre(lat, lon, opcions) {
     '</div>';
   document.body.appendChild(caixa);
   document.documentElement.classList.add('v3d-obert');
-  const v0 = { caixa, viu: true, tornaFocus: document.activeElement };
+  const v0 = { caixa, viu: true, tornaFocus: focusPrevi };
   V = v0;
   v0.tecla = (e) => { if (e.key === 'Escape') { tanca(); } };
   document.addEventListener('keydown', v0.tecla);
   caixa.querySelector('.v3d-tanca').addEventListener('click', () => tanca());
+  caixa.querySelector('#v3d-lloc').addEventListener('change', (e) => {
+    const l = LLOCS[Number(e.target.value)]; if (l) { obre(l.lat, l.lon, { nom: l.nom }); }
+  });
   caixa.querySelector('.v3d-tanca').focus();
   // El botó «enrere» del mòbil tanca la vista en lloc de sortir de la pàgina
   try { if (!(history.state && history.state.v3d)) { history.pushState({ v3d: 1 }, ''); } } catch (e) {}
