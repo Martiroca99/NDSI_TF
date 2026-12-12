@@ -1326,3 +1326,10 @@ details.parametres[open] > summary { margin-bottom: 6px; }
 .lab-lloc-b { height: 300px !important; }
 details.lab-detall { margin-top: 16px; }
 details.lab-detall[open] > summary { margin-bottom: 10px; }
+.lab-detall-graf { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.lab-panell h4 { margin: 4px 0 2px; font-size: 1rem; }
+.lab-panell .lab-sub { margin: 0 0 8px; font-size: .85rem; color: var(--suau, #667); }
+.lab-zona-s2 { display: block; font-size: .9rem; margin-bottom: 6px; }
+.lab-zona-s2 select { margin-left: 4px; }
+.lab-lloc-s { height: 360px !important; }
+@media (max-width: 760px) { .lab-detall-graf { grid-template-columns: 1fr; } }

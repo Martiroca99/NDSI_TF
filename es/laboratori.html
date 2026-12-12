@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=f5b68b35"></script>
+  <script src="i18n/es.js?v=629587ac"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Laboratorio de datos · La nieve en cifras</title>
@@ -33,7 +33,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Nieve en cifras">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="estil.css?v=44">
+  <link rel="stylesheet" href="estil.css?v=45">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/laboratori.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/laboratori.html">
@@ -126,10 +126,20 @@
         <div class="lab-accions" data-mode="g"></div>
         <details class="parametres lab-detall" id="g-detall">
           <summary>Ver el detalle: cada estación, Sentinel-2 y espesor estimado (BETA)</summary>
-          <div class="lab-corbes lab-tria"><label>Zona (Sentinel-2): <select id="g-zona"></select></label></div>
-          <div class="lloc lloc-alt lab-lloc lab-lloc-g"><canvas id="g-lab-g"></canvas></div>
+          <div class="lab-detall-graf">
+            <div class="lab-panell">
+              <h4>Espesor en cada estación</h4>
+              <p class="lab-sub">Medido por la XEMA, de la estación más alta a la más baja</p>
+              <div class="lloc lab-lloc lab-lloc-e"><canvas id="g-lab-e"></canvas></div>
+            </div>
+            <div class="lab-panell">
+              <h4>Terreno nevado por franja de altitud</h4>
+              <p class="lab-sub">Sentinel-2, % de la superficie de cada franja de 200 m</p>
+              <label class="lab-zona-s2">Zona: <select id="g-zona"></select></label>
+              <div class="lloc lab-lloc lab-lloc-s"><canvas id="g-lab-n"></canvas></div>
+            </div>
+          </div>
           <p class="nota-grafic" id="g-nota2"></p>
-          <div class="taula-wrap lab-taula"><table class="taula" id="g-taula"><thead><tr id="g-cap"></tr></thead><tbody id="g-files"></tbody></table></div>
         </details>
       </div>
     </div>
@@ -195,6 +205,6 @@
 <script src="comu.js?v=18"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="laboratori.js?v=3"></script>
+<script src="laboratori.js?v=5"></script>
 </body>
 </html>

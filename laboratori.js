@@ -66,6 +66,8 @@
     'Igual que el {1}.': ['Igual que el {1}.', 'The same as on {1}.'],
     'Punts: cada estació a la seva altitud. Zona blava: % del terreny nevat que veu Sentinel-2 a cada franja de 100 m (eix de dalt).': ['Puntos: cada estación a su altitud. Zona azul: % del terreno nevado que ve Sentinel-2 en cada franja de 100 m (eje de arriba).', 'Points: each station at its altitude. Blue area: % of snow-covered ground seen by Sentinel-2 in each 100 m band (top axis).'],
     'Línia lila: gruix estimat per franges de 200 m, orientatiu': ['Línea lila: espesor estimado por franjas de 200 m, orientativo', 'Purple line: estimated depth in 200 m bands, indicative'],
+    'Gruix estimat per a tota l\'àrea, setmana del {0}: uns {1} cm a 1.500 m, {2} cm a 2.000 m i {3} cm per sobre de 2.200 m.': ['Espesor estimado para toda el área, semana del {0}: unos {1} cm a 1.500 m, {2} cm a 2.000 m y {3} cm por encima de 2.200 m.', 'Estimated depth for the whole area, week of {0}: about {1} cm at 1,500 m, {2} cm at 2,000 m and {3} cm above 2,200 m.'],
+    'El gruix estimat parteix de les estacions de més de 2.100 m i és orientatiu.': ['El espesor estimado parte de las estaciones de más de 2.100 m y es orientativo.', 'The estimated depth is based on stations above 2,100 m and is indicative.'],
     'Gruix estimat (BETA) · {0}': ['Espesor estimado (BETA) · {0}', 'Estimated depth (BETA) · {0}'],
     'Estacions XEMA (cm) · {0}': ['Estaciones XEMA (cm) · {0}', 'XEMA stations (cm) · {0}'],
     'Nevat S2 (%) · {0}': ['Nevado S2 (%) · {0}', 'Snow-covered S2 (%) · {0}'],
@@ -722,6 +724,24 @@
   var SOCRATA = 'https://analisi.transparenciacatalunya.cat/resource/', V_GRUIX = '38', FINESTRA = [9, 12];   // finestra UTC de la validació
   var exportG = null, estXema = null;
   var FRANGES_G = [[2500, 9000], [2000, 2500], [1500, 2000], [1000, 1500]];
+  var FR200 = [1000, 1200, 1400, 1600, 1800, 2000, 2200, 2400, 2600, 2800, 3000];
+  function franges200(d, z) {
+    var p = D.perfils && D.perfils.dies[d], q = p && perZona(p, z);
+    return FR200.map(function (a, j) { if (!q) { return null; } var v = [q[0][2 * j], q[0][2 * j + 1]].filter(function (x) { return x != null; }); return v.length ? v.reduce(function (s_, x) { return s_ + x; }, 0) / v.length : null; });
+  }
+  function barresH(id, etiq, sèries, u, max) {
+    var c = colors(), mx = max || Math.max.apply(null, [5].concat(sèries.map(function (s_) { return Math.max.apply(null, s_.dades.filter(function (v) { return v != null; }).concat([0])); })));
+    var pl = { id: 'valorsH', afterDatasetsDraw: function (ch) {
+      var cx = ch.ctx; cx.save(); cx.font = '600 12px system-ui, sans-serif'; cx.fillStyle = c.text; cx.textBaseline = 'middle';
+      ch.data.datasets.forEach(function (x, i) { ch.getDatasetMeta(i).data.forEach(function (el, j) { var v = x.data[j]; cx.fillText(v == null ? '–' : num(v) + u, (v == null ? ch.scales.x.left : el.x) + 5, el.y); }); });
+      cx.restore();
+    } };
+    return dibuixa(id, { type: 'bar', data: { labels: etiq, datasets: sèries.map(function (s_, k) { return { label: s_.nom, data: s_.dades, backgroundColor: k ? s_.col + '88' : s_.col, borderColor: s_.col, borderWidth: k ? 1.5 : 0, borderRadius: 3, barPercentage: sèries.length > 1 ? 0.9 : 0.7, categoryPercentage: 0.85 }; }) }, plugins: [pl],
+      options: { indexAxis: 'y', locale: 'ca-ES', responsive: true, maintainAspectRatio: false, animation: { duration: 300 },
+        plugins: { legend: { display: sèries.length > 1, position: 'bottom', labels: { color: c.text, boxWidth: 14 } }, tooltip: { callbacks: { label: function (it) { return it.dataset.label + ': ' + (it.raw == null ? '–' : num(it.raw) + u); } } } },
+        scales: { x: { min: 0, max: max ? max * 1.18 : Math.ceil(mx * 1.35 / (mx > 20 ? 10 : 5)) * (mx > 20 ? 10 : 5), ticks: { color: c.suau, stepSize: max ? 50 : (mx > 20 ? 10 : 5), maxRotation: 0, callback: function (v) { return max && v > max ? '' : v; } }, title: { display: true, text: u.trim(), color: c.suau }, grid: { color: c.reixa } },
+          y: { ticks: { color: c.text, autoSkip: false, font: { size: 11 } }, grid: { display: false } } } } });
+  }
   function nomFranja(fr) { return fr[1] > 5000 ? F('Més de {0} m', num(fr[0])) : num(fr[0]) + '–' + num(fr[1]) + ' m'; }
   function socrata(taula, q) { return fetch(SOCRATA + taula + '.json?' + Object.keys(q).map(function (k) { return k + '=' + encodeURIComponent(q[k]); }).join('&')).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); }); }
   function estacionsXema() {
@@ -763,7 +783,7 @@
     var a = tempDe(d);
     return (D.alta && D.alta.temporades[String(a)] ? carrega('dades/swe_alta/temporada_' + a + '.json') : Promise.resolve(null)).then(function (t) {
       if (!t) { return null; }
-      var best = null, dist = 4;
+      var best = null, dist = 7;   // producte setmanal: la setmana més propera (com a molt 6 dies)
       Object.keys(t.dies).forEach(function (k) { var x = Math.abs((parseData(k) - parseData(d)) / DIA); if (x < dist && t.dies[k].franges) { dist = x; best = k; } });
       if (!best) { return null; }
       var f = t.dies[best].franges;
@@ -785,34 +805,25 @@
     var estret = window.innerWidth < 600, z = zones[E.gz || 0], c = colors(), dd = [E.gd].concat(E.gd2 ? [E.gd2] : []);
     $('g-buit').hidden = false; $('g-buit-t').textContent = F('Consultant les estacions de la XEMA…');
     Promise.all(dd.map(function (d) { return Promise.all([gruixDia(d).catch(function () { return null; }), estimacio(d)]); })).then(function (r) {
-      var ds = [], files = {}, nota = [], fosc_ = fosc(), cols = [c.pal[0], c.pal[1]];
+      var files = {}, nota = [], cols = [c.pal[0], c.pal[1]], hiHa = false, s2s = [], estims = [];
       dd.forEach(function (d, k) {
-        var est = r[k][0], alt = r[k][1], s2 = perfilS2(d, z), col = cols[k], seg = k === 1, nomD = dataLlarga(d);
-        if (s2.length) { ds.push({ label: F(estret ? 'Nevat S2 (%) · {0}' : 'Terreny nevat, Sentinel-2 (%) · {0}', nomD), data: s2, xAxisID: 'x2', borderColor: col + (seg ? '99' : 'cc'), backgroundColor: col + (seg ? '14' : '24'), fill: seg ? false : 'start', borderDash: seg ? [5, 4] : [], borderWidth: 1.5, pointRadius: 0, showLine: true, tension: 0.2, tipus: 's2', order: 3 }); }
-        if (alt && alt.punts.length) { ds.push({ label: estret ? F('Gruix estimat (BETA) · {0}', dataLlarga(alt.data)) : F('Gruix estimat (S2 + XEMA, BETA) · setmana del {0}', dataLlarga(alt.data)), data: alt.punts, borderColor: fosc_ ? '#b197fc' : '#7048e8', backgroundColor: 'transparent', borderDash: seg ? [5, 4] : [], borderWidth: 2, pointRadius: 2.5, showLine: true, stepped: false, tipus: 'alta', order: 2 }); }
+        var est = r[k][0], nomD = dataLlarga(d);
+        s2s.push(franges200(d, z)); estims.push(r[k][1]);
+        if (s2s[k].some(function (v) { return v != null; })) { hiHa = true; }
         if (est === null) { nota.push(F('No s\'han pogut consultar les estacions de la XEMA per al {0}.', nomD)); }
         else if (!est.length) { nota.push(F('La XEMA encara no té lectures del {0} entre les 09:00 i les 12:59 UTC.', nomD)); }
-        else {
-          ds.push({ label: F(estret ? 'Estacions XEMA (cm) · {0}' : 'Gruix mesurat a les estacions XEMA (cm) · {0}', nomD), data: est.map(function (e) { return { x: e.cm, y: e.alt, nom: e.nom }; }), borderColor: col, backgroundColor: seg ? 'transparent' : col, pointBorderColor: col, pointBorderWidth: 2, pointRadius: 5.5, pointHoverRadius: 7, showLine: false, tipus: 'est', order: 1 });
-          est.forEach(function (e) { files[e.codi] = files[e.codi] || { nom: e.nom, alt: e.alt }; files[e.codi]['d' + k] = e.cm; });
-        }
+        else { hiHa = true; est.forEach(function (e) { files[e.codi] = files[e.codi] || { nom: e.nom, alt: e.alt }; files[e.codi]['d' + k] = e.cm; }); }
       });
-      if (!ds.length) { $('g-buit-t').textContent = F('No hi ha dades per a aquest dia.'); return; }
+      if (!hiHa) { $('g-buit-t').textContent = F('No hi ha dades per a aquest dia.'); return; }
       $('g-buit').hidden = true;
-      var eixY = { min: 1000, max: 3200, title: { display: true, text: F('Altitud (m)'), color: c.suau }, ticks: { color: c.suau, stepSize: 200 }, grid: { color: c.reixa } };
-      dibuixa('g-lab-g', { type: 'scatter', data: { datasets: ds }, options: {
-        locale: 'ca-ES', responsive: true, maintainAspectRatio: false, animation: { duration: 300 },
-        interaction: { mode: 'nearest', intersect: true },
-        plugins: { legend: { position: 'bottom', labels: { color: c.text, usePointStyle: true, boxWidth: 22 } },
-          tooltip: { callbacks: { label: function (it) {
-            var t = it.dataset.tipus, p = it.raw;
-            if (t === 'est') { return p.nom + ' (' + num(p.y) + ' m): ' + num(p.x) + ' cm'; }
-            if (t === 's2') { return (p.y - 50) + '–' + (p.y + 50) + ' m: ' + num(p.x) + ' % ' + F('nevat'); }
-            return (p.y - 100) + '–' + (p.y + 100) + ' m: ' + num(p.x) + ' cm (BETA)';
-          } } } },
-        scales: { y: eixY,
-          x: { position: 'bottom', min: 0, title: { display: true, text: F('Gruix de neu (cm)'), color: c.suau }, ticks: { color: c.suau }, grid: { color: c.reixa } },
-          x2: { position: 'top', min: 0, max: 100, title: { display: true, text: F('Terreny nevat, Sentinel-2 (%)'), color: c.suau }, ticks: { color: c.suau, callback: function (v) { return v + ' %'; } }, grid: { drawOnChartArea: false } } } } });
+      var ll = Object.keys(files).map(function (k) { return files[k]; }).sort(function (a, b) { return b.alt - a.alt; });
+      // detall 1: una barra per estació, ordenades per altitud
+      $('g-lab-e').parentNode.style.setProperty('height', Math.max(220, ll.length * (dd.length > 1 ? 34 : 24) + 70) + 'px', 'important');
+      barresH('g-lab-e', ll.map(function (f) { var n = f.nom.replace(/ - .*$/, ''); return (estret && n.length > 14 ? n.slice(0, 13) + '…' : n) + ' · ' + num(f.alt) + ' m'; }),
+        dd.map(function (d, k) { return { nom: dataLlarga(d), col: cols[k], dades: ll.map(function (f) { return f['d' + k] == null ? null : Math.round(f['d' + k]); }) }; }), ' cm', null);
+      // detall 2: % nevat Sentinel-2 per franges de 200 m
+      var etS = FR200.slice().reverse().map(function (a) { return num(a) + '–' + num(a + 200) + ' m'; });
+      barresH('g-lab-n', etS, dd.map(function (d, k) { return { nom: dataLlarga(d), col: cols[k], dades: s2s[k].slice().reverse().map(function (v) { return v == null ? null : Math.round(v); }) }; }), ' %', 100);
       // vista principal: gruix mesurat per franges de 500 m (mitjana de les estacions de cada franja)
       var mitjanes = dd.map(function (d, k) {
         var est = r[k][0] || [];
@@ -859,14 +870,13 @@
       } else { $('g-veredicte').innerHTML = ''; }
       nota.push(F('Les estacions mesuren un sol punt: el vent pot escombrar o acumular la neu. Dades de la XEMA (Meteocat), consultades en directe.'));
       $('g-nota').innerHTML = frases(nota);
-      $('g-nota2').innerHTML = frases([F('Punts: cada estació a la seva altitud. Zona blava: % del terreny nevat que veu Sentinel-2 a cada franja de 100 m (eix de dalt).')]) + ' <span>' + F('Línia lila: gruix estimat per franges de 200 m, orientatiu') + '</span> ' + BETA;
-      var ll = Object.keys(files).map(function (k) { return files[k]; }).sort(function (a, b) { return b.alt - a.alt; });
-      $('g-cap').innerHTML = '<th>' + F('Estació') + '</th><th>' + F('Altitud') + '</th><th>' + esc(dataLlarga(E.gd)) + '</th>' + (E.gd2 ? '<th>' + esc(dataLlarga(E.gd2)) + '</th><th>' + F('Diferència') + '</th>' : '');
-      $('g-files').innerHTML = ll.map(function (f) {
-        var dif = f.d0 != null && f.d1 != null ? f.d0 - f.d1 : null;
-        return '<tr><td>' + esc(f.nom) + '</td><td>' + num(f.alt) + ' m</td><td>' + (f.d0 == null ? '–' : num(f.d0) + ' cm') + '</td>' +
-          (E.gd2 ? '<td>' + (f.d1 == null ? '–' : num(f.d1) + ' cm') + '</td><td>' + (dif == null ? '–' : (dif > 0 ? '+' : '') + num(dif) + ' cm') + '</td>' : '') + '</tr>';
-      }).join('');
+      var a0 = estims[0], fb = '';
+      if (a0 && a0.punts.length) {
+        var gA = function (y) { var p = a0.punts.filter(function (q) { return y >= q.y - 100 && y < q.y + 100; })[0]; return p ? num(Math.round(p.x)) : null; };
+        var g15 = gA(1500), g20 = gA(2000), g23 = gA(2300);
+        if (g20 != null && g23 != null) { fb = F('Gruix estimat per a tota l\'àrea, setmana del {0}: uns {1} cm a 1.500 m, {2} cm a 2.000 m i {3} cm per sobre de 2.200 m.', dataLlarga(a0.data), g15 == null ? '0' : g15, g20, g23); }
+      }
+      $('g-nota2').innerHTML = (fb ? '<span>' + esc(fb) + '</span> ' + BETA + ' ' : '') + frases([F('El gruix estimat parteix de les estacions de més de 2.100 m i és orientatiu.')]);
       exportG = { titol: F('Gruix de neu per cota · {0}', dd.map(dataLlarga).join(' vs. ')), canvas: $('g-lab-b'), fonts: ['XEMA (Meteocat)', 'Sentinel-2', 'S2 + XEMA (BETA)'],
         cap: ['estacio', 'altitud_m'].concat(dd.map(function (d) { return 'gruix_cm_' + d; })), files: ll.map(function (f) { return [f.nom, f.alt, f.d0 == null ? '' : Math.round(f.d0)].concat(E.gd2 ? [f.d1 == null ? '' : Math.round(f.d1)] : []); }) };
     });
