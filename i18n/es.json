@@ -2190,5 +2190,7 @@
  "No s'ha pogut carregar el relleu o la neu. Torna-ho a provar.": "No se ha podido cargar el relieve o la nieve. Vuelve a intentarlo.",
  "No s'ha pogut carregar la vista 3D. Comprova la connexió.": "No se ha podido cargar la vista 3D. Comprueba la conexión.",
  "Tanca": "Cerrar",
- "Relleu: Copernicus GLO-30 (~30 m). Neu: la mateixa capa de Sentinel-2 (20 m) que els mapes d'avui.": "Relieve: Copernicus GLO-30 (~30 m). Nieve: la misma capa de Sentinel-2 (20 m) que los mapas de hoy."
+ "Relleu: Copernicus GLO-30 (~30 m). Neu: la mateixa capa de Sentinel-2 (20 m) que els mapes d'avui.": "Relieve: Copernicus GLO-30 (~30 m). Nieve: la misma capa de Sentinel-2 (20 m) que los mapas de hoy.",
+ "Amb menys de la meitat visible, el % nevat d'una zona s'allunya 9,1 punts (mediana, 25 casos) de la interpolació entre dies clars, davant de 2,7 a 4,3 punts amb un 50–90 % visible i 3,4 amb dies clars": "Con menos de la mitad visible, el % nevado de una zona se aleja 9,1 puntos (mediana, 25 casos) de la interpolación entre días despejados, frente a 2,7 a 4,3 puntos con un 50–90 % visible y 3,4 con días despejados",
+ "Amb un 50–90 % de la zona visible, el % nevat s'allunya 2,7 a 4,3 punts (mediana, 98 casos) de la interpolació entre dies clars, com els dies clars (3,4): la hipòtesi aguanta. La xifra la porta separada (km² vistos i estimats)": "Con un 50–90 % de la zona visible, el % nevado se aleja 2,7 a 4,3 puntos (mediana, 98 casos) de la interpolación entre días despejados, como los días despejados (3,4): la hipótesis se sostiene. La cifra la lleva separada (km² vistos y estimados)"
 }

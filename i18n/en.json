@@ -2200,5 +2200,7 @@
  "No s'ha pogut carregar el relleu o la neu. Torna-ho a provar.": "Couldn't load the terrain or snow. Please try again.",
  "No s'ha pogut carregar la vista 3D. Comprova la connexió.": "Couldn't load the 3D view. Check your connection.",
  "Tanca": "Close",
- "Relleu: Copernicus GLO-30 (~30 m). Neu: la mateixa capa de Sentinel-2 (20 m) que els mapes d'avui.": "Terrain: Copernicus GLO-30 (~30 m). Snow: the same Sentinel-2 layer (20 m) as today's maps."
+ "Relleu: Copernicus GLO-30 (~30 m). Neu: la mateixa capa de Sentinel-2 (20 m) que els mapes d'avui.": "Terrain: Copernicus GLO-30 (~30 m). Snow: the same Sentinel-2 layer (20 m) as today's maps.",
+ "Amb menys de la meitat visible, el % nevat d'una zona s'allunya 9,1 punts (mediana, 25 casos) de la interpolació entre dies clars, davant de 2,7 a 4,3 punts amb un 50–90 % visible i 3,4 amb dies clars": "With less than half visible, a zone's % snow-covered is 9.1 points (median, 25 cases) away from the interpolation between clear days, against 2.7 to 4.3 points with 50–90 % visible and 3.4 on clear days",
+ "Amb un 50–90 % de la zona visible, el % nevat s'allunya 2,7 a 4,3 punts (mediana, 98 casos) de la interpolació entre dies clars, com els dies clars (3,4): la hipòtesi aguanta. La xifra la porta separada (km² vistos i estimats)": "With 50–90 % of the zone visible, the % snow-covered is 2.7 to 4.3 points (median, 98 cases) away from the interpolation between clear days, like clear days (3.4): the assumption holds. The figure shows it separately (km² seen and estimated)"
 }

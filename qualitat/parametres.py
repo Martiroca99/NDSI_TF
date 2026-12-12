@@ -92,6 +92,14 @@ def files():
     er = vp.get('erhin') or {}
     hab = (vp.get('habitual') or {}).get("Tota l'àrea") or {}
     so = vp.get('soroll_superficie') or {}
+    # Prova de l'indicador de confiança (qualitat/proves/confianca.py): error de l'estimació sota núvols segons la part visible
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'proves', 'confianca.json'), encoding='utf-8') as fh:
+            ev = json.load(fh).get('error_sota_nuvols_segons_visible') or {}
+    except (OSError, ValueError):
+        ev = {}
+    ev_ok = all(k in ev and ev[k].get('n') for k in ('90-100', '70-90', '50-70', '0-50'))
+    ev_mig = '%s a %s' % tuple(n(x) for x in sorted([ev['70-90']['mediana'], ev['50-70']['mediana']])) if ev_ok else ''
     glob = 'Inclòs a la validació global (%s %% d\'encert, kappa %s)' % (n(round(100 * s2.get('exactitud', 0), 1)), n(round(s2.get('kappa', 0), 2))) if s2 else 'Inclòs a la validació global'
     ndsi = par['ndsi']
     ndsi_just = ('Hall et al. (2002) i Gascoin et al. (2019) fan servir 0,4. Amb les parelles satèl·lit–estació, 0,4 i 0,5 '
@@ -110,8 +118,14 @@ def files():
         ('Detecció de neu (Sentinel-2)', 'Núvols', 'Cloud Score+ < ' + n(par['nuvols']), A, 'Pasquarella et al. (2023); Google recomana de 0,50 a 0,65', 'pub'),
         ('Detecció de neu (Sentinel-2)', 'Bosc', 'ESA WorldCover 2021, classe 10', A, 'Zanaga et al. (2022)', 'oficial'),
         ('Detecció de neu (Sentinel-2)', 'Clapes de neu (només al mapa, no compten)', 'NDSI ≥ %s, B3 ≥ %s, B4 > %s' % (n(clap['ndsi']), n(clap['verd']), n(clap['vermell'])), A, 'A les estacions, 41 % d\'aquests píxels tenen neu, davant d\'un 10 % a la resta', 'propi'),
-        ('Detecció de neu (Sentinel-2)', 'Dia vàlid', '≥ %s %% de l\'àrea visible' % n(round(100 * py(A, 'MIN_VISIBLE'))), A, 'Cada xifra diu quina part de l\'àrea era visible', 'triat'),
-        ('Detecció de neu (Sentinel-2)', 'Superfície sota núvols', 'La part tapada de cada franja es comporta com la part vista', A, 'Hipòtesi sense prova pròpia: la xifra la porta separada (km² vistos i estimats)', 'beta'),
+        ('Detecció de neu (Sentinel-2)', 'Dia vàlid', '≥ %s %% de l\'àrea visible' % n(round(100 * py(A, 'MIN_VISIBLE'))), A,
+         ('Amb menys de la meitat visible, el %% nevat d\'una zona s\'allunya %s punts (mediana, %s casos) de la interpolació entre dies clars, '
+          'davant de %s punts amb un 50–90 %% visible i %s amb dies clars' % (n(ev['0-50']['mediana']), ev['0-50']['n'], ev_mig, n(ev['90-100']['mediana'])))
+         if ev_ok else 'Cada xifra diu quina part de l\'àrea era visible', 'propi' if ev_ok else 'triat'),
+        ('Detecció de neu (Sentinel-2)', 'Superfície sota núvols', 'La part tapada de cada franja es comporta com la part vista', A,
+         ('Amb un 50–90 %% de la zona visible, el %% nevat s\'allunya %s punts (mediana, %s casos) de la interpolació entre dies clars, '
+          'com els dies clars (%s): la hipòtesi aguanta. La xifra la porta separada (km² vistos i estimats)' % (ev_mig, ev['70-90']['n'] + ev['50-70']['n'], n(ev['90-100']['mediana'])))
+         if ev_ok else 'Hipòtesi sense prova pròpia: la xifra la porta separada (km² vistos i estimats)', 'propi' if ev_ok else 'beta'),
         ('Detecció de neu (Sentinel-2)', 'Resolució del càlcul de les xifres', '%s m' % py(A, 'ESCALA'), A, 'El mapa es dibuixa a %s m' % py(A, 'MIDA_PIXEL_NEU'), 'conv'),
         ('Cota de neu', 'Cota de neu', 'Altitud on el % nevat val 50 %', A, 'Krajčí et al. (2014). Ajust logístic: 29 m de diferència mitjana amb el seu mètode en 195 dies', 'pub'),
         ('Cota de neu', 'Comparació amb les estacions', 'Estació per sobre de la cota = neu', 'qualitat/valida_productes.py',

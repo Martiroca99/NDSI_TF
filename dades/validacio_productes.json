@@ -1,6 +1,6 @@
 {
  "versio": 2,
- "generat": "2026-12-11T06:23Z",
+ "generat": "2026-12-12T12:39Z",
  "estacions": {
   "CU": {
    "nom": "Vielha",
@@ -792,50 +792,48 @@
  },
  "cota_estacions": {
   "fiable": {
-   "n": 1918,
-   "encert": 86.0,
-   "mal_classificades_mediana_m": 175,
-   "neu_50pct_m": -255,
+   "n": 1912,
+   "encert": 86.2,
+   "mal_classificades_mediana_m": 165,
+   "neu_50pct_m": -250,
    "transicio_25_75_m": 549
   },
   "r2_baix": {
-   "n": 62,
-   "encert": 91.9,
-   "mal_classificades_mediana_m": 882,
-   "neu_50pct_m": 610,
-   "transicio_25_75_m": 1208
+   "n": 25,
+   "encert": 96.0,
+   "mal_classificades_mediana_m": 929
   },
   "inici_20": {
-   "n": 396,
-   "encert": 81.6,
+   "n": 402,
+   "encert": 81.3,
    "mal_classificades_mediana_m": 151,
-   "neu_50pct_m": 90,
-   "transicio_25_75_m": 527
+   "neu_50pct_m": 85,
+   "transicio_25_75_m": 549
   },
   "nota": "d = altitud de l'estació − cota de la seva zona. neu_50pct_m: valor de d on la meitat de les estacions tenen neu (negatiu: les estacions tenen neu per sota de la cota del satèl·lit)."
  },
  "regla_isoterma": {
-  "n": 150,
-  "biaix": -118.9,
-  "mediana": -85.0,
-  "eam": 355.7,
-  "eqm": 468.3,
-  "p10": -709.0,
+  "n": 146,
+  "biaix": -121.3,
+  "mediana": -91.5,
+  "eam": 359.9,
+  "eqm": 472.9,
+  "p10": -747.0,
   "p25": -384.3,
   "p75": 153.6,
   "p90": 436.0,
   "regla_m": 300,
   "per_dies": {
    "1": {
-    "n": 97,
-    "biaix": -88.1,
-    "mediana": -58.5,
-    "eam": 353.0,
-    "eqm": 470.3,
-    "p10": -696.0,
+    "n": 94,
+    "biaix": -86.7,
+    "mediana": -56.1,
+    "eam": 358.4,
+    "eqm": 475.8,
+    "p10": -747.0,
     "p25": -372.4,
-    "p75": 153.6,
-    "p90": 443.0
+    "p75": 187.8,
+    "p90": 466.4
    },
    "2": {
     "n": 33,
@@ -849,13 +847,13 @@
     "p90": 402.3
    },
    "3": {
-    "n": 20,
-    "biaix": -219.3,
-    "mediana": -158.0,
-    "eam": 384.4,
-    "eqm": 510.4,
+    "n": 19,
+    "biaix": -244.3,
+    "mediana": -189.0,
+    "eam": 391.2,
+    "eqm": 520.4,
     "p10": -1030.0,
-    "p25": -395.0,
+    "p25": -493.0,
     "p75": 186.0,
     "p90": 283.0
    }
@@ -1319,17 +1317,6 @@
     ]
    },
    {
-    "data": "2020-12-11",
-    "zona": "Perafita - Puigpedrós",
-    "cota": 1370,
-    "isoterma": 1449,
-    "dies": 1,
-    "dies_neu": [
-     1,
-     3
-    ]
-   },
-   {
     "data": "2020-12-26",
     "zona": "Aran - Franja Nord de la Pallaresa",
     "cota": 1000,
@@ -1500,16 +1487,6 @@
     "data": "2022-11-26",
     "zona": "Ribagorçana - Vall Fosca",
     "cota": 2105,
-    "isoterma": 2017,
-    "dies": 1,
-    "dies_neu": [
-     1
-    ]
-   },
-   {
-    "data": "2022-11-26",
-    "zona": "Pallaresa",
-    "cota": 2085,
     "isoterma": 2017,
     "dies": 1,
     "dies_neu": [
@@ -1902,18 +1879,6 @@
     ]
    },
    {
-    "data": "2024-02-29",
-    "zona": "Ter - Freser",
-    "cota": 2120,
-    "isoterma": 1715,
-    "dies": 1,
-    "dies_neu": [
-     1,
-     2,
-     3
-    ]
-   },
-   {
     "data": "2024-03-05",
     "zona": "Ribagorçana - Vall Fosca",
     "cota": 1461,
@@ -2286,16 +2251,6 @@
     "data": "2025-12-30",
     "zona": "Perafita - Puigpedrós",
     "cota": 1825,
-    "isoterma": 1846,
-    "dies": 3,
-    "dies_neu": [
-     3
-    ]
-   },
-   {
-    "data": "2025-12-30",
-    "zona": "Ter - Freser",
-    "cota": 1590,
     "isoterma": 1846,
     "dies": 3,
     "dies_neu": [
@@ -3131,13 +3086,13 @@
   }
  },
  "cota_prevista": {
-  "n": 82,
-  "biaix": -191.9,
-  "mediana": -186.5,
-  "eam": 395.4,
-  "eqm": 499.4,
+  "n": 79,
+  "biaix": -182.2,
+  "mediana": -178.0,
+  "eam": 393.6,
+  "eqm": 498.8,
   "p10": -742.0,
-  "p25": -517.0,
+  "p25": -460.0,
   "p75": 35.0,
   "p90": 430.0,
   "font": "Open-Meteo, API de previsions històriques"
