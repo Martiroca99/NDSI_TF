@@ -208,11 +208,13 @@
         $('cp-data-sat').textContent = dataCat(r[1].data);
       }
       pintaCota();
+      fdCarrega();
       document.addEventListener('canvitema', pintaCota);
     }).catch(function (e) {
       if (window.console) { console.warn('cota prevista', e); }
       $('cp-dies').innerHTML = '<p class="carregant">No s\'ha pogut carregar la previsió.</p>';
       $('cp-taula').innerHTML = '';
+      if ($('fd-llista')) { $('fd-llista').innerHTML = '<p class="carregant">' + FD.error + '</p>'; }
     });
   }
   function pintaCota() {
@@ -278,6 +280,112 @@
       function tria() { cp.zona = Number(tr.getAttribute('data-i')); $('cp-zona').value = cp.zona; pintaCota(); $('cp-dies').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
       tr.addEventListener('click', tria);
       tr.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tria(); } });
+    });
+  }
+
+
+  // =================== ON TROBAR NEU AQUEST CAP DE SETMANA (BETA) ===================
+  // Una frase per zona que creua tres dades que ja són a la pàgina, sense cap llindar nou:
+  //  1) Neu: cota de neu continuada per orientació (> 50 % del terreny nevat) de l'última imatge Sentinel-2
+  //     (actual.json · zones[z].orient, la mateixa xifra que la rosa nival).
+  //  2) Previsió: neu nova d'ara fins diumenge i isoterma de 0 °C al migdia del cap de setmana,
+  //     amb les mateixes regles que la taula de cota prevista (Open-Meteo, cpNeu).
+  //  3) Allaus: grau primari d'avui del BPA (ICGC). No és una recomanació de seguretat.
+  var FD_T = {
+    ca: { loc: 'ca-ES', or: { N: 'nord', E: 'est', S: 'sud', O: 'oest' }, cara: 'Cara {0} per sobre de {1} m', cares: 'Cares {0} per sobre de {1} m', i: ' i ',
+      cap: 'Poca neu: cap orientació no arriba a la meitat del terreny nevat', dies: ['diumenge', 'dilluns', 'dimarts', 'dimecres', 'dijous', 'divendres', 'dissabte'],
+      finde: 'Cap de setmana: {0}.', avui: 'avui', nova: '{0} cm de neu nova a {1} m d\'ara a diumenge', sense: 'Sense neu nova prevista a {0} m d\'ara a diumenge',
+      iso: '0 °C al migdia fins a {0} m', estova: 'La isoterma de 0 °C passa per sobre de la neu: s\'estovarà durant el dia.',
+      allaus: 'Allaus avui: {0}', sgrau: 'Allaus avui: sense grau', g3: 'Perill d\'allaus {0} o més alt: llegeix el butlletí sencer abans de sortir.', nobpa: 'Allaus: butlletí no disponible',
+      graus: { 1: 'feble', 2: 'moderat', 3: 'marcat', 4: 'fort', 5: 'molt fort' }, perque: 'Per què?',
+      sat: 'Neu continuada a l\'última imatge Sentinel-2 ({0}, fa {1}): {2}.', satAvui: 'avui', dia1: '1 dia', diesN: '{0} dies', noarr: 'no hi arriba',
+      prev: 'Previsió d\'Open-Meteo per a un punt de muntanya de la zona.', bpa: 'El perill és el d\'avui: el butlletí canvia cada dia.', mira: 'Mira la previsió hora a hora ↓', error: 'No s\'ha pogut carregar la previsió.' },
+    es: { loc: 'es-ES', or: { N: 'norte', E: 'este', S: 'sur', O: 'oeste' }, cara: 'Cara {0} por encima de {1} m', cares: 'Caras {0} por encima de {1} m', i: ' y ',
+      cap: 'Poca nieve: ninguna orientación llega a la mitad del terreno nevado', dies: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'],
+      finde: 'Fin de semana: {0}.', avui: 'hoy', nova: '{0} cm de nieve nueva a {1} m de aquí al domingo', sense: 'Sin nieve nueva prevista a {0} m de aquí al domingo',
+      iso: '0 °C al mediodía hasta {0} m', estova: 'La isoterma de 0 °C pasa por encima de la nieve: se ablandará durante el día.',
+      allaus: 'Aludes hoy: {0}', sgrau: 'Aludes hoy: sin grado', g3: 'Peligro de aludes {0} o superior: lee el boletín completo antes de salir.', nobpa: 'Aludes: boletín no disponible',
+      graus: { 1: 'débil', 2: 'moderado', 3: 'notable', 4: 'fuerte', 5: 'muy fuerte' }, perque: '¿Por qué?',
+      sat: 'Nieve continua en la última imagen Sentinel-2 ({0}, hace {1}): {2}.', satAvui: 'hoy', dia1: '1 día', diesN: '{0} días', noarr: 'no llega',
+      prev: 'Previsión de Open-Meteo para un punto de montaña de la zona.', bpa: 'El peligro es el de hoy: el boletín cambia cada día.', mira: 'Ver la previsión hora a hora ↓', error: 'No se ha podido cargar la previsión.' },
+    en: { loc: 'en-GB', or: { N: 'north', E: 'east', S: 'south', O: 'west' }, cara: '{0}-facing slopes above {1} m', cares: '{0}-facing slopes above {1} m', i: ' and ',
+      cap: 'Little snow: no aspect reaches half of the ground snow-covered', dies: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      finde: 'Weekend: {0}.', avui: 'today', nova: '{0} cm of new snow at {1} m from now to Sunday', sense: 'No new snow forecast at {0} m from now to Sunday',
+      iso: '0 °C at midday up to {0} m', estova: 'The 0 °C level rises above the snow: it will soften during the day.',
+      allaus: 'Avalanches today: {0}', sgrau: 'Avalanches today: no grade', g3: 'Avalanche danger {0} or higher: read the full bulletin before going out.', nobpa: 'Avalanches: bulletin not available',
+      graus: { 1: 'low', 2: 'moderate', 3: 'considerable', 4: 'high', 5: 'very high' }, perque: 'Why?',
+      sat: 'Continuous snow in the latest Sentinel-2 image ({0}, {1} ago): {2}.', satAvui: 'today', dia1: '1 day', diesN: '{0} days', noarr: 'not reached',
+      prev: 'Open-Meteo forecast for one mountain point in the zone.', bpa: 'Danger is today\'s: the bulletin changes every day.', mira: 'See the hourly forecast ↓', error: 'The forecast could not be loaded.' }
+  };
+  var FD = FD_T[RN_LANG] || FD_T.ca;
+  var fdBpa = null;
+  function fdFw(t) { var a = arguments; return String(t).replace(/\{(\d)\}/g, function (m, i) { return a[Number(i) + 1]; }); }
+  function fdNum(x) { return Number(x).toLocaleString(FD.loc); }
+  function fdCap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function fdLlista(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + FD.i + a[a.length - 1]; }
+  function fdCarrega() {
+    if (!$('fd-llista')) { return; }
+    var avui = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
+    fdBpa = fdBpa || json(BPA_API + avui + ';1').catch(function () { return null; });
+    Promise.all([fdBpa, json('dades/actual.json').catch(function () { return null; })]).then(function (r) { pintaFinde(r[0], r[1], avui); });
+  }
+  // Dies del pròxim cap de setmana dins la previsió (si avui és dissabte o diumenge, el d'ara)
+  function fdDies(times) {
+    var dies = [];
+    times.forEach(function (t) { var d = t.slice(0, 10); if (dies.indexOf(d) < 0) { dies.push(d); } });
+    var fi = -1;
+    for (var k = 0; k < dies.length; k++) { if (new Date(dies[k] + 'T12:00:00').getDay() === 0) { fi = k; break; } }
+    if (fi < 0) { return []; }
+    return dies.slice(0, fi + 1).filter(function (d, k) { var w = new Date(d + 'T12:00:00').getDay(); return k === fi || (w === 6 && k === fi - 1); });
+  }
+  function pintaFinde(bpa, act, avui) {
+    var el = $('fd-llista');
+    if (!cp.dades || !cp.dades[0] || !act || !act.zones) { el.innerHTML = '<p class="carregant">' + FD.error + '</p>'; return; }
+    var perClau = {};
+    (bpa || []).forEach(function (z) { perClau[norm(z.nom_zona).slice(0, 8)] = z; });
+    var finde = fdDies(cp.dades[0].hourly.time);
+    $('fd-dies').textContent = fdFw(FD.finde, finde.map(function (d) {
+      var dt = new Date(d + 'T12:00:00');
+      return d === avui ? FD.avui + ' (' + FD.dies[dt.getDay()] + ' ' + dt.getDate() + ')' : FD.dies[dt.getDay()] + ' ' + dt.getDate();
+    }).join(FD.i));
+    var edat = Math.max(0, Math.round((new Date(avui + 'T12:00:00') - new Date(act.data + 'T12:00:00')) / 86400000));
+    var edatTxt = edat === 0 ? FD.satAvui : edat === 1 ? FD.dia1 : fdFw(FD.diesN, edat);
+    var dataSat = new Date(act.data + 'T12:00:00').toLocaleDateString(FD.loc, { day: 'numeric', month: 'short' });
+    el.innerHTML = CP_ZONES.map(function (zc, i) {
+      var nom = zc[0], z = act.zones[nom] || {}, o = z.orient || {}, h = cp.dades[i] && cp.dades[i].hourly;
+      // 1) Neu: orientacions amb neu continuada, la més baixa i les que hi queden a menys de 100 m
+      var amb = RN_ORIENT.filter(function (k) { return o[k] && o[k].cota; }).sort(function (a, b) { return o[a].cota - o[b].cota; });
+      var grup = amb.filter(function (k) { return o[k].cota <= o[amb[0]].cota + 100; });
+      var cota = grup.length ? Math.round(Math.max.apply(null, grup.map(function (k) { return o[k].cota; })) / 50) * 50 : null;
+      var frase = cota == null ? FD.cap : fdFw(grup.length > 1 ? FD.cares : FD.cara, fdLlista(grup.map(function (k) { return FD.or[k]; })), fdNum(cota));
+      if (RN_LANG === 'en' && cota != null) { frase = fdCap(frase); }
+      // 2) Previsió fins diumenge a la cota de la neu (o a l'altitud triada si no n'hi ha)
+      var alt = cota != null ? cota : cp.alt, neu = 0, isoMax = null;
+      if (h) {
+        var ultim = finde[finde.length - 1];
+        h.time.forEach(function (t, j) {
+          var d = t.slice(0, 10), hora = Number(t.slice(11, 13)), iso = h.freezing_level_height[j];
+          if (!ultim || d > ultim) { return; }
+          neu += cpNeu(h.precipitation[j] || 0, iso, alt);
+          if (finde.indexOf(d) >= 0 && hora >= 10 && hora <= 16 && iso != null) { isoMax = isoMax == null ? iso : Math.max(isoMax, iso); }
+        });
+      }
+      var prev = (neu >= 0.5 ? '❄️ ' + fdFw(FD.nova, fdNum(Math.round(neu)), fdNum(alt)) : fdFw(FD.sense, fdNum(alt))) +
+        (isoMax != null ? ' · ' + fdFw(FD.iso, fdNum(Math.round(isoMax / 50) * 50)) : '');
+      // 3) Allaus (grau d'avui)
+      var b = perClau[norm(nom).slice(0, 8)], g = b ? Number(b.grau_perill_primari) || 0 : 0;
+      var xip = !bpa ? '<span class="fd-bpa g0">' + FD.nobpa + '</span>' : g ? '<span class="fd-bpa" style="background:' + GRAUS[g][1] + (g === 5 ? ';color:#fff' : '') + '">' + fdFw(FD.allaus, g + ' ' + FD.graus[g]) + '</span>' : '<span class="fd-bpa g0">' + FD.sgrau + '</span>';
+      var notes = [];
+      if (cota != null && isoMax != null && isoMax > cota) { notes.push(FD.estova); }
+      if (g >= 3) { notes.push(fdFw(FD.g3, '3 (' + FD.graus[3] + ')')); }
+      var perque = fdFw(FD.sat, dataSat, edatTxt, RN_ORIENT.map(function (k) { return '<b>' + RN_T[RN_LANG in RN_T ? RN_LANG : 'ca'].lletra[k] + '</b> ' + (o[k] && o[k].cota ? fdNum(Math.round(o[k].cota / 50) * 50) + ' m' : FD.noarr); }).join(' · ')) + ' ' + FD.prev + ' ' + FD.bpa;
+      return '<article class="fd-zona' + (cota == null ? ' fd-poca' : '') + '"><div class="fd-cap"><h4>' + esc(nom) + '</h4>' + xip + '</div>' +
+        '<p class="fd-frase">' + esc(frase) + '</p><p class="fd-prev">' + esc(prev) + '</p>' +
+        notes.map(function (n) { return '<p class="fd-nota">' + esc(n) + '</p>'; }).join('') +
+        '<details class="fd-perque"><summary>' + FD.perque + '</summary><p>' + perque + '</p><p><a href="#cp-dies" data-fd-zona="' + i + '">' + FD.mira + '</a></p></details></article>';
+    }).join('');
+    Array.prototype.forEach.call(el.querySelectorAll('[data-fd-zona]'), function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); cp.zona = Number(a.getAttribute('data-fd-zona')); $('cp-zona').value = cp.zona; pintaCota(); $('cp-dies').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     });
   }
 

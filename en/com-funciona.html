@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=74b68e81"></script>
+  <script src="i18n/en.js?v=63f578b5"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How it works · Snow in Numbers</title>
@@ -33,7 +33,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Snow in Numbers">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="estil.css?v=50">
+  <link rel="stylesheet" href="estil.css?v=51">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/com-funciona.html">
@@ -195,10 +195,10 @@
       <tr><td class="ajusta">Resolution of the figure calculation</td><td class="ajusta">30 m</td><td class="ajusta">The map is drawn at 20 m</td><td>Convention</td></tr>
       <tr class="grup"><th colspan="4">Snow line</th></tr>
       <tr><td class="ajusta">Snow line</td><td class="ajusta">Altitude where the snow-covered % is 50 %</td><td class="ajusta">Krajčí et al. (2014). Logistic fit: 29 m mean difference with their method over 195 days</td><td>Published</td></tr>
-      <tr><td class="ajusta">Comparison with the stations</td><td class="ajusta">Station above the line = snow</td><td class="ajusta">1,918 pairs: 86 % correct; when it fails, the station is 175 m from the line (median)</td><td><span class="estat-ok">Own validation</span></td></tr>
+      <tr><td class="ajusta">Comparison with the stations</td><td class="ajusta">Station above the line = snow</td><td class="ajusta">1.912 parelles: 86,2 % d'encert; quan falla, l'estació és a 165 m de la cota (mediana)</td><td><span class="estat-ok">Own validation</span></td></tr>
       <tr><td class="ajusta">Bands used in the fit</td><td class="ajusta">≥ 5 ha observed, 100 m bands</td><td class="ajusta">Convention</td><td>Convention</td></tr>
-      <tr><td class="ajusta">Minimum quality to give the snow line</td><td class="ajusta">≥ 2 % snow-covered and R² ≥ 0.7</td><td class="ajusta">With R² &lt; 0.7 snow line errors are much larger: 882 m median against 175 m (62 pairs)</td><td><span class="estat-ok">Own validation</span></td></tr>
-      <tr><td class="ajusta">Elevation where snow starts (when there is no 50 % line)</td><td class="ajusta">First band with ≥ 20 % snow cover</td><td class="ajusta">396 pairs: 81.6 % correct at the stations</td><td><span class="estat-ok">Own validation</span></td></tr>
+      <tr><td class="ajusta">Minimum quality to give the snow line</td><td class="ajusta">≥ 2 % snow-covered and R² ≥ 0.7</td><td class="ajusta">Amb R² &lt; 0,7 els errors de cota són molt més grans: 929 m de mediana davant de 165 m (25 parelles)</td><td><span class="estat-ok">Own validation</span></td></tr>
+      <tr><td class="ajusta">Elevation where snow starts (when there is no 50 % line)</td><td class="ajusta">First band with ≥ 20 % snow cover</td><td class="ajusta">402 parelles: 81,3 % d'encert a les estacions</td><td><span class="estat-ok">Own validation</span></td></tr>
       <tr><td class="ajusta">Aspects</td><td class="ajusta">N, E, S, W of 90°; flat if slope &lt; 5°</td><td class="ajusta">Usual convention</td><td>Convention</td></tr>
       <tr class="grup"><th colspan="4">% of usual</th></tr>
       <tr><td class="ajusta">Reference</td><td class="ajusta">Mean of the other Sentinel-2 seasons (since 2017) on the same date</td><td class="ajusta">9 seasons: it is the recent usual, not a 30-year climate normal</td><td>Convention</td></tr>
@@ -216,7 +216,7 @@
       <tr><td class="ajusta">Melt date of a band</td><td class="ajusta">When it drops below 50 % snow cover in spring</td><td class="ajusta">At the XEMA stations snow lasts longer: 19 days median (67 cases). Cross-validation: mean error of 20 days; only 45 % of the dates fall within the band shown</td><td><a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a></td></tr>
       <tr><td class="ajusta">Season estimate</td><td class="ajusta">Shown if r ≥ 0.4</td><td class="ajusta">Chosen value</td><td><a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a></td></tr>
       <tr class="grup"><th colspan="4">Forecast snow line</th></tr>
-      <tr><td class="ajusta">Snow line</td><td class="ajusta">Forecast 0 °C isotherm − 300 m</td><td class="ajusta">White et al. (2002, 2010) measured 150 to 460 m in the USA. It is not confirmed in the Pyrenees: after snowfall, the Sentinel-2 snow line sits a median 85 m above the observed isotherm, with a spread of ±356 m (150 cases). The forecast (Open-Meteo) is off by 395 m on average and puts the line 186 m too low (median, 82 cases)</td><td><a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a></td></tr>
+      <tr><td class="ajusta">Snow line</td><td class="ajusta">Forecast 0 °C isotherm − 300 m</td><td class="ajusta">White et al. (2002, 2010) mesuren de 150 a 460 m als EUA. Al Pirineu no es confirma: després de nevar, la cota de Sentinel-2 queda de mediana 92 m per sobre de la isoterma observada, amb una dispersió de ±360 m (146 casos). La previsió (Open-Meteo) s'equivoca de mitjana 394 m i dona la cota 178 m massa baixa (mediana, 79 casos)</td><td><a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a></td></tr>
       <tr><td class="ajusta">New snow</td><td class="ajusta">1 mm of precipitation = 1 cm of snow</td><td class="ajusta">Usual 10:1 ratio; new snow density ranges from 10 to 257 kg/m³ (Judson and Doesken 2000)</td><td><a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a></td></tr>
       <tr class="grup"><th colspan="4">Phone alerts</th></tr>
       <tr><td class="ajusta">Snowfall alert</td><td class="ajusta">≥ 15 cm at 2,000 m in 72 h</td><td class="ajusta">Chosen value, using the new snow above</td><td><a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a></td></tr>
