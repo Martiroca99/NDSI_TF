@@ -29,7 +29,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Neu en xifres">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="estil.css?v=49">
+  <link rel="stylesheet" href="estil.css?v=50">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/com-funciona.html">
@@ -65,7 +65,7 @@
         <a href="#estat-validacio">Estat de validació</a>
         <a href="#limitacions">Limitacions</a>
         <a href="#us">Com s'utilitza</a>
-        <a href="#descarrega">Descarrega</a>
+        <a href="#descarrega">Dades obertes</a>
         <a href="#dades">Dades i crèdits</a>
       </div>
     </nav>
@@ -262,7 +262,10 @@
   </ol>
   <p>Els llindars de detecció (NDSI en zones obertes i en bosc, i probabilitat de píxel clar) es poden ajustar des del panell.</p>
 
-  <h2 id="descarrega">Descarrega les dades</h2>
+  <h2 id="descarrega">Descarrega i reutilitza les dades</h2>
+  <p>Totes les dades del web són obertes. Hi ha tres maneres de fer-les servir: baixar-les en CSV per obrir-les amb un full de càlcul, llegir directament els fitxers JSON que alimenten el web, o posar les xifres d'avui al teu web amb una targeta incrustada. Si les fas servir, <a href="sobre.html#citar">cita el web</a> i les fonts originals. Llicència <a href="sobre.html#llicencia">CC BY-NC 4.0</a>.</p>
+
+  <h3 id="descarrega-csv">En CSV, per al full de càlcul</h3>
   <p>Totes les sèries que es veuen al web es poden baixar en CSV (separador coma, decimals amb punt, UTF-8). Cada fitxer porta a dalt unes línies que comencen per <code>#</code> amb la font, la data d'actualització, la cita i el significat i les unitats de cada columna.</p>
   <ul class="llista-csv">
     <li><button type="button" class="boto-csv" data-csv="serie">Neu i cota per zona (Sentinel-2)</button> <span>Cada imatge des del 2017: % nevat, hectàrees de neu i cota de neu per zona i per orientació.</span></li>
@@ -273,9 +276,59 @@
     <li><button type="button" class="boto-csv" data-csv="swe">Aigua a la neu per conca</button> <span>Estimació setmanal d'alta resolució des del 2016 (Sentinel-2 + XEMA), amb ERA5-Land per comparar. Abans de la temporada 2021-22 hi ha massa poques estacions amb dades netes: aquelles temporades no surten al web i són menys fiables.</span></li>
     <li><a class="boto-csv" href="dades/validacio_parelles.csv" download>Parelles satèl·lit-estació</a> <span>Totes les comparacions de la <a href="validacio.html">validació</a> amb el gruix de neu de la XEMA.</span></li>
   </ul>
-  <p class="nota-grafic">Si fas servir aquestes dades, cita el web i les fonts originals de la llista de sota. Els valors de la temporada en curs són provisionals.</p>
-  <p id="widget"><b>Les xifres d'avui al teu web.</b> Diaris, estacions i refugis poden incrustar una targeta petita que s'actualitza sola. Copia aquest codi i canvia <code>zona</code> (tot, aran, ribagorcana, pallaresa, perafita, cadi, ter, prepirineu) i <code>idioma</code> (ca, es, en):</p>
-  <pre class="codi-widget" style="background:var(--targeta-a);border:1px solid var(--targeta-vora);border-radius:8px;padding:10px 12px;font-size:.8rem;white-space:pre-wrap;word-break:break-all"><code style="background:none;padding:0;border:0;font-size:inherit">&lt;iframe src="https://martiroca99.github.io/nivomarti/widget.html?zona=tot&amp;idioma=ca" width="100%" height="150" style="border:0;max-width:480px" loading="lazy" title="La neu en xifres"&gt;&lt;/iframe&gt;</code></pre>
+  <p class="nota-grafic">Els valors de la temporada en curs són provisionals. Els mapes setmanals de la temporada es poden baixar en PNG o ZIP sota el <a href="index.html#tl-bloc">timelapse de la portada</a>.</p>
+
+  <h3 id="dades-obertes">En JSON, per a programes</h3>
+  <p>Per a investigadors, periodistes i programadors. Les xifres del web surten d'aquests fitxers, que es generen sols cada dia o cada setmana. Tenen una adreça fixa i es poden llegir directament amb Python, R o JavaScript: <code>https://martiroca99.github.io/nivomarti/dades/avui.json</code>. Els noms dels camps són en català i els valors buits (<code>null</code>) volen dir «sense dada».</p>
+  <div class="taula-wrap"><table class="taula taula-estat taula-dades">
+    <thead><tr><th>Fitxer</th><th>Estat</th><th>Què hi ha</th><th>S'actualitza</th></tr></thead>
+    <tbody>
+      <tr><td class="ajusta"><a href="dades/avui.json"><code>avui.json</code></a></td><td><span class="estat-ok">Validada</span></td><td class="ajusta">Les xifres d'avui de cada zona (km² de neu, % nevat, cota de neu) i el % respecte a l'habitual. Són exactament les de la portada. Sentinel-2.</td><td class="ajusta">Cada dia, cap a les 7 h</td></tr>
+      <tr><td class="ajusta"><a href="dades/actual.json"><code>actual.json</code></a></td><td><span class="estat-ok">Validada</span></td><td class="ajusta">L'última imatge amb tot el detall: neu vista i estimada, part sense dades, cota per orientació i % nevat per franges de 100 m. Sentinel-2.</td><td class="ajusta">Cada dia, cap a les 7 h</td></tr>
+      <tr><td class="ajusta"><a href="dades/serie.json"><code>serie.json</code></a></td><td><span class="estat-ok">Validada</span></td><td class="ajusta">Totes les imatges Sentinel-2 vàlides des del 2017, amb els mateixos camps per zona que <code>actual.json</code> (sense les franges), i els paràmetres del mètode.</td><td class="ajusta">Cada dia, cap a les 7 h</td></tr>
+      <tr><td class="ajusta"><a href="dades/clima/resum.json"><code>clima/resum.json</code></a></td><td><span class="estat-ok">Validada</span></td><td class="ajusta">Indicadors de cada temporada des del 2000 i corba habitual de cada dia (2000–2025). MODIS; ERA5-Land només per comparar anys.</td><td class="ajusta">Cada dilluns</td></tr>
+      <tr><td class="ajusta"><code>clima/temporada_AAAA.json</code></td><td><span class="estat-ok">Validada</span></td><td class="ajusta">Una temporada dia a dia (AAAA = any d'inici: <a href="dades/clima/temporada_2025.json">2025</a> és la 2025-26). % nevat i albedo (MODIS), aigua a la neu, neu caiguda, fusió i temperatura (ERA5-Land) i isoterma de 0 °C (XEMA).</td><td class="ajusta">Cada dilluns (la temporada en curs)</td></tr>
+      <tr><td class="ajusta"><a href="dades/swe_alta.json"><code>swe_alta.json</code></a><br><code>swe_alta/temporada_AAAA.json</code></td><td><a class="beta" href="com-funciona.html#estat-validacio" title="Estimació encara no validada. Mira l'estat de validació de cada dada.">BETA</a></td><td class="ajusta">Aigua a la neu per conca i per franja, setmana a setmana (Sentinel-2 + gruix de la XEMA), amb ERA5-Land al costat i la validació creuada del model.</td><td class="ajusta">Cada dilluns</td></tr>
+      <tr><td class="ajusta"><a href="dades/fusio.json"><code>fusio.json</code></a></td><td><a class="beta" href="com-funciona.html#estat-validacio" title="Estimació encara no validada. Mira l'estat de validació de cada dada.">BETA</a></td><td class="ajusta">Data típica en què es fon la neu, i el seu marge, per zona, orientació i franja de 100 m (Sentinel-2, des del 2017).</td><td class="ajusta">Cada dia</td></tr>
+      <tr><td class="ajusta"><a href="dades/validacio.json"><code>validacio.json</code></a></td><td>Validació</td><td class="ajusta">Les mètriques de la <a href="validacio.html">validació</a> de Sentinel-2 i MODIS amb les estacions XEMA (encert, kappa, detecció, falses alarmes), per altitud, mes i temporada.</td><td class="ajusta">Cada mes (el dia 1)</td></tr>
+      <tr><td class="ajusta"><a href="dades/zones.geojson"><code>zones.geojson</code></a></td><td>Dades pròpies</td><td class="ajusta">Els límits de les set zones nivoclimàtiques, en GeoJSON.</td><td class="ajusta">No canvia</td></tr>
+    </tbody></table></div>
+<details class="parametres" id="camps"><summary>Què vol dir cada camp</summary>
+  <dl class="camps-json">
+    <dt><code>data</code>, <code>actualitzat</code></dt><dd>Dia de la imatge (AAAA-MM-DD) i hora en què es va generar el fitxer (UTC).</dd>
+    <dt><code>zones</code></dt><dd>Una entrada per zona, amb el nom tal com surt al web, més <code>Tota l'àrea</code> (les set zones juntes). Totes les xifres compten només el terreny per sobre dels 1.000 m.</dd>
+    <dt><code>km2</code></dt><dd>Superfície nevada, en km² (<code>avui.json</code>).</dd>
+    <dt><code>neu_obs_ha</code>, <code>neu_est_ha</code></dt><dd>Neu vista sense núvols i neu estimada a tota la zona, en hectàrees. A l'estimada, la part tapada de cada franja de 100 m es compta amb el mateix % que la part vista. Si no hi ha núvols, són iguals.</dd>
+    <dt><code>pct_nevat</code></dt><dd>% de la zona cobert de neu.</dd>
+    <dt><code>pct_sense_dades</code>, <code>visible</code></dt><dd>% de la zona que no es veu (núvols o fora de la imatge) i % de tota l'àrea visible aquell dia.</dd>
+    <dt><code>cota</code>, <code>cota_text</code>, <code>r2</code></dt><dd>Cota de neu en metres: l'altitud on la meitat del terreny és nevat. Val <code>null</code> quan no es pot donar, i <code>cota_text</code> diu per què. <code>r2</code> és la qualitat de l'ajust (0–1): el web només mostra la cota amb un 2 % nevat o més i <code>r2</code> ≥ 0,7.</dd>
+    <dt><code>orient</code></dt><dd>La cota de neu de les cares nord (<code>N</code>), est (<code>E</code>), sud (<code>S</code>) i oest (<code>O</code>).</dd>
+    <dt><code>perfil</code></dt><dd><code>franges</code> són les franges de 100 m; <code>total</code>, <code>N</code>, <code>E</code>, <code>S</code> i <code>O</code> donen el % nevat de cada franja.</dd>
+    <dt><code>habitual</code></dt><dd>Superfície nevada de tota l'àrea com a % de la mitjana de les altres temporades Sentinel-2 (des del 2017) el mateix dia.</dd>
+    <dt><code>m</code>, <code>versio</code></dt><dd>Versió del càlcul. Quan canvia, es recalcula tota la sèrie.</dd>
+    <dt><code>swe_mm</code>, <code>hm3</code>, <code>gruix_cm</code></dt><dd>Aigua a la neu en mm (litres per m²), el volum d'aigua en hm³ i el gruix mitjà estimat allà on hi ha neu, en cm. <code>era5_mm</code> i <code>era5_hm3</code> són el mateix segons ERA5-Land, per comparar. <code>vist</code> és la fracció de la conca vista (0–1), i <code>ref_cm</code> el gruix mitjà a les estacions XEMA de referència.</dd>
+    <dt>ERA5-Land i XEMA</dt><dd>A <code>clima/temporada_AAAA.json</code>: <code>swe</code>, <code>neu</code> (neu caiguda) i <code>fusio</code> en mm d'aigua, <code>t</code> en °C, <code>isoterma</code> en metres.</dd>
+  </dl>
+  <p class="peu">Exemple amb Python:</p>
+  <pre class="codi-widget"><code>import json, urllib.request
+import pandas as pd
+url = 'https://martiroca99.github.io/nivomarti/dades/avui.json'
+d = json.load(urllib.request.urlopen(url))
+taula = pd.DataFrame(d['zones']).T   # km2, pct_nevat, cota</code></pre>
+</details>
+
+  <h3 id="widget">Les xifres d'avui al teu web</h3>
+  <p>Diaris, estacions, refugis i ajuntaments poden posar una targeta petita amb la neu d'avui, que s'actualitza sola. Tria la zona i l'idioma, copia el codi i enganxa'l a la teva pàgina.</p>
+  <div class="giny-tria">
+    <label>Zona <select id="giny-zona">
+      <option value="tot">Tot el Pirineu</option><option value="aran">Aran - Franja Nord de la Pallaresa</option><option value="ribagorcana">Ribagorçana - Vall Fosca</option><option value="pallaresa">Pallaresa</option><option value="perafita">Perafita - Puigpedrós</option><option value="cadi">Vessant Nord del Cadí - Moixeró</option><option value="ter">Ter - Freser</option><option value="prepirineu">Prepirineu</option>
+    </select></label>
+    <label>Idioma <select id="giny-idioma"><option value="ca">Català</option><option value="es">Castellano</option><option value="en">English</option></select></label>
+    <button type="button" class="boto-play" id="giny-copia" hidden>Copia el codi</button>
+  </div>
+  <pre class="codi-widget"><code id="giny-codi">&lt;iframe src="https://martiroca99.github.io/nivomarti/widget.html?zona=tot&amp;idioma=ca" width="100%" height="150" style="border:0;max-width:480px" loading="lazy" title="La neu en xifres"&gt;&lt;/iframe&gt;</code></pre>
+  <p class="peu">Així es veurà:</p>
+  <iframe id="giny-mostra" src="widget.html?zona=tot&amp;idioma=ca" width="100%" height="150" style="border:0;max-width:480px;display:block" loading="lazy" title="La neu en xifres"></iframe>
 
   <h2 id="glossari">Glossari</h2>
   <p>Els termes tècnics que surten al web, explicats en poques paraules. Cada terme té el seu enllaç, per exemple <code>com-funciona.html#glossari-ndsi</code>.</p>
@@ -390,6 +443,6 @@
   s.value = String(a);
 })();
 </script>
-<script src="descarrega.js?v=3"></script>
+<script src="descarrega.js?v=4"></script>
 </body>
 </html>

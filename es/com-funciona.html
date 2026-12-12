@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/es.js?v=fa968dd4"></script>
+  <script src="i18n/es.js?v=9a4e06c4"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cómo funciona · La nieve en cifras</title>
@@ -33,7 +33,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Nieve en cifras">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="estil.css?v=49">
+  <link rel="stylesheet" href="estil.css?v=50">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/com-funciona.html">
@@ -69,7 +69,7 @@
         <a href="es/com-funciona.html#estat-validacio">Estado de validación</a>
         <a href="es/com-funciona.html#limitacions">Limitaciones</a>
         <a href="es/com-funciona.html#us">Cómo se usa</a>
-        <a href="es/com-funciona.html#descarrega">Descarga</a>
+        <a href="es/com-funciona.html#descarrega">Datos abiertos</a>
         <a href="es/com-funciona.html#dades">Datos y créditos</a>
       </div>
     </nav>
@@ -266,7 +266,10 @@
   </ol>
   <p>Los umbrales de detección (NDSI en zonas abiertas y en bosque, y probabilidad de píxel despejado) se pueden ajustar desde el panel.</p>
 
-  <h2 id="descarrega">Descarga los datos</h2>
+  <h2 id="descarrega">Descarga y reutiliza los datos</h2>
+  <p>Todos los datos de la web son abiertos. Hay tres maneras de usarlos: descargarlos en CSV para abrirlos con una hoja de cálculo, leer directamente los ficheros JSON que alimentan la web, o poner las cifras de hoy en tu web con una tarjeta incrustada. Si los usas, <a href="es/sobre.html#citar">cita la web</a> y las fuentes originales. Licencia <a href="es/sobre.html#llicencia">CC BY-NC 4.0</a>.</p>
+
+  <h3 id="descarrega-csv">En CSV, para la hoja de cálculo</h3>
   <p>Todas las series que se ven en la web se pueden descargar en CSV (separador coma, decimales con punto, UTF-8). Cada archivo lleva arriba unas líneas que empiezan por <code>#</code> con la fuente, la fecha de actualización, la cita y el significado y las unidades de cada columna.</p>
   <ul class="llista-csv">
     <li><button type="button" class="boto-csv" data-csv="serie">Nieve y cota por zona (Sentinel-2)</button> <span>Cada imagen desde 2017: % nevado, hectáreas de nieve y cota de nieve por zona y por orientación.</span></li>
@@ -277,9 +280,59 @@
     <li><button type="button" class="boto-csv" data-csv="swe">Agua en la nieve por cuenca</button> <span>Estimación semanal de alta resolución desde 2016 (Sentinel-2 + XEMA), con ERA5-Land para comparar. Antes de la temporada 2021-22 hay demasiado pocas estaciones con datos limpios: esas temporadas no salen en la web y son menos fiables.</span></li>
     <li><a class="boto-csv" href="dades/validacio_parelles.csv" download>Parejas satélite-estación</a> <span>Todas las comparaciones de la <a href="es/validacio.html">validación</a> con el espesor de nieve de la XEMA.</span></li>
   </ul>
-  <p class="nota-grafic">Si usas estos datos, cita la web y las fuentes originales de la lista de abajo. Los valores de la temporada en curso son provisionales.</p>
-  <p id="widget"><b>Las cifras de hoy en tu web.</b> Diarios, estaciones y refugios pueden insertar una tarjeta pequeña que se actualiza sola. Copia este código y cambia <code>zona</code> (tot, aran, ribagorcana, pallaresa, perafita, cadi, ter, prepirineu) e <code>idioma</code> (ca, es, en):</p>
-  <pre class="codi-widget" style="background:var(--targeta-a);border:1px solid var(--targeta-vora);border-radius:8px;padding:10px 12px;font-size:.8rem;white-space:pre-wrap;word-break:break-all"><code style="background:none;padding:0;border:0;font-size:inherit">&lt;iframe src="https://martiroca99.github.io/nivomarti/widget.html?zona=tot&amp;idioma=es" width="100%" height="150" style="border:0;max-width:480px" loading="lazy" title="La nieve en cifras"&gt;&lt;/iframe&gt;</code></pre>
+  <p class="nota-grafic">Los valores de la temporada en curso son provisionales. Los mapas semanales de la temporada se pueden descargar en PNG o ZIP bajo el <a href="es/#tl-bloc">timelapse de la portada</a>.</p>
+
+  <h3 id="dades-obertes">En JSON, para programas</h3>
+  <p>Para investigadores, periodistas y programadores. Las cifras de la web salen de estos ficheros, que se generan solos cada día o cada semana. Tienen una dirección fija y se pueden leer directamente con Python, R o JavaScript: <code>https://martiroca99.github.io/nivomarti/dades/avui.json</code>. Los nombres de los campos están en catalán y los valores vacíos (<code>null</code>) significan «sin dato».</p>
+  <div class="taula-wrap"><table class="taula taula-estat taula-dades">
+    <thead><tr><th>Fichero</th><th>Estado</th><th>Qué contiene</th><th>Se actualiza</th></tr></thead>
+    <tbody>
+      <tr><td class="ajusta"><a href="dades/avui.json"><code>avui.json</code></a></td><td><span class="estat-ok">Validado</span></td><td class="ajusta">Las cifras de hoy de cada zona (km² de nieve, % nevado, cota de nieve) y el % respecto a lo habitual. Son exactamente las de la portada. Sentinel-2.</td><td class="ajusta">Cada día, hacia las 7 h</td></tr>
+      <tr><td class="ajusta"><a href="dades/actual.json"><code>actual.json</code></a></td><td><span class="estat-ok">Validado</span></td><td class="ajusta">La última imagen con todo el detalle: nieve vista y estimada, parte sin datos, cota por orientación y % nevado por franjas de 100 m. Sentinel-2.</td><td class="ajusta">Cada día, hacia las 7 h</td></tr>
+      <tr><td class="ajusta"><a href="dades/serie.json"><code>serie.json</code></a></td><td><span class="estat-ok">Validado</span></td><td class="ajusta">Todas las imágenes Sentinel-2 válidas desde 2017, con los mismos campos por zona que <code>actual.json</code> (sin las franjas), y los parámetros del método.</td><td class="ajusta">Cada día, hacia las 7 h</td></tr>
+      <tr><td class="ajusta"><a href="dades/clima/resum.json"><code>clima/resum.json</code></a></td><td><span class="estat-ok">Validado</span></td><td class="ajusta">Indicadores de cada temporada desde 2000 y curva habitual de cada día (2000–2025). MODIS; ERA5-Land solo para comparar años.</td><td class="ajusta">Cada lunes</td></tr>
+      <tr><td class="ajusta"><code>clima/temporada_AAAA.json</code></td><td><span class="estat-ok">Validado</span></td><td class="ajusta">Una temporada día a día (AAAA = año de inicio: <a href="dades/clima/temporada_2025.json">2025</a> es la 2025-26). % nevado y albedo (MODIS), agua en la nieve, nieve caída, fusión y temperatura (ERA5-Land) e isoterma de 0 °C (XEMA).</td><td class="ajusta">Cada lunes (la temporada en curso)</td></tr>
+      <tr><td class="ajusta"><a href="dades/swe_alta.json"><code>swe_alta.json</code></a><br><code>swe_alta/temporada_AAAA.json</code></td><td><a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></td><td class="ajusta">Agua en la nieve por cuenca y por franja, semana a semana (Sentinel-2 + espesor de la XEMA), con ERA5-Land al lado y la validación cruzada del modelo.</td><td class="ajusta">Cada lunes</td></tr>
+      <tr><td class="ajusta"><a href="dades/fusio.json"><code>fusio.json</code></a></td><td><a class="beta" href="es/com-funciona.html#estat-validacio" title="Estimación aún no validada. Mira el estado de validación de cada dato.">BETA</a></td><td class="ajusta">Fecha típica en que se funde la nieve, y su margen, por zona, orientación y franja de 100 m (Sentinel-2, desde 2017).</td><td class="ajusta">Cada día</td></tr>
+      <tr><td class="ajusta"><a href="dades/validacio.json"><code>validacio.json</code></a></td><td>Validación</td><td class="ajusta">Las métricas de la <a href="es/validacio.html">validación</a> de Sentinel-2 y MODIS con las estaciones XEMA (acierto, kappa, detección, falsas alarmas), por altitud, mes y temporada.</td><td class="ajusta">Cada mes (el día 1)</td></tr>
+      <tr><td class="ajusta"><a href="dades/zones.geojson"><code>zones.geojson</code></a></td><td>Datos propios</td><td class="ajusta">Los límites de las siete zonas nivoclimáticas, en GeoJSON.</td><td class="ajusta">No cambia</td></tr>
+    </tbody></table></div>
+<details class="parametres" id="camps"><summary>Qué significa cada campo</summary>
+  <dl class="camps-json">
+    <dt><code>data</code>, <code>actualitzat</code></dt><dd>Día de la imagen (AAAA-MM-DD) y hora en que se generó el fichero (UTC).</dd>
+    <dt><code>zones</code></dt><dd>Una entrada por zona, con el nombre tal como sale en la web, más <code>Tota l'àrea</code> (las siete zonas juntas). Todas las cifras cuentan solo el terreno por encima de los 1.000 m.</dd>
+    <dt><code>km2</code></dt><dd>Superficie nevada, en km² (<code>avui.json</code>).</dd>
+    <dt><code>neu_obs_ha</code>, <code>neu_est_ha</code></dt><dd>Nieve vista sin nubes y nieve estimada en toda la zona, en hectáreas. En la estimada, la parte tapada de cada franja de 100 m se cuenta con el mismo % que la parte vista. Si no hay nubes, son iguales.</dd>
+    <dt><code>pct_nevat</code></dt><dd>% de la zona cubierto de nieve.</dd>
+    <dt><code>pct_sense_dades</code>, <code>visible</code></dt><dd>% de la zona que no se ve (nubes o fuera de la imagen) y % de toda el área visible ese día.</dd>
+    <dt><code>cota</code>, <code>cota_text</code>, <code>r2</code></dt><dd>Cota de nieve en metros: la altitud donde la mitad del terreno está nevado. Vale <code>null</code> cuando no se puede dar, y <code>cota_text</code> dice por qué. <code>r2</code> es la calidad del ajuste (0–1): la web solo muestra la cota con un 2 % nevado o más y <code>r2</code> ≥ 0,7.</dd>
+    <dt><code>orient</code></dt><dd>La cota de nieve de las caras norte (<code>N</code>), este (<code>E</code>), sur (<code>S</code>) y oeste (<code>O</code>).</dd>
+    <dt><code>perfil</code></dt><dd><code>franges</code> son las franjas de 100 m; <code>total</code>, <code>N</code>, <code>E</code>, <code>S</code> y <code>O</code> dan el % nevado de cada franja.</dd>
+    <dt><code>habitual</code></dt><dd>Superficie nevada de toda el área como % de la media de las otras temporadas Sentinel-2 (desde 2017) el mismo día.</dd>
+    <dt><code>m</code>, <code>versio</code></dt><dd>Versión del cálculo. Cuando cambia, se recalcula toda la serie.</dd>
+    <dt><code>swe_mm</code>, <code>hm3</code>, <code>gruix_cm</code></dt><dd>Agua en la nieve en mm (litros por m²), el volumen de agua en hm³ y el espesor medio estimado donde hay nieve, en cm. <code>era5_mm</code> y <code>era5_hm3</code> son lo mismo según ERA5-Land, para comparar. <code>vist</code> es la fracción de la cuenca vista (0–1), y <code>ref_cm</code> el espesor medio en las estaciones XEMA de referencia.</dd>
+    <dt>ERA5-Land y XEMA</dt><dd>En <code>clima/temporada_AAAA.json</code>: <code>swe</code>, <code>neu</code> (nieve caída) y <code>fusio</code> en mm de agua, <code>t</code> en °C, <code>isoterma</code> en metros.</dd>
+  </dl>
+  <p class="peu">Ejemplo con Python:</p>
+  <pre class="codi-widget"><code>import json, urllib.request
+import pandas as pd
+url = 'https://martiroca99.github.io/nivomarti/dades/avui.json'
+d = json.load(urllib.request.urlopen(url))
+taula = pd.DataFrame(d['zones']).T   # km2, pct_nevat, cota</code></pre>
+</details>
+
+  <h3 id="widget">Las cifras de hoy en tu web</h3>
+  <p>Diarios, estaciones, refugios y ayuntamientos pueden poner una tarjeta pequeña con la nieve de hoy, que se actualiza sola. Elige la zona y el idioma, copia el código y pégalo en tu página.</p>
+  <div class="giny-tria">
+    <label>Zona <select id="giny-zona">
+      <option value="tot">Todo el Pirineo</option><option value="aran">Aran - Franja Nord de la Pallaresa</option><option value="ribagorcana">Ribagorçana - Vall Fosca</option><option value="pallaresa">Pallaresa</option><option value="perafita">Perafita - Puigpedrós</option><option value="cadi">Vessant Nord del Cadí - Moixeró</option><option value="ter">Ter - Freser</option><option value="prepirineu">Prepirineo</option>
+    </select></label>
+    <label>Idioma <select id="giny-idioma"><option value="ca">Català</option><option value="es">Castellano</option><option value="en">English</option></select></label>
+    <button type="button" class="boto-play" id="giny-copia" hidden>Copia el código</button>
+  </div>
+  <pre class="codi-widget"><code id="giny-codi">&lt;iframe src="https://martiroca99.github.io/nivomarti/widget.html?zona=tot&amp;idioma=es" width="100%" height="150" style="border:0;max-width:480px" loading="lazy" title="La nieve en cifras"&gt;&lt;/iframe&gt;</code></pre>
+  <p class="peu">Así se verá:</p>
+  <iframe id="giny-mostra" src="widget.html?zona=tot&amp;idioma=ca" width="100%" height="150" style="border:0;max-width:480px;display:block" loading="lazy" title="La nieve en cifras"></iframe>
 
   <h2 id="glossari">Glosario</h2>
   <p>Los términos técnicos que aparecen en la web, explicados en pocas palabras. Cada término tiene su enlace, por ejemplo <code>com-funciona.html#glossari-ndsi</code>.</p>
@@ -393,6 +446,6 @@
   s.value = String(a);
 })();
 </script>
-<script src="descarrega.js?v=3"></script>
+<script src="descarrega.js?v=4"></script>
 </body>
 </html>
