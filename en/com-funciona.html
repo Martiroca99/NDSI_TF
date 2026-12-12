@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=a05110d0"></script>
+  <script src="i18n/en.js?v=bb18e266"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How it works · Snow in Numbers</title>
@@ -33,7 +33,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Snow in Numbers">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="estil.css?v=48">
+  <link rel="stylesheet" href="estil.css?v=52">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/com-funciona.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/com-funciona.html">
@@ -69,7 +69,7 @@
         <a href="en/com-funciona.html#estat-validacio">Validation status</a>
         <a href="en/com-funciona.html#limitacions">Limitations</a>
         <a href="en/com-funciona.html#us">How to use it</a>
-        <a href="en/com-funciona.html#descarrega">Download</a>
+        <a href="en/com-funciona.html#descarrega">Open data</a>
         <a href="en/com-funciona.html#dades">Data and credits</a>
       </div>
     </nav>
@@ -230,6 +230,18 @@
 </details>
 <!-- parametres:fi -->
 
+  <h3 id="confianca">Confidence of today's figures</h3>
+  <p>Next to today's figures there is a confidence label: <span class="confianca alta">High confidence</span> <span class="confianca mitjana">Medium confidence</span> <span class="confianca baixa">Low confidence</span>. It does not say whether the method is good (the table above does that), but whether the image the figure comes from still describes today. It looks at two things: how many days old the image is and how much of the zone was visible without clouds.</p>
+  <div class="taula-wrap"><table class="taula taula-estat">
+    <thead><tr><th>Confidence</th><th>Rule</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td><span class="confianca alta">High</span></td><td class="ajusta">Image 5 days old or less and at least half of the zone visible</td><td class="ajusta">Sentinel-2 passes every 5 days. Between two clear images 5 days or less apart, a zone's % snow-covered changes by a median of 5 points (562 pairs)</td></tr>
+      <tr><td><span class="confianca mitjana">Mean</span></td><td class="ajusta">Image 6 to 10 days old</td><td class="ajusta">Between 6 and 10 days, the change almost doubles: a median of 9 points and 23 at the 80th percentile (580 pairs)</td></tr>
+      <tr><td><span class="confianca baixa">Low</span></td><td class="ajusta">Image more than 10 days old, or less than half of the zone visible</td><td class="ajusta">Beyond two passes without a valid image, the change exceeds 10 points. And when less than half of the zone is visible, the under-cloud estimate is three times as wrong: a median of 9 points, against 3 to 4 points when more than half is visible</td></tr>
+    </tbody></table></div>
+  <p class="peu">Our own validation with the site's Sentinel-2 series (seasons 2017–2026, no Earth Engine): <code>qualitat/proves/confianca.py</code>. The under-cloud error is measured by comparing the % snow-covered of each cloudy day with the interpolation between the nearby clear days (6 days or less). Days are counted in Catalan time, from the image date to today.</p>
+
+
   <h2 id="limitacions">Limitations</h2>
   <p>How accurate is the snow detection compared with the snow depth measured at weather stations? We explain it on the <a href="en/validacio.html">validation</a> page.</p>
   <ul>
@@ -254,7 +266,10 @@
   </ol>
   <p>The detection thresholds (NDSI in open areas and in forest, and clear-pixel probability) can be adjusted from the panel.</p>
 
-  <h2 id="descarrega">Download the data</h2>
+  <h2 id="descarrega">Download and reuse the data</h2>
+  <p>All the data on this site is open. There are three ways to use it: download it as CSV to open in a spreadsheet, read the JSON files that feed the site directly, or put today's figures on your own website with an embedded card. If you use it, <a href="en/sobre.html#citar">cite the site</a> and the original sources. Licence <a href="en/sobre.html#llicencia">CC BY-NC 4.0</a>.</p>
+
+  <h3 id="descarrega-csv">As CSV, for spreadsheets</h3>
   <p>Every series shown on the site can be downloaded as CSV (comma separator, dot decimals, UTF-8). Each file starts with a few lines beginning with <code>#</code> giving the source, update date, citation, and the meaning and units of each column.</p>
   <ul class="llista-csv">
     <li><button type="button" class="boto-csv" data-csv="serie">Snow and snow line by zone (Sentinel-2)</button> <span>Every image since 2017: % snow-covered, hectares of snow and snow line by zone and aspect.</span></li>
@@ -265,9 +280,59 @@
     <li><button type="button" class="boto-csv" data-csv="swe">Snow water by basin</button> <span>Weekly high-resolution estimate since 2016 (Sentinel-2 + XEMA), with ERA5-Land for comparison. Before the 2021-22 season too few stations have clean data: those seasons are not shown on the site and are less reliable.</span></li>
     <li><a class="boto-csv" href="dades/validacio_parelles.csv" download>Satellite-station pairs</a> <span>All the <a href="en/validacio.html">validation</a> comparisons against XEMA snow depth.</span></li>
   </ul>
-  <p class="nota-grafic">If you use these data, please cite the site and the original sources listed below. Values for the current season are provisional.</p>
-  <p id="widget"><b>Today's figures on your website.</b> Newspapers, ski resorts and mountain huts can embed a small card that updates itself. Copy this code and change <code>zona</code> (tot, aran, ribagorcana, pallaresa, perafita, cadi, ter, prepirineu) and <code>idioma</code> (ca, es, en):</p>
-  <pre class="codi-widget" style="background:var(--targeta-a);border:1px solid var(--targeta-vora);border-radius:8px;padding:10px 12px;font-size:.8rem;white-space:pre-wrap;word-break:break-all"><code style="background:none;padding:0;border:0;font-size:inherit">&lt;iframe src="https://martiroca99.github.io/nivomarti/widget.html?zona=tot&amp;idioma=en" width="100%" height="150" style="border:0;max-width:480px" loading="lazy" title="Snow in Numbers"&gt;&lt;/iframe&gt;</code></pre>
+  <p class="nota-grafic">Values for the current season are provisional. The season's weekly maps can be downloaded as PNG or ZIP below the <a href="en/#tl-bloc">timelapse on the home page</a>.</p>
+
+  <h3 id="dades-obertes">As JSON, for programs</h3>
+  <p>For researchers, journalists and developers. The figures on the site come from these files, which are generated automatically every day or every week. They have a fixed address and can be read directly with Python, R or JavaScript: <code>https://martiroca99.github.io/nivomarti/dades/avui.json</code>. Field names are in Catalan, and empty values (<code>null</code>) mean “no data”.</p>
+  <div class="taula-wrap"><table class="taula taula-estat taula-dades">
+    <thead><tr><th>File</th><th>Status</th><th>Contents</th><th>Updated</th></tr></thead>
+    <tbody>
+      <tr><td class="ajusta"><a href="dades/avui.json"><code>avui.json</code></a></td><td><span class="estat-ok">Validated</span></td><td class="ajusta">Today's figures for each zone (km² of snow, % snow-covered, snow line) and the % of usual. Exactly the same as on the home page. Sentinel-2.</td><td class="ajusta">Daily, around 7 am (CET)</td></tr>
+      <tr><td class="ajusta"><a href="dades/actual.json"><code>actual.json</code></a></td><td><span class="estat-ok">Validated</span></td><td class="ajusta">The latest image in full detail: observed and estimated snow, share without data, snow line by aspect and % snow-covered by 100 m band. Sentinel-2.</td><td class="ajusta">Daily, around 7 am (CET)</td></tr>
+      <tr><td class="ajusta"><a href="dades/serie.json"><code>serie.json</code></a></td><td><span class="estat-ok">Validated</span></td><td class="ajusta">Every valid Sentinel-2 image since 2017, with the same per-zone fields as <code>actual.json</code> (without the bands), plus the method parameters.</td><td class="ajusta">Daily, around 7 am (CET)</td></tr>
+      <tr><td class="ajusta"><a href="dades/clima/resum.json"><code>clima/resum.json</code></a></td><td><span class="estat-ok">Validated</span></td><td class="ajusta">Indicators for every season since 2000 and the usual curve for each day (2000–2025). MODIS; ERA5-Land only to compare years.</td><td class="ajusta">Every Monday</td></tr>
+      <tr><td class="ajusta"><code>clima/temporada_AAAA.json</code></td><td><span class="estat-ok">Validated</span></td><td class="ajusta">One season day by day (AAAA = start year: <a href="dades/clima/temporada_2025.json">2025</a> is 2025-26). % snow-covered and albedo (MODIS), snow water, snowfall, melt and temperature (ERA5-Land) and 0 °C isotherm (XEMA).</td><td class="ajusta">Every Monday (current season)</td></tr>
+      <tr><td class="ajusta"><a href="dades/swe_alta.json"><code>swe_alta.json</code></a><br><code>swe_alta/temporada_AAAA.json</code></td><td><a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a></td><td class="ajusta">Snow water by basin and by band, week by week (Sentinel-2 + XEMA snow depth), with ERA5-Land alongside and the model's cross-validation.</td><td class="ajusta">Every Monday</td></tr>
+      <tr><td class="ajusta"><a href="dades/fusio.json"><code>fusio.json</code></a></td><td><a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a></td><td class="ajusta">Typical date when the snow melts, and its range, by zone, aspect and 100 m band (Sentinel-2, since 2017).</td><td class="ajusta">Daily</td></tr>
+      <tr><td class="ajusta"><a href="dades/validacio.json"><code>validacio.json</code></a></td><td>Validation</td><td class="ajusta">The metrics of the <a href="en/validacio.html">validation</a> of Sentinel-2 and MODIS against XEMA stations (accuracy, kappa, detection, false alarms), by altitude, month and season.</td><td class="ajusta">Monthly (on the 1st)</td></tr>
+      <tr><td class="ajusta"><a href="dades/zones.geojson"><code>zones.geojson</code></a></td><td>Own data</td><td class="ajusta">The boundaries of the seven snow-climate zones, as GeoJSON.</td><td class="ajusta">Does not change</td></tr>
+    </tbody></table></div>
+<details class="parametres" id="camps"><summary>What each field means</summary>
+  <dl class="camps-json">
+    <dt><code>data</code>, <code>actualitzat</code></dt><dd>Image date (YYYY-MM-DD) and time the file was generated (UTC).</dd>
+    <dt><code>zones</code></dt><dd>One entry per zone, named as on the site, plus <code>Tota l'àrea</code> (all seven zones together). All figures count only terrain above 1,000 m.</dd>
+    <dt><code>km2</code></dt><dd>Snow-covered area, in km² (<code>avui.json</code>).</dd>
+    <dt><code>neu_obs_ha</code>, <code>neu_est_ha</code></dt><dd>Snow seen without clouds and snow estimated over the whole zone, in hectares. For the estimate, the hidden part of each 100 m band is given the same % as the visible part. With no clouds, both are equal.</dd>
+    <dt><code>pct_nevat</code></dt><dd>% of the zone covered by snow.</dd>
+    <dt><code>pct_sense_dades</code>, <code>visible</code></dt><dd>% of the zone that cannot be seen (clouds or outside the image) and % of the whole area visible that day.</dd>
+    <dt><code>cota</code>, <code>cota_text</code>, <code>r2</code></dt><dd>Snow line in metres: the altitude where half the terrain is snow-covered. It is <code>null</code> when it cannot be given, and <code>cota_text</code> says why. <code>r2</code> is the quality of the fit (0–1): the site only shows the snow line with 2 % or more snow cover and <code>r2</code> ≥ 0.7.</dd>
+    <dt><code>orient</code></dt><dd>The snow line on north (<code>N</code>), east (<code>E</code>), south (<code>S</code>) and west (<code>O</code>) facing slopes.</dd>
+    <dt><code>perfil</code></dt><dd><code>franges</code> are the 100 m bands; <code>total</code>, <code>N</code>, <code>E</code>, <code>S</code> and <code>O</code> give the % snow-covered in each band.</dd>
+    <dt><code>normal</code></dt><dd>Snow-covered area of the whole region as a % of the average of the other Sentinel-2 seasons (since 2017) on the same day.</dd>
+    <dt><code>m</code>, <code>versio</code></dt><dd>Version of the calculation. When it changes, the whole series is recomputed.</dd>
+    <dt><code>swe_mm</code>, <code>hm3</code>, <code>gruix_cm</code></dt><dd>Snow water in mm (litres per m²), water volume in hm³ and the estimated mean depth where there is snow, in cm. <code>era5_mm</code> and <code>era5_hm3</code> are the same according to ERA5-Land, for comparison. <code>vist</code> is the fraction of the basin seen (0–1), and <code>ref_cm</code> the mean depth at the reference XEMA stations.</dd>
+    <dt>ERA5-Land and XEMA</dt><dd>In <code>clima/temporada_AAAA.json</code>: <code>swe</code>, <code>neu</code> (snowfall) and <code>fusio</code> (melt) in mm of water, <code>t</code> in °C, <code>isoterma</code> (isotherm) in metres.</dd>
+  </dl>
+  <p class="peu">Example in Python:</p>
+  <pre class="codi-widget"><code>import json, urllib.request
+import pandas as pd
+url = 'https://martiroca99.github.io/nivomarti/dades/avui.json'
+d = json.load(urllib.request.urlopen(url))
+taula = pd.DataFrame(d['zones']).T   # km2, pct_nevat, cota</code></pre>
+</details>
+
+  <h3 id="widget">Today's figures on your website</h3>
+  <p>Newspapers, ski resorts, mountain huts and town councils can add a small card with today's snow that updates itself. Pick the zone and language, copy the code and paste it into your page.</p>
+  <div class="giny-tria">
+    <label>Zone <select id="giny-zona">
+      <option value="tot">Whole Pyrenees</option><option value="aran">Aran - Franja Nord de la Pallaresa</option><option value="ribagorcana">Ribagorçana - Vall Fosca</option><option value="pallaresa">Pallaresa</option><option value="perafita">Perafita - Puigpedrós</option><option value="cadi">Vessant Nord del Cadí - Moixeró</option><option value="ter">Ter - Freser</option><option value="prepirineu">Pre-Pyrenees</option>
+    </select></label>
+    <label>Language <select id="giny-idioma"><option value="ca">Català</option><option value="es">Castellano</option><option value="en">English</option></select></label>
+    <button type="button" class="boto-play" id="giny-copia" hidden>Copy the code</button>
+  </div>
+  <pre class="codi-widget"><code id="giny-codi">&lt;iframe src="https://martiroca99.github.io/nivomarti/widget.html?zona=tot&amp;idioma=en" width="100%" height="150" style="border:0;max-width:480px" loading="lazy" title="Snow in Numbers"&gt;&lt;/iframe&gt;</code></pre>
+  <p class="peu">This is how it will look:</p>
+  <iframe id="giny-mostra" src="widget.html?zona=tot&amp;idioma=ca" width="100%" height="150" style="border:0;max-width:480px;display:block" loading="lazy" title="Snow in Numbers"></iframe>
 
   <h2 id="glossari">Glossary</h2>
   <p>The technical terms used on the site, explained in a few words. Each term has its own link, for example <code>com-funciona.html#glossari-ndsi</code>.</p>
@@ -372,7 +437,7 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=18"></script>
+<script src="comu.js?v=19"></script>
 <script>
 (function () {
   var s = document.getElementById('csv-temporada'); if (!s) { return; }
@@ -381,6 +446,6 @@
   s.value = String(a);
 })();
 </script>
-<script src="descarrega.js?v=3"></script>
+<script src="descarrega.js?v=4"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <base href="../">
-  <script src="i18n/en.js?v=a05110d0"></script>
+  <script src="i18n/en.js?v=bb18e266"></script>
   <script src="i18n/idioma.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>In the mountains · Snow in Numbers</title>
@@ -34,7 +34,7 @@
   <meta name="apple-mobile-web-app-title" content="Snow in Numbers">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="estil.css?v=48">
+  <link rel="stylesheet" href="estil.css?v=52">
 <!-- idiomes:inici (generat per scripts/idiomes.py) -->
   <link rel="alternate" hreflang="ca" href="https://martiroca99.github.io/nivomarti/muntanya.html">
   <link rel="alternate" hreflang="es" href="https://martiroca99.github.io/nivomarti/es/muntanya.html">
@@ -128,6 +128,7 @@
     <div>
       <p class="m-frase" id="f-frase">–</p>
       <p class="m-explica" id="f-explica"></p>
+      <p class="m-explica" id="f-confianca"></p>
       <p class="m-explica m-fusio" id="f-fusio" hidden></p>
     </div>
   </div>
@@ -141,7 +142,8 @@
 
   <div class="grafics">
     <div class="grafic"><h3>The place, seen from the satellite</h3><div class="m-mapa-lloc" id="f-mapa"></div>
-      <p class="peu">In blue, the snow detected on <span id="f-data-mapa">–</span>. The circle marks the 500 m radius we use for the figure.</p></div>
+      <p class="peu">In blue, the snow detected on <span id="f-data-mapa">–</span>. The circle marks the 500 m radius we use for the figure.</p>
+      <button type="button" class="v3d-obre" id="f-3d">⛰ See the place in 3D <small>spin the valley and see where the snow lies on each slope</small></button></div>
     <div class="grafic"><h3 id="f-perfil-t">% snow cover by altitude in the zone</h3><div class="lloc"><canvas id="g-perfil"></canvas></div>
       <p class="peu">The highlighted bar is the place's altitude band.</p></div>
     <div class="grafic ample"><h3 id="f-cota-t">This season's snow line vs. the place's altitude</h3><div class="lloc"><canvas id="g-cota"></canvas></div>
@@ -231,6 +233,18 @@
 <section class="dades revela" id="cota-prev">
   <h2>The snow line over the next 7 days <a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a></h2>
   <p class="intro-clima">How the snow line will rise or fall and how much new snow may fall in each zone of the Catalan Pyrenees over the week, according to the weather model. The snow line is estimated about 300 m below the 0 °C isotherm (a general rule measured in the USA), and it only matters when there is precipitation. In the Pyrenees this rule is not yet confirmed: compared with what Sentinel-2 sees after each snowfall, the forecast is off by about 400 m on average (<a href="en/validacio.html#productes">validation</a>).</p>
+  <div class="finde" id="finde">
+    <h3 class="m-h3">Where to find snow this weekend <a class="beta" href="en/com-funciona.html#estat-validacio" title="Estimate not yet validated. See the validation status of each figure.">BETA</a></h3>
+    <p class="peu" id="fd-dies"></p>
+    <div class="fd-llista" id="fd-llista"><p class="carregant">Loading…</p></div>
+    <details class="fd-com"><summary>How we work it out</summary>
+      <p><b>Snow.</b> For each aspect, the elevation above which more than half of the ground is snow-covered in the latest Sentinel-2 image (the same figure as the snow rose in the avalanche section). The sentence names the aspect where snow reaches lowest, plus any within 100 m of it.</p>
+      <p><b>Forecast.</b> New snow from now to Sunday at that elevation and the highest 0 °C level between 10:00 and 16:00 at the weekend, using the same rules as the table below (Open-Meteo).</p>
+      <p><b>Avalanches.</b> Today's danger level from the ICGC Avalanche Danger Bulletin. From level 3 (considerable) upwards we add a separate reminder.</p>
+    </details>
+    <p class="fd-avis">⚠️ This is a rough guide, not safety advice: it says where the snow is, not whether it is safe to go there. Before you go, check the <a href="https://bpa.icgc.cat/?lg=en" target="_blank" rel="noopener">avalanche bulletin</a> and the <a href="https://www.meteo.cat/" target="_blank" rel="noopener">Meteocat</a> forecast.</p>
+  </div>
+  <h3 class="m-h3">The snow line zone by zone</h3>
   <div class="barra m-tria-atles">
     <label>Zone: <select id="cp-zona"></select></label>
     <label>New snow at: <select id="cp-alt"><option value="1500">1.500 m</option><option value="2000" selected>2.000 m</option><option value="2500">2.500 m</option></select></label>
@@ -301,13 +315,13 @@
   <script>document.getElementById('any').textContent = new Date().getFullYear();</script>
 </footer>
 
-<script src="comu.js?v=18"></script>
+<script src="comu.js?v=19"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="punt.js?v=1"></script>
-<script src="muntanya.js?v=9"></script>
-<script src="muntanya-seccions.js?v=9"></script>
+<script src="punt.js?v=2"></script>
+<script src="muntanya.js?v=11"></script>
+<script src="muntanya-seccions.js?v=10"></script>
 <script src="simulador.js?v=2"></script>
 <script src="ruta.js?v=3"></script>
 <script src="fusio.js?v=2"></script>

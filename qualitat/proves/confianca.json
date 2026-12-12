@@ -1,0 +1,49 @@
+{
+ "generat": "2026-12-12",
+ "serie_actualitzada": "2026-12-12T07:04Z",
+ "dia_clar_max_sense_dades_pct": 10,
+ "canvi_pct_nevat_segons_dies": {
+  "1-5": {
+   "n": 562,
+   "mediana": 5.2,
+   "p80": 14.3
+  },
+  "6-10": {
+   "n": 580,
+   "mediana": 9.3,
+   "p80": 23.1
+  },
+  "11-15": {
+   "n": 498,
+   "mediana": 10.2,
+   "p80": 25.4
+  },
+  "16-25": {
+   "n": 893,
+   "mediana": 12.3,
+   "p80": 29.2
+  }
+ },
+ "error_sota_nuvols_segons_visible": {
+  "90-100": {
+   "n": 289,
+   "mediana": 3.4,
+   "p80": 11.2
+  },
+  "70-90": {
+   "n": 55,
+   "mediana": 4.3,
+   "p80": 14.2
+  },
+  "50-70": {
+   "n": 43,
+   "mediana": 2.7,
+   "p80": 11.8
+  },
+  "0-50": {
+   "n": 25,
+   "mediana": 9.1,
+   "p80": 38.2
+  }
+ }
+}
