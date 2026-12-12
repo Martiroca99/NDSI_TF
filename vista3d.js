@@ -102,14 +102,17 @@ function altituds(g) {
 function capaNeu(actual, g) {
   const m = actual.mapa, v = '?v=' + encodeURIComponent(m.data);
   const parts = (m.capes.neu_parts && m.capes.neu_parts.length) ? m.capes.neu_parts : [{ fitxer: m.capes.neu, limits: m.limits }];
+  return capaImatges(parts.map((p) => ({ url: p.fitxer + v, limits: p.limits })), g, false);
+}
+// Qualsevol capa de neu en Web Mercator amb els colors del web ({url, limits}); suau = imatge de poca resolució
+function capaImatges(parts, g, suau) {
   const tria = parts.filter((p) => { const l = p.limits; return l[0][0] < g.nord && l[1][0] > g.sud && l[0][1] < g.est && l[1][1] > g.oest; });
   const c = document.createElement('canvas'); c.width = c.height = TEX;
-  const cx = c.getContext('2d', { willReadFrequently: true }); cx.imageSmoothingEnabled = false;
-  return Promise.all(tria.map((p) => imatge(p.fitxer + v).then((im) => {
+  const cx = c.getContext('2d', { willReadFrequently: true }); cx.imageSmoothingEnabled = !!suau;
+  return Promise.all(tria.map((p) => imatge(p.url).then((im) => {
     const l = p.limits, W = im.naturalWidth, H = im.naturalHeight;
     const ym = (lat) => (mercY(l[1][0]) - mercY(lat)) / (mercY(l[1][0]) - mercY(l[0][0])) * H;
     const xm = (lon) => (lon - l[0][1]) / (l[1][1] - l[0][1]) * W;
-    // Rectangle de la peça en coordenades del llenç
     const dx0 = (l[0][1] - g.oest) / (g.est - g.oest) * TEX, dx1 = (l[1][1] - g.oest) / (g.est - g.oest) * TEX;
     const sx0 = Math.max(0, xm(g.oest)), sx1 = Math.min(W, xm(g.est)), sy0 = Math.max(0, ym(g.nord)), sy1 = Math.min(H, ym(g.sud));
     if (sx1 <= sx0 || sy1 <= sy0) { return; }
@@ -118,6 +121,16 @@ function capaNeu(actual, g) {
     const ty = (sy) => (g.nord - lat(sy)) / (g.nord - g.sud) * TEX;
     cx.drawImage(im, sx0, sy0, sx1 - sx0, sy1 - sy0, tx(sx0), ty(sy0), tx(sx1) - tx(sx0), ty(sy1) - ty(sy0));
   }).catch(() => null))).then(() => cx.getImageData(0, 0, TEX, TEX).data);
+}
+// Superfície de cada classe dins el bloc (km²), amb el mateix criteri de colors que la textura
+function superficies(neu) {
+  let n = 0, cl = 0, nv = 0;
+  for (let k = 0; k < neu.length; k += 4) {
+    const r = neu[k], g = neu[k + 1], b = neu[k + 2], a = neu[k + 3];
+    if (a > 40) { if (b > r + 40) { if (r < 100) { n++; } else { cl++; } } else if (r > 150 && g > 120 && b < 140) { nv++; } }
+  }
+  const px = (2 * MITJA) * (2 * MITJA) / (TEX * TEX);
+  return { neu: n * px, clapes: cl * px, nuvol: nv * px, total: 4 * MITJA * MITJA };
 }
 
 // =================== TEXTURA ===================
@@ -270,7 +283,18 @@ function construeix(el, g, rel, neu, op) {
     camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h);
   };
   window.addEventListener('resize', v.redimensiona);
+  if (window.ResizeObserver) { v.ro = new ResizeObserver(v.redimensiona); v.ro.observe(el); }
   return v;
+}
+
+function destrueix(v) {
+  v.viu = false;
+  window.removeEventListener('resize', v.redimensiona);
+  if (v.ro) { v.ro.disconnect(); }
+  v.scene.traverse((o) => { if (o.geometry) { o.geometry.dispose(); } if (o.material) { if (o.material.map) { o.material.map.dispose(); } o.material.dispose(); } });
+  v.controls.dispose(); v.renderer.dispose();
+  if (v.renderer.forceContextLoss) { v.renderer.forceContextLoss(); }
+  v.renderer.domElement.remove();
 }
 
 function posaAltures(v) {
@@ -301,8 +325,8 @@ function miraDes(v, costat, directe) {
   };
 }
 
-function refesTextura(v) {
-  const nova = new T.CanvasTexture(textura(v.g, v.rel, v.neu, v.op.mode));
+function refesTextura(v, llenc) {
+  const nova = new T.CanvasTexture(llenc || textura(v.g, v.rel, v.neu, v.op.mode));
   nova.colorSpace = T.SRGBColorSpace; nova.anisotropy = v.tex.anisotropy;
   v.mSup.material.map = nova; v.mSup.material.needsUpdate = true; v.tex.dispose(); v.tex = nova;
 }
@@ -318,13 +342,8 @@ function tanca(perHistoria) {
   if (!V) { return; }
   const v = V; V = null;
   v.viu = false;
-  window.removeEventListener('resize', v.redimensiona);
   document.removeEventListener('keydown', v.tecla);
-  if (v.renderer) {
-    v.scene.traverse((o) => { if (o.geometry) { o.geometry.dispose(); } if (o.material) { if (o.material.map) { o.material.map.dispose(); } o.material.dispose(); } });
-    v.controls.dispose(); v.renderer.dispose();
-    if (v.renderer.forceContextLoss) { v.renderer.forceContextLoss(); }
-  }
+  if (v.renderer) { destrueix(v); }
   v.caixa.remove();
   document.documentElement.classList.remove('v3d-obert');
   if (v.tornaFocus && v.tornaFocus.focus) { v.tornaFocus.focus(); }
@@ -362,6 +381,7 @@ function obre(lat, lon, opcions) {
         '<label><input type="checkbox" id="v3d-mode"> <span>Colors del mapa</span></label>' +
       '</div>' +
       '<div class="v3d-llegenda" id="v3d-llegenda"></div>' +
+      '<p class="v3d-nota"><a class="v3d-pagina" id="v3d-pagina" href="neu3d.html">Obre-ho a la pàgina 3D: compara amb les setmanes anteriors →</a></p>' +
       '<p class="v3d-nota" id="v3d-nota">Arrossega per girar, pessiga o fes servir la roda per apropar-te. Bloc de 14 × 14 km.</p>' +
       '<p class="v3d-nota v3d-font">Relleu: Copernicus GLO-30 (~30 m). Neu: la mateixa capa de Sentinel-2 (20 m) que els mapes d\'avui.</p>' +
     '</div>';
@@ -372,6 +392,7 @@ function obre(lat, lon, opcions) {
   v0.tecla = (e) => { if (e.key === 'Escape') { tanca(); } };
   document.addEventListener('keydown', v0.tecla);
   caixa.querySelector('.v3d-tanca').addEventListener('click', () => tanca());
+  caixa.querySelector('#v3d-pagina').href = new URL('neu3d.html', location.href).href + '#ll=' + lat.toFixed(4) + ',' + lon.toFixed(4);
   caixa.querySelector('#v3d-lloc').addEventListener('change', (e) => {
     const l = LLOCS[Number(e.target.value)]; if (l) { obre(l.lat, l.lon, { nom: l.nom }); }
   });
@@ -419,8 +440,63 @@ function llegenda(caixa, mode) {
     : '<span>' + q('#f6f9ff') + 'Neu</span><span>' + q('#c7cfd4') + 'Clapes de neu</span><span>' + q('#c9b85a') + 'Núvol: avui no es veu</span><span>' + q('#8a9a6c') + 'Sense neu</span>';
 }
 
+// =================== VISTA DINS D'UNA PÀGINA (neu3d.html) ===================
+// const h = Vista3D.munta(element); await h.lloc(lat, lon); await h.capa('2026-11-29', [{url, limits}], true); h.mostra('2026-11-29')
+function munta(el) {
+  let dades = null;
+  const h = { v: null, g: null, rel: null, actual: null, exag: 1, mode: 'real', clau: 'avui', cau: {}, llencs: {}, torn: 0 };
+  h.dades = () => dades || (dades = Promise.all([json('dades/actual.json'), json('dades/relleu/index.json')]).then(([a, i]) => { h.actual = a; idxRelleu = i; return a; }));
+  h.suporta = suportaWebGL;
+  h.lloc = (lat, lon) => {
+    const torn = ++h.torn;
+    return h.dades().then(() => {
+      const g = graella(lat, lon);
+      return Promise.all([carregaRelleu(g), capaNeu(h.actual, g)]).then(([, neu]) => {
+        if (torn !== h.torn) { return null; }
+        const rel = altituds(g);
+        if (!rel || rel.max - rel.min < 150) { throw new Error('pla'); }
+        if (h.v) { destrueix(h.v); }
+        h.g = g; h.rel = rel; h.cau = { avui: neu }; h.llencs = {}; h.clau = 'avui';
+        h.v = construeix(el, g, rel, neu, { exag: h.exag, mode: h.mode });
+        return { alt: rel.alt[Math.floor(N / 2) * N + Math.floor(N / 2)], data: h.actual.mapa ? h.actual.mapa.data : h.actual.data };
+      });
+    });
+  };
+  // Capa d'una altra data (per al lloc actual); es desa per no tornar-la a calcular
+  h.capa = (clau, parts, suau) => {
+    if (h.cau[clau]) { return Promise.resolve(h.cau[clau]); }
+    const g = h.g;
+    return capaImatges(parts, g, suau).then((d) => { if (g === h.g) { h.cau[clau] = d; } return d; });
+  };
+  h.superficies = (clau) => (h.cau[clau] ? superficies(h.cau[clau]) : null);
+  h.mostra = (clau) => {
+    if (!h.v || !h.cau[clau]) { return; }
+    h.clau = clau; h.v.neu = h.cau[clau];
+    const k = clau + '|' + h.mode;
+    if (!h.llencs[k]) {
+      h.llencs[k] = textura(h.g, h.rel, h.cau[clau], h.mode);
+      // Només uns quants llenços a la memòria (cada un ocupa uns quants MB)
+      const ks = Object.keys(h.llencs); if (ks.length > (MOBIL ? 6 : 5)) { delete h.llencs[ks[0]]; }
+    }
+    refesTextura(h.v, h.llencs[k]);
+  };
+  h.mira = (c) => { if (h.v) { h.v.controls.autoRotate = false; miraDes(h.v, c); } };
+  h.posaExag = (x) => { h.exag = x; if (h.v) { h.v.op.exag = x; refesGeometria(h.v); } };
+  h.posaMode = (m) => { h.mode = m; if (h.v) { h.v.op.mode = m; h.mostra(h.clau); } };
+  h.gira = (on) => { if (h.v) { h.v.controls.autoRotate = !!on; h.v.controls.autoRotateSpeed = 0.7; } };
+  h.camera = () => (h.v ? { az: h.v.controls.getAzimuthalAngle(), po: h.v.controls.getPolarAngle(), di: h.v.controls.getDistance() } : null);
+  h.posaCamera = (c) => {
+    if (!h.v || !c) { return; }
+    const t = h.v.controls.target, di = Math.max(2.5, Math.min(60, c.di)), po = Math.max(0.05, Math.min(Math.PI * 0.47, c.po));
+    h.v.camera.position.set(t.x + di * Math.sin(po) * Math.sin(c.az), t.y + di * Math.cos(po), t.z + di * Math.sin(po) * Math.cos(c.az));
+    h.v.anim = null; h.v.controls.update();
+  };
+  h.enCanvi = (fn) => { if (h.v) { h.v.controls.addEventListener('end', fn); } };
+  return h;
+}
+
 // Botó «enrere» del mòbil: el navegador ja ha tret l'entrada de l'historial
 window.addEventListener('popstate', () => { if (V && !(history.state && history.state.v3d)) { tanca(true); } });
 
-window.Vista3D = { obre, tanca };
+window.Vista3D = { obre, tanca, munta, LLOCS, LLETRES };
 window.dispatchEvent(new Event('vista3d-llesta'));
